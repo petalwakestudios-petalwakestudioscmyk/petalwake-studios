@@ -9,14 +9,14 @@ interface Props {
 		intro: string;
 		galleryLabel: string;
 		originalManga: string;
-		comingSoon: string;
 		availableNow: string;
-		closingTitle: string;
-		closingBody: string;
+		inDevelopment: string;
 	};
 }
 
 const { locale, copy } = Astro.props;
+const availableProjects = MANGA_PROJECTS.filter((project) => project.status === 'available');
+const projectLabel = (project: (typeof MANGA_PROJECTS)[number]) => locale === 'ja' ? project.titleJa : project.title;
 ---
 
 <main id="main-content" class="manga-page" tabindex="-1">
@@ -26,16 +26,16 @@ const { locale, copy } = Astro.props;
 		<p>{copy.intro}</p>
 	</section>
 	<section class="manga-gallery" aria-label={copy.galleryLabel}>
-		<div class="manga-gallery__grid">
-			{MANGA_PROJECTS.map((project) => (
-				<article class="manga-card" data-manga-id={project.id}>
+		<div class="manga-gallery__grid manga-gallery__grid--available">
+			{availableProjects.map((project) => (
+				<article class="manga-card manga-card--available" data-manga-id={project.id}>
 					<div class="manga-card__cover" data-cover-style={project.coverStyle}>
 						{project.coverImage ? (
 							<img
 								src={project.coverImage}
 								alt={project.coverAlt?.[locale] ?? `${project.title} manga cover`}
-								width="1024"
-								height="1536"
+								width={project.coverWidth ?? 720}
+								height={project.coverHeight ?? 1080}
 								loading="lazy"
 								decoding="async"
 							/>
@@ -46,26 +46,27 @@ const { locale, copy } = Astro.props;
 								<span class="manga-cover__shape manga-cover__shape--three"></span>
 							</div>
 						)}
-						<p class="manga-cover__brand">Petalwake Studios <span>MANGA ・ 漫画</span></p>
-						<span class="manga-cover__number">{project.number}</span>
-						<p class="manga-cover__status">{project.status === 'available' ? copy.availableNow : copy.comingSoon}</p>
+						{!project.coverImage && <>
+							<p class="manga-cover__brand">Petalwake Studios <span>MANGA ・ 漫画</span></p>
+							<span class="manga-cover__number">{project.number}</span>
+							<p class="manga-cover__status">{copy.availableNow}</p>
+						</>}
 					</div>
 					<div class="manga-card__details">
-						<p class="manga-card__category">{copy.originalManga}<span aria-hidden="true"> · </span>{project.status === 'available' ? copy.availableNow : copy.comingSoon}</p>
+						<p class="manga-card__category">{copy.originalManga}<span aria-hidden="true"> · </span>{copy.availableNow}</p>
 						<h2 lang={locale === 'ja' ? 'ja' : 'en'}>{locale === 'ja' ? project.titleJa : project.title}</h2>
 						<p class="manga-card__alternate" lang={locale === 'ja' ? 'en' : 'ja'}>
 							{locale === 'ja' ? project.title : project.titleJa}
 						</p>
 						{project.description?.[locale] && <p class="manga-card__description">{project.description[locale]}</p>}
+						<span class="manga-card__read">{locale === 'ja' ? '読む' : 'Read ISHI'} <span aria-hidden="true">↗</span></span>
 					</div>
-					{project.href && <a class="manga-card__link" href={project.href} aria-label={`${project.title} · ${copy.originalManga}`}></a>}
+					{project.href && <a class="manga-card__link" href={`${project.href}?lang=${locale}`} aria-label={`${projectLabel(project)} · ${copy.originalManga}`}></a>}
 				</article>
 			))}
 		</div>
 	</section>
-	<section class="manga-page__closing" aria-labelledby="manga-closing-title">
-		<p class="eyebrow">Petalwake Studios</p>
-		<h2 id="manga-closing-title">{copy.closingTitle}</h2>
-		<p>{copy.closingBody}</p>
+	<section class="manga-page__closing" aria-label={copy.inDevelopment}>
+		<p>{copy.inDevelopment}</p>
 	</section>
 </main>

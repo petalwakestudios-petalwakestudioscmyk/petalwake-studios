@@ -49,16 +49,18 @@ const collectionLabel = (collection: ArtworkCollection) =>
 					>
 						<img
 							src={item.thumbnail}
-							srcset={`${item.thumbnail} 640w, ${item.mediumThumbnail} 768w, ${item.image} 1024w`}
+							srcset={item.srcset}
 							sizes="(min-width: 1400px) 380px, (min-width: 1200px) 340px, (min-width: 901px) 28vw, (min-width: 601px) 42vw, calc(100vw - 48px)"
 							alt={item.alt}
-							width="1024"
-							height="1536"
+							width={item.imageWidth}
+							height={item.imageHeight}
 							loading="lazy"
 							decoding="async"
 							fetchpriority="auto"
 							data-artwork-image
 							data-original-src={item.image}
+							data-original-width={item.imageWidth}
+							data-original-height={item.imageHeight}
 						/>
 						<span class="artwork-card__caption">
 							<span>{collectionLabel(item.collection)}</span>
@@ -120,6 +122,8 @@ const collectionLabel = (collection: ArtworkCollection) =>
 		const labels = card.querySelectorAll<HTMLElement>('.artwork-card__caption > span, .artwork-card__caption small');
 		dialogImage.src = image?.dataset.originalSrc || image?.currentSrc || image?.src || '';
 		dialogImage.alt = image?.alt ?? '';
+		dialogImage.width = Number(image?.dataset.originalWidth) || 1024;
+		dialogImage.height = Number(image?.dataset.originalHeight) || 1536;
 		dialogCaption.replaceChildren(...[...labels, title].filter((node): node is HTMLElement => Boolean(node)).map((node) => {
 			const span = document.createElement('span');
 			span.textContent = node.textContent;

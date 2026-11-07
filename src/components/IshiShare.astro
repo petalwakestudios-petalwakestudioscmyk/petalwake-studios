@@ -3,15 +3,14 @@ import { ishiCopy, type IshiLanguage } from '../data/ishi';
 
 interface Props {
 	language: IshiLanguage;
-	compact?: boolean;
 }
 
-const { language, compact = false } = Astro.props;
+const { language } = Astro.props;
 const copy = ishiCopy[language];
 ---
 
 <div
-	class:list={['ishi-share', compact && 'ishi-share--compact']}
+	class="ishi-share"
 	data-ishi-share
 	data-title-en={ishiCopy.en.shareTitle}
 	data-title-ja={ishiCopy.ja.shareTitle}
@@ -27,7 +26,7 @@ const copy = ishiCopy[language];
 	data-unavailable-ja={ishiCopy.ja.shareUnavailable}
 >
 	<button class="ishi-button ishi-button--secondary" type="button" data-share-trigger aria-expanded="false" aria-controls="ishi-share-options">
-		<span data-share-label>{compact ? copy.shareReader : copy.share}</span> <span aria-hidden="true">↗</span>
+		<span data-share-label>{copy.share}</span> <span aria-hidden="true">↗</span>
 	</button>
 	<div id="ishi-share-options" class="ishi-share__menu" data-share-menu hidden role="group" aria-label={copy.shareMenu}>
 		<button type="button" data-copy-link>{copy.copyLink}</button>

@@ -2,7 +2,7 @@
 import BaseHead from '../../components/BaseHead.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import { SITE_TITLE, WORK_DESCRIPTION, YOUTUBE_CHANNEL } from '../../consts';
+import { SITE_TITLE, WORK_DESCRIPTION } from '../../consts';
 import { FILMS } from '../../data/films';
 
 const featuredFilms = FILMS.filter((film) => film.featured);
@@ -24,9 +24,8 @@ const featuredFilms = FILMS.filter((film) => film.featured);
 				<p class="eyebrow">Petalwake Studios</p>
 				<h1>Films & visual stories</h1>
 				<p>
-					Petalwake Studios is building a body of original storytelling around the questions
-					people carry about love, memory, forgiveness, and hope. This collection shares the films
-					ready to see today; the wider creative portfolio will grow as new work takes shape.
+				Explore Petalwake Studios’ film work, beginning with <em>The Last Winter</em>, an animated
+				short about memory, responsibility, and forgiveness.
 				</p>
 			</header>
 
@@ -63,19 +62,6 @@ const featuredFilms = FILMS.filter((film) => film.featured);
 				))}
 			</section>
 
-			<section class="work-page__continuation" aria-labelledby="more-stories-title" data-reveal>
-				<p class="eyebrow">More stories are taking shape</p>
-				<div>
-					<h2 id="more-stories-title">Still at the beginning.</h2>
-					<p>
-						Petalwake Studios is still at the beginning. New stories, films, artwork, and glimpses
-						behind the process will be shared as they emerge.
-					</p>
-					<a class="button button--primary" href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer">
-						Follow on YouTube <span aria-hidden="true">↗</span>
-					</a>
-				</div>
-			</section>
 		</main>
 		<SiteFooter />
 	</body>

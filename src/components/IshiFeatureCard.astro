@@ -1,5 +1,6 @@
 ---
-import { ishiCopy, ishiCover, ISHI_PATH, type IshiLanguage } from '../data/ishi';
+import { ishiCopy, ISHI_PATH, type IshiLanguage } from '../data/ishi';
+import { MANGA_PROJECTS } from '../data/manga';
 
 interface Props {
 	language: IshiLanguage;
@@ -8,26 +9,30 @@ interface Props {
 const { language } = Astro.props;
 const copy = ishiCopy[language];
 const accessibleName = copy.readAccessible;
+const project = MANGA_PROJECTS.find((item) => item.id === 'ishi');
+if (!project) throw new Error('The ISHI manga project is missing from src/data/manga.ts.');
+if (!project.coverImage) throw new Error('The ISHI cover image is missing from src/data/manga.ts.');
+if (project.status !== 'available') throw new Error('The ISHI Featured Work entry must remain marked as available.');
+const status = language === 'ja' ? '公開中' : 'Available Now';
 ---
 
 <article class="work-medium work-medium--ishi">
 	<a class="work-medium__image ishi-feature__image" href={`${ISHI_PATH}?lang=${language}`} aria-label={accessibleName}>
 		<img
-			src={ishiCover(language)}
-			alt=""
-			width="720"
-			height="1080"
+			src={project.coverImage}
+			alt={project.coverAlt?.[language] ?? ''}
+			width="1254"
+			height="1254"
 			loading="lazy"
 			decoding="async"
 		/>
 	</a>
 	<div class="work-medium__details">
-		<p class="eyebrow">{copy.originalManga}</p>
-		<h3>{copy.title} <span lang="ja">{copy.japaneseTitle}</span></h3>
+		<p class="eyebrow">{language === 'ja' ? 'オリジナルマンガ' : 'Original Manga'} · {status}</p>
+		<h3>{language === 'ja' ? project.titleJa : project.title} {language === 'en' && <span lang="ja">石</span>}</h3>
 		<p class="ishi-feature__subtitle" lang={language}>{copy.subtitle}</p>
-		<p class="ishi-feature__availability" lang={language}>{copy.availability}</p>
 		<a class="work-medium__link" href={`${ISHI_PATH}?lang=${language}`} aria-label={accessibleName}>
-			{copy.readNow} <span aria-hidden="true">↗</span>
+			{language === 'ja' ? '作品を読む' : 'Read ISHI'} <span aria-hidden="true">↗</span>
 		</a>
 	</div>
 </article>

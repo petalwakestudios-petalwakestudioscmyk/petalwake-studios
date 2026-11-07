@@ -1,12 +1,12 @@
 export const ja = {
 	metadata: {
-		homeTitle: '『ISHI 石』プロローグ01「静寂」| Petalwake Studios',
-		homeDescription: '孤独、つながり、そして、ただ一人に反応する石をめぐる静かなSFマンガ。英語版・日本語版を公開中。',
+		homeTitle: 'Petalwake Studios | 映画・アニメーション・漫画・アート',
+		homeDescription: '映画、アニメーション、漫画、アートを通して物語をつくる独立系クリエイティブスタジオ、Petalwake Studios。オリジナル漫画『ISHI 石』を英語版・日本語版で公開中。',
 		aboutTitle: 'スタジオについて | Petalwake Studios',
 		aboutDescription:
 			'映画、アニメーション、漫画、ビジュアルアートを通したPetalwake Studiosの創作姿勢と、作品の根底にあるキリスト教信仰をご紹介します。',
-		mangaTitle: '漫画 | Petalwake Studios',
-		mangaDescription: 'Petalwake Studiosのオリジナル漫画とイラストストーリー。映画やアニメーションと並行して、新しい物語を制作しています。',
+		mangaTitle: 'オリジナル漫画 | Petalwake Studios',
+		mangaDescription: 'Petalwake Studiosのオリジナル漫画『ISHI 石』。プロローグ01「静寂」を英語版・日本語版で公開中。',
 		workTitle: '映像作品 | Petalwake Studios',
 		workDescription:
 			'Petalwake Studiosの映像作品をご覧ください。記憶、責任、赦しを描くアニメーション短編映画「The Last Winter」を公開しています。',
@@ -34,36 +34,20 @@ export const ja = {
 		films: '映像作品を見る',
 	},
 	home: {
-		heroOverline: '物語と表現を探求するクリエイティブスタジオ',
+		heroOverline: '映画 · アニメーション · 漫画 · アート',
 		tagline: '物語が、心に驚きを呼び覚ます。',
-		exploreFilms: '映像作品を見る',
 		scrollLabel: '注目作品へ',
 		scrollAria: '注目作品までスクロール',
 		heroImageAlt: '花びらが舞う、夕暮れの山あいの湖。',
-		featuredEyebrow: '01 / 注目作品',
-		featuredHeading: '冬に紡がれる物語。',
 		featuredImageAria: '「The Last Winter」の物語を見る',
 		filmType: 'アニメーション短編映画',
 		watchFilm: '映画を見る',
-		enterStory: '物語を読む',
-		exploreAllFilms: '映像作品をすべて見る',
-		creativeEyebrow: '02 / ひらかれた創作',
-		creativeHeading: '表現はいくつも。<br />根底にあるのは、<em>ひとつの驚き。</em>',
-		creativeCopy:
-			'映像、漫画、音楽、イラスト、音と光の実験。物語の形はひとつではありません。Petalwakeは、それぞれのアイデアにふさわしい表現を探します。',
+		creativeHeading: 'いくつものかたちで。<br />伝えるのは、<em>ひとつの驚き。</em>',
 		creativeFormsAria: 'Petalwake Studiosの創作分野',
-		creativeForms: ['映像・アニメーション', '音楽・サウンド', 'イラストレーション・物語', '実験的な映像表現'],
-		creativeNote: '作品は、公開の準備が整い次第ご紹介します。',
-		artworkEyebrow: '04 / 注目のアートワーク',
 		artworkHeading: '光を描く、小さな物語。',
 		artworkCopy: '聖書に着想を得たイラストレーションと、Petalwake Studiosのビジュアルストーリーテリングをご覧ください。',
 		artworkLink: 'コレクションを見る',
-		studioEyebrow: '03 / スタジオ',
-		studioHeading: '物語が生まれ続ける<br /><em>場所。</em>',
-		studioLead:
-			'Petalwake Studiosは、物語、想像力、ビジュアルアート、そして心に残る創作体験を大切にするクリエイティブスタジオです。',
-		studioCopy:
-			'身近な人間の物語から、民話、神話、歴史まで。アイデアが最も響く形を探しながら、これまでの作品にも、これから生まれる作品にも居場所をつくります。',
+		studioHeading: '人の物語を描く<br /><em>スタジオ。</em>',
 		meetStudio: 'スタジオについて',
 		faithEyebrow: '信仰と意味',
 		faithHeading: '揺るがない希望を<br /><em>土台に。</em>',
@@ -90,22 +74,20 @@ export const ja = {
 	},
 	manga: {
 		eyebrow: 'MANGA ・ 漫画',
-		title: 'コマのあいだにある物語',
-		intro: 'Petalwake Studiosのオリジナル漫画。静かなひととき、遠い世界、信仰、記憶、そしてそのあいだに見つかる美しさを描きます。',
-		galleryLabel: '公開中・制作中の漫画作品',
+		title: 'オリジナル漫画',
+		intro: 'Petalwake Studiosのオリジナル漫画『ISHI 石』。プロローグ01「静寂」を英語版・日本語版で公開中です。',
+		galleryLabel: '公開中のオリジナル漫画',
 		originalManga: 'オリジナル漫画',
-		comingSoon: '制作中',
 		availableNow: '公開中',
-		closingTitle: '新しい物語が生まれています。',
-		closingBody: 'Petalwake Studiosは、映画、アニメーション、ビジュアルストーリーテリングと並行して、オリジナル漫画を制作しています。',
+		inDevelopment: '新しい漫画は、公開の準備が整い次第ご紹介します。',
 	},
 	about: {
 		eyebrow: 'Petalwakeについて',
 		title: '物語が大切なのは、<br /><em>人が大切だから。</em>',
 		lead:
-			'Petalwake Studiosは、物語、想像力、ビジュアルアート、そして心に残る創作体験を大切にするクリエイティブスタジオです。',
+			'Petalwake Studiosは、映画、アニメーション、漫画、アートを通してオリジナルの物語をつくる独立系クリエイティブスタジオです。',
 		intro:
-			'映画、アニメーション、漫画から音楽やイラストを用いた物語まで、作品の形はさまざまです。キリスト教信仰は私たちの視点を形づくる根のひとつ。このページでは、その信仰と創作姿勢をご紹介します。',
+			'キリスト教信仰は、私たちの視点を形づくる根のひとつです。このページでは、その信仰と創作への姿勢をご紹介します。',
 		beliefsEyebrow: '信じていること',
 		creatorHeading: 'あらゆる良いものの源である創造主。',
 		creatorOne:
@@ -118,8 +100,6 @@ export const ja = {
 			'罪は、神との関係、そして人と人との関係を損ないます。罪人のためにご自身をささげ、死からよみがえられたイエス・キリストに、赦し、回復、変わらない希望があると信じています。神の恵みは、道徳的な功績への報酬ではありません。キリストへの悔い改めと信仰によって受け取る賜物です（エペソ人への手紙2章8–9節）。',
 		graceTwo:
 			'この信仰は、悲しみ、愛、不正、責任、赦しをどう描くかにも関わります。物語はそれぞれ異なる形でこうした現実に向き合いながら、スタジオの根底にあるキリスト教の視点を映し出すことができます。',
-		graceThree:
-			'福音を正面から伝える作品もあれば、悲しみ、責任、愛、不正、赦しといった人間の経験を、スタジオの世界観に照らして描く作品もあります。',
 		approachEyebrow: '創作への姿勢',
 		approachHeading: '映像、音、そして意味。',
 		approachOne:
@@ -131,12 +111,10 @@ export const ja = {
 		scriptureQuote:
 			'「天は神の栄光を語り、大空は御手のわざを告げ知らせる。」',
 		scriptureCitation: '詩篇19篇1節（Petalwake Studiosによる訳）',
-		scriptureCopy:
-			'詩篇19篇1節は、被造世界が神の栄光を語るという私たちの確信を表しています。与えられた創造の賜物を思慮深く用い、誠実で丁寧な作品を通して人々に仕えることを目指します。',
 		futureEyebrow: 'これからの作品',
 		futureHeading: 'ひとつずつ、物語を。',
 		futureCopy:
-			'Petalwake Studiosは、歩みを始めたばかりです。いまお届けできる作品を公開しながら、新しい物語と創作のための場を育てています。',
+			'人の歴史、選択、痛み、希望から物語が始まります。それぞれの作品は、届ける準備ができたときに公開します。',
 		exploreFilms: '映像作品を見る',
 		readGospel: '福音を読む',
 		visitYouTube: 'YouTubeを見る',
@@ -218,17 +196,12 @@ export const ja = {
 		eyebrow: 'Petalwake Studios',
 		title: '映画と映像の物語',
 		intro:
-			'愛、記憶、赦し、希望をめぐる問いから、オリジナルの物語を育てています。ここでは、現在ご覧いただける映像作品をご紹介します。創作の幅は、これから少しずつ広がっていきます。',
+			'Petalwake Studiosの映像作品をご紹介します。アニメーション短編映画「The Last Winter」は、記憶、責任、赦しを描きます。',
 		featuredEyebrow: 'Petalwake Studiosの作品',
 		featuredHeading: '注目作品',
 		featuredAria: '作品「The Last Winter」の物語を見る',
 		watch: '映画を見る',
 		explore: '作品の詳細',
-		continuationEyebrow: '新しい物語を準備中',
-		continuationHeading: 'まだ、始まったばかり。',
-		continuationCopy:
-			'Petalwake Studiosは歩みを始めたばかりです。新しい物語、映画、アート、制作の舞台裏を、形になり次第お届けします。',
-		follow: 'YouTubeをフォロー',
 	},
 	film: {
 		type: 'アニメーション短編映画',

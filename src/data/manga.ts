@@ -11,6 +11,8 @@ export interface MangaProject {
 	status: 'coming-soon' | 'available';
 	coverStyle: MangaCoverStyle;
 	coverImage?: string;
+	coverWidth?: number;
+	coverHeight?: number;
 	coverAlt?: Partial<Record<Locale, string>>;
 	description?: Partial<Record<Locale, string>>;
 	href?: string;
@@ -26,6 +28,8 @@ export const MANGA_PROJECTS: MangaProject[] = [
 		status: 'available',
 		coverStyle: 'light',
 		coverImage: '/images/releases/ishi/ishi-bilingual-release.png',
+		coverWidth: 1254,
+		coverHeight: 1254,
 		coverAlt: { en: 'ISHI: Prologue 01, Silence bilingual manga cover', ja: '『ISHI 石』プロローグ01「静寂」英日版表紙' },
 		description: {
 			en: 'A quiet science-fiction mystery about isolation, memory, and a forgotten stone that responds to Ren.',

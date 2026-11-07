@@ -7,6 +7,7 @@ import { ARTWORK } from '../data/artwork';
 import { SITE_TITLE } from '../consts';
 
 const description = 'An evolving collection of illustrated scripture reflections from Petalwake Studios, exploring light, rest, hope, and the quiet moments that draw us toward wonder through visual storytelling.';
+const socialImage = ARTWORK.find((item) => item.featured) ?? ARTWORK[0];
 ---
 
 <!doctype html>
@@ -15,10 +16,10 @@ const description = 'An evolving collection of illustrated scripture reflections
 		<BaseHead
 			title={`Featured Artwork | ${SITE_TITLE}`}
 			description={description}
-			image={ARTWORK.find((item) => item.featured)?.image}
-			imageAlt={ARTWORK.find((item) => item.featured)?.alt}
-			imageWidth={1024}
-			imageHeight={1536}
+			image={socialImage.image}
+			imageAlt={socialImage.alt}
+			imageWidth={socialImage.imageWidth}
+			imageHeight={socialImage.imageHeight}
 		/>
 	</head>
 	<body class="artwork-page-body">

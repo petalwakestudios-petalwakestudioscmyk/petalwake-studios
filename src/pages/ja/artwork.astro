@@ -8,6 +8,7 @@ import { common } from '../../i18n/common';
 import { ja } from '../../i18n/ja';
 
 const description = ja.artwork.metadataDescription;
+const socialImage = ARTWORK.find((item) => item.featured) ?? ARTWORK[0];
 ---
 
 <!doctype html>
@@ -17,10 +18,10 @@ const description = ja.artwork.metadataDescription;
 			language="ja"
 			title={ja.artwork.metadataTitle}
 			description={description}
-			image={ARTWORK.find((item) => item.featured)?.image}
-			imageAlt={ARTWORK.find((item) => item.featured)?.alt}
-			imageWidth={1024}
-			imageHeight={1536}
+			image={socialImage.image}
+			imageAlt={socialImage.alt}
+			imageWidth={socialImage.imageWidth}
+			imageHeight={socialImage.imageHeight}
 		/>
 	</head>
 	<body class="artwork-page-body" lang="ja">

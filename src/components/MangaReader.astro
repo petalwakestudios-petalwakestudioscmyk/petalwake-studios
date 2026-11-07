@@ -1,0 +1,75 @@
+---
+import { ISHI_PAGE_COUNT, ishiPages, type IshiLanguage } from '../data/ishi';
+
+interface Props {
+	language: IshiLanguage;
+}
+
+const { language } = Astro.props;
+const pages = ishiPages[language];
+const progressLabel = language === 'ja' ? '読書位置' : 'Reading progress';
+const pageError = (page: number) => language === 'ja'
+	? `${page}ページ目を読み込めませんでした。`
+	: `Page ${page} could not be loaded.`;
+---
+
+<section class="manga-reader" id="manga-pages" aria-label={language === 'ja' ? 'ISHI 漫画' : 'ISHI manga'}>
+	<output class="manga-reader__progress" data-manga-progress aria-live="polite" aria-label={progressLabel} hidden>
+		<span data-manga-progress-current>01</span><span aria-hidden="true"> / </span><span>{String(ISHI_PAGE_COUNT).padStart(2, '0')}</span>
+	</output>
+	<ol class="manga-reader__pages">
+		{pages.map((src, index) => {
+			const page = index + 1;
+			const alt = language === 'ja'
+				? `『ISHI 石』プロローグ01「静寂」日本語版 ${page}ページ目`
+				: `ISHI: Prologue 01, Silence, English manga page ${page}`;
+			return (
+				<li class="manga-reader__page" id={`page-${page}`} data-manga-page={page}>
+					<img
+						src={src}
+						alt={alt}
+						width="720"
+						height="1080"
+						loading={page === 1 ? 'eager' : 'lazy'}
+						fetchpriority={page === 1 ? 'high' : 'auto'}
+						decoding="async"
+					/>
+					<p class="manga-reader__error" data-manga-error role="status" aria-live="polite" hidden>{pageError(page)}</p>
+				</li>
+			);
+		})}
+	</ol>
+</section>
+
+<script>
+	const reader = document.querySelector<HTMLElement>('.manga-reader');
+	const progress = reader?.querySelector<HTMLOutputElement>('[data-manga-progress]');
+	const current = progress?.querySelector<HTMLElement>('[data-manga-progress-current]');
+	const pages = [...(reader?.querySelectorAll<HTMLElement>('[data-manga-page]') ?? [])];
+	const updateProgress = (page: number) => {
+		if (current) current.textContent = String(page).padStart(2, '0');
+	};
+
+	for (const page of pages) {
+		const image = page.querySelector<HTMLImageElement>('img');
+		const error = page.querySelector<HTMLElement>('[data-manga-error]');
+		const showError = () => {
+			if (error) error.hidden = false;
+			page.classList.add('manga-reader__page--failed');
+		};
+		image?.addEventListener('error', showError);
+		if (image?.complete && image.naturalWidth === 0) showError();
+	}
+
+	if (progress && current && 'IntersectionObserver' in window) {
+		progress.hidden = false;
+		const observer = new IntersectionObserver((entries) => {
+			const visible = entries
+				.filter((entry) => entry.isIntersecting)
+				.sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+			if (visible) updateProgress(Number((visible.target as HTMLElement).dataset.mangaPage));
+		}, { rootMargin: '-28% 0px -58% 0px', threshold: [0, 0.1, 0.25, 0.5, 0.75] });
+		pages.forEach((page) => observer.observe(page));
+		updateProgress(1);
+	}
+</script>

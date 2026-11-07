@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import test from 'node:test';
+import { ARTWORK } from '../src/data/artwork.ts';
+import { MANGA_PROJECTS } from '../src/data/manga.ts';
+
+function existsWithExactCase(filePath) {
+	let directory = '.';
+	for (const segment of filePath.split('/').filter(Boolean)) {
+		if (!readdirSync(directory).includes(segment)) return false;
+		directory = `${directory}/${segment}`;
+	}
+	return true;
+}
+
+test('all artwork display, responsive, and original image paths exist', () => {
+	for (const item of ARTWORK) {
+		const candidates = [item.image, item.thumbnail, item.mediumThumbnail];
+		for (const candidate of item.srcset.split(',')) candidates.push(candidate.trim().split(/\s+/)[0]);
+		for (const candidate of candidates) {
+			assert.ok(existsWithExactCase(`public${candidate}`), `${item.id} references missing or mis-cased image ${candidate}`);
+		}
+		assert.ok(item.imageWidth > 0 && item.imageHeight > 0, `${item.id} has invalid intrinsic dimensions`);
+	}
+});
+
+test('the ISHI manga record is unique and available with a real release cover', () => {
+	const matches = MANGA_PROJECTS.filter((project) => project.id === 'ishi');
+	assert.equal(matches.length, 1);
+	assert.equal(matches[0].status, 'available');
+	assert.ok(matches[0].coverImage);
+	assert.ok(existsWithExactCase(`public${matches[0].coverImage}`));
+});
