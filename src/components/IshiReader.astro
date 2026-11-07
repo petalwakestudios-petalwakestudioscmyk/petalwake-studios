@@ -220,16 +220,6 @@ const labels = JSON.stringify(readerText);
 			errorPanel.hidden = true;
 			image.alt = `${labels[language].imageAltPrefix}${page}${labels[language].imageAltSuffix}`;
 			image.src = imagePath(language, page);
-			if (image.complete) {
-				if (image.naturalWidth > 0) {
-					stage.dataset.loading = 'false';
-					stage.setAttribute('aria-busy', 'false');
-					loading.hidden = true;
-					preloadNext();
-				} else {
-					showError();
-				}
-			}
 		};
 		const showError = () => {
 			if (!stage || !loading || !errorPanel) return;
@@ -253,13 +243,18 @@ const labels = JSON.stringify(readerText);
 
 		image?.addEventListener('load', () => {
 			if (!stage || !loading) return;
+			// Ignore a late load/error from a page that has already been replaced.
+			if (imagePath(language, page) !== new URL(image.currentSrc || image.src, window.location.href).pathname) return;
 			stage.dataset.loading = 'false';
 			stage.dataset.error = 'false';
 			stage.setAttribute('aria-busy', 'false');
 			loading.hidden = true;
 			preloadNext();
 		});
-		image?.addEventListener('error', showError);
+		image?.addEventListener('error', () => {
+			if (!image || imagePath(language, page) !== new URL(image.currentSrc || image.src, window.location.href).pathname) return;
+			showError();
+		});
 		previous?.addEventListener('click', () => changeState(page - 1));
 		next?.addEventListener('click', () => changeState(page + 1));
 		first?.addEventListener('click', () => changeState(1));
