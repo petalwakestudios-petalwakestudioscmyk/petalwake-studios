@@ -74,13 +74,13 @@ const labels = JSON.stringify(readerText);
 
 	<div class="ishi-reader__toolbar" role="group" aria-label={copy.readerTitle}>
 		<div class="ishi-reader__toolbar-group">
-			<button class="ishi-reader__control" type="button" data-first aria-label={copy.first} title={copy.first} disabled={initialPage === 1}>|←</button>
-			<button class="ishi-reader__control" type="button" data-previous aria-label={copy.previous} title={copy.previous} disabled={initialPage === 1}>←</button>
+			<button class="ishi-reader__control" type="button" data-first aria-label={copy.first} title={copy.first} disabled={initialPage === 1}>{language === 'ja' ? '→|' : '|←'}</button>
+			<button class="ishi-reader__control" type="button" data-previous aria-label={copy.previous} title={copy.previous} disabled={initialPage === 1}>{language === 'ja' ? '→' : '←'}</button>
 		</div>
 		<p class="ishi-reader__indicator" aria-live="polite" aria-atomic="true" data-page-indicator>{language === 'ja' ? `${initialPage}ページ目／全${ISHI_PAGE_COUNT}ページ` : `${initialPage} / ${ISHI_PAGE_COUNT}`}</p>
 		<div class="ishi-reader__toolbar-group">
-			<button class="ishi-reader__control" type="button" data-next aria-label={copy.next} title={copy.next} disabled={initialPage === ISHI_PAGE_COUNT}>→</button>
-			<button class="ishi-reader__control" type="button" data-last aria-label={copy.last} title={copy.last} disabled={initialPage === ISHI_PAGE_COUNT}>→|</button>
+			<button class="ishi-reader__control" type="button" data-next aria-label={copy.next} title={copy.next} disabled={initialPage === ISHI_PAGE_COUNT}>{language === 'ja' ? '←' : '→'}</button>
+			<button class="ishi-reader__control" type="button" data-last aria-label={copy.last} title={copy.last} disabled={initialPage === ISHI_PAGE_COUNT}>{language === 'ja' ? '|←' : '→|'}</button>
 		</div>
 		<button class="ishi-reader__mode" type="button" data-focus-mode aria-pressed="false">{copy.focusMode}</button>
 		<IshiShare language={language} compact />
@@ -92,7 +92,7 @@ const labels = JSON.stringify(readerText);
 			<p data-reader-error-message>{copy.imageError}</p>
 			<button class="ishi-button ishi-button--secondary" type="button" data-retry>{copy.retry}</button>
 		</div>
-		<img class="ishi-reader__image" src={ishiPages[language][initialPage - 1]} alt={imageAlt} width="720" height="1080" decoding="async" fetchpriority="high" draggable="false" data-reader-image />
+		<img class="ishi-reader__image" src={ishiPages[language][initialPage - 1]} alt={imageAlt} width="720" height="1080" loading="eager" decoding="async" fetchpriority="high" draggable="false" data-reader-image />
 	</div>
 
 </main>
@@ -183,6 +183,10 @@ const labels = JSON.stringify(readerText);
 					control.title = currentLabels[key];
 				}
 			}
+			if (first) first.textContent = language === 'ja' ? '→|' : '|←';
+			if (previous) previous.textContent = language === 'ja' ? '→' : '←';
+			if (next) next.textContent = language === 'ja' ? '←' : '→';
+			if (last) last.textContent = language === 'ja' ? '|←' : '→|';
 			const share = reader.querySelector<HTMLElement>('[data-ishi-share]');
 			const shareLabel = share?.querySelector<HTMLElement>('[data-share-label]');
 			if (shareLabel) shareLabel.textContent = language === 'ja' ? 'このページをシェア' : 'Share this page';
@@ -291,8 +295,8 @@ const labels = JSON.stringify(readerText);
 				focusButton?.focus();
 				return;
 			}
-			if (event.key === 'ArrowRight') { event.preventDefault(); changeState(page + 1); }
-			if (event.key === 'ArrowLeft') { event.preventDefault(); changeState(page - 1); }
+			if (event.key === 'ArrowRight') { event.preventDefault(); changeState(page + (language === 'ja' ? -1 : 1)); }
+			if (event.key === 'ArrowLeft') { event.preventDefault(); changeState(page + (language === 'ja' ? 1 : -1)); }
 			if (event.key === 'Home') { event.preventDefault(); changeState(1); }
 			if (event.key === 'End') { event.preventDefault(); changeState(pageCount); }
 		});
@@ -305,7 +309,10 @@ const labels = JSON.stringify(readerText);
 			const deltaX = event.clientX - touchStart.x;
 			const deltaY = event.clientY - touchStart.y;
 			touchStart = undefined;
-			if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) changeState(page + (deltaX < 0 ? 1 : -1));
+			if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+				const movingForward = language === 'ja' ? deltaX > 0 : deltaX < 0;
+				changeState(page + (movingForward ? 1 : -1));
+			}
 		});
 		image?.addEventListener('pointercancel', () => { touchStart = undefined; });
 

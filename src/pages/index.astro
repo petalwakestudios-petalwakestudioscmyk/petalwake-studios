@@ -6,8 +6,8 @@ import { FILMS } from '../data/films';
 import { ARTWORK, FEATURED_ARTWORK } from '../data/artwork';
 import { MANGA_PROJECTS } from '../data/manga';
 import IshiFeatureCard from '../components/IshiFeatureCard.astro';
-import IshiReleaseFeature from '../components/IshiReleaseFeature.astro';
 import InstagramSpotlight from '../components/InstagramSpotlight.astro';
+import { common } from '../i18n/common';
 
 const featuredFilm = FILMS.find((film) => film.featured);
 if (!featuredFilm) throw new Error('The featured film is missing from src/data/films.ts.');
@@ -53,8 +53,8 @@ if (!featuredManga || !featuredScriptureCard) throw new Error('Featured work dat
 						<span>Studios</span>
 					</h1>
 					<p class="hero__descriptor" data-hero-enter>Stories That Awaken Wonder.</p>
-					<a class="button button--primary" href="/work/" data-hero-enter>
-						Explore the Films <span aria-hidden="true">↗</span>
+					<a class="button button--primary" href="/about/" data-hero-enter>
+						{common.en.exploreStudio} <span aria-hidden="true">↗</span>
 					</a>
 				</div>
 				<a class="hero__scroll" href="#featured-work" aria-label="Scroll to featured work">
@@ -62,8 +62,6 @@ if (!featuredManga || !featuredScriptureCard) throw new Error('Featured work dat
 					Featured work
 				</a>
 			</section>
-
-			<IshiReleaseFeature language="en" />
 
 			<section class="work section-wrap" id="featured-work" aria-labelledby="work-title" data-reveal>
 				<div class="section-heading">

@@ -5,8 +5,8 @@ export const ISHI_PATH = '/featured-work/ishi/';
 export const ISHI_READER_PATH = `${ISHI_PATH}read/`;
 
 export const ishiPages: Record<IshiLanguage, string[]> = {
-	en: Array.from({ length: ISHI_PAGE_COUNT }, (_, index) => `/manga/ishi/en/Slide${index + 1}.png`),
-	ja: Array.from({ length: ISHI_PAGE_COUNT }, (_, index) => `/manga/ishi/ja/Slide${index + 1}ja.png`),
+	en: Array.from({ length: ISHI_PAGE_COUNT }, (_, index) => `/manga/ishi/reader/en/Slide${index + 1}.jpg`),
+	ja: Array.from({ length: ISHI_PAGE_COUNT }, (_, index) => `/manga/ishi/reader/ja/Slide${index + 1}ja.jpg`),
 };
 
 export function getIshiLanguage(value: string | null | undefined): IshiLanguage {

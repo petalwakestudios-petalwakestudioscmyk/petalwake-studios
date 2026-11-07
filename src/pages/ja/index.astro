@@ -8,7 +8,6 @@ import { localizedPath } from '../../i18n/routing';
 import { ARTWORK, FEATURED_ARTWORK } from '../../data/artwork';
 import { MANGA_PROJECTS } from '../../data/manga';
 import IshiFeatureCard from '../../components/IshiFeatureCard.astro';
-import IshiReleaseFeature from '../../components/IshiReleaseFeature.astro';
 import InstagramSpotlight from '../../components/InstagramSpotlight.astro';
 
 const t = ja.home;
@@ -55,8 +54,8 @@ if (!featuredManga || !featuredScriptureCard) throw new Error('Featured work dat
 						<span>Studios</span>
 					</h1>
 					<p class="hero__descriptor" data-hero-enter>{t.tagline}</p>
-					<a class="button button--primary" href={localizedPath('/work/', 'ja')} data-hero-enter>
-						{t.exploreFilms} <span aria-hidden="true">↗</span>
+					<a class="button button--primary" href={localizedPath('/about/', 'ja')} data-hero-enter>
+						{common.ja.exploreStudio} <span aria-hidden="true">↗</span>
 					</a>
 				</div>
 				<a class="hero__scroll" href="#featured-work" aria-label={t.scrollAria}>
@@ -64,8 +63,6 @@ if (!featuredManga || !featuredScriptureCard) throw new Error('Featured work dat
 					{t.scrollLabel}
 				</a>
 			</section>
-
-			<IshiReleaseFeature language="ja" />
 
 			<section class="work section-wrap" id="featured-work" aria-labelledby="work-title" data-reveal>
 				<div class="section-heading">
