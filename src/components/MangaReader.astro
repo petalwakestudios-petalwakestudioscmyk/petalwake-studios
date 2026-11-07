@@ -13,7 +13,14 @@ const pageError = (page: number) => language === 'ja'
 	: `Page ${page} could not be loaded.`;
 ---
 
-<section class="manga-reader" id="manga-pages" aria-label={language === 'ja' ? 'ISHI 漫画' : 'ISHI manga'}>
+<section
+	class="manga-reader"
+	id="manga-pages"
+	aria-label={language === 'ja' ? 'ISHI 漫画' : 'ISHI manga'}
+	data-manga-reader
+	data-language={language}
+	data-pages={JSON.stringify(ishiPages)}
+>
 	<output class="manga-reader__progress" data-manga-progress aria-live="polite" aria-label={progressLabel} hidden>
 		<span data-manga-progress-current>01</span><span aria-hidden="true"> / </span><span>{String(ISHI_PAGE_COUNT).padStart(2, '0')}</span>
 	</output>
@@ -30,7 +37,7 @@ const pageError = (page: number) => language === 'ja'
 						alt={alt}
 						width="720"
 						height="1080"
-						loading={page === 1 ? 'eager' : 'lazy'}
+						loading={page <= 2 ? 'eager' : 'lazy'}
 						fetchpriority={page === 1 ? 'high' : 'auto'}
 						decoding="async"
 					/>
@@ -42,13 +49,93 @@ const pageError = (page: number) => language === 'ja'
 </section>
 
 <script>
-	const reader = document.querySelector<HTMLElement>('.manga-reader');
+	const reader = document.querySelector<HTMLElement>('[data-manga-reader]');
 	const progress = reader?.querySelector<HTMLOutputElement>('[data-manga-progress]');
 	const current = progress?.querySelector<HTMLElement>('[data-manga-progress-current]');
 	const pages = [...(reader?.querySelectorAll<HTMLElement>('[data-manga-page]') ?? [])];
+	const project = document.querySelector<HTMLElement>('.ishi-project');
+	const copy = project?.dataset.readerCopy ? JSON.parse(project.dataset.readerCopy) as Record<'en' | 'ja', Record<string, string>> : undefined;
+	const manifests = reader?.dataset.pages ? JSON.parse(reader.dataset.pages) as Record<'en' | 'ja', string[]> : undefined;
 	const updateProgress = (page: number) => {
 		if (current) current.textContent = String(page).padStart(2, '0');
 	};
+	const altText = (language: 'en' | 'ja', page: number) => language === 'ja'
+		? `『ISHI 石』プロローグ01「静寂」日本語版 ${page}ページ目`
+		: `ISHI: Prologue 01, Silence, English manga page ${page}`;
+	const updateLanguage = (language: 'en' | 'ja', updateUrl = false) => {
+		if (!reader || !project || !copy || !manifests) return;
+		const labels = copy[language];
+		reader.dataset.language = language;
+		reader.setAttribute('aria-label', labels.readerLabel);
+		progress?.setAttribute('aria-label', labels.progressLabel);
+		project.lang = language;
+		document.documentElement.lang = language;
+		document.body.lang = language;
+		project.querySelectorAll<HTMLElement>('[data-reader-copy-key]').forEach((element) => {
+			const key = element.dataset.readerCopyKey;
+			if (key && labels[key]) element.textContent = labels[key];
+		});
+		const languageNav = project.querySelector<HTMLElement>('[data-reader-language-label]');
+		languageNav?.setAttribute('aria-label', labels.languageLabel);
+		project.querySelector<HTMLElement>('[data-reader-end]')?.setAttribute('aria-label', labels.endLabel);
+		project.querySelectorAll<HTMLAnchorElement>('[data-reader-language]').forEach((link) => {
+			if (link.dataset.readerLanguage === language) link.setAttribute('aria-current', 'page');
+			else link.removeAttribute('aria-current');
+		});
+		document.querySelectorAll<HTMLAnchorElement>('[data-language-choice]').forEach((link) => {
+			if (link.dataset.languageChoice === language) link.setAttribute('aria-current', 'page');
+			else link.removeAttribute('aria-current');
+		});
+		for (const [index, page] of pages.entries()) {
+			const image = page.querySelector<HTMLImageElement>('img');
+			const error = page.querySelector<HTMLElement>('[data-manga-error]');
+			if (!image) continue;
+			image.loading = index < 2 ? 'eager' : 'lazy';
+			image.fetchPriority = index === 0 ? 'high' : 'auto';
+			image.alt = altText(language, index + 1);
+			image.src = manifests[language][index];
+			if (error) {
+				error.textContent = language === 'ja' ? `${index + 1}ページ目を読み込めませんでした。` : `Page ${index + 1} could not be loaded.`;
+				error.hidden = true;
+			}
+			page.classList.remove('manga-reader__page--failed');
+		}
+		const title = project.dataset[language === 'ja' ? 'readerTitleJa' : 'readerTitleEn'];
+		const description = project.dataset[language === 'ja' ? 'readerDescriptionJa' : 'readerDescriptionEn'];
+		const coverAlt = project.dataset[language === 'ja' ? 'readerCoverAltJa' : 'readerCoverAltEn'];
+		if (title) document.title = title;
+		if (description) {
+			document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', description);
+			document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content', description);
+			document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]')?.setAttribute('content', description);
+		}
+		if (title) {
+			document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', title);
+			document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]')?.setAttribute('content', title);
+		}
+		if (coverAlt) {
+			const cover = project.querySelector<HTMLImageElement>('.ishi-project__cover img');
+			if (cover) cover.alt = coverAlt;
+			document.querySelector<HTMLMetaElement>('meta[property="og:image:alt"]')?.setAttribute('content', coverAlt);
+			document.querySelector<HTMLMetaElement>('meta[name="twitter:image:alt"]')?.setAttribute('content', coverAlt);
+		}
+		const url = new URL(window.location.href);
+		url.searchParams.set('lang', language);
+		if (updateUrl) history.pushState({ language }, '', url);
+		window.dispatchEvent(new CustomEvent('petalwake:ishilanguagechange', { detail: { language } }));
+	};
+
+	project?.querySelectorAll<HTMLAnchorElement>('[data-reader-language]').forEach((link) => {
+		link.addEventListener('click', (event) => {
+			const language = link.dataset.readerLanguage;
+			if (language !== 'en' && language !== 'ja') return;
+			event.preventDefault();
+			if (language !== reader?.dataset.language) updateLanguage(language, true);
+		});
+	});
+	window.addEventListener('popstate', () => {
+		updateLanguage(new URL(window.location.href).searchParams.get('lang') === 'ja' ? 'ja' : 'en');
+	});
 
 	for (const page of pages) {
 		const image = page.querySelector<HTMLImageElement>('img');

@@ -30,11 +30,23 @@ test('ISHI reader manifest includes 13 optimized English and Japanese pages in o
 
 test('ISHI reading is a scrollable HTML page list without JavaScript', async () => {
 	const reader = await readFile('src/components/MangaReader.astro', 'utf8');
+	const styles = await readFile('src/styles/studio.css', 'utf8');
 	assert.match(reader, /<ol class="manga-reader__pages">/);
 	assert.match(reader, /pages\.map\(/);
-	assert.match(reader, /loading=\{page === 1 \? 'eager' : 'lazy'\}/);
+	assert.match(reader, /loading=\{page <= 2 \? 'eager' : 'lazy'\}/);
 	assert.match(reader, /width="720"\s+height="1080"/);
+	assert.match(reader, /data-pages=\{JSON\.stringify\(ishiPages\)\}/);
+	assert.match(reader, /history\.pushState\(\{ language \}, '', url\)/);
+	assert.match(reader, /window\.addEventListener\('popstate'/);
 	assert.doesNotMatch(reader, /hidden[^>]*data-manga-page|data-manga-page[^>]*hidden/);
+	assert.match(styles, /\.manga-reader__pages\s*\{[^}]*margin:\s*0 auto/);
+	assert.doesNotMatch(styles, /\.manga-reader(?:__pages)?\s*\{[^}]*overflow(?:-y)?:\s*(?:auto|scroll|hidden)/);
+	assert.doesNotMatch(styles, /\.manga-reader(?:__pages)?\s*\{[^}]*height:\s*(?:100d?vh|\d)/);
+
+	const project = await readFile('src/components/IshiProject.astro', 'utf8');
+	assert.match(project, /data-reader-language="en"/);
+	assert.match(project, /data-reader-language="ja"/);
+	assert.match(project, /aria-current=\{language === 'ja' \? 'page' : undefined\}/);
 
 	const legacyRoute = await readFile('src/pages/featured-work/ishi/read.astro', 'utf8');
 	assert.match(legacyRoute, /Astro\.redirect\(/);
@@ -62,4 +74,14 @@ test('ISHI language and page query values resolve safely', () => {
 	for (const invalid of [null, '', '0', '14', '-1', '2.5', '1x', '999999999999999999999']) {
 		assert.equal(getIshiPage(invalid), 1, `expected ${String(invalid)} to resolve to page 1`);
 	}
+});
+
+test('the Ishi route initializes the shared reader from its lang query parameter', async () => {
+	const route = await readFile('src/pages/featured-work/ishi/index.astro', 'utf8');
+	const project = await readFile('src/components/IshiProject.astro', 'utf8');
+	assert.match(route, /getIshiLanguage\(Astro\.url\.searchParams\.get\('lang'\)\)/);
+	assert.match(route, /<IshiProject language=\{language\}/);
+	assert.match(project, /<MangaReader language=\{language\}/);
+	assert.match(project, /data-reader-title-en=\{titles\.en\}/);
+	assert.match(project, /data-reader-title-ja=\{titles\.ja\}/);
 });

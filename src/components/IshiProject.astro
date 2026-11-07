@@ -6,9 +6,11 @@ import MangaReader from './MangaReader.astro';
 
 interface Props {
 	language: IshiLanguage;
+	titles: Record<IshiLanguage, string>;
+	descriptions: Record<IshiLanguage, string>;
 }
 
-const { language } = Astro.props;
+const { language, titles, descriptions } = Astro.props;
 const copy = ishiCopy[language];
 const languageHref = (value: IshiLanguage) => `${ISHI_PATH}?lang=${value}`;
 const pageCount = ISHI_PAGE_COUNT;
@@ -17,15 +19,57 @@ if (!project) throw new Error('The ISHI manga project is missing from src/data/m
 if (!project.coverImage) throw new Error('The ISHI cover image is missing from src/data/manga.ts.');
 if (project.status !== 'available') throw new Error('The ISHI release page requires an available manga project.');
 const releaseStatus = language === 'ja' ? '公開中' : 'Available Now';
+const readerCopy = {
+	en: {
+		back: ishiCopy.en.backToFeatured,
+		studio: 'Petalwake Studios · Original Manga',
+		subtitle: ishiCopy.en.subtitle,
+		lead: ishiCopy.en.homeDescription,
+		status: 'Available Now',
+		edition: 'English Edition',
+		pageCount: `${pageCount} pages`,
+		read: 'Scroll to read ↓',
+		languageLabel: 'Language',
+		readerLabel: 'ISHI manga',
+		progressLabel: 'Reading progress',
+		endLabel: 'End of story',
+	},
+	ja: {
+		back: ishiCopy.ja.backToFeatured,
+		studio: 'Petalwake Studios · オリジナルマンガ',
+		subtitle: ishiCopy.ja.subtitle,
+		lead: ishiCopy.ja.homeDescription,
+		status: '公開中',
+		edition: '日本語版',
+		pageCount: `全${pageCount}ページ`,
+		read: 'スクロールして読む ↓',
+		languageLabel: '言語',
+		readerLabel: 'ISHI 漫画',
+		progressLabel: '読書位置',
+		endLabel: '物語の終わり',
+	},
+};
 ---
 
-<main id="main-content" class="ishi-project" tabindex="-1" lang={language}>
+<main
+	id="main-content"
+	class="ishi-project"
+	tabindex="-1"
+	lang={language}
+	data-reader-copy={JSON.stringify(readerCopy)}
+	data-reader-title-en={titles.en}
+	data-reader-title-ja={titles.ja}
+	data-reader-description-en={descriptions.en}
+	data-reader-description-ja={descriptions.ja}
+	data-reader-cover-alt-en={project.coverAlt?.en ?? ''}
+	data-reader-cover-alt-ja={project.coverAlt?.ja ?? ''}
+>
 	<div class="ishi-project__topline">
-		<a class="ishi-project__back" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'}>← {copy.backToFeatured}</a>
-		<nav class="ishi-language" aria-label={copy.language}>
-			<a href={languageHref('en')} lang="en" aria-current={language === 'en' ? 'page' : undefined}>EN</a>
+		<a class="ishi-project__back" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'}><span aria-hidden="true">← </span><span data-reader-copy-key="back">{copy.backToFeatured}</span></a>
+		<nav class="ishi-language" aria-label={copy.language} data-reader-language-label>
+			<a href={languageHref('en')} lang="en" data-reader-language="en" aria-current={language === 'en' ? 'page' : undefined}>EN</a>
 			<span aria-hidden="true">|</span>
-			<a href={languageHref('ja')} lang="ja" aria-current={language === 'ja' ? 'page' : undefined}>日本語</a>
+			<a href={languageHref('ja')} lang="ja" data-reader-language="ja" aria-current={language === 'ja' ? 'page' : undefined}>日本語</a>
 		</nav>
 	</div>
 
@@ -41,17 +85,17 @@ const releaseStatus = language === 'ja' ? '公開中' : 'Available Now';
 			/>
 		</div>
 		<div class="ishi-project__identity">
-			<p class="eyebrow">{language === 'ja' ? 'Petalwake Studios · オリジナルマンガ' : 'Petalwake Studios · Original Manga'}</p>
+			<p class="eyebrow" data-reader-copy-key="studio">{readerCopy[language].studio}</p>
 			<h1 id="ishi-title">ISHI <span lang="ja">石</span></h1>
-			<p class="ishi-project__subtitle">{copy.subtitle}</p>
-			<p class="ishi-project__lead">{copy.homeDescription}</p>
-			<p class="eyebrow ishi-project__now-available">{releaseStatus}</p>
+			<p class="ishi-project__subtitle" data-reader-copy-key="subtitle">{copy.subtitle}</p>
+			<p class="ishi-project__lead" data-reader-copy-key="lead">{copy.homeDescription}</p>
+			<p class="eyebrow ishi-project__now-available" data-reader-copy-key="status">{releaseStatus}</p>
 			<div class="ishi-project__reading-info">
-				<span>{language === 'ja' ? '日本語版' : 'English Edition'}</span>
+				<span data-reader-copy-key="edition">{readerCopy[language].edition}</span>
 				<span aria-hidden="true">·</span>
-				<span>{language === 'ja' ? `全${pageCount}ページ` : `${pageCount} pages`}</span>
+				<span data-reader-copy-key="pageCount">{readerCopy[language].pageCount}</span>
 				<span aria-hidden="true">·</span>
-				<a href="#manga-pages">{language === 'ja' ? 'スクロールして読む ↓' : 'Scroll to read ↓'}</a>
+				<a href="#manga-pages" data-reader-copy-key="read">{readerCopy[language].read}</a>
 			</div>
 			<IshiShare language={language} />
 		</div>
@@ -59,9 +103,9 @@ const releaseStatus = language === 'ja' ? '公開中' : 'Available Now';
 
 	<MangaReader language={language} />
 
-	<section class="ishi-project__end" aria-label={language === 'ja' ? '物語の終わり' : 'End of story'}>
+	<section class="ishi-project__end" aria-label={readerCopy[language].endLabel} data-reader-end>
 		<p lang="en">END</p>
 		<p lang="ja">終</p>
-		<a class="ishi-project__back" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'}>{copy.backToFeatured} <span aria-hidden="true">↗</span></a>
+		<a class="ishi-project__back" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'}><span data-reader-copy-key="back">{copy.backToFeatured}</span> <span aria-hidden="true">↗</span></a>
 	</section>
 </main>

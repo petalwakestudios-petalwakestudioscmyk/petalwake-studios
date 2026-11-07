@@ -16,6 +16,10 @@ const copy = ishiCopy[language];
 	data-title-ja={ishiCopy.ja.shareTitle}
 	data-text-en={ishiCopy.en.shareText}
 	data-text-ja={ishiCopy.ja.shareText}
+	data-share-label-en={ishiCopy.en.share}
+	data-share-label-ja={ishiCopy.ja.share}
+	data-menu-label-en={ishiCopy.en.shareMenu}
+	data-menu-label-ja={ishiCopy.ja.shareMenu}
 	data-copy-label-en={ishiCopy.en.copyLink}
 	data-copy-label-ja={ishiCopy.ja.copyLink}
 	data-copy-success-en={ishiCopy.en.copySuccess}
@@ -52,6 +56,13 @@ const copy = ishiCopy[language];
 		};
 		const shareText = () => share.dataset[`text${language() === 'ja' ? 'Ja' : 'En'}`] ?? '';
 		const shareTitle = () => share.dataset[`title${language() === 'ja' ? 'Ja' : 'En'}`] ?? '';
+		const updateInterface = () => {
+			const suffix = language() === 'ja' ? 'Ja' : 'En';
+			const shareLabel = share.querySelector<HTMLElement>('[data-share-label]');
+			if (shareLabel) shareLabel.textContent = share.dataset[`shareLabel${suffix}`] ?? '';
+			menu?.setAttribute('aria-label', share.dataset[`menuLabel${suffix}`] ?? '');
+			if (copyButton) copyButton.textContent = share.dataset[`copyLabel${suffix}`] ?? '';
+		};
 		const updateLinks = () => {
 			const url = currentUrl();
 			const text = shareText();
@@ -73,6 +84,13 @@ const copy = ishiCopy[language];
 			if (copyButton) copyButton.textContent = share.dataset[`copyLabel${language() === 'ja' ? 'Ja' : 'En'}`] ?? '';
 			updateLinks();
 		};
+
+		updateInterface();
+		window.addEventListener('petalwake:ishilanguagechange', () => {
+			if (status) status.textContent = '';
+			updateInterface();
+			updateLinks();
+		});
 
 		trigger?.addEventListener('click', async () => {
 			status && (status.textContent = '');
