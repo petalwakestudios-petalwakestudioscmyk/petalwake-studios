@@ -121,18 +121,6 @@ const t = ja.home;
 				</div>
 			</section>
 
-			<section class="creative-portfolio section-wrap" aria-labelledby="creative-portfolio-title" data-reveal>
-				<div class="creative-portfolio__heading">
-					<p class="eyebrow">創作のかたち</p>
-					<h2 id="creative-portfolio-title" set:html={t.creativeHeading} />
-				</div>
-				<div class="creative-portfolio__forms" aria-label={t.creativeFormsAria}>
-					{['映画・アニメーション', '漫画', 'ビジュアルアート'].map((form, index) => (
-						<div><span>{String(index + 1).padStart(2, '0')}</span><h3>{form}</h3></div>
-					))}
-				</div>
-			</section>
-
 			<section class="studio-intro section-wrap" aria-labelledby="studio-intro-title" data-reveal>
 				<p class="eyebrow">スタジオについて</p>
 				<div class="studio-intro__content">

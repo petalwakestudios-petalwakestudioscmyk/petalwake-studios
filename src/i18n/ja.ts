@@ -42,8 +42,6 @@ export const ja = {
 		featuredImageAria: '「The Last Winter」の物語を見る',
 		filmType: 'アニメーション短編映画',
 		watchFilm: '映画を見る',
-		creativeHeading: 'いくつものかたちで。<br />伝えるのは、<em>ひとつの驚き。</em>',
-		creativeFormsAria: 'Petalwake Studiosの創作分野',
 		artworkHeading: '光を描く、小さな物語。',
 		artworkCopy: '聖書に着想を得たイラストレーションと、Petalwake Studiosのビジュアルストーリーテリングをご覧ください。',
 		artworkLink: 'コレクションを見る',
