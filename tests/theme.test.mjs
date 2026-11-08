@@ -73,3 +73,20 @@ test('the studio introduction uses a theme-aware surface and reduced-motion chan
 test('hero artwork does not run a continuous zoom animation', () => {
 	assert.doesNotMatch(styles, /hero-breathe/);
 });
+
+test('footer dark-theme overrides keep the footer deep, readable, and limited to dark mode', () => {
+	const explicitDark = styles.match(/html\[data-theme="dark"\] \.site-footer\s*\{([^}]+)\}/)?.[1];
+	const systemDark = styles.match(/html:not\(\[data-theme\]\) \.site-footer\s*\{([^}]+)\}/)?.[1];
+	assert.ok(explicitDark, 'explicit dark theme should style the footer');
+	assert.ok(systemDark, 'system dark theme should style the footer');
+	for (const rule of [explicitDark, systemDark]) {
+		assert.match(rule, /background:\s*linear-gradient\(135deg, #211b31 0%, #15131d 100%\)/);
+		assert.match(rule, /border-top:\s*1px solid rgb\(247 241 232 \/ 14%\)/);
+		assert.match(rule, /color:\s*#f7f1e8/);
+		assert.doesNotMatch(rule, /opacity:|filter:|mix-blend-mode:|backdrop-filter:/);
+	}
+	assert.match(styles, /html\[data-theme="dark"\] \.site-footer small[\s\S]*?color:\s*rgb\(247 241 232 \/ 68%\)/);
+	assert.match(styles, /html\[data-theme="dark"\] \.site-footer a:hover[\s\S]*?color:\s*var\(--color-accent-warm\)/);
+	assert.match(styles, /@media \(prefers-color-scheme: dark\)\s*\{\s*html:not\(\[data-theme\]\) \.site-footer/);
+	assert.match(styles, /\.site-footer\s*\{[^}]*background:\s*var\(--ink\)/);
+});
