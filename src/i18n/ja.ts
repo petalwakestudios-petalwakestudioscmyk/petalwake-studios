@@ -36,8 +36,6 @@ export const ja = {
 	home: {
 		heroOverline: '映画 · アニメーション · 漫画 · アート',
 		tagline: '物語が、心に驚きを呼び覚ます。',
-		scrollLabel: '注目作品へ',
-		scrollAria: '注目作品までスクロール',
 		heroImageAlt: '花びらが舞う、夕暮れの山あいの湖。',
 		featuredImageAria: '「The Last Winter」の物語を見る',
 		filmType: 'アニメーション短編映画',

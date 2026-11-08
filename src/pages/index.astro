@@ -6,7 +6,6 @@ import { FILMS } from '../data/films';
 import { FEATURED_ARTWORK } from '../data/artwork';
 import IshiFeatureCard from '../components/IshiFeatureCard.astro';
 import InstagramSpotlight from '../components/InstagramSpotlight.astro';
-import { common } from '../i18n/common';
 
 const featuredFilm = FILMS.find((film) => film.featured);
 if (!featuredFilm) throw new Error('The featured film is missing from src/data/films.ts.');
@@ -50,14 +49,12 @@ if (!featuredFilm) throw new Error('The featured film is missing from src/data/f
 					</h1>
 					<p class="hero__localized-name" lang="ja" data-hero-enter>ペタルウェイク・スタジオ</p>
 					<p class="hero__descriptor" data-hero-enter>Stories That Awaken Wonder.</p>
-					<a class="button button--primary" href="/featured-work/ishi/?lang=en" data-hero-enter>
-						{common.en.readIshi} <span aria-hidden="true">↗</span>
+					<a class="hero__explore" href="#featured-work" aria-label="Explore featured work" data-hero-enter>
+						<span class="hero__explore-label">EXPLORE</span>
+						<span class="hero__explore-ja" lang="ja">探索する</span>
+						<span class="hero__explore-arrow" aria-hidden="true">↓</span>
 					</a>
 				</div>
-				<a class="hero__scroll" href="#featured-work" aria-label="Scroll to featured work">
-					<span aria-hidden="true"></span>
-					Featured work
-				</a>
 			</section>
 
 			<section class="work section-wrap" id="featured-work" aria-labelledby="work-title" data-reveal>

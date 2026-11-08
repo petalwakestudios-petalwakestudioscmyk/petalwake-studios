@@ -238,13 +238,6 @@ img {
 	line-height: 1.5;
 }
 
-.hero__actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 12px;
-}
-
 .button {
 	display: inline-flex;
 	min-height: 48px;
@@ -1800,10 +1793,6 @@ img {
 	.hero__art {
 		width: 100%;
 	}
-	.hero__actions {
-		align-items: flex-start;
-		flex-direction: column;
-	}
 	.button {
 		min-height: 48px;
 	}
@@ -2038,10 +2027,6 @@ a {
 	font-size: clamp(25px, 3.2vw, 38px);
 	line-height: 1.24;
 	text-wrap: balance;
-}
-
-.hero__actions {
-	gap: 12px;
 }
 
 .button {
@@ -3208,16 +3193,6 @@ a {
 		font-size: 9px;
 	}
 
-	.hero__actions {
-		align-items: flex-start;
-		flex-direction: row;
-	}
-
-	.hero__actions .button {
-		padding-inline: 14px;
-		font-size: 11px;
-	}
-
 	.section-heading h2,
 	.about__content h2,
 	.watch__content h2,
@@ -3334,12 +3309,8 @@ a {
 	animation-delay: 580ms;
 }
 
-.hero__actions > [data-hero-enter]:first-child {
+.hero__content > .hero__explore[data-hero-enter] {
 	animation-delay: 820ms;
-}
-
-.hero__actions > [data-hero-enter]:last-child {
-	animation-delay: 960ms;
 }
 
 .creative-values {
@@ -3515,8 +3486,7 @@ a {
 		will-change: auto;
 	}
 
-	.hero__content > [data-hero-enter],
-	.hero__actions > [data-hero-enter] {
+	.hero__content > [data-hero-enter] {
 		animation: none !important;
 		opacity: 1;
 		transform: none;
@@ -3704,54 +3674,62 @@ body {
 	text-shadow: 0 2px 16px rgb(17 13 30 / 55%);
 }
 
-.hero__content .button {
-	min-height: 48px;
-	padding-inline: 20px;
-	border-color: rgb(250 246 239 / 78%);
-	background: rgb(37 33 61 / 18%);
-	color: var(--paper);
-	backdrop-filter: blur(7px);
-}
-
-.hero__content .button:hover {
-	border-color: var(--peach);
-	background: var(--peach);
-	color: var(--color-text-on-accent);
-}
-
-.hero__content .button span {
-	color: var(--color-accent-on-dark);
-}
-
-.hero__content .button:hover span {
-	color: var(--color-text-on-accent);
-}
-
-.hero__scroll {
-	position: absolute;
+.hero__explore {
 	z-index: 1;
-	right: clamp(28px, 8vw, 132px);
-	bottom: 40px;
-	display: inline-flex;
+	display: flex;
+	width: max-content;
+	min-width: 48px;
+	min-height: 88px;
+	flex-direction: column;
 	align-items: center;
-	min-height: 44px;
-	gap: 12px;
-	color: rgb(250 246 239 / 78%);
-	font-size: 10px;
-	letter-spacing: 0.13em;
+	justify-content: center;
+	gap: 5px;
+	margin: 0;
+	padding: 8px 14px;
+	color: var(--paper);
+	text-align: center;
 	text-decoration: none;
-	text-transform: uppercase;
+	text-shadow: 0 2px 14px rgb(17 13 30 / 55%);
+	transition: opacity 180ms ease;
 }
 
-.hero__scroll span {
-	width: 34px;
-	height: 1px;
-	background: var(--peach);
-	transition: width 180ms ease;
+.hero__explore-label {
+	font-size: 10px;
+	font-weight: 500;
+	letter-spacing: 0.18em;
+	line-height: 1.3;
 }
 
-.hero__scroll:hover span {
-	width: 52px;
+.hero__explore-ja {
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	line-height: 1.4;
+}
+
+.hero__explore-arrow {
+	font-size: 20px;
+	line-height: 1;
+	animation: hero-explore-drift 3.2s ease-in-out infinite;
+}
+
+.hero__explore:hover {
+	opacity: 0.76;
+}
+
+.hero__explore:focus-visible {
+	border-radius: 2px;
+	outline: 1px solid var(--color-accent-on-dark);
+	outline-offset: 2px;
+}
+
+@keyframes hero-explore-drift {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(8px);
+	}
 }
 
 .button,
@@ -3894,7 +3872,7 @@ body {
 
 .site-nav a:focus-visible,
 .site-footer a:focus-visible,
-.hero__scroll:focus-visible {
+.hero__explore:focus-visible {
 	outline-offset: 5px;
 }
 
@@ -3904,7 +3882,7 @@ body {
 
 .home-page .site-nav a:focus-visible,
 .site-footer a:focus-visible,
-.hero__scroll:focus-visible {
+.hero__explore:focus-visible {
 	outline-color: var(--color-accent-on-dark);
 }
 
@@ -3983,7 +3961,7 @@ body {
 	}
 
 	.hero__content {
-		padding: 132px 7% 106px;
+		padding: 132px 7% clamp(54px, 9vh, 82px);
 	}
 
 	.hero__title {
@@ -3993,11 +3971,6 @@ body {
 	.hero__descriptor {
 		margin: 20px 0 24px;
 		font-size: clamp(21px, 5vw, 28px);
-	}
-
-	.hero__scroll {
-		right: 7%;
-		bottom: 28px;
 	}
 
 	.film-feature {
@@ -4021,8 +3994,8 @@ body {
 
 @media (max-width: 440px) {
 	.hero {
-		height: max(660px, 92svh);
-		min-height: 660px;
+		height: max(680px, 94svh);
+		min-height: 680px;
 	}
 
 	.hero__content {
@@ -4031,10 +4004,6 @@ body {
 
 	.hero__title {
 		font-size: clamp(50px, 12.5vw, 62px);
-	}
-
-	.hero__scroll {
-		display: none;
 	}
 
 	.section-heading h2,
@@ -4054,7 +4023,7 @@ body {
 	.film-feature__image img,
 	.film-feature__play,
 	.hero__content > [data-hero-enter],
-	.hero__scroll span {
+	.hero__explore-arrow {
 		animation: none !important;
 		transition: none !important;
 		transform: none !important;
