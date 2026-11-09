@@ -35,6 +35,17 @@ const readerCopy = {
 		readerLabel: 'ISHI manga',
 		progressLabel: 'Reading progress',
 		endLabel: 'End of story',
+		bridgeEyebrow: 'Beneath the story',
+		bridgeHeading: 'Courage, faith, and a greater hope',
+		bridgeBody1:
+			'ISHI begins with an ancient kind of question: what happens when someone small, overlooked, and afraid has to stand before overwhelming power?',
+		bridgeBody2:
+			'Beneath its science-fiction setting, the prologue carries early echoes of the biblical account of David and Goliath—a story in which apparent weakness confronts impossible strength, and where the deeper question is not merely who is strongest, but what one trusts when fear is real. Because this is only the prologue, those themes are only beginning to emerge and will unfold more fully as ISHI continues.',
+		bridgeBody3:
+			'In Christian faith, that question ultimately points beyond human strength or self-belief. The deeper message of Scripture is not simply that we must find hidden power within ourselves to defeat every giant, but that God sees those the world overlooks and meets human weakness with His own faithfulness, mercy, and saving power—most fully revealed in Jesus Christ.',
+		bridgeBody4:
+			'If you would like to explore the Christian hope beneath Petalwake’s stories, you can visit Discover Hope whenever you are ready.',
+		bridgeCta: 'Discover the hope found in Jesus Christ',
 	},
 	ja: {
 		back: ishiCopy.ja.backToFeatured,
@@ -49,6 +60,17 @@ const readerCopy = {
 		readerLabel: 'ISHI 漫画',
 		progressLabel: '読書位置',
 		endLabel: '物語の終わり',
+		bridgeEyebrow: '物語の奥にあるもの',
+		bridgeHeading: '小さな者、恐れ、そして大いなる希望',
+		bridgeBody1:
+			'『ISHI』のプロローグは、古くから繰り返されてきたひとつの問いから始まります。小さく、誰にも顧みられず、恐れを抱えた存在が、圧倒的な力の前に立たされたとき、いったい何が起こるのかという問いです。',
+		bridgeBody2:
+			'SFという世界観の奥には、旧約聖書に記された「ダビデとゴリアテ」の物語――誰もが恐れる巨人の前に、まだ若い羊飼いのダビデが立ち向かった出来事――の初期の響きが静かに重ねられています。そこで問われているのは、単にどちらが強いかということではなく、逃れようのない恐れを前にしたとき、人は何をよりどころとして立つのかということです。このプロローグはまだ物語の入り口にすぎず、その奥にあるテーマは『ISHI』がこれから進むにつれて、少しずつ姿を現していきます。',
+		bridgeBody3:
+			'キリスト教の信仰において、この問いは最終的に「自分の内なる力を信じればどんな巨人にも勝てる」といった自己啓発のメッセージへと向かうのではありません。聖書が語る希望は、世の中で見過ごされている小さな者に目を留め、人間の弱さや恐れのただ中にご自身の誠実さと救いの力をもって関わってくださる神――そしてイエス・キリストにおいて最も深く現された神の愛と希望――へと向けられています。',
+		bridgeBody4:
+			'もしPetalwakeの物語の根底にあるキリスト教の希望について知ってみたいと思われたときは、いつでも「希望を見つける」のページをご覧ください。',
+		bridgeCta: 'イエス・キリストが与える希望について知る',
 	},
 };
 ---
@@ -111,6 +133,24 @@ const readerCopy = {
 		<a class="ishi-project__back" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'}><span data-reader-copy-key="back">{copy.backToFeatured}</span> <span aria-hidden="true">↗</span></a>
 	</section>
 
+	<section class="ishi-project__bridge" aria-labelledby="ishi-bridge-title" data-reveal>
+		<p class="eyebrow" data-reader-copy-key="bridgeEyebrow">{readerCopy[language].bridgeEyebrow}</p>
+		<div class="ishi-project__bridge-content">
+			<h2 id="ishi-bridge-title" data-reader-copy-key="bridgeHeading">{readerCopy[language].bridgeHeading}</h2>
+			<p data-reader-copy-key="bridgeBody1">{readerCopy[language].bridgeBody1}</p>
+			<p data-reader-copy-key="bridgeBody2">{readerCopy[language].bridgeBody2}</p>
+			<p data-reader-copy-key="bridgeBody3">{readerCopy[language].bridgeBody3}</p>
+			<p data-reader-copy-key="bridgeBody4">{readerCopy[language].bridgeBody4}</p>
+			<a
+				class="ishi-project__bridge-link"
+				href={language === 'ja' ? '/ja/discover-hope/' : '/discover-hope/'}
+				data-ishi-discover-hope-link
+			>
+				<span data-reader-copy-key="bridgeCta">{readerCopy[language].bridgeCta}</span> <span aria-hidden="true">↗</span>
+			</a>
+		</div>
+	</section>
+
 	{/* TODO(Petalwake Studios): Refine exact ISHI production tool names if additional tool specifics are desired */}
 	<CreativeProcessDisclosure
 		locale={language}
@@ -168,3 +208,22 @@ const readerCopy = {
 		dynamicIshiLanguage={true}
 	/>
 </main>
+
+<script>
+	const bridgeLink = document.querySelector<HTMLAnchorElement>('[data-ishi-discover-hope-link]');
+	const syncBridgeLocale = (lang: 'en' | 'ja') => {
+		if (!bridgeLink) return;
+		bridgeLink.setAttribute('href', lang === 'ja' ? '/ja/discover-hope/' : '/discover-hope/');
+	};
+	const initialParam = new URLSearchParams(window.location.search).get('lang');
+	if (initialParam === 'ja' || initialParam === 'en') {
+		syncBridgeLocale(initialParam);
+	}
+	window.addEventListener('petalwake:ishilanguagechange', (event) => {
+		const customEvent = event as CustomEvent<{ language?: 'en' | 'ja' }>;
+		const nextLang = customEvent.detail?.language;
+		if (nextLang === 'en' || nextLang === 'ja') {
+			syncBridgeLocale(nextLang);
+		}
+	});
+</script>

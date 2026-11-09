@@ -5856,6 +5856,67 @@ html[data-theme="dark"] .project-conversation__form textarea {
 	margin-top: 18px;
 }
 
+.ishi-project__bridge {
+	max-width: 960px;
+	margin: 12px auto 32px;
+	padding: clamp(28px, 4vw, 44px);
+	border-radius: 20px;
+	border: 1px solid var(--surface-border);
+	background: var(--surface-paper);
+	display: grid;
+	grid-template-columns: minmax(170px, 0.34fr) minmax(0, 1fr);
+	gap: clamp(18px, 4vw, 48px);
+	align-items: start;
+}
+
+.ishi-project__bridge > .eyebrow {
+	margin: 6px 0 0;
+}
+
+.ishi-project__bridge-content {
+	display: grid;
+	gap: 16px;
+}
+
+.ishi-project__bridge-content h2 {
+	margin: 0 0 4px;
+	font-family: var(--display-font);
+	font-size: clamp(28px, 3.6vw, 40px);
+	font-weight: 400;
+	line-height: 1.18;
+	letter-spacing: -0.025em;
+}
+
+.ishi-project__bridge-content p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 15px;
+	line-height: 1.85;
+	line-break: strict;
+}
+
+.ishi-project__bridge-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	width: fit-content;
+	margin-top: 6px;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-decoration: underline;
+	text-decoration-color: var(--peach);
+	text-underline-offset: 5px;
+}
+
+@media (max-width: 760px) {
+	.ishi-project__bridge {
+		grid-template-columns: 1fr;
+		gap: 12px;
+		padding: 24px 20px;
+	}
+}
+
 @media (max-width: 900px) {
 	.work__medium-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));

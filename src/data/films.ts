@@ -32,31 +32,31 @@ export const FILMS = [
 		status: 'available',
 		type: 'Animated short film',
 		logline:
-			'On a snowy evening in rural Japan, an elderly woman visits the dying former husband who betrayed her decades earlier. As memories of wartime trauma and a marriage destroyed by betrayal return, the two confront the years between them. With his new wife quietly watching from the doorway, the woman offers him a final gift: forgiveness.',
+			'On a snowy evening in rural Japan, an elderly woman visits the former husband from whom she has been separated for decades. Memories return of wartime conscription, an act of betrayal, and the confrontation that ended the life they once shared. Now, as he approaches death, the two face what cannot be undone and find a final measure of reconciliation, forgiveness, and peace.',
 		shortDescription:
-			'After decades apart, a final visit brings a betrayed couple face to face with what cannot be undone—and with the possibility of forgiveness.',
+			'After decades apart, an elderly woman visits her former husband near the end of his life, facing what cannot be undone and finding a final measure of reconciliation, forgiveness, and peace.',
 		synopsis:
-			'Winter has settled over rural Japan. An elderly woman visits the former husband from whom she has been separated for decades. As their conversation turns toward the past, memories return of wartime separation, trauma, betrayal, and the collapse of the life they once expected to share. His new wife watches quietly from the doorway.\n\nNearly half a century later, there is no way to recover what was lost. The man can no longer make the past right, and the woman cannot erase what happened. Their visit cannot restore the marriage or make the decades apart disappear. But they can decide what they will carry forward from it. The meeting brings no simple reconciliation, and neither person can step back into the life they once imagined. What happened remains part of their history, even as the woman considers how she wants to meet this final moment.\n\nBefore leaving, she offers him something neither expected to find after so many years: forgiveness. As winter begins to give way to spring, a small crocus emerges through the melting snow. It does not erase the grief of what came before. It suggests that possibility can still take root.',
+			'Winter has settled over rural Japan. An elderly woman travels through the snow to visit the former husband from whom she has been separated for decades.\n\nAs they sit together, memories return of the life they once shared: their marriage, the military conscription letter that called him to war, the long separation that followed, and the day he returned and confessed that he had been unfaithful. In the painful confrontation that followed, the marriage ended.\n\nMore than half a century passes. Near the end of his life, the woman comes to see him one final time. What was broken cannot be undone, and the years they lost cannot be recovered. Yet across the decades apart, he has kept their wedding ring—holding onto the quiet hope that reconciliation might someday still be possible.\n\nBefore his death, they are able to reconcile. Forgiveness does not restore the marriage or pretend the betrayal never happened, but it allows the woman to release what she has carried for so long and find peace.\n\nAfter he passes away, a small crocus rises from the earth at the base of his grave. The flower does not erase the winter that came before it, yet it points beyond the past—leaving one final question: does death itself have to be the end?',
 		aboutStory:
-			'The Last Winter asks what forgiveness can mean when the past cannot be repaired. An elderly woman returns to the dying former husband who betrayed her decades earlier. Their meeting brings the years between them into the room—not as a problem that can be solved, but as a history they must each face.\n\nThe man’s wartime trauma is part of that history. It helps us understand something of the fear and damage he carries, but understanding where harm came from does not make the harm disappear or remove his responsibility for it. A person may be shaped by what happened to them and still be accountable for what they do to someone else.\n\nForgiveness here is not a return to the marriage, a restoration of trust, or a claim that everything is well. The life they once expected cannot be recovered. The consequences remain. What changes is what the woman chooses to carry forward. Forgiveness does not undo the past. It changes what we carry forward from it.\n\nThe former husband’s new wife is not a rival for the past. Her quiet presence at the doorway makes room for compassion toward a history that is not her own. The film leaves viewers with questions rather than a formula: can resentment be released without denying what happened? What might compassion mean when reconciliation is no longer possible?',
+			'The Last Winter asks what forgiveness can mean when the past cannot be repaired. Rather than treating reconciliation as a simple return to the way things were, the film sits with the weight of decades that cannot be given back.\n\nThe man’s wartime experience is part of that history. It helps us understand something of the fear and fracture he carried home, yet understanding where harm came from does not make the harm disappear or remove his responsibility for it. A person may be shaped by what happened to them and still remain accountable for the wound they caused someone else.\n\nAcross the decades of separation, the wedding ring he kept becomes a quiet emblem of remorse and remembrance. He could not undo his betrayal or demand that the marriage be restored, yet he held onto the hope that peace between them might someday still be possible.\n\nWhen forgiveness comes before his death, it is not a resumption of their marriage or a claim that the betrayal no longer matters. The lost years remain lost, and the consequences remain real. What changes is what the woman carries forward—and the peace both are able to find before the end. Forgiveness does not undo the past. It changes what we carry forward from it.',
 		themes: [
 			{
 				title: 'Understanding and responsibility',
 				description:
-					'Trauma shapes the former husband’s history, but it does not excuse his betrayal. Compassion and accountability remain in view together.',
+					'Wartime experience and trauma help explain part of the former husband’s history, yet understanding where harm came from does not excuse betrayal or remove responsibility.',
 			},
 			{
-				title: 'Forgiveness without reunion',
+				title: 'The ring and the years between',
 				description:
-					'Forgiveness does not restore the marriage or return the years they lost. The past remains visible, and its consequences remain real.',
+					'Kept across decades of separation, the wedding ring holds remembrance, regret, and the quiet hope of reconciliation—even when a marriage itself cannot be resumed.',
 			},
 			{
-				title: 'Hope that remembers',
+				title: 'The crocus at the grave',
 				description:
-					'A crocus rises as the snow begins to melt. It offers possibility, not erasure: life can begin again without pretending winter never came.',
+					'Rising from the earth at the base of his grave, the crocus does not erase winter or grief; appearing at the place of death, it asks whether death itself has to be the final word.',
 			},
 		],
-		reflectionQuestion: 'Is forgiveness still meaningful when what was broken cannot be restored?',
+		reflectionQuestion: 'What do you do with the parts of your own story that cannot be undone?',
 		youtubeVideoId: 'jdS6HNKDxRI',
 		youtubeUrl: 'https://www.youtube.com/watch?v=jdS6HNKDxRI',
 		heroImage: '/images/the-last-winter-thumbnail.webp',
@@ -66,7 +66,7 @@ export const FILMS = [
 		imageWidth: 1280,
 		imageHeight: 720,
 		visualLanguage:
-			'The Last Winter uses cinematic, anime-influenced visual storytelling, with painterly environments and naturalistic character proportions. Restrained facial animation and controlled movement leave room for pauses; deliberate compositions use negative space as part of the telling. Blue-gray winter tones sit against restrained amber interior light, gradually giving way to spring color. Hands, snow, windows, doorways, wedding rings, and flowers recur as quiet details in the frame. The crocus does not erase the winter. It grows through what remains of it. These choices keep attention on the distance between people as well as their expressions, letting a room, a threshold, or a small gesture carry part of the scene. The visual world stays composed and quiet, giving the film’s silences and changing seasons space to register.',
+			'The Last Winter uses cinematic, anime-influenced visual storytelling, with painterly environments and naturalistic character proportions. Restrained facial animation and controlled movement leave room for pauses; deliberate compositions use negative space as part of the telling. Blue-gray winter tones sit against restrained amber interior light, gradually giving way to early spring color. Hands, snow, windows, doorways, the kept wedding ring, and the crocus at the base of the grave recur as quiet details in the frame. The crocus does not erase the winter. It grows through what remains of it. These choices keep attention on the distance between people as well as their expressions, letting a room, a threshold, or a small gesture carry part of the scene. The visual world stays composed and quiet, giving the film’s silences and changing seasons space to register.',
 		credits: [{ role: 'Film', name: 'Petalwake Studios' }],
 		productionSteps: [
 			{

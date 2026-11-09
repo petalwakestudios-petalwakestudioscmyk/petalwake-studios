@@ -357,4 +357,94 @@ test('Letters desktop layout uses a ~34%/66% grid, vertical LINE editorial stack
 	assert.doesNotMatch(japaneseLetters, /parker|chambliss/i);
 });
 
+test('The Last Winter (EN/JA) and ISHI implement the Story -> Reflection -> Christian Hope progression without defensive disclaimers', async () => {
+	const { FILMS } = await import('../src/data/films.ts');
+	const { ja } = await import('../src/i18n/ja.ts');
+	const [enLastWinter, jaLastWinter, ishiProject] = await Promise.all([
+		readFile(new URL('../src/pages/work/the-last-winter.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/work/the-last-winter.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/components/IshiProject.astro', import.meta.url), 'utf8'),
+	]);
 
+	const film = FILMS.find((item) => item.slug === 'the-last-winter');
+	assert.ok(film);
+
+	// English narrative chronology & themes
+	assert.match(film.logline, /wartime conscription, an act of betrayal, and the confrontation that ended the life they once shared/);
+	assert.match(film.synopsis, /military conscription letter that called him to war/);
+	assert.match(film.synopsis, /kept their wedding ring—holding onto the quiet hope that reconciliation might someday still be possible/);
+	assert.match(film.synopsis, /a small crocus rises from the earth at the base of his grave/);
+	assert.match(film.synopsis, /does death itself have to be the end\?/);
+	assert.doesNotMatch(film.logline, /new wife/i);
+	assert.doesNotMatch(film.synopsis, /new wife/i);
+	assert.match(film.aboutStory, /Forgiveness does not undo the past\. It changes what we carry forward from it\./);
+	assert.equal(film.reflectionQuestion, 'What do you do with the parts of your own story that cannot be undone?');
+
+	// English section ordering: Story -> Watch -> Themes -> Threads -> Beyond the story -> Reflection -> ReflectionCTA -> Visual -> Behind the film
+	const enChristianIndex = enLastWinter.indexOf('class="project-christian"');
+	const enReflectionIndex = enLastWinter.indexOf('class="project-reflection"');
+	const enCtaIndex = enLastWinter.indexOf('<ReflectionCTA');
+	const enVisualIndex = enLastWinter.indexOf('class="project-visual"');
+	const enProductionIndex = enLastWinter.indexOf('class="project-production"');
+	assert.ok(
+		enChristianIndex > 0 &&
+			enChristianIndex < enReflectionIndex &&
+			enReflectionIndex < enCtaIndex &&
+			enCtaIndex < enVisualIndex &&
+			enVisualIndex < enProductionIndex,
+		'Expected English The Last Winter sections to follow Beyond the story -> Reflection -> ReflectionCTA -> Visual -> Behind the film',
+	);
+	assert.match(enLastWinter, /<em>The Last Winter<\/em> is a story about something deeply human: living with what cannot be\s+undone\./);
+	assert.doesNotMatch(enLastWinter, /not a direct biblical allegory/i);
+	assert.match(enLastWinter, /Romans 5:8 \(King James Version\)/);
+	assert.match(enLastWinter, /Ephesians 4:32; Colossians 3:13/);
+	assert.match(enLastWinter, /Psalm 103:10–12/);
+	assert.match(enLastWinter, /Discover the hope found in Jesus Christ/);
+	assert.match(enLastWinter, /Did something in this story stay with you\?/);
+
+	// Japanese narrative chronology, editorial Christian bridge, and section ordering
+	assert.match(ja.film.logline, /召集令状が引き裂いた日々、裏切りの告白/);
+	assert.doesNotMatch(ja.film.logline, /新しい妻/);
+	assert.equal(ja.film.synopsis.length, 5);
+	assert.match(ja.film.synopsis.join('\n'), /結婚指輪を手元に残し/);
+	assert.match(ja.film.synopsis.join('\n'), /墓の足元の土から、小さなクロッカスの花が芽吹きます/);
+	assert.equal(ja.film.faithEyebrow, '物語のその先へ');
+	assert.equal(ja.film.faithHeading, '赦し、責任、そして恵み');
+	assert.doesNotMatch(ja.film.faithOne, /聖書の出来事を直接なぞる寓話ではありません/);
+	assert.match(ja.film.faithBeforeScripture.join('\n'), /水に流す/);
+	assert.match(ja.film.faithBeforeScripture.join('\n'), /聖書が語る「罪」とは/);
+	assert.match(ja.film.faithBeforeScripture.join('\n'), /神からの「恵み」/);
+	assert.match(ja.film.faithTwo, /「悔い改め」/);
+	assert.match(ja.film.faithAfterScripture.join('\n'), /輪廻転生や自然への回帰、あるいは故人が「記憶のなかに生き続ける」といった慰めにとどまるものでもありません/);
+	assert.match(ja.film.faithAfterScripture.join('\n'), /死から身体をもってよみがえられたイエス・キリストの「復活」/);
+
+	const jaChristianIndex = jaLastWinter.indexOf('class="project-christian"');
+	const jaReflectionIndex = jaLastWinter.indexOf('class="project-reflection"');
+	const jaCtaIndex = jaLastWinter.indexOf('<ReflectionCTA');
+	const jaVisualIndex = jaLastWinter.indexOf('class="project-visual"');
+	const jaProductionIndex = jaLastWinter.indexOf('class="project-production"');
+	assert.ok(
+		jaChristianIndex > 0 &&
+			jaChristianIndex < jaReflectionIndex &&
+			jaReflectionIndex < jaCtaIndex &&
+			jaCtaIndex < jaVisualIndex &&
+			jaVisualIndex < jaProductionIndex,
+		'Expected Japanese The Last Winter sections to follow Beyond the story -> Reflection -> ReflectionCTA -> Visual -> Behind the film',
+	);
+
+	// ISHI Beneath the story / 物語の奥にあるもの bridge
+	const ishiEndIndex = ishiProject.indexOf('class="ishi-project__end"');
+	const ishiBridgeIndex = ishiProject.indexOf('class="ishi-project__bridge"');
+	const ishiDisclosureIndex = ishiProject.indexOf('<CreativeProcessDisclosure');
+	assert.ok(
+		ishiEndIndex > 0 && ishiEndIndex < ishiBridgeIndex && ishiBridgeIndex < ishiDisclosureIndex,
+		'Expected ISHI bridge to appear after the manga end section and before disclosures',
+	);
+	assert.match(ishiProject, /Beneath the story/);
+	assert.match(ishiProject, /Courage, faith, and a greater hope/);
+	assert.match(ishiProject, /early echoes of the biblical account of David and Goliath/);
+	assert.match(ishiProject, /物語の奥にあるもの/);
+	assert.match(ishiProject, /小さな者、恐れ、そして大いなる希望/);
+	assert.match(ishiProject, /ダビデとゴリアテ/);
+	assert.match(ishiProject, /自己啓発のメッセージへと向かうのではありません/);
+});

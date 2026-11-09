@@ -115,6 +115,41 @@ const filmUrl = 'https://www.youtube.com/watch?v=jdS6HNKDxRI';
 				</div>
 			</section>
 
+			<section class="project-christian" aria-labelledby="christian-perspective-title" data-reveal>
+				<p class="eyebrow">{t.faithEyebrow}</p>
+				<div>
+					<h2 id="christian-perspective-title">{t.faithHeading}</h2>
+					<p set:html={t.faithOne} />
+					{t.faithBeforeScripture.map((paragraph) => <p>{paragraph}</p>)}
+					<blockquote>
+						<p>{t.scriptureQuote}</p>
+						<cite>{t.scriptureCitation}</cite>
+					</blockquote>
+					<p>{t.faithTwo}</p>
+					{t.faithAfterScripture.map((paragraph) => <p>{paragraph}</p>)}
+					<a href={localizedPath('/discover-hope/', 'ja')}>{t.exploreGospel} <span aria-hidden="true">↗</span></a>
+				</div>
+			</section>
+
+			<section class="project-reflection" aria-labelledby="reflection-title" data-reveal>
+				<p class="eyebrow">{t.reflectionEyebrow}</p>
+				<h2 id="reflection-title">{t.reflectionQuestion}</h2>
+				<details class="project-reflection__more">
+					<summary>{t.moreQuestions}</summary>
+					<ul>{t.questions.map((question) => <li>{question}</li>)}</ul>
+				</details>
+			</section>
+
+			<ReflectionCTA
+				locale="ja"
+				contentType="film"
+				title="The Last Winter"
+				sourcePath="/ja/work/the-last-winter/"
+				sourceSlug="the-last-winter"
+				heading={t.furtherHeading}
+				body={t.furtherBody}
+			/>
+
 			<section class="project-visual" aria-labelledby="visual-language-title" data-reveal>
 				<p class="eyebrow">{t.visualEyebrow}</p>
 				<div>
@@ -148,37 +183,6 @@ const filmUrl = 'https://www.youtube.com/watch?v=jdS6HNKDxRI';
 					/>
 				</div>
 			</section>
-
-			<section class="project-christian" aria-labelledby="christian-perspective-title" data-reveal>
-				<p class="eyebrow">{t.faithEyebrow}</p>
-				<div>
-					<h2 id="christian-perspective-title">{t.faithHeading}</h2>
-					<p set:html={t.faithOne} />
-					<blockquote>
-						<p>{t.scriptureQuote}</p>
-						<cite>{t.scriptureCitation}</cite>
-					</blockquote>
-					<p>{t.faithTwo}</p>
-					<a href={localizedPath('/discover-hope/', 'ja')}>{t.exploreGospel} <span aria-hidden="true">↗</span></a>
-				</div>
-			</section>
-
-			<section class="project-reflection" aria-labelledby="reflection-title" data-reveal>
-				<p class="eyebrow">{t.reflectionEyebrow}</p>
-				<h2 id="reflection-title">{t.reflectionQuestion}</h2>
-				<details class="project-reflection__more">
-					<summary>{t.moreQuestions}</summary>
-					<ul>{t.questions.map((question) => <li>{question}</li>)}</ul>
-				</details>
-			</section>
-
-			<ReflectionCTA
-				locale="ja"
-				contentType="film"
-				title="The Last Winter"
-				sourcePath="/ja/work/the-last-winter/"
-				sourceSlug="the-last-winter"
-			/>
 
 			<nav class="project-back" aria-label={t.projectNav}>
 				<a href={localizedPath('/work/', 'ja')}><span aria-hidden="true">←</span> {t.backToWork}</a>
