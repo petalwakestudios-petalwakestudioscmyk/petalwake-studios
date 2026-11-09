@@ -216,6 +216,26 @@ const organization = {
 			sourceSlug: trigger.dataset.sourceSlug,
 			ctaPlacement: trigger.dataset.ctaPlacement,
 			topicCategory: trigger.dataset.topicCategory,
+			questionId: trigger.dataset.questionId,
+			feelingState: trigger.dataset.feelingState,
+			targetLocale: trigger.dataset.targetLocale,
 		});
 	});
+
+	document.addEventListener(
+		'toggle',
+		(event) => {
+			if (!(event.target instanceof HTMLDetailsElement) || !event.target.open) return;
+			const eventName = event.target.dataset.analyticsToggle as SafeAnalyticsEvent | undefined;
+			if (!eventName) return;
+			trackPetalwakeEvent(eventName, {
+				locale: currentLocale(),
+				sourcePage: event.target.dataset.sourcePage || window.location.pathname,
+				sourceContentType: event.target.dataset.sourceType,
+				sourceSlug: event.target.dataset.sourceSlug,
+				questionId: event.target.dataset.questionId,
+			});
+		},
+		true,
+	);
 </script>

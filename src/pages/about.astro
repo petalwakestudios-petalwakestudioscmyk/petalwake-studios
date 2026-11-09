@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import TrustSafetyDisclosure from '../components/TrustSafetyDisclosure.astro';
 import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
 ---
 
@@ -21,12 +22,11 @@ import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
 				<p class="eyebrow">About Petalwake</p>
 				<h1>Stories matter<br /><em>because people do.</em></h1>
 				<p class="about-page__lead">
-					Petalwake Studios is an independent creative studio making original stories across film,
+					Petalwake Studios is a small, US-based independent creative studio making original stories across film,
 					animation, manga, and art.
 				</p>
 				<p>
-					Christian faith is one root of our perspective. Here, we share that conviction and the
-					creative approach that shapes the work.
+					Christian faith is the root of our perspective, yet Petalwake is not only for Christians. Whether you are here simply to experience the stories or carrying quiet questions of your own, you are welcome to explore freely without pressure.
 				</p>
 			</header>
 
@@ -61,8 +61,7 @@ import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
 					</p>
 					<p>
 						This conviction informs the way we approach grief, love, injustice, responsibility,
-						and forgiveness. Stories can explore these realities in distinct ways while reflecting
-						the Christian perspective that informs the studio.
+						and forgiveness. We never use art as bait for a surprise sales pitch; our stories explore human realities honestly while reflecting the Christian hope that grounds the studio.
 					</p>
 				</div>
 			</section>
@@ -80,6 +79,39 @@ import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
 						We are drawn to stories of imperfect people facing choices and consequences, and to
 						the complexity of lives beyond a first impression. We want our work to attend to
 						suffering without losing sight of beauty, and to portray hope without denying what hurts.
+					</p>
+				</div>
+			</section>
+
+			<section class="about-page__section about-page__section--light" aria-labelledby="japan-audience-title" data-reveal>
+				<p class="eyebrow">Cross-cultural care · Japan &amp; beyond</p>
+				<div>
+					<h2 id="japan-audience-title">Why we share our work in English and Japanese.</h2>
+					<p>
+						Petalwake Studios is based in the United States and does not pretend to be a Japanese organization. Our bilingual work grows out of a deep respect for Japanese manga, animation, cinema, and visual storytelling—and for the way quiet restraint (<em>ma</em>) can hold grief, endurance, and unspoken emotion.
+					</p>
+					<p>
+						We know that speaking across languages and cultures requires humility. We hope these stories and reflections can be a quiet companion for anyone reading late at night, and we welcome Japanese readers with respect for their conscience, pace, and lived experience.
+					</p>
+				</div>
+			</section>
+
+			<section class="about-page__section" aria-labelledby="creative-transparency-title" data-reveal>
+				<p class="eyebrow">Creative transparency · Human direction &amp; AI tools</p>
+				<div>
+					<h2 id="creative-transparency-title">Human creative direction and our hope for future collaboration.</h2>
+					<p>
+						AI plays different roles across Petalwake projects—from assisting with visual or musical production to helping explore dialogue, setting, or language—while every work is guided by a human-created concept, human creative direction, human selection and revision, and final decisions made by Petalwake.
+					</p>
+					<p>
+						We hope future Petalwake projects will increasingly include the perspectives and craft of other artists and creators, particularly people who understand Japanese language and culture. As Petalwake grows, future opportunities for creative collaboration will be shared clearly when they become available.
+					</p>
+					<p>
+						<a
+							href="/creative-process/"
+							data-analytics-event="creative_process_opened"
+							data-cta-placement="about-page"
+						>Read about our Creative Process &amp; AI Disclosure <span aria-hidden="true">↗</span></a>
 					</p>
 				</div>
 			</section>
@@ -106,6 +138,7 @@ import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
 					<p><a href="/work/">View the films <span aria-hidden="true">↗</span></a></p>
 					<p><a href="/featured-work/ishi/?lang=en">Read ISHI <span aria-hidden="true">↗</span></a></p>
 					<p><a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer">Visit YouTube <span aria-hidden="true">↗</span></a></p>
+					<TrustSafetyDisclosure locale="en" compact={true} />
 				</div>
 			</section>
 		</main>

@@ -18,8 +18,10 @@ export const FOR_TONIGHT_DESCRIPTION =
 	"If tonight feels heavy, stay here for a moment. Quiet reflections, Scripture, and prayer from Petalwake Studios for nights when you feel alone or weighed down.";
 export const FOR_TONIGHT_ALONE_DESCRIPTION =
 	"A quiet reflection, Scripture, and prayer for nights when you feel alone—and an invitation to discover hope or write a private letter to Petalwake Studios.";
+export const CREATIVE_PROCESS_DESCRIPTION =
+	"Learn how Petalwake Studios develops human-directed stories across manga, film, animation, and art, how generative AI tools assist production, and how we hope to grow through future human collaboration.";
 export const PRIVACY_DESCRIPTION =
-	"Read Petalwake Studios' privacy policy covering private letters, optional anonymous submissions, email delivery, LINE communication, CAPTCHA, local storage, and third-party embeds.";
+	"Read Petalwake Studios' privacy policy covering private letters, nickname and no-reply options, email delivery, LINE communication, CAPTCHA, local storage, and third-party embeds.";
 
 export const YOUTUBE_CHANNEL = "https://www.youtube.com/@PetalwakeStudios";
 export const LINE_URL = "https://line.me/ti/p/T5XCLqFt88";

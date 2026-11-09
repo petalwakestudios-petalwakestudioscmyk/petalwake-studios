@@ -3,7 +3,9 @@ import BaseHead from '../../components/BaseHead.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import LineContactCTA from '../../components/LineContactCTA.astro';
+import TrustSafetyDisclosure from '../../components/TrustSafetyDisclosure.astro';
 import { LINE_URL } from '../../consts';
+import { DISCOVER_HOPE_QUESTIONS } from '../../data/discover-hope-questions';
 import { common } from '../../i18n/common';
 import { ja } from '../../i18n/ja';
 import { buildLettersHref } from '../../i18n/routing';
@@ -248,8 +250,47 @@ import { buildLettersHref } from '../../i18n/routing';
 				</div>
 			</section>
 
+			<section class="gospel-section discover-hope-questions" aria-labelledby="hope-questions-faq-title" data-reveal>
+				<p class="eyebrow">09 · よくある疑問から読む</p>
+				<div>
+					<h2 id="hope-questions-faq-title">気になる問いから、静かに開いてみてください。</h2>
+					<p>
+						最初からすべてを読んだり、納得したりする必要はありません。今あなたの心にある疑問に近いものを開いてみてください。
+					</p>
+					<div class="discover-hope-faq__list">
+						{DISCOVER_HOPE_QUESTIONS.map((item) => (
+							<details
+								class="discover-hope-faq__item"
+								data-discover-question
+								data-analytics-toggle="discover_hope_question_opened"
+								data-question-id={item.id}
+								data-source-page="/ja/discover-hope/"
+							>
+								<summary class="discover-hope-faq__summary">
+									<span>{item.ja.question}</span>
+								</summary>
+								<div class="discover-hope-faq__body">
+									<p class="discover-hope-faq__short"><strong>{item.ja.shortAnswer}</strong></p>
+									<p>{item.ja.detail}</p>
+									{item.ja.scripture && (
+										<p class="discover-hope-faq__scripture">
+											<span>関連する聖書箇所：</span>{item.ja.scripture}
+										</p>
+									)}
+									<p class="discover-hope-faq__ask">
+										<a href={buildLettersHref('ja', { topic: item.topic, from: 'discover-hope', type: 'discover-hope' })}>
+											この問いについて手紙で聞いてみる <span aria-hidden="true">↗</span>
+										</a>
+									</p>
+								</div>
+							</details>
+						))}
+					</div>
+				</div>
+			</section>
+
 			<section class="gospel-section gospel-section--light" aria-labelledby="hope-next-steps-title" data-reveal>
-				<p class="eyebrow">09 · 次のステップ</p>
+				<p class="eyebrow">10 · 次のステップ</p>
 				<div>
 					<h2 id="hope-next-steps-title">あなたのペースで、次の一歩を。</h2>
 					<p>
@@ -325,7 +366,7 @@ import { buildLettersHref } from '../../i18n/routing';
 							data-cta-placement="next-step-letter"
 						>
 							<strong>手紙を書く</strong>
-							<span>返信なし・匿名でも送れます</span>
+							<span>返信なし・ニックネームでも送れます</span>
 						</a>
 						<a
 							role="listitem"
@@ -333,15 +374,23 @@ import { buildLettersHref } from '../../i18n/routing';
 							href={LINE_URL}
 							target="_blank"
 							rel="noopener noreferrer"
-							data-analytics-event="line_click"
+							data-analytics-event="line_link_clicked"
 							data-source-page="/ja/discover-hope/"
 							data-cta-placement="next-step-line"
 						>
-							<strong>LINEで話す <span aria-hidden="true">↗</span></strong>
+							<strong>LINEで「こんにちは」だけ送る <span aria-hidden="true">↗</span></strong>
 							<span>短いメッセージからでも大丈夫です</span>
 						</a>
 					</div>
 				</div>
+			</section>
+
+			<section class="for-tonight-stop" aria-labelledby="discover-hope-stop-title" data-reveal>
+				<p class="eyebrow">無理に結論を出さなくても大丈夫です</p>
+				<h2 id="discover-hope-stop-title">今日はここまででも大丈夫です。</h2>
+				<p>
+					今すぐ何かを決めたり、信じたりする必要はありません。問いを心にとどめたまま作品に戻ることも、このままページを閉じることも自由です。
+				</p>
 			</section>
 
 			<section class="gospel-callout discover-hope-ending" aria-labelledby="gospel-questions-title" data-reveal>
@@ -357,11 +406,11 @@ import { buildLettersHref } from '../../i18n/routing';
 							href={LINE_URL}
 							target="_blank"
 							rel="noopener noreferrer"
-							data-analytics-event="line_click"
+							data-analytics-event="line_link_clicked"
 							data-source-page="/ja/discover-hope/"
 							data-cta-placement="discover-hope-ending-line"
 						>
-							<span>LINEで話す</span>
+							<span>LINEで「こんにちは」だけ送る</span>
 							<span aria-hidden="true">↗</span>
 						</a>
 						<a
@@ -385,6 +434,7 @@ import { buildLettersHref } from '../../i18n/routing';
 							headingLevel="h3"
 						/>
 					</div>
+					<TrustSafetyDisclosure locale="ja" compact={true} />
 				</div>
 			</section>
 		</main>

@@ -40,6 +40,8 @@ const localizedRoutePairs = {
 	'ja/manga/index.html': { en: '/manga/', ja: '/ja/manga/' },
 	'artwork/index.html': { en: '/artwork/', ja: '/ja/artwork/' },
 	'ja/artwork/index.html': { en: '/artwork/', ja: '/ja/artwork/' },
+	'creative-process/index.html': { en: '/creative-process/', ja: '/ja/creative-process/' },
+	'ja/creative-process/index.html': { en: '/creative-process/', ja: '/ja/creative-process/' },
 	'featured-work/ishi/index.html': {
 		en: '/featured-work/ishi/?lang=en',
 		ja: '/featured-work/ishi/?lang=ja',

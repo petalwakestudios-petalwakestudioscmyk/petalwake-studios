@@ -1,5 +1,6 @@
 ---
 import BaseHead from '../../../components/BaseHead.astro';
+import CreativeProcessDisclosure from '../../../components/CreativeProcessDisclosure.astro';
 import ProductionNotes from '../../../components/ProductionNotes.astro';
 import ReflectionCTA from '../../../components/ReflectionCTA.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
@@ -128,6 +129,23 @@ const filmUrl = 'https://www.youtube.com/watch?v=jdS6HNKDxRI';
 					<h2 id="production-title">{t.productionHeading}</h2>
 					<p>{t.productionIntro}</p>
 					<ProductionNotes steps={t.productionSteps} />
+					<CreativeProcessDisclosure
+						locale="ja"
+						projectType="film"
+						sourceSlug="the-last-winter"
+						expandedOne="『The Last Winter』は、Petalwake Studiosによるクリエイティブディレクションのもとで制作されました。物語のコンセプト、感情の歩み、場面の選定と修正、そして最終的な仕上げはPetalwakeが担い、ビジュアルや音楽などの制作工程に生成AIツールを使用しています。"
+						expandedTwo=""
+						humanContributions={[
+							'人が生み出した原案・物語のコンセプトと構成（Parker Case）',
+							'人によるクリエイティブディレクションと感情の歩みの設計',
+							'人による選定・修正およびiMovieでの映像・音響編集',
+							'Petalwakeによる最終マスタリングと最終判断',
+						]}
+						assistedAreas={[
+							'映像シーンの生成（Google Flow）',
+							'音楽スコアの生成（Suno）',
+						]}
+					/>
 				</div>
 			</section>
 

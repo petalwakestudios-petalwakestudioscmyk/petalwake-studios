@@ -1,13 +1,24 @@
 import type { Locale } from '../i18n/routing.ts';
 
 export const SAFE_ANALYTICS_EVENTS = [
+	'japanese_homepage_viewed',
+	'homepage_primary_cta_clicked',
+	'for_tonight_state_selected',
+	'discover_hope_question_opened',
 	'discover_hope_view',
 	'discover_hope_next_step',
 	'letters_view',
 	'letter_form_start',
+	'letter_form_started',
 	'letter_form_submit_success',
+	'letter_form_submitted',
 	'letter_form_submit_error',
+	'line_panel_viewed',
 	'line_click',
+	'line_link_clicked',
+	'ai_disclosure_expanded',
+	'creative_process_opened',
+	'language_switched',
 	'prayer_interest',
 	'jesus_question_interest',
 	'bible_interest',
@@ -24,6 +35,9 @@ export const SAFE_ANALYTICS_PROPERTY_KEYS = [
 	'sourceSlug',
 	'ctaPlacement',
 	'topicCategory',
+	'questionId',
+	'feelingState',
+	'targetLocale',
 ] as const;
 
 export type SafeAnalyticsPropertyKey = (typeof SAFE_ANALYTICS_PROPERTY_KEYS)[number];
@@ -35,11 +49,14 @@ export interface SafeAnalyticsProperties {
 	sourceSlug?: string;
 	ctaPlacement?: string;
 	topicCategory?: string;
+	questionId?: string;
+	feelingState?: string;
+	targetLocale?: string;
 }
 
 const EVENT_SET = new Set<string>(SAFE_ANALYTICS_EVENTS);
 const ALLOWED_PROP_SET = new Set<string>(SAFE_ANALYTICS_PROPERTY_KEYS);
-const FORBIDDEN_PROP_PATTERN = /name|email|message|body|text|prayer|phone|ip|token|secret/i;
+const FORBIDDEN_PROP_PATTERN = /name|email|message|body|text|prayer|phone|ip|token|secret|lineid|portfolio|intro/i;
 
 function sanitizeValue(value: unknown): string | undefined {
 	if (typeof value !== 'string') return undefined;

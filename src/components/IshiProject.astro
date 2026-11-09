@@ -1,6 +1,7 @@
 ---
 import { ISHI_PAGE_COUNT, ishiCopy, ISHI_PATH, type IshiLanguage } from '../data/ishi';
 import { MANGA_PROJECTS } from '../data/manga';
+import CreativeProcessDisclosure from './CreativeProcessDisclosure.astro';
 import IshiShare from './IshiShare.astro';
 import MangaReader from './MangaReader.astro';
 import ReflectionCTA from './ReflectionCTA.astro';
@@ -109,6 +110,54 @@ const readerCopy = {
 		<p lang="ja">終</p>
 		<a class="ishi-project__back" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'}><span data-reader-copy-key="back">{copy.backToFeatured}</span> <span aria-hidden="true">↗</span></a>
 	</section>
+
+	{/* TODO(Parker): Refine exact ISHI production tool names if additional tool specifics are desired */}
+	<CreativeProcessDisclosure
+		locale={language}
+		projectType="manga"
+		sourceSlug="ishi"
+		dynamicIshiLanguage={true}
+		compact={true}
+		compactNoteByLocale={{
+			en: 'Production note: ISHI began with an original allegorical concept by Petalwake Studios, using generative AI for dialogue exploration, setting development, and visual artwork under iterative human creative direction.',
+			ja: '制作について：『ISHI』はPetalwake Studiosが生み出したオリジナルの寓話的コンセプトから始まり、反復的なクリエイティブディレクションのもとで対話表現や世界観の発展、ビジュアル制作に生成AIツールを使用しています。',
+		}}
+		expandedOneByLocale={{
+			en: 'ISHI began with an original allegorical concept created by Petalwake Studios. During development, generative AI tools were used to help explore dialogue, develop the concept into its science-fiction setting, and generate visual artwork.',
+			ja: 'ISHIは、Petalwake Studiosが生み出したオリジナルの寓話的なコンセプトから始まりました。制作の過程では、対話表現の検討、物語をSFの世界観へ発展させる過程、そしてビジュアル制作に生成AIツールを使用しています。',
+		}}
+		expandedTwoByLocale={{
+			en: 'The process was iterative rather than autonomous: Petalwake repeatedly directed the story, themes, characters, tone, continuity, and visual development through feedback, selection, rejection, and revision. AI contributed substantially to dialogue development and generated the visual artwork, while Petalwake maintained creative direction and made the final decisions about the story and its presentation.',
+			ja: '制作はAIに任せた自動的なものではなく、物語、テーマ、登場人物、トーン、世界観の整合性、ビジュアル表現について、Petalwakeが繰り返し方向性を示し、生成された内容を選び、却下し、修正しながら進めています。AIは対話表現の発展に大きく関わり、ビジュアルアートはAIによって生成されていますが、作品全体のクリエイティブディレクションと最終的な判断はPetalwakeが行っています。',
+		}}
+		humanContributionsByLocale={{
+			en: [
+				'Human-created original allegorical concept and core themes',
+				'Iterative human creative direction across story, characters, tone, and continuity',
+				'Human selection, rejection, and revision throughout development',
+				'Final decisions made by Petalwake on story, chapter direction, and presentation',
+			],
+			ja: [
+				'人が生み出したオリジナルの寓話的コンセプトと中心テーマ',
+				'物語・登場人物・トーン・世界観の整合性に対する反復的な人によるクリエイティブディレクション',
+				'制作過程における人による選定・却下・修正',
+				'物語・章構成・最終的な見せ方に関するPetalwakeによる最終判断',
+			],
+		}}
+		assistedAreasByLocale={{
+			en: [
+				'AI-assisted story and science-fiction setting development',
+				'Substantial AI contribution to dialogue exploration and development',
+				'AI-generated visual artwork and panel imagery',
+			],
+			ja: [
+				'寓話的コンセプトをSFの世界観へ発展させる過程でのAI支援',
+				'対話表現（セリフ）の検討・発展への大きなAIの関与',
+				'AIによって生成されたビジュアルアート・作画',
+			],
+		}}
+		assistedAreas={[]}
+	/>
 
 	<ReflectionCTA
 		locale={language}

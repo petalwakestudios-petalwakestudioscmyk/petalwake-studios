@@ -37,6 +37,11 @@ const { showConversationCta = defaultShowCta } = Astro.props;
 		<a href={localizedPath('/manga/', locale)}>{labels.manga}</a>
 		<a href={localizedPath('/artwork/', locale)}>{labels.artwork}</a>
 		<a href={localizedPath('/about/', locale)}>{labels.about}</a>
+		<a
+			href={localizedPath('/creative-process/', locale)}
+			data-analytics-event="creative_process_opened"
+			data-cta-placement="footer-creative-process"
+		>{labels.creativeProcess}</a>
 		<a href={localizedPath('/discover-hope/', locale)}>{labels.discoverHope}</a>
 		<a href={localizedPath('/for-tonight/', locale)}>{labels.forTonight}</a>
 		<a href={localizedPath('/letters/', locale)}>{labels.letters}</a>

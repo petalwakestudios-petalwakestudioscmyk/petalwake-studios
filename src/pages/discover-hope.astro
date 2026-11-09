@@ -3,7 +3,9 @@ import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import LineContactCTA from '../components/LineContactCTA.astro';
+import TrustSafetyDisclosure from '../components/TrustSafetyDisclosure.astro';
 import { DISCOVER_HOPE_DESCRIPTION, LINE_URL, SITE_TITLE } from '../consts';
+import { DISCOVER_HOPE_QUESTIONS } from '../data/discover-hope-questions';
 import { buildLettersHref } from '../i18n/routing';
 ---
 
@@ -313,8 +315,48 @@ import { buildLettersHref } from '../i18n/routing';
 				</div>
 			</section>
 
+			<section class="gospel-section discover-hope-questions" aria-labelledby="hope-questions-faq-title" data-reveal>
+				<p class="eyebrow">09 · Honest questions · <span lang="ja">よくある問い</span></p>
+				<div>
+					<h2 id="hope-questions-faq-title">Explore by the question on your mind.</h2>
+					<p>
+						You do not need to read everything at once or agree before asking. Open any question below to read a calm, straightforward explanation:
+					</p>
+					<div class="discover-hope-faq__list">
+						{DISCOVER_HOPE_QUESTIONS.map((item) => (
+							<details
+								class="discover-hope-faq__item"
+								data-discover-question
+								data-analytics-toggle="discover_hope_question_opened"
+								data-question-id={item.id}
+								data-source-page="/discover-hope/"
+							>
+								<summary class="discover-hope-faq__summary">
+									<span>{item.en.question}</span>
+									<span class="discover-hope-faq__jp" lang="ja">{item.ja.question}</span>
+								</summary>
+								<div class="discover-hope-faq__body">
+									<p class="discover-hope-faq__short"><strong>{item.en.shortAnswer}</strong></p>
+									<p>{item.en.detail}</p>
+									{item.en.scripture && (
+										<p class="discover-hope-faq__scripture">
+											<span>Scripture reference:</span> {item.en.scripture}
+										</p>
+									)}
+									<p class="discover-hope-faq__ask">
+										<a href={buildLettersHref('en', { topic: item.topic, from: 'discover-hope', type: 'discover-hope' })}>
+											Ask more about this in a Letter <span aria-hidden="true">↗</span>
+										</a>
+									</p>
+								</div>
+							</details>
+						))}
+					</div>
+				</div>
+			</section>
+
 			<section class="gospel-section gospel-section--light" aria-labelledby="hope-next-steps-title" data-reveal>
-				<p class="eyebrow">09 · Next steps</p>
+				<p class="eyebrow">10 · Next steps</p>
 				<div>
 					<h2 id="hope-next-steps-title">Move at your own pace.</h2>
 					<p>
@@ -399,15 +441,24 @@ import { buildLettersHref } from '../i18n/routing';
 							href={LINE_URL}
 							target="_blank"
 							rel="noopener noreferrer"
-							data-analytics-event="line_click"
+							data-analytics-event="line_link_clicked"
 							data-source-page="/discover-hope/"
 							data-cta-placement="next-step-line"
 						>
-							<strong>Chat on LINE <span aria-hidden="true">↗</span></strong>
+							<strong>Say hello on LINE <span aria-hidden="true">↗</span></strong>
 							<span lang="ja">LINEで話す</span>
 						</a>
 					</div>
 				</div>
+			</section>
+
+			<section class="for-tonight-stop" aria-labelledby="discover-hope-stop-title" data-reveal>
+				<p class="eyebrow">A quiet stopping point · <span lang="ja">ここで休んでも大丈夫です</span></p>
+				<h2 id="discover-hope-stop-title">It is okay to stop here for tonight.</h2>
+				<p lang="ja" class="for-tonight-stop__jp">今日はここまででも大丈夫です。</p>
+				<p>
+					You do not need to come to a conclusion right now. You are free to sit with these questions, return to the creative work, or simply close this page.
+				</p>
 			</section>
 
 			<section class="gospel-callout discover-hope-ending" aria-labelledby="gospel-questions-title" data-reveal>
@@ -426,11 +477,11 @@ import { buildLettersHref } from '../i18n/routing';
 							href={LINE_URL}
 							target="_blank"
 							rel="noopener noreferrer"
-							data-analytics-event="line_click"
+							data-analytics-event="line_link_clicked"
 							data-source-page="/discover-hope/"
 							data-cta-placement="discover-hope-ending-line"
 						>
-							<span>Chat on LINE</span>
+							<span>Say hello on LINE</span>
 							<span lang="ja">LINEで話す</span>
 							<span aria-hidden="true">↗</span>
 						</a>
@@ -456,6 +507,7 @@ import { buildLettersHref } from '../i18n/routing';
 							headingLevel="h3"
 						/>
 					</div>
+					<TrustSafetyDisclosure locale="en" compact={true} />
 				</div>
 			</section>
 		</main>

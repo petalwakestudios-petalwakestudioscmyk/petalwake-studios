@@ -27,31 +27,49 @@ const copy = {
 		eyebrow: 'LINE · 気軽な対話',
 		heading: 'LINEで話す',
 		lead: 'メールより気軽に話したい方は、LINEからでもメッセージを送ることができます。',
-		body: '物語のこと、日々のこと、信仰のこと。どんなことからでも大丈夫です。',
-		ctaPrimary: 'LINEで話す',
-		ctaSub: 'LINEアプリを開く',
-		qrInstruction: 'スマートフォンでQRコードを読み取ってください。',
+		body: '詳しい自己紹介は必要ありません。「こんにちは」の一言だけでも大丈夫です。',
+		ctaPrimary: 'LINEで「こんにちは」だけ送る',
+		ctaSub: 'LINEで話す',
+		qrInstruction: 'スマートフォンのカメラまたはLINEアプリでQRコードを読み取ってください。',
+		qrFallback: 'QRコードを読み取れない場合は、上のボタンからLINEを開くか、手紙フォームをご利用ください。',
 		qrAlt: 'Petalwake StudiosをLINEで追加するQRコード',
+		whatYouCanDoTitle: 'LINEでできること',
 		trust: [
-			'信仰を強制したり、無理に勧誘したりすることはありません。',
-			'話したくないことを話す必要もありません。',
-			'あなたのペースで大丈夫です。',
+			'詳しい自己紹介は必要ありません。「こんにちは」の一言だけでも大丈夫です。',
+			'日本語でメッセージを送れます。',
+			'質問だけでも構いません。',
+			'祈ってほしいことを送ることもできます。',
+			'信仰を強制することはありません。',
+			'すぐに教会へ行く必要はありません。',
+			'できるだけ早くお返事できるよう心がけています（時差により少しお時間をいただく場合があります）。',
 		],
+		afterAddTitle: '友だち追加のあとは？',
+		afterAddBody:
+			'追加しただけで営業や勧誘のメッセージが次々と届くことはありません。言語の違いを越えてメッセージを理解したり、お返事を準備したりするために、翻訳ツールやAIによる言語支援を使用する場合があります。Petalwakeから個別にお返事する際は、人が内容を確認してからお送りします。Petalwakeは米国を拠点としているため、日本からのメッセージがこちらの夜間に届くこともあり、お返事まで少しお時間をいただく場合があります。やり取りはいつでも止められます。',
 	},
 	en: {
-		eyebrow: 'LINE · Casual conversation',
-		heading: 'Prefer a simple conversation?',
-		lead: 'You can also message Petalwake Studios on LINE.',
-		body: 'Stories, everyday life, faith, or simply something on your mind. You are welcome to start wherever you are.',
-		ctaPrimary: 'Chat on LINE',
-		ctaSub: 'LINEで話す',
-		qrInstruction: 'Scan with your phone to connect.',
+		eyebrow: 'LINE · Quiet conversation',
+		heading: 'Prefer a simple conversation on LINE?',
+		lead: 'You can also message Petalwake Studios on LINE in Japanese or English.',
+		body: 'You do not need to introduce yourself in detail. Even just saying “hello” is enough.',
+		ctaPrimary: 'Say hello on LINE',
+		ctaSub: 'LINEで「こんにちは」だけ送る',
+		qrInstruction: 'Scan with your phone camera or the LINE app to connect.',
+		qrFallback: 'If you cannot scan the QR code, use the button above to open LINE directly or use the Letter form.',
 		qrAlt: 'QR code to connect with Petalwake Studios on LINE',
+		whatYouCanDoTitle: 'What you can expect on LINE',
 		trust: [
-			'We will not pressure you to believe or participate in anything.',
-			'You never have to discuss something you are uncomfortable sharing.',
-			'You are welcome to move at your own pace.',
+			'You do not need to introduce yourself in detail. Even just saying “hello” is enough.',
+			'You can send messages in Japanese or English.',
+			'Asking a single question is completely fine.',
+			'You may share something you would like prayer for.',
+			'We will never force faith or beliefs on you.',
+			'You do not need to attend a church first.',
+			'We currently try to reply as soon as we reasonably can.',
 		],
+		afterAddTitle: 'What happens after adding Petalwake?',
+		afterAddBody:
+			'We do not send automated sales pitches or pressure campaigns. Translation and AI-assisted language tools may help us understand messages across languages or prepare a response. Personal replies are reviewed by a person before they are sent. Because Petalwake is based in the United States, messages from Japan may arrive overnight in our time zone, and replies may occasionally take a little longer. You may stop replying at any time.',
 	},
 }[locale];
 ---
@@ -65,6 +83,8 @@ const copy = {
 	]}
 	aria-label={copy.heading}
 	data-line-contact
+	data-analytics-view="line_panel_viewed"
+	data-source-page={sourcePage}
 >
 	<div class="line-contact-card__content">
 		<p class="eyebrow">{copy.eyebrow}</p>
@@ -78,7 +98,7 @@ const copy = {
 				href={LINE_URL}
 				target="_blank"
 				rel="noopener noreferrer"
-				data-analytics-event="line_click"
+				data-analytics-event="line_link_clicked"
 				data-source-page={sourcePage}
 				data-cta-placement={placement}
 			>
@@ -89,9 +109,19 @@ const copy = {
 			</a>
 		</div>
 
-		<ul class="line-contact-card__trust" aria-label={locale === 'ja' ? '安心してお話しいただくために' : 'Our commitment to your pace'}>
-			{copy.trust.map((line) => <li>{line}</li>)}
-		</ul>
+		<div class="line-contact-card__expectations">
+			<p class="line-contact-card__subhead">{copy.whatYouCanDoTitle}</p>
+			<ul class="line-contact-card__trust" aria-label={copy.whatYouCanDoTitle}>
+				{copy.trust.map((line) => <li>{line}</li>)}
+			</ul>
+		</div>
+
+		{!compact && (
+			<div class="line-contact-card__after-add">
+				<p class="line-contact-card__subhead">{copy.afterAddTitle}</p>
+				<p class="line-contact-card__after-copy">{copy.afterAddBody}</p>
+			</div>
+		)}
 	</div>
 
 	{showQrCode && (
@@ -106,7 +136,10 @@ const copy = {
 					decoding="async"
 				/>
 			</div>
-			<figcaption>{copy.qrInstruction}</figcaption>
+			<figcaption>
+				<span>{copy.qrInstruction}</span>
+				<small class="line-contact-card__qr-fallback">{copy.qrFallback}</small>
+			</figcaption>
 		</figure>
 	)}
 </section>

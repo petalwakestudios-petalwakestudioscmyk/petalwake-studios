@@ -5,6 +5,7 @@ import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import { LINE_URL } from '../../../consts';
 import { getPublishedForTonightEntries } from '../../../data/for-tonight';
+import { FOR_TONIGHT_FEELINGS } from '../../../data/for-tonight-feelings';
 import { common } from '../../../i18n/common';
 import { ja } from '../../../i18n/ja';
 import { buildLettersHref, localizedPath } from '../../../i18n/routing';
@@ -65,6 +66,51 @@ const publishedEntries = getPublishedForTonightEntries();
 				</figure>
 			</header>
 
+			<section class="for-tonight-feelings" aria-labelledby="for-tonight-feelings-title" data-reveal>
+				<div class="section-heading">
+					<p class="eyebrow">今夜の心の状態から選ぶ</p>
+					<h2 id="for-tonight-feelings-title">今の気持ちに近い言葉はありますか？</h2>
+					<p class="for-tonight-feelings__intro">
+						ひとつ開くと、短い言葉と、聖書の一節、そして静かな祈りが表示されます。全部読む必要はありません。
+					</p>
+				</div>
+				<div class="for-tonight-feelings__list">
+					{FOR_TONIGHT_FEELINGS.map((state) => (
+						<details
+							class="for-tonight-feeling"
+							data-for-tonight-state
+							data-analytics-toggle="for_tonight_state_selected"
+							data-feeling-state={state.id}
+							data-source-page="/ja/for-tonight/"
+						>
+							<summary class="for-tonight-feeling__summary">
+								<span class="for-tonight-feeling__title">{state.ja.label}</span>
+							</summary>
+							<div class="for-tonight-feeling__body">
+								<p class="for-tonight-feeling__reflection">{state.ja.reflection}</p>
+								<blockquote class="for-tonight-feeling__scripture">
+									<p>{state.ja.scriptureQuote}</p>
+									<cite>{state.ja.scriptureReference}</cite>
+								</blockquote>
+								<p class="for-tonight-feeling__note">{state.ja.scriptureNote}</p>
+								<div class="for-tonight-feeling__prayer">
+									<p class="eyebrow">短い祈り（心の中で読むだけでも構いません）</p>
+									<p>{state.ja.prayer}</p>
+								</div>
+								<div class="for-tonight-feeling__links">
+									<a href={buildLettersHref('ja', { from: 'for-tonight', type: 'for-tonight', topic: state.topic })}>
+										このことについて手紙を書く <span aria-hidden="true">↗</span>
+									</a>
+									<a href={localizedPath('/discover-hope/', 'ja')}>
+										希望について少し読んでみる <span aria-hidden="true">↗</span>
+									</a>
+								</div>
+							</div>
+						</details>
+					))}
+				</div>
+			</section>
+
 			<section class="for-tonight-list" aria-labelledby="for-tonight-readings-title" data-reveal>
 				<div class="section-heading">
 					<p class="eyebrow">静かな読みもの</p>
@@ -89,11 +135,19 @@ const publishedEntries = getPublishedForTonightEntries();
 				</div>
 			</section>
 
+			<section class="for-tonight-stop" aria-labelledby="for-tonight-stop-title" data-reveal>
+				<p class="eyebrow">無理に前へ進まなくても大丈夫です</p>
+				<h2 id="for-tonight-stop-title">今日はここまででも大丈夫です。</h2>
+				<p>
+					今夜、何かの答えを出したり、メッセージを送ったり、次のページへ進んだりしなくても構いません。ここで少し深呼吸できたなら、このままページを閉じて休んでください。
+				</p>
+			</section>
+
 			<section class="for-tonight-closing" aria-labelledby="for-tonight-closing-title" data-reveal>
-				<p class="eyebrow">対話への招き</p>
+				<p class="eyebrow">もし誰かに話したくなったら</p>
 				<h2 id="for-tonight-closing-title">誰かに聞いてほしいことがあれば。</h2>
 				<p>
-					すべてを一人で抱え続ける必要はありません。お名前や返信先を伏せたまま手紙を送ることも、私たちが信じる希望について知ることも、LINEで短く話すこともできます。
+					すべてを一人で抱え続ける必要はありません。ニックネームや返信不要で手紙を送ることも、私たちが信じる希望について知ることも、LINEで短く話すこともできます。
 				</p>
 				<div class="for-tonight-article__actions">
 					<a
@@ -123,11 +177,11 @@ const publishedEntries = getPublishedForTonightEntries();
 						href={LINE_URL}
 						target="_blank"
 						rel="noopener noreferrer"
-						data-analytics-event="line_click"
+						data-analytics-event="line_link_clicked"
 						data-source-page="/ja/for-tonight/"
 						data-cta-placement="for-tonight-index-line"
 					>
-						<span>LINEで話す</span>
+						<span>LINEで「こんにちは」だけ送る</span>
 						<span aria-hidden="true">↗</span>
 					</a>
 				</div>

@@ -7282,3 +7282,580 @@ html:lang(ja) .scripture-literary__text,
 	}
 }
 
+/* ============================================================
+   CREATIVE PROCESS DISCLOSURE & TRUST / SAFETY COMPONENTS
+   ============================================================ */
+
+.studio-intro__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 26px;
+	margin-top: 8px;
+}
+
+.creative-process-disclosure {
+	margin: 28px 0 0;
+	padding: clamp(20px, 3vw, 28px);
+	border-radius: 18px;
+	border: 1px solid var(--color-border);
+	background: var(--color-surface-soft);
+	color: var(--color-text-primary);
+}
+
+.creative-process-disclosure--compact {
+	margin: 24px auto;
+	max-width: 960px;
+}
+
+.creative-process-disclosure__header {
+	display: grid;
+	gap: 8px;
+}
+
+.creative-process-disclosure__summary {
+	margin: 0 !important;
+	font-size: 14px !important;
+	line-height: 1.75 !important;
+	color: var(--color-text-secondary) !important;
+	line-break: strict;
+}
+
+.creative-process-disclosure__details {
+	margin-top: 14px;
+	border-top: 1px solid var(--color-border);
+	padding-top: 12px;
+}
+
+.creative-process-disclosure__details > summary {
+	cursor: pointer;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	color: var(--color-text-accent);
+	user-select: none;
+}
+
+.creative-process-disclosure__body {
+	margin-top: 14px;
+	display: grid;
+	gap: 14px;
+}
+
+.creative-process-disclosure__body p {
+	margin: 0 !important;
+	font-size: 14px !important;
+	line-height: 1.8 !important;
+	color: var(--color-text-secondary) !important;
+}
+
+.creative-process-disclosure__columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 16px;
+	padding: 14px 16px;
+	border-radius: 14px;
+	background: var(--color-surface-elevated);
+	border: 1px solid var(--color-border);
+}
+
+.creative-process-disclosure__col h3 {
+	margin: 0 0 8px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-text-accent);
+}
+
+.creative-process-disclosure__col ul {
+	margin: 0;
+	padding-left: 18px;
+	display: grid;
+	gap: 6px;
+	font-size: 13px;
+	line-height: 1.65;
+	color: var(--color-text-secondary);
+}
+
+.creative-process-disclosure__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	padding-top: 4px;
+}
+
+.creative-process-disclosure__links a {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--color-text-accent);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+/* Creative Process Page 6-Step Sequence */
+.creative-process-steps {
+	list-style: none;
+	margin: 28px 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+	gap: 16px;
+}
+
+.creative-process-step {
+	padding: 20px 22px;
+	border-radius: 16px;
+	border: 1px solid var(--color-border);
+	background: var(--color-surface-soft);
+	display: grid;
+	gap: 8px;
+	align-content: start;
+}
+
+.creative-process-step-header {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.creative-process-step-num {
+	font-family: var(--display-font);
+	font-size: 20px;
+	color: var(--color-text-accent);
+}
+
+.creative-process-step-jp {
+	font-size: 12px;
+	color: var(--color-text-muted);
+	letter-spacing: 0.04em;
+}
+
+.creative-process-step h3 {
+	margin: 0;
+	font-family: var(--display-font);
+	font-size: 21px;
+	font-weight: 400;
+	color: var(--color-text-primary);
+}
+
+.creative-process-step p {
+	margin: 0 !important;
+	font-size: 14px !important;
+	line-height: 1.75 !important;
+	color: var(--color-text-secondary) !important;
+}
+
+.creative-process-project-list {
+	margin: 18px 0;
+	padding-left: 20px;
+	display: grid;
+	gap: 12px;
+	line-height: 1.8;
+}
+
+.creative-process-boundary-note {
+	padding: 16px 20px;
+	border-radius: 14px;
+	border: 1px solid var(--color-border);
+	background: var(--color-surface-elevated);
+}
+
+/* Trust & Safety Disclosure */
+.trust-safety-disclosure {
+	margin: 28px 0 0;
+	padding: clamp(24px, 3.5vw, 36px);
+	border-radius: 20px;
+	border: 1px solid var(--color-border);
+	background: var(--color-surface-soft);
+	color: var(--color-text-primary);
+}
+
+.trust-safety-disclosure--compact {
+	padding: clamp(20px, 3vw, 28px);
+}
+
+.about-page__section--closing .trust-safety-disclosure {
+	background: rgba(255, 255, 255, 0.05);
+	border-color: rgba(252, 248, 242, 0.16);
+	color: var(--paper);
+}
+
+.about-page__section--closing .trust-safety-disclosure p,
+.about-page__section--closing .trust-safety-disclosure li {
+	color: rgba(252, 248, 242, 0.85) !important;
+}
+
+.trust-safety-disclosure__header {
+	margin-bottom: 18px;
+}
+
+.trust-safety-disclosure__heading {
+	margin: 6px 0 8px;
+	font-family: var(--display-font);
+	font-size: clamp(24px, 3vw, 32px) !important;
+	font-weight: 400;
+}
+
+.trust-safety-disclosure__lead {
+	margin: 0 !important;
+	color: var(--color-text-secondary) !important;
+	font-size: 15px !important;
+}
+
+.trust-safety-disclosure__grid {
+	margin: 0;
+	padding-left: 20px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 10px 24px;
+	font-size: 14px;
+	line-height: 1.75;
+	color: var(--color-text-secondary);
+}
+
+.trust-safety-disclosure__emergency {
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid var(--color-border);
+	display: grid;
+	gap: 6px;
+}
+
+.trust-safety-disclosure__emergency strong {
+	font-size: 13px;
+	letter-spacing: 0.04em;
+	color: var(--color-text-accent);
+}
+
+.trust-safety-disclosure__emergency p {
+	margin: 0 !important;
+	font-size: 13px !important;
+	line-height: 1.75 !important;
+}
+
+.trust-safety-disclosure__footer {
+	margin: 14px 0 0 !important;
+	font-size: 13px !important;
+}
+
+/* Letters Starters & After-Send Expectations */
+.letters-starters {
+	margin: 0 0 24px;
+	padding: 16px 18px;
+	border-radius: 14px;
+	border: 1px solid var(--color-border);
+	background: var(--color-surface-soft);
+}
+
+.letters-starters__label {
+	margin: 0 0 12px !important;
+	font-size: 13px !important;
+	color: var(--color-text-secondary) !important;
+}
+
+.letters-starters__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.letters-starter-chip {
+	appearance: none;
+	border: 1px solid var(--color-border-strong);
+	background: var(--color-surface-elevated);
+	color: var(--color-text-primary);
+	border-radius: 999px;
+	padding: 7px 14px;
+	font-family: inherit;
+	font-size: 13px;
+	line-height: 1.4;
+	cursor: pointer;
+	transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.letters-starter-chip:hover,
+.letters-starter-chip:focus-visible {
+	border-color: var(--color-text-accent);
+	background: var(--color-surface-soft);
+}
+
+.letters-after-send {
+	margin-top: 28px;
+	padding-top: 22px;
+	border-top: 1px solid var(--color-border);
+}
+
+.letters-after-send h3 {
+	margin: 0 0 10px;
+	font-family: var(--display-font);
+	font-size: 20px;
+	font-weight: 400;
+}
+
+.letters-after-send ul {
+	margin: 0;
+	padding-left: 18px;
+	display: grid;
+	gap: 8px;
+	font-size: 13.5px;
+	line-height: 1.75;
+	color: var(--color-text-secondary);
+}
+
+/* LINE Expectations & Fallback */
+.line-contact-card__expectations,
+.line-contact-card__after-add {
+	margin-top: 16px;
+}
+
+.line-contact-card__subhead {
+	margin: 0 0 8px !important;
+	font-size: 12px !important;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-text-accent) !important;
+}
+
+.line-contact-card__after-copy {
+	margin: 0 !important;
+	font-size: 13.5px !important;
+	line-height: 1.75 !important;
+	color: var(--color-text-secondary) !important;
+}
+
+.line-contact-card__qr figcaption {
+	display: grid;
+	gap: 6px;
+}
+
+.line-contact-card__qr-fallback {
+	display: block;
+	font-size: 12px;
+	line-height: 1.55;
+	color: var(--color-text-muted);
+}
+
+/* For Tonight Feeling-First States & Dignified Stopping Point */
+.for-tonight-feelings {
+	width: min(100% - 48px, 980px);
+	margin: 0 auto clamp(48px, 6vw, 76px);
+}
+
+.for-tonight-feelings__intro {
+	margin: 10px 0 0;
+	max-width: 680px;
+	color: var(--color-text-secondary);
+	font-size: 15px;
+	line-height: 1.8;
+}
+
+.for-tonight-feelings__list {
+	margin-top: 22px;
+	display: grid;
+	gap: 12px;
+}
+
+.for-tonight-feeling {
+	border-radius: 16px;
+	border: 1px solid var(--color-border);
+	background: var(--color-surface-elevated);
+	padding: 16px 20px;
+	transition: border-color 0.2s ease;
+}
+
+.for-tonight-feeling[open] {
+	border-color: var(--color-text-accent);
+}
+
+.for-tonight-feeling__summary {
+	cursor: pointer;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px 16px;
+	font-weight: 500;
+}
+
+.for-tonight-feeling__title {
+	font-family: var(--display-font);
+	font-size: clamp(19px, 2.2vw, 23px);
+	color: var(--color-text-primary);
+}
+
+.for-tonight-feeling__jp {
+	font-size: 13px;
+	color: var(--color-text-muted);
+}
+
+.for-tonight-feeling__body {
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid var(--color-border);
+	display: grid;
+	gap: 14px;
+}
+
+.for-tonight-feeling__reflection {
+	margin: 0;
+	font-size: 15.5px;
+	line-height: 1.85;
+	color: var(--color-text-primary);
+}
+
+.for-tonight-feeling__scripture {
+	margin: 0;
+	padding: 14px 18px;
+	border-left: 2px solid var(--color-text-accent);
+	background: var(--color-surface-soft);
+	border-radius: 0 12px 12px 0;
+}
+
+.for-tonight-feeling__scripture p {
+	margin: 0;
+	font-family: var(--display-font);
+	font-size: 17px;
+	line-height: 1.75;
+}
+
+.for-tonight-feeling__scripture cite {
+	display: block;
+	margin-top: 6px;
+	font-size: 12.5px;
+	font-style: normal;
+	color: var(--color-text-accent);
+}
+
+.for-tonight-feeling__note {
+	margin: 0;
+	font-size: 13.5px;
+	line-height: 1.7;
+	color: var(--color-text-muted);
+}
+
+.for-tonight-feeling__prayer {
+	padding: 14px 18px;
+	border-radius: 12px;
+	background: var(--color-surface-soft);
+	border: 1px solid var(--color-border);
+}
+
+.for-tonight-feeling__prayer p:not(.eyebrow) {
+	margin: 6px 0 0;
+	font-size: 14.5px;
+	line-height: 1.8;
+}
+
+.for-tonight-feeling__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px;
+	padding-top: 4px;
+}
+
+.for-tonight-feeling__links a {
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--color-text-accent);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.for-tonight-stop {
+	width: min(100% - 48px, 980px);
+	margin: 0 auto clamp(36px, 5vw, 56px);
+	padding: clamp(24px, 3.5vw, 36px);
+	border-radius: 20px;
+	border: 1px solid var(--color-border);
+	background: var(--color-surface-soft);
+}
+
+.for-tonight-article .for-tonight-stop {
+	width: 100%;
+}
+
+.for-tonight-stop h2 {
+	margin: 6px 0 10px;
+	font-family: var(--display-font);
+	font-size: clamp(24px, 3vw, 32px);
+	font-weight: 400;
+}
+
+.for-tonight-stop__jp {
+	margin: 0 0 10px !important;
+	font-size: 14px !important;
+	color: var(--color-text-accent) !important;
+}
+
+.for-tonight-stop p:not(.eyebrow) {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.85;
+	color: var(--color-text-secondary);
+}
+
+/* Discover Hope Question-Based Navigation */
+.discover-hope-faq__list {
+	margin-top: 22px;
+	display: grid;
+	gap: 12px;
+}
+
+.discover-hope-faq__item {
+	border-radius: 16px;
+	border: 1px solid var(--color-border);
+	background: var(--color-surface-soft);
+	padding: 16px 20px;
+}
+
+.discover-hope-faq__item[open] {
+	border-color: var(--color-text-accent);
+}
+
+.discover-hope-faq__summary {
+	cursor: pointer;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px 16px;
+	font-family: var(--display-font);
+	font-size: clamp(19px, 2.2vw, 24px);
+	color: var(--color-text-primary);
+}
+
+.discover-hope-faq__jp {
+	font-family: var(--sans-font);
+	font-size: 13px;
+	color: var(--color-text-muted);
+}
+
+.discover-hope-faq__body {
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid var(--color-border);
+	display: grid;
+	gap: 10px;
+}
+
+.discover-hope-faq__short {
+	margin: 0 !important;
+	color: var(--color-text-primary) !important;
+}
+
+.discover-hope-faq__scripture {
+	font-size: 13.5px !important;
+	color: var(--color-text-accent) !important;
+}
+
+.discover-hope-faq__ask a {
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--color-text-accent);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+

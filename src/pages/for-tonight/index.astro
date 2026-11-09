@@ -5,6 +5,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { FOR_TONIGHT_DESCRIPTION, LINE_URL, SITE_TITLE } from '../../consts';
 import { getPublishedForTonightEntries } from '../../data/for-tonight';
+import { FOR_TONIGHT_FEELINGS } from '../../data/for-tonight-feelings';
 import { buildLettersHref, localizedPath } from '../../i18n/routing';
 
 const publishedEntries = getPublishedForTonightEntries();
@@ -66,6 +67,52 @@ const publishedEntries = getPublishedForTonightEntries();
 				</figure>
 			</header>
 
+			<section class="for-tonight-feelings" aria-labelledby="for-tonight-feelings-title" data-reveal>
+				<div class="section-heading">
+					<p class="eyebrow">Where are you tonight? · <span lang="ja">今夜の心の状態</span></p>
+					<h2 id="for-tonight-feelings-title">Start with how tonight feels.</h2>
+					<p class="for-tonight-feelings__intro">
+						Choose whichever phrase feels closest to your heart tonight. Each opens a short reflection, an optional word from Scripture, and a simple prayer.
+					</p>
+				</div>
+				<div class="for-tonight-feelings__list">
+					{FOR_TONIGHT_FEELINGS.map((state) => (
+						<details
+							class="for-tonight-feeling"
+							data-for-tonight-state
+							data-analytics-toggle="for_tonight_state_selected"
+							data-feeling-state={state.id}
+							data-source-page="/for-tonight/"
+						>
+							<summary class="for-tonight-feeling__summary">
+								<span class="for-tonight-feeling__title">{state.en.label}</span>
+								<span class="for-tonight-feeling__jp" lang="ja">{state.ja.label}</span>
+							</summary>
+							<div class="for-tonight-feeling__body">
+								<p class="for-tonight-feeling__reflection">{state.en.reflection}</p>
+								<blockquote class="for-tonight-feeling__scripture">
+									<p>{state.en.scriptureQuote}</p>
+									<cite>{state.en.scriptureReference}</cite>
+								</blockquote>
+								<p class="for-tonight-feeling__note">{state.en.scriptureNote}</p>
+								<div class="for-tonight-feeling__prayer">
+									<p class="eyebrow">An optional short prayer</p>
+									<p>{state.en.prayer}</p>
+								</div>
+								<div class="for-tonight-feeling__links">
+									<a href={buildLettersHref('en', { from: 'for-tonight', type: 'for-tonight', topic: state.topic })}>
+										Write a quiet letter about this <span aria-hidden="true">↗</span>
+									</a>
+									<a href="/discover-hope/">
+										Explore Discover Hope <span aria-hidden="true">↗</span>
+									</a>
+								</div>
+							</div>
+						</details>
+					))}
+				</div>
+			</section>
+
 			<section class="for-tonight-list" aria-labelledby="for-tonight-readings-title" data-reveal>
 				<div class="section-heading">
 					<p class="eyebrow">Quiet readings</p>
@@ -90,13 +137,20 @@ const publishedEntries = getPublishedForTonightEntries();
 				</div>
 			</section>
 
+			<section class="for-tonight-stop" aria-labelledby="for-tonight-stop-title" data-reveal>
+				<p class="eyebrow">A quiet stopping point · <span lang="ja">ここで休んでも大丈夫です</span></p>
+				<h2 id="for-tonight-stop-title">It is okay to stop here for tonight.</h2>
+				<p lang="ja" class="for-tonight-stop__jp">今日はここまででも大丈夫です。</p>
+				<p>
+					You do not have to decide anything, write anything, or click another link tonight. If simply sitting in the quiet for a few minutes was enough, you are welcome to close this page and rest.
+				</p>
+			</section>
+
 			<section class="for-tonight-closing" aria-labelledby="for-tonight-closing-title" data-reveal>
-				<p class="eyebrow">Open conversation</p>
+				<p class="eyebrow">Optional conversation</p>
 				<h2 id="for-tonight-closing-title">Would you rather talk or write tonight?</h2>
 				<p>
-					You do not have to carry everything by yourself. You can write a private letter—with or
-					without your name—explore the Christian hope at the heart of Petalwake, or send a simple
-					message on LINE.
+					You do not have to carry everything by yourself. You can write a private letter—using a nickname or without leaving an email if you do not need a reply—explore the Christian hope at the heart of Petalwake, or send a simple message on LINE.
 				</p>
 				<div class="for-tonight-article__actions">
 					<a
@@ -126,11 +180,11 @@ const publishedEntries = getPublishedForTonightEntries();
 						href={LINE_URL}
 						target="_blank"
 						rel="noopener noreferrer"
-						data-analytics-event="line_click"
+						data-analytics-event="line_link_clicked"
 						data-source-page="/for-tonight/"
 						data-cta-placement="for-tonight-index-line"
 					>
-						<span>Chat on LINE</span>
+						<span>Say hello on LINE</span>
 						<span aria-hidden="true">↗</span>
 					</a>
 				</div>

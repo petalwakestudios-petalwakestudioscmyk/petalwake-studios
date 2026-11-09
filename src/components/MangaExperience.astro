@@ -1,5 +1,6 @@
 ---
 import { MANGA_PROJECTS } from '../data/manga';
+import CreativeProcessDisclosure from './CreativeProcessDisclosure.astro';
 import ReflectionCTA from './ReflectionCTA.astro';
 
 interface Props {
@@ -70,6 +71,51 @@ const projectLabel = (project: (typeof MANGA_PROJECTS)[number]) => locale === 'j
 	<section class="manga-page__closing" aria-label={copy.inDevelopment}>
 		<p>{copy.inDevelopment}</p>
 	</section>
+	<div class="section-wrap">
+		{/* TODO(Parker): verify exact production roles before publishing a more specific disclosure for future manga releases beyond ISHI. */}
+		<CreativeProcessDisclosure
+			locale={locale}
+			projectType="manga"
+			sourceSlug="manga"
+			compact={true}
+			expandedOne={
+				locale === 'ja'
+					? 'Petalwakeの漫画作品は、人が生み出した原案・コンセプトから始まり、人によるクリエイティブディレクションのもとで制作されています。『ISHI』では、対話表現の検討、SF世界観への発展、そしてビジュアルアートの生成に生成AIツールを使用し、Petalwakeが反復的な方向づけ、選定、却下、修正、そして最終判断を行っています。'
+					: 'Petalwake manga projects begin with a human-created concept and are developed under human creative direction. On ISHI, generative AI tools were used to help explore dialogue, develop the science-fiction setting, and generate the visual artwork, while Petalwake guided development iteratively through selection, rejection, revision, and final decisions.'
+			}
+			expandedTwo={
+				locale === 'ja'
+					? 'AIが担う役割は作品ごとに異なる場合があり、個別の作品ページでできるだけ正確に明示しています。'
+					: 'The role of AI may vary across future manga projects and is described on each individual work.'
+			}
+			humanContributions={
+				locale === 'ja'
+					? [
+							'人が生み出した原案・コンセプト',
+							'人によるクリエイティブディレクション（物語・テーマ・登場人物・トーン）',
+							'人による選定・修正とシリーズ構成',
+							'Petalwakeによる最終判断',
+					  ]
+					: [
+							'Human-created concept and core thematic direction',
+							'Human creative direction of story, characters, tone, and continuity',
+							'Human selection, rejection, and revision',
+							'Final decisions made by Petalwake',
+					  ]
+			}
+			assistedAreas={
+				locale === 'ja'
+					? [
+							'『ISHI』における対話表現・SF世界観の発展へのAI支援',
+							'『ISHI』におけるAI生成のビジュアルアート',
+					  ]
+					: [
+							'AI-assisted dialogue and setting development on ISHI',
+							'AI-generated visual artwork on ISHI',
+					  ]
+			}
+		/>
+	</div>
 	<ReflectionCTA
 		locale={locale}
 		contentType="manga"

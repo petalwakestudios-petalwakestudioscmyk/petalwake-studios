@@ -1,5 +1,6 @@
 ---
 import BaseHead from '../../components/BaseHead.astro';
+import CreativeProcessDisclosure from '../../components/CreativeProcessDisclosure.astro';
 import ProductionNotes from '../../components/ProductionNotes.astro';
 import ReflectionCTA from '../../components/ReflectionCTA.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
@@ -133,6 +134,23 @@ const description =
 						shaped the finished film.
 					</p>
 					<ProductionNotes steps={film.productionSteps} />
+					<CreativeProcessDisclosure
+						locale="en"
+						projectType="film"
+						sourceSlug="the-last-winter"
+						expandedOne="The Last Winter was developed under human creative direction by Petalwake Studios. Petalwake directed the narrative concept, emotional pacing, selection, revision, and final presentation, while generative AI tools assisted with visual and production elements."
+						expandedTwo=""
+						humanContributions={[
+							'Human-created narrative concept and story sequence (Parker Case)',
+							'Human creative direction and emotional pacing',
+							'Human selection, arrangement, and editing in iMovie',
+							'Final mastering and presentation decisions made by Petalwake',
+						]}
+						assistedAreas={[
+							'Visual scene generation (Google Flow)',
+							'Musical score generation (Suno)',
+						]}
+					/>
 				</div>
 			</section>
 

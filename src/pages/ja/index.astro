@@ -28,7 +28,7 @@ const t = ja.home;
 	<body class="home-page" lang="ja">
 		<a class="skip-link" href="#main-content">{common.ja.skipToContent}</a>
 		<SiteHeader />
-		<main id="main-content" tabindex="-1">
+		<main id="main-content" tabindex="-1" data-analytics-view="japanese_homepage_viewed">
 			<section class="hero" aria-labelledby="hero-title">
 				<div class="hero__art">
 					<img
@@ -51,7 +51,14 @@ const t = ja.home;
 					</h1>
 					<p class="hero__localized-name" lang="ja" data-hero-enter>ペタルウェイク・スタジオ</p>
 					<p class="hero__descriptor" data-hero-enter>{t.tagline}</p>
-					<a class="hero__explore" href="#featured-work" aria-label="注目作品を見る" data-hero-enter>
+					<a
+						class="hero__explore"
+						href="#featured-work"
+						aria-label="注目作品を見る"
+						data-hero-enter
+						data-analytics-event="homepage_primary_cta_clicked"
+						data-cta-placement="hero-explore"
+					>
 						<span class="hero__explore-label">EXPLORE</span>
 						<span class="hero__explore-ja" lang="ja">探索する</span>
 						<span class="hero__explore-arrow" aria-hidden="true">↓</span>
@@ -123,9 +130,17 @@ const t = ja.home;
 				<p class="eyebrow">スタジオについて</p>
 				<div class="studio-intro__content">
 					<h2 id="studio-intro-title" set:html={t.studioHeading} />
-					<p class="studio-intro__lead">映画、アニメーション、漫画、アートを通してオリジナルの物語をつくる独立系クリエイティブスタジオです。</p>
-					<p>記憶、喪失、希望、そして何気ない日々に宿る驚きに心を寄せています。</p>
-					<a class="text-link" href={localizedPath('/about/', 'ja')}>{t.meetStudio} <span aria-hidden="true">↗</span></a>
+					<p class="studio-intro__lead">{t.studioLead}</p>
+					<p>{t.studioCopy}</p>
+					<div class="studio-intro__links">
+						<a class="text-link" href={localizedPath('/about/', 'ja')}>{t.meetStudio} <span aria-hidden="true">↗</span></a>
+						<a
+							class="text-link"
+							href={localizedPath('/creative-process/', 'ja')}
+							data-analytics-event="creative_process_opened"
+							data-cta-placement="home-studio-intro"
+						>{t.creativeProcessLink} <span aria-hidden="true">↗</span></a>
+					</div>
 				</div>
 			</section>
 
@@ -137,9 +152,31 @@ const t = ja.home;
 					<h2 id="home-purpose-title" set:html={t.faithHeading} />
 					<p>{t.faithCopy}</p>
 					<div class="home-purpose__links">
-						<a href={localizedPath('/discover-hope/', 'ja')}>{t.readGospel} <span aria-hidden="true">↗</span></a>
-						<a href={localizedPath('/letters/', 'ja')}>{t.getInTouch} <span aria-hidden="true">↗</span></a>
-						<a href={localizedPath('/for-tonight/', 'ja')}>今夜のために <span aria-hidden="true">↗</span></a>
+						<a
+							href="#featured-work"
+							data-analytics-event="homepage_primary_cta_clicked"
+							data-cta-placement="home-explore-work"
+						>{t.exploreWork} <span aria-hidden="true">↑</span></a>
+						<a
+							href="/featured-work/ishi/?lang=ja"
+							data-analytics-event="homepage_primary_cta_clicked"
+							data-cta-placement="home-read-ishi"
+						>{t.readIshi} <span aria-hidden="true">↗</span></a>
+						<a
+							href={localizedPath('/for-tonight/', 'ja')}
+							data-analytics-event="homepage_primary_cta_clicked"
+							data-cta-placement="home-for-tonight"
+						>{t.readForTonight} <span aria-hidden="true">↗</span></a>
+						<a
+							href={localizedPath('/discover-hope/', 'ja')}
+							data-analytics-event="homepage_primary_cta_clicked"
+							data-cta-placement="home-discover-hope"
+						>{t.readGospel} <span aria-hidden="true">↗</span></a>
+						<a
+							href={localizedPath('/letters/', 'ja')}
+							data-analytics-event="homepage_primary_cta_clicked"
+							data-cta-placement="home-write-letter"
+						>{t.getInTouch} <span aria-hidden="true">↗</span></a>
 					</div>
 				</div>
 			</section>

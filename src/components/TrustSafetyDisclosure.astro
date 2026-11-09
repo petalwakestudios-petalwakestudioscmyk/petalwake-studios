@@ -1,0 +1,128 @@
+---
+import { localizedPath, type Locale } from '../i18n/routing';
+
+interface Props {
+	locale: Locale;
+	compact?: boolean;
+	headingLevel?: 'h2' | 'h3';
+}
+
+const {
+	locale,
+	compact = false,
+	headingLevel = 'h2',
+} = Astro.props;
+
+const HeadingTag = headingLevel;
+
+const copy = {
+	ja: {
+		eyebrow: '信頼と対話の姿勢',
+		heading: '安心してご利用いただくために',
+		statement:
+			'Petalwake Studiosは、米国を拠点とする、キリスト教の信仰を土台とした小さなクリエイティブスタジオです。日本の読者の皆さまに誠実に作品を届けるために学びを重ねながら、今後は日本の言葉や文化を深く理解するアーティストやクリエイターとの協働も広げていきたいと願っています。',
+		detailsLabel: '私たちが大切にしているお約束と境界線を見る',
+		items: [
+			{
+				title: '誰が運営し、メッセージを読んでいるか',
+				body: '言語の違いを越えてメッセージを理解したり、お返事を準備したりするために、翻訳ツールやAIによる言語支援を使用する場合があります。Petalwakeから個別にお返事する際は、人が内容を確認してからお送りします。',
+			},
+			{
+				title: 'お返事のペースについて',
+				body: 'できるだけ早くお返事できるよう心がけています。Petalwakeは米国を拠点としているため、日本からのメッセージがこちらの夜間に届くこともあり、お返事まで少しお時間をいただく場合があります。',
+			},
+			{
+				title: '費用・献金・教会への参加・信仰の強要はありません',
+				body: '作品の鑑賞や対話に費用や献金は一切かかりません。キリスト教を信じること、教会へ通うこと、やり取りを続けることを求めることもありません。',
+			},
+			{
+				title: 'ニックネームとプライバシー',
+				body: '手紙フォームではニックネームをご利用いただけます。お返事が不要な場合はメールアドレスも空欄にできます（ただし、スパム防止や通信処理のためCloudflare・Resend・LINE等の技術的な通信データは処理されます）。やり取りはいつでも終えることができます。',
+			},
+			{
+				title: '医療・専門的カウンセリング・緊急対応との違い',
+				body: 'Petalwakeは、創作と信仰に関する対話の場であり、緊急対応や専門的な医療・心理支援を行うサービスではありません。ご自身や周囲の方に差し迫った危険がある場合、または緊急の専門的支援が必要な場合は、お住まいの地域の緊急窓口、医療機関、または専門の支援機関にご相談ください。',
+			},
+		],
+		privacyLabel: 'プライバシーポリシーを見る',
+		processLabel: '制作について（AIツールの利用とクリエイティブディレクション）',
+	},
+	en: {
+		eyebrow: 'Hospitality & transparency',
+		heading: 'Before You Reach Out',
+		statement:
+			'Petalwake Studios is a US-based independent creative studio rooted in Christian faith. We are learning how to serve Japanese readers respectfully and hope future projects will increasingly include artists and creators who understand Japanese language and culture.',
+		detailsLabel: 'What to expect when you explore or reach out',
+		items: [
+			{
+				title: 'Who operates Petalwake and reads messages',
+				body: 'Translation and AI-assisted language tools may help us understand messages across languages or prepare a response. Personal replies are reviewed by a person before they are sent.',
+			},
+			{
+				title: 'Response expectations',
+				body: 'We currently try to reply as soon as we reasonably can. Because Petalwake is based in the United States, messages from Japan may arrive overnight in our time zone, and replies may occasionally take a little longer.',
+			},
+			{
+				title: 'No cost, church requirement, or religious pressure',
+				body: 'There is never a fee or donation request. You do not need to identify as Christian, attend a church, or commit to ongoing conversation to enjoy the work or write to us.',
+			},
+			{
+				title: 'Nicknames and privacy',
+				body: 'You may use a nickname, and you may leave your email address blank if you do not need a reply (note that technical network and delivery metadata is still processed by Cloudflare, Resend, or LINE). You can stop communication at any time.',
+			},
+			{
+				title: 'Creative and spiritual correspondence, not clinical care',
+				body: 'Petalwake offers creative and spiritual correspondence, not emergency or professional mental-health care. If you or someone else may be in immediate danger or needs urgent professional support, please contact the appropriate emergency, crisis, medical, or mental-health services where you live.',
+			},
+		],
+		privacyLabel: 'Read our Privacy Policy',
+		processLabel: 'Read about our Creative Process',
+	},
+}[locale];
+---
+
+<!-- TODO(Parker): Confirm operational details for Japanese translation workflow and response cadence if additional responders join the studio. -->
+<section
+	class:list={[
+		'trust-safety-disclosure',
+		compact && 'trust-safety-disclosure--compact',
+	]}
+	aria-labelledby="trust-safety-heading"
+	data-trust-safety
+	data-reveal
+>
+	<div class="trust-safety-disclosure__inner">
+		<div class="trust-safety-disclosure__header">
+			<p class="eyebrow">{copy.eyebrow}</p>
+			<HeadingTag id="trust-safety-heading">{copy.heading}</HeadingTag>
+			<p class="trust-safety-disclosure__statement">{copy.statement}</p>
+		</div>
+
+		<details class="trust-safety-disclosure__accordion" open={!compact}>
+			<summary class="trust-safety-disclosure__summary">
+				<span>{copy.detailsLabel}</span>
+			</summary>
+			<div class="trust-safety-disclosure__grid">
+				{copy.items.map((item) => (
+					<article class="trust-safety-disclosure__card">
+						<h3>{item.title}</h3>
+						<p>{item.body}</p>
+					</article>
+				))}
+			</div>
+			<div class="trust-safety-disclosure__links">
+				<a class="text-link" href={localizedPath('/privacy/', locale)}>
+					{copy.privacyLabel} <span aria-hidden="true">↗</span>
+				</a>
+				<a
+					class="text-link"
+					href={localizedPath('/creative-process/', locale)}
+					data-analytics-event="creative_process_opened"
+					data-cta-placement="trust-safety-process"
+				>
+					{copy.processLabel} <span aria-hidden="true">↗</span>
+				</a>
+			</div>
+		</details>
+	</div>
+</section>

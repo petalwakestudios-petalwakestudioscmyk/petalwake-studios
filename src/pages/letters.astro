@@ -4,9 +4,43 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import LineContactCTA from '../components/LineContactCTA.astro';
 import SocialLinks from '../components/SocialLinks.astro';
+import TrustSafetyDisclosure from '../components/TrustSafetyDisclosure.astro';
 import { LETTERS_DESCRIPTION, SITE_TITLE, TURNSTILE_SITE_KEY } from '../consts';
 import { CONTACT_TOPICS, PREFERRED_LANGUAGES } from '../lib/contact-contract';
 import { contactTopicLabels, preferredLanguageLabels } from '../i18n/contact-topics';
+
+const starterPrompts = [
+	{
+		label: 'I cannot quite put it into words',
+		topic: 'anxiety_loneliness',
+		text: 'I am not sure how to put what I am feeling into words right now, but I wanted to write.',
+	},
+	{
+		label: 'I just want someone to listen',
+		topic: 'life',
+		text: 'Something has been weighing on my mind lately, and I wanted someone to quietly read it.',
+	},
+	{
+		label: 'I have a question about Christianity',
+		topic: 'faith',
+		text: 'I have an honest question about Christian faith and what Petalwake believes:',
+	},
+	{
+		label: 'I would like prayer',
+		topic: 'prayer',
+		text: 'If you are willing to pray for me, here is what I am carrying right now:',
+	},
+	{
+		label: 'A thought about a Petalwake story',
+		topic: 'work',
+		text: 'After experiencing one of your works, this stayed with me:',
+	},
+	{
+		label: 'Something else',
+		topic: 'other',
+		text: 'I wanted to reach out about:',
+	},
+];
 ---
 
 <!doctype html>
@@ -28,16 +62,14 @@ import { contactTopicLabels, preferredLanguageLabels } from '../i18n/contact-top
 		>
 			<header class="letters-hero" data-reveal>
 				<p class="eyebrow">Letters · <span lang="ja">手紙</span></p>
-				<h1>We would be honored to hear your story.</h1>
-				<p class="letters-hero__ja-sub" lang="ja">あなたの話を聞かせてください。</p>
+				<h1>You do not have to write it perfectly.</h1>
+				<p class="letters-hero__ja-sub" lang="ja">うまく書けなくても、大丈夫です。</p>
 				<div class="letters-hero__welcome">
 					<p>
-						You do not need to be Christian. You do not need to agree with Petalwake. You do not
-						need to know exactly what you believe.
+						Even a few lines are enough. You can write about an impression from a story, something heavy in everyday life, a question about faith, or something you have not been able to say to anyone else.
 					</p>
 					<p>
-						If something in a story—or in your own life—made you think, hurt, hope, remember, or
-						wonder, you are welcome here.
+						You do not need to be Christian, and you do not need to know exactly what you believe. You may use a nickname, and if you do not need a reply, you can simply leave your email blank.
 					</p>
 				</div>
 				<nav class="letters-hero__jump" aria-label="Ways to connect">
@@ -46,7 +78,7 @@ import { contactTopicLabels, preferredLanguageLabels } from '../i18n/contact-top
 						<span aria-hidden="true">↓</span>
 					</a>
 					<a class="button button--quiet" href="#line-conversation">
-						<span>Chat on LINE</span>
+						<span>Say hello on LINE</span>
 						<span lang="ja">LINEで話す</span>
 					</a>
 				</nav>
@@ -64,11 +96,10 @@ import { contactTopicLabels, preferredLanguageLabels } from '../i18n/contact-top
 
 				<section id="write-a-letter" class="contact-card letters-card" aria-labelledby="letter-form-heading">
 					<div class="letters-card__header">
-						<p class="eyebrow">Private web form · <span lang="ja">手紙を書く</span></p>
+						<p class="eyebrow">Quiet correspondence · <span lang="ja">手紙を書く</span></p>
 						<h2 id="letter-form-heading">Write a Letter</h2>
 						<p class="contact-form__note">
-							Write at your own pace. You may ask for a thoughtful reply or simply share something
-							anonymously without leaving your name or email address.
+							Write at your own pace. You may ask for a thoughtful reply, or choose <em>“No, I only wanted someone to read this”</em> and send your letter with a nickname and no email address.
 						</p>
 					</div>
 
@@ -76,6 +107,25 @@ import { contactTopicLabels, preferredLanguageLabels } from '../i18n/contact-top
 						<span>Writing after experiencing:</span>
 						<strong data-letter-context-title></strong>
 					</p>
+
+					<div class="letters-starters" aria-labelledby="letters-starters-label">
+						<p id="letters-starters-label" class="letters-starters__label">
+							Not sure how to begin? Tap a prompt to prefill a gentle starting line (optional):
+						</p>
+						<div class="letters-starters__chips">
+							{starterPrompts.map((prompt) => (
+								<button
+									type="button"
+									class="letters-starter-chip"
+									data-letter-starter
+									data-starter-topic={prompt.topic}
+									data-starter-text={prompt.text}
+								>
+									{prompt.label}
+								</button>
+							))}
+						</div>
+					</div>
 
 					<noscript>
 						<p class="contact-form__note">
@@ -99,13 +149,13 @@ import { contactTopicLabels, preferredLanguageLabels } from '../i18n/contact-top
 
 						<div class="contact-form__row">
 							<label>
-								<span>Name <small class="contact-form__badge">(Optional)</small></span>
+								<span>Name or nickname <small class="contact-form__badge">(Optional)</small></span>
 								<input
 									type="text"
 									name="name"
 									autocomplete="name"
 									maxlength="120"
-									placeholder="Your name or nickname, if you wish"
+									placeholder="A nickname or first name, or leave blank"
 								/>
 							</label>
 							<label>
@@ -138,7 +188,7 @@ import { contactTopicLabels, preferredLanguageLabels } from '../i18n/contact-top
 							<span>
 								Email address
 								<small class="contact-form__badge" data-email-required-badge>(Required for a reply)</small>
-								<small class="contact-form__badge" data-email-optional-badge hidden>(Optional — leave blank to stay anonymous)</small>
+								<small class="contact-form__badge" data-email-optional-badge hidden>(Optional — leave blank if you do not need a reply)</small>
 							</span>
 							<input
 								type="email"
@@ -184,8 +234,7 @@ import { contactTopicLabels, preferredLanguageLabels } from '../i18n/contact-top
 
 						<p class="contact-form__privacy">
 							Private conversations through Petalwake Studios are intended for adults (18+). By
-							sending a letter, you agree to our <a href="/privacy/">Privacy policy</a>. You may ask
-							to end communication or request deletion of your message at any time.
+							sending a letter, you agree to our <a href="/privacy/">Privacy policy</a>. While you may use a nickname and omit your email address, standard network and delivery metadata is processed by our security and email providers. You may ask to end communication or request deletion of your message at any time.
 						</p>
 
 						<div class="contact-form__actions">
@@ -213,33 +262,38 @@ import { contactTopicLabels, preferredLanguageLabels } from '../i18n/contact-top
 							<a class="button button--quiet" href="/discover-hope/">Discover Hope</a>
 						</div>
 					</section>
+
+					<div class="letters-after-send" aria-labelledby="letters-after-send-heading">
+						<h3 id="letters-after-send-heading">What happens after you send a Letter</h3>
+						<ul>
+							<li>Your letter is delivered privately to a Petalwake Studios inbox and read by a person (Parker Case).</li>
+							<li>If you selected <em>“No, I only wanted someone to read this”</em>, we will read your words quietly and never attempt to contact you.</li>
+							<li>Translation and AI-assisted language tools may help us understand messages across languages or prepare a response. Personal replies are reviewed by a person before they are sent.</li>
+							<li>We currently try to reply as soon as we reasonably can. Because Petalwake is based in the United States, messages from Japan may arrive overnight in our time zone, and replies may occasionally take a little longer.</li>
+							<li>You will never be added to a mailing list, asked for money, or pressured to join a church or group.</li>
+						</ul>
+					</div>
 				</section>
+			</div>
+
+			<div class="section-wrap">
+				<TrustSafetyDisclosure locale="en" />
 			</div>
 
 			<section class="letters-secondary section-wrap" aria-labelledby="business-inquiries-heading" data-reveal>
 				<div class="letters-secondary__block">
-					<p class="eyebrow">Studio & creative collaborations · <span lang="ja">ビジネス・創作のご相談</span></p>
+					<p class="eyebrow">Studio & creative inquiries · <span lang="ja">ビジネス・制作に関するご連絡</span></p>
 					<h2 id="business-inquiries-heading">Business & Creative Inquiries</h2>
 					<p>
-						For professional and studio matters—including creative collaborations, licensing, music,
-						publishing, press, screenings, creative projects, or website inquiries—please use the
-						letter form above and select <strong>Business or creative inquiry</strong>, with a reply
-						email address so the appropriate member of the studio can respond.
+						For professional and studio matters—including licensing, press, screenings, or general studio inquiries—please use the letter form above and select <strong>Business or creative inquiry</strong>, with a reply email address so the studio can respond.
 					</p>
 				</div>
 
-				<div class="letters-secondary__block letters-secondary__block--safety" aria-labelledby="safety-notice-heading">
-					<p class="eyebrow">Care & scope</p>
-					<h2 id="safety-notice-heading">A quiet human conversation, not clinical or emergency care</h2>
+				<div class="letters-secondary__block letters-secondary__block--safety" aria-labelledby="stopping-point-heading">
+					<p class="eyebrow">No pressure to write</p>
+					<h2 id="stopping-point-heading">It is okay to stop here for tonight.</h2>
 					<p>
-						Petalwake Studios offers a thoughtful space for listening, personal conversation, prayer,
-						and exploring questions about life and the Christian faith. We are a creative studio—not
-						a medical provider, psychiatric service, licensed counseling practice, crisis center, or
-						24-hour emergency support line.
-					</p>
-					<p>
-						If you are in immediate danger or experiencing a medical or mental-health crisis, please
-						contact local emergency services or a qualified healthcare professional in your area right away.
+						If you opened this page and realized you are not ready to write, that is completely fine. You can return to the stories, read a quiet reflection, or close this page whenever you wish.
 					</p>
 				</div>
 			</section>

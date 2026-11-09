@@ -373,13 +373,15 @@ form?.addEventListener('submit', async (event) => {
 		}
 		lastSubmittedDigest = currentDigest;
 		setStatus(code, 'success');
-		trackPetalwakeEvent('letter_form_submit_success', {
+		const successPayload = {
 			locale,
 			sourcePage: window.location.pathname,
 			topicCategory: topic as ContactTopic,
 			sourceSlug: sourceWorkInput?.value || undefined,
 			sourceContentType: sourceTypeInput?.value || undefined,
-		});
+		};
+		trackPetalwakeEvent('letter_form_submit_success', successPayload);
+		trackPetalwakeEvent('letter_form_submitted', successPayload);
 		form.reset();
 		updateEmailRequirementUi();
 		if (successPanel) {

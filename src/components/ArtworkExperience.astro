@@ -1,5 +1,6 @@
 ---
 import { ARTWORK, type ArtworkCollection } from '../data/artwork';
+import CreativeProcessDisclosure from './CreativeProcessDisclosure.astro';
 import ReflectionCTA from './ReflectionCTA.astro';
 
 interface Props {
@@ -73,6 +74,45 @@ const collectionLabel = (collection: ArtworkCollection) =>
 			))}
 		</div>
 	</section>
+	<div class="section-wrap">
+		<CreativeProcessDisclosure
+			locale={locale}
+			projectType="artwork"
+			sourceSlug="artwork"
+			compact={true}
+			compactNote={
+				locale === 'ja'
+					? '制作について：このギャラリーのビジュアルアートは、Petalwakeのクリエイティブディレクションのもと、AIツールを使用して生成されています。'
+					: "Production note: The visual artwork in this gallery was generated using AI tools under Petalwake's creative direction."
+			}
+			expandedOne={
+				locale === 'ja'
+					? 'このギャラリーのビジュアルアートは、Petalwakeのクリエイティブディレクションのもと、AIツールを使用して生成されています。コンセプトの考案・選定、ビジュアルの方向性、生成結果の検討と修正、作品の選定、ギャラリーの構成、最終的な見せ方はPetalwakeが判断しています。'
+					: "The visual artwork in this gallery was generated using AI tools under Petalwake's creative direction. Petalwake develops or selects the concepts, directs the visual approach, iterates on generated results, selects and revises material, curates the collection, and makes the final presentation decisions."
+			}
+			expandedTwo=""
+			humanContributions={
+				locale === 'ja'
+					? [
+							'人が生み出した（または選定した）コンセプト・テーマ・聖書箇所の組み合わせ',
+							'人によるクリエイティブディレクションと生成結果の反復的な検討',
+							'人による選定・修正およびギャラリー全体のキュレーション',
+							'Petalwakeによる最終判断とプレゼンテーション構成',
+					  ]
+					: [
+							'Human-created or selected concepts, themes, and Scripture pairings',
+							'Human creative direction and iterative guidance of generated results',
+							'Human selection, rejection, revision, and gallery curation',
+							'Final presentation decisions made by Petalwake',
+					  ]
+			}
+			assistedAreas={
+				locale === 'ja'
+					? ['AIツールによって生成されたビジュアルアート（画像生成）']
+					: ['AI-generated visual artwork (image generation)']
+			}
+		/>
+	</div>
 	<ReflectionCTA
 		locale={locale}
 		contentType="artwork"

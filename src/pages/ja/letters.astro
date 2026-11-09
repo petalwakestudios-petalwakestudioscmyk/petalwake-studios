@@ -4,6 +4,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import LineContactCTA from '../../components/LineContactCTA.astro';
 import SocialLinks from '../../components/SocialLinks.astro';
+import TrustSafetyDisclosure from '../../components/TrustSafetyDisclosure.astro';
 import { TURNSTILE_SITE_KEY } from '../../consts';
 import { CONTACT_TOPICS, PREFERRED_LANGUAGES } from '../../lib/contact-contract';
 import { common } from '../../i18n/common';
@@ -12,6 +13,39 @@ import { ja } from '../../i18n/ja';
 import { localizedPath } from '../../i18n/routing';
 
 const t = ja.contact;
+
+const starterPrompts = [
+	{
+		label: '言葉にならない',
+		topic: 'anxiety_loneliness',
+		text: 'うまく言葉にできないのですが、今夜少しだけ気持ちを書いてみたいと思いました。',
+	},
+	{
+		label: 'ただ聞いてほしい',
+		topic: 'life',
+		text: '返信はなくても大丈夫ですが、誰かに静かに読んでほしくて書いています。',
+	},
+	{
+		label: 'キリスト教について質問がある',
+		topic: 'faith',
+		text: 'キリスト教や聖書、イエス・キリストについて、ひとつ聞いてみたいことがあります。',
+	},
+	{
+		label: '祈ってほしい',
+		topic: 'prayer',
+		text: 'もしよければ、今抱えている次のことのために祈っていただけたら嬉しいです。',
+	},
+	{
+		label: '作品の感想を伝えたい',
+		topic: 'work',
+		text: 'Petalwake Studiosの作品に触れて、心に残ったことがあります。',
+	},
+	{
+		label: 'その他',
+		topic: 'other',
+		text: '次のことについて手紙を書いています。',
+	},
+];
 ---
 
 <!doctype html>
@@ -35,18 +69,18 @@ const t = ja.contact;
 			<!-- Japanese ministry copy marked for final native Japanese Christian review -->
 			<header class="letters-hero" data-reveal>
 				<p class="eyebrow">手紙 · LETTERS</p>
-				<h1>あなたの話を聞かせてください。</h1>
+				<h1>うまく書けなくても、大丈夫です。</h1>
 				<div class="letters-hero__welcome">
 					<p>
-						クリスチャンでなくても大丈夫です。Petalwakeの考えにすべて同意していなくても、今なにを信じているのか言葉にできなくても構いません。
+						短い言葉でも構いません。作品の感想、日常の中で抱えていること、信仰についての疑問、誰にも言えずにいることなどを、静かに送ることができます。
 					</p>
 					<p>
-						物語に触れたとき、あるいは日々の暮らしのなかで、何かを考えたり、心が痛んだり、小さな希望を探したり、ふと立ち止まったりしたなら——ここは、あなたのための場所です。
+						クリスチャンでなくても大丈夫です。返信が不要な場合は、そのことを選ぶこともできます。ニックネームでも構いません。無理に何かを勧めることはありません。
 					</p>
 				</div>
 				<nav class="letters-hero__jump" aria-label="対話の方法を選ぶ">
 					<a class="button button--primary" href="#line-conversation">
-						<span>LINEで話す</span>
+						<span>LINEで「こんにちは」だけ送る</span>
 						<span aria-hidden="true">↓</span>
 					</a>
 					<a class="button button--quiet" href="#write-a-letter">
@@ -71,7 +105,7 @@ const t = ja.contact;
 						<p class="eyebrow">フォームから送る</p>
 						<h2 id="letter-form-heading">手紙を書く</h2>
 						<p class="contact-form__note">
-							あなたのペースで書いていただけます。お返事をご希望いただくことも、お名前やメールアドレスを伏せたまま「ただ読んでほしい手紙」として送ることもできます。
+							あなたのペースで書いていただけます。お返事をご希望いただくことも、ニックネームのまま（メールアドレスも空欄で）「ただ読んでほしい手紙」として送ることもできます。
 						</p>
 					</div>
 
@@ -79,6 +113,25 @@ const t = ja.contact;
 						<span>きっかけとなった作品・ページ：</span>
 						<strong data-letter-context-title></strong>
 					</p>
+
+					<div class="letters-starters" aria-labelledby="letters-starters-label">
+						<p id="letters-starters-label" class="letters-starters__label">
+							書き出しに迷ったら、近いものを選んでみてください（任意・本文に短い書き出しが入ります）：
+						</p>
+						<div class="letters-starters__chips">
+							{starterPrompts.map((prompt) => (
+								<button
+									type="button"
+									class="letters-starter-chip"
+									data-letter-starter
+									data-starter-topic={prompt.topic}
+									data-starter-text={prompt.text}
+								>
+									{prompt.label}
+								</button>
+							))}
+						</div>
+					</div>
 
 					<noscript>
 						<p class="contact-form__note">{t.noscript}</p>
@@ -99,13 +152,13 @@ const t = ja.contact;
 
 						<div class="contact-form__row">
 							<label>
-								<span>{t.name} <small class="contact-form__badge">（任意）</small></span>
+								<span>{t.name}・ニックネーム <small class="contact-form__badge">（任意）</small></span>
 								<input
 									type="text"
 									name="name"
 									autocomplete="name"
 									maxlength="120"
-									placeholder="お名前やニックネーム（空欄でも構いません）"
+									placeholder="ニックネームでも構いません（空欄可）"
 								/>
 							</label>
 							<label>
@@ -125,7 +178,7 @@ const t = ja.contact;
 							<div class="contact-form__radio-group">
 								<label class="contact-form__radio">
 									<input type="radio" name="wantsResponse" value="yes" checked />
-									<span>はい</span>
+									<span>はい、返信を希望します</span>
 								</label>
 								<label class="contact-form__radio">
 									<input type="radio" name="wantsResponse" value="no" />
@@ -138,7 +191,7 @@ const t = ja.contact;
 							<span>
 								{t.email}
 								<small class="contact-form__badge" data-email-required-badge>（返信をご希望の場合は必須）</small>
-								<small class="contact-form__badge" data-email-optional-badge hidden>（任意・空欄で匿名送信できます）</small>
+								<small class="contact-form__badge" data-email-optional-badge hidden>（任意・返信不要の場合は空欄のままで構いません）</small>
 							</span>
 							<input
 								type="email"
@@ -183,7 +236,7 @@ const t = ja.contact;
 						</div>
 
 						<p class="contact-form__privacy">
-							個人の対話窓口は原則として成人（18歳以上）の方を対象としています。{t.privacyIntro}<a href={localizedPath('/privacy/', 'ja')}>{t.privacyLink}</a>{t.privacyTail}やり取りの終了や送信内容の削除はいつでもお申し出いただけます。
+							個人の対話窓口は原則として成人（18歳以上）の方を対象としています。{t.privacyIntro}<a href={localizedPath('/privacy/', 'ja')}>{t.privacyLink}</a>{t.privacyTail}なお、ニックネームやメールアドレス未記入で送信いただけますが、セキュリティ保護および配信の仕組み上、通信に関する技術的メタデータは外部プロバイダーで処理されます。やり取りの終了や削除のご希望はいつでもお申し出いただけます。
 						</p>
 
 						<div class="contact-form__actions">
@@ -210,7 +263,22 @@ const t = ja.contact;
 							<a class="button button--quiet" href={localizedPath('/discover-hope/', 'ja')}>希望を見つける</a>
 						</div>
 					</section>
+
+					<div class="letters-after-send" aria-labelledby="letters-after-send-heading">
+						<h3 id="letters-after-send-heading">手紙を送ったあとはどうなりますか？</h3>
+						<ul>
+							<li>送られた手紙はPetalwake Studiosの非公開メールボックスに届き、人の目（Parker Case）で大切に読まれます。</li>
+							<li>「いいえ、読んでもらえれば十分です」を選ばれた場合は、お送りいただいた言葉を静かに読ませていただき、こちらから連絡することはありません。</li>
+							<li>言語の違いを越えてメッセージを理解したり、お返事を準備したりするために、翻訳ツールやAIによる言語支援を使用する場合があります。Petalwakeから個別にお返事する際は、人が内容を確認してからお送りします。</li>
+							<li>できるだけ早くお返事できるよう心がけています。Petalwakeは米国を拠点としているため、日本からのメッセージがこちらの夜間に届くこともあり、お返事まで少しお時間をいただく場合があります。</li>
+							<li>メールマガジンへの登録、金銭の要求、教会や団体への無理な勧誘は一切ありません。</li>
+						</ul>
+					</div>
 				</section>
+			</div>
+
+			<div class="section-wrap">
+				<TrustSafetyDisclosure locale="ja" />
 			</div>
 
 			<section class="letters-secondary section-wrap" aria-labelledby="business-inquiries-heading" data-reveal>
@@ -218,18 +286,15 @@ const t = ja.contact;
 					<p class="eyebrow">スタジオ・制作に関するお問い合わせ</p>
 					<h2 id="business-inquiries-heading">ビジネス・創作のご相談</h2>
 					<p>
-						協働・コラボレーション、ライセンス、音楽、出版、取材・プレス、上映、クリエイティブプロジェクト、ウェブサイトに関するご連絡は、上のフォームにて「<strong>ビジネス・創作のご相談</strong>」を選び、返信先メールアドレスを添えてお送りください。
+						ライセンス、取材・プレス、上映、スタジオへの一般的なお問い合わせは、上のフォームにて「<strong>ビジネス・創作のご相談</strong>」を選び、返信先メールアドレスを添えてお送りください。
 					</p>
 				</div>
 
-				<div class="letters-secondary__block letters-secondary__block--safety" aria-labelledby="safety-notice-heading">
-					<p class="eyebrow">大切なご案内</p>
-					<h2 id="safety-notice-heading">安心してご利用いただくために</h2>
+				<div class="letters-secondary__block letters-secondary__block--safety" aria-labelledby="stopping-point-heading">
+					<p class="eyebrow">無理に書かなくても大丈夫です</p>
+					<h2 id="stopping-point-heading">今日はここまででも大丈夫です。</h2>
 					<p>
-						Petalwake Studiosは、耳を傾けること、対話、祈り、そして人生やキリスト教の希望について共に考える場を開いています。ただし、医療行為、精神科医療、専門的なカウンセリング、緊急時の危機介入、または24時間体制の相談窓口ではありません。
-					</p>
-					<p>
-						命に関わる緊急事態や、医療・専門的なケアが直ちに必要な状況にある場合は、お住まいの地域の救急機関や専門の医療機関へご相談ください。
+						このページを開いてみて「まだ言葉にする準備ができていない」と感じたら、何も送らずにページを閉じていただいて構いません。作品に戻ることも、このまま静かに休むことも自由です。
 					</p>
 				</div>
 			</section>

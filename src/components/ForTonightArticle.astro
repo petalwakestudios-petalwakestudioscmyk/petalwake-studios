@@ -92,6 +92,17 @@ const sourcePage = localizedPath(`/for-tonight/${entry.slug}/`, locale);
 		</blockquote>
 	</section>
 
+	<section class="for-tonight-stop" aria-labelledby="for-tonight-article-stop-title">
+		<h2 id="for-tonight-article-stop-title">
+			{locale === 'ja' ? '今日はここまででも大丈夫です。' : 'It is okay to stop here for tonight.'}
+		</h2>
+		<p>
+			{locale === 'ja'
+				? '今夜、何かを決める必要も、無理に連絡する必要もありません。ここまで読んだだけで十分なら、どうぞこのまま静かにお休みください。'
+				: 'You do not have to decide anything or reach out tonight. If reading this far was enough, you are welcome to close this page and rest.'}
+		</p>
+	</section>
+
 	<section class="for-tonight-article__invitation" aria-labelledby="for-tonight-next-title">
 		<p class="eyebrow">{labels.nextEyebrow}</p>
 		<h2 id="for-tonight-next-title">{labels.nextHeading}</h2>
@@ -126,7 +137,7 @@ const sourcePage = localizedPath(`/for-tonight/${entry.slug}/`, locale);
 				href={LINE_URL}
 				target="_blank"
 				rel="noopener noreferrer"
-				data-analytics-event="line_click"
+				data-analytics-event="line_link_clicked"
 				data-source-page={sourcePage}
 				data-source-type="for-tonight"
 				data-source-slug={entry.slug}

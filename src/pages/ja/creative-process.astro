@@ -1,0 +1,176 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import TrustSafetyDisclosure from '../../components/TrustSafetyDisclosure.astro';
+import { common } from '../../i18n/common';
+import { ja } from '../../i18n/ja';
+import { localizedPath } from '../../i18n/routing';
+
+const processSteps = [
+	{
+		step: '01',
+		title: '人が生み出した原案・コンセプト',
+		enTitle: 'Human-created concept',
+		description:
+			'すべての作品は、人の中にある問い、寓話的な着想、記憶、痛み、祈り、あるいは静かな感情の動きから始まります。',
+	},
+	{
+		step: '02',
+		title: '人によるクリエイティブディレクション',
+		enTitle: 'Human creative direction',
+		description:
+			'作品のテーマ、物語の方向性、登場人物の核、感情の歩み、表現のトーンはPetalwakeが方向づけます。',
+	},
+	{
+		step: '03',
+		title: 'AIツールを用いた試作・制作',
+		enTitle: 'AI-assisted exploration & production',
+		description:
+			'作品に応じて、対話表現や物語の可能性の検討、世界観の発展、ビジュアルアートや映像シーンの生成、音楽・言語面の支援などに生成AIツールを使用しています。',
+	},
+	{
+		step: '04',
+		title: '人による選定・修正',
+		enTitle: 'Human selection & revision',
+		description:
+			'制作は自動任せではなく、生成された結果を繰り返し検討し、採用するものと却下するものを選び、修正・編集・構成を重ねて進めます。',
+	},
+	{
+		step: '05',
+		title: 'Petalwakeによる最終判断',
+		enTitle: 'Final decisions by Petalwake',
+		description:
+			'公開されるすべての映像、漫画、ギャラリー作品、文章について、一貫性やトーン、最終的な見せ方をPetalwakeが判断しています。',
+	},
+	{
+		step: '06',
+		title: 'これからの人との協働',
+		enTitle: 'Future human collaboration',
+		description:
+			'これからのPetalwakeの作品には、特に日本の言葉や文化を深く理解する方々を含め、さまざまなアーティストやクリエイターの感性と技術を取り入れていきたいと考えています。',
+	},
+];
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead
+			language="ja"
+			title={ja.metadata.creativeProcessTitle}
+			description={ja.metadata.creativeProcessDescription}
+		/>
+	</head>
+	<body class="about-page creative-process-page" lang="ja">
+		<a class="skip-link" href="#main-content">{common.ja.skipToContent}</a>
+		<SiteHeader />
+		<main id="main-content" tabindex="-1">
+			<header class="about-page__intro" data-reveal>
+				<p class="eyebrow">制作について · Creative Process</p>
+				<h1 id="creative-process-title">Petalwakeの<br /><em>制作について</em></h1>
+				<p class="about-page__lead">
+					創作は、人から始まります。問い、痛み、驚き、信仰、記憶、そして美しさへの愛が、すべての出発点です。
+				</p>
+				<p>
+					Petalwake Studiosは、米国を拠点とする小さな独立系クリエイティブスタジオです。日本の漫画、アニメーション、ビジュアルストーリーテリングの文化と、それを支える作り手への深い敬意から、私たちがどのように作品をつくっているのか、各作品で生成AIツールがどのような役割を担っているのか、そしてこれからどのような制作を目指しているのかを率直にお伝えします。
+				</p>
+			</header>
+
+			<section class="about-page__section about-page__section--light" aria-labelledby="human-direction-heading" data-reveal>
+				<p class="eyebrow">01 · クリエイティブディレクションと責任</p>
+				<div>
+					<h2 id="human-direction-heading">作品ごとに異なるAIの役割と、一貫した人のディレクション。</h2>
+					<p>
+						AIが担う役割は、作品ごとに異なります。ビジュアル制作に使用する場合もあれば、対話表現、言語、物語の可能性、アニメーション、技術的な制作過程を検討するために使用する場合もあります。それぞれの作品でAIがどのように使われたかについて、できるだけ正確に明示していきます。
+					</p>
+					<p>
+						どの作品でも変わらないのは、Petalwakeがクリエイティブディレクションに責任を持つということです。作品の出発点となる意図、制作中の選択、残すものと採用しないもの、修正や構成、そして完成作品に何を含めるかという最終的な判断は、Petalwakeが行います。
+					</p>
+					<p>
+						また、「手紙」やLINEでのやり取りにおいても、言語の違いを越えてメッセージを理解したり、お返事を準備したりするために、翻訳ツールやAIによる言語支援を使用する場合があります。Petalwakeから個別にお返事する際は、人が内容を確認してからお送りします。
+					</p>
+				</div>
+			</section>
+
+			<section class="about-page__section" aria-labelledby="process-sequence-heading" data-reveal>
+				<p class="eyebrow">02 · 制作の流れ</p>
+				<div>
+					<h2 id="process-sequence-heading">人が生み出した原案から、最終判断まで。</h2>
+					<p>
+						具体的なツールの使い方は作品によって異なりますが、私たちの制作は「人が生み出した原案・コンセプト」「人によるクリエイティブディレクション」「AI補助による試作・制作」「人による選定・修正」「Petalwakeによる最終判断」を軸に進められています。
+					</p>
+					<ol class="creative-process-steps" aria-label="Petalwakeの6つの制作ステップ">
+						{
+							processSteps.map((item) => (
+								<li class="creative-process-step">
+									<div class="creative-process-step-header">
+										<span class="creative-process-step-num">{item.step}</span>
+										<span class="creative-process-step-jp" lang="en">{item.enTitle}</span>
+									</div>
+									<h3>{item.title}</h3>
+									<p>{item.description}</p>
+								</li>
+							))
+						}
+					</ol>
+				</div>
+			</section>
+
+			<section class="about-page__section about-page__section--inspiration" aria-labelledby="ai-role-heading" data-reveal>
+				<p class="eyebrow">03 · 作品ごとの制作背景とAIの役割</p>
+				<div>
+					<h2 id="ai-role-heading">作品ごとの誠実な開示。</h2>
+					<p>
+						すべての作品を一括りに語るのではなく、それぞれの作品で人のクリエイティブディレクションと生成AIツールがどのように関わったかを明示しています。
+					</p>
+					<ul class="creative-process-project-list">
+						<li>
+							<strong>短編映画『The Last Winter』：</strong>『The Last Winter』は、Petalwake Studiosによるクリエイティブディレクションのもとで制作されました。物語のコンセプト、感情の歩み、場面の選定と修正、iMovieでの編集、そして最終的な仕上げはPetalwakeが担い、映像シーンの生成（Google Flow）や音楽の生成（Suno）などの制作工程に生成AIツールを使用しています。
+						</li>
+						<li>
+							<strong>オリジナル漫画『ISHI 石』：</strong>ISHIは、Petalwake Studiosが生み出したオリジナルの寓話的なコンセプトから始まりました。制作の過程では、対話表現の検討、物語をSFの世界観へ発展させる過程、そしてビジュアル制作に生成AIツールを使用しています。制作はAIに任せた自動的なものではなく、物語、テーマ、登場人物、トーン、世界観の整合性、ビジュアル表現について、Petalwakeが繰り返し方向性を示し、生成された内容を選び、却下し、修正しながら進めています。AIは対話表現の発展に大きく関わり、ビジュアルアートはAIによって生成されていますが、作品全体のクリエイティブディレクションと最終的な判断はPetalwakeが行っています。
+						</li>
+						<li>
+							<strong>アートワーク・ギャラリー：</strong>このギャラリーのビジュアルアートは、Petalwakeのクリエイティブディレクションのもと、AIツールを使用して生成されています。コンセプトの考案・選定、ビジュアルの方向性、生成結果の検討と修正、作品の選定、ギャラリーの構成、最終的な見せ方はPetalwakeが判断しています。
+						</li>
+					</ul>
+					<p>
+						なお、<a href={localizedPath('/for-tonight/', 'ja')}>「今夜のために」</a>、<a href={localizedPath('/discover-hope/', 'ja')}>「希望を見つける」</a>、<a href={localizedPath('/letters/', 'ja')}>「手紙」</a>などのページは、静かに言葉を読み、個別の手紙をやり取りするための場所です。
+					</p>
+				</div>
+			</section>
+
+			<section class="about-page__section about-page__section--light" aria-labelledby="respect-for-artists-heading" data-reveal>
+				<p class="eyebrow">04 · クリエイターへの敬意とこれから</p>
+				<div>
+					<h2 id="respect-for-artists-heading">AIが人間の表現者の価値に取って代わるとは考えていません。</h2>
+					<p>
+						私たちは、AIが人間のアーティストの価値や手仕事、人生の経験から生まれる表現に取って代わるとは考えていません。日本の漫画家、アニメーター、イラストレーター、音楽家、作家の方々が築いてきた表現の文化に、深い敬意を抱いています。
+					</p>
+					<p>
+						これからのPetalwakeの作品には、特に日本の言葉や文化を深く理解する方々を含め、さまざまなアーティストやクリエイターの感性と技術を取り入れていきたいと考えています。
+					</p>
+					<p>
+						Petalwakeの成長に合わせて、今後、創作に関する協働の機会を設ける場合には、内容を明確にしてお知らせします。
+					</p>
+				</div>
+			</section>
+
+			<section class="about-page__section about-page__section--closing" aria-labelledby="creative-process-next-heading" data-reveal>
+				<p class="eyebrow">作品を味わう</p>
+				<div>
+					<h2 id="creative-process-next-heading">ご自身のペースでご覧ください。</h2>
+					<p>
+						映像や漫画を見るだけでも、ここでページを閉じても大丈夫です。何かを求められることはありません。
+					</p>
+					<p><a href={localizedPath('/work/', 'ja')}>映像作品を見る <span aria-hidden="true">↗</span></a></p>
+					<p><a href="/featured-work/ishi/?lang=ja">『ISHI』を読む <span aria-hidden="true">↗</span></a></p>
+					<p><a href={localizedPath('/about/', 'ja')}>Petalwakeについて <span aria-hidden="true">↗</span></a></p>
+					<TrustSafetyDisclosure locale="ja" compact={true} />
+				</div>
+			</section>
+		</main>
+		<SiteFooter />
+	</body>
+</html>

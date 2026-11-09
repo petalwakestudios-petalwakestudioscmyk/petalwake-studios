@@ -63,6 +63,8 @@ const japaneseHref = ishiRoute ? ishiLanguageHref('ja') : localizedPath(Astro.ur
 				aria-label={labels.englishName}
 				aria-current={locale === 'en' ? 'page' : undefined}
 				data-language-choice="en"
+				data-analytics-event="language_switched"
+				data-target-locale="en"
 			>EN</a>
 			<span aria-hidden="true">|</span>
 			<a
@@ -71,6 +73,8 @@ const japaneseHref = ishiRoute ? ishiLanguageHref('ja') : localizedPath(Astro.ur
 				aria-label={labels.japaneseName}
 				aria-current={locale === 'ja' ? 'page' : undefined}
 				data-language-choice="ja"
+				data-analytics-event="language_switched"
+				data-target-locale="ja"
 			>日本語</a>
 		</nav>
 		<button

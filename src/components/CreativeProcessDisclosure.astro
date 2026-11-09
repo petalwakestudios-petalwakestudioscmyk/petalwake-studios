@@ -1,0 +1,239 @@
+---
+import { localizedPath, type Locale } from '../i18n/routing';
+
+interface Props {
+	locale: Locale;
+	projectType: 'manga' | 'film' | 'artwork';
+	assistedAreas: readonly string[];
+	humanContributions?: readonly string[];
+	assistedAreasByLocale?: Record<Locale, readonly string[]>;
+	humanContributionsByLocale?: Record<Locale, readonly string[]>;
+	compactNote?: string;
+	compactNoteByLocale?: Record<Locale, string>;
+	expandedOne?: string;
+	expandedOneByLocale?: Record<Locale, string>;
+	expandedTwo?: string;
+	expandedTwoByLocale?: Record<Locale, string>;
+	compact?: boolean;
+	creativeProcessHref?: string;
+	sourceSlug?: string;
+	dynamicIshiLanguage?: boolean;
+}
+
+const {
+	locale,
+	projectType,
+	assistedAreas,
+	humanContributions = [],
+	assistedAreasByLocale,
+	humanContributionsByLocale,
+	compactNote,
+	compactNoteByLocale,
+	expandedOne,
+	expandedOneByLocale,
+	expandedTwo,
+	expandedTwoByLocale,
+	compact = true,
+	creativeProcessHref,
+	sourceSlug,
+	dynamicIshiLanguage = false,
+} = Astro.props;
+
+const copy = {
+	en: {
+		ariaLabel: 'Creative process and AI-assisted production note',
+		compactNote:
+			'Production note: This work was developed under human creative direction by Petalwake Studios with generative AI tools used in production.',
+		summary: 'Creative process',
+		expandedOne:
+			'This work began with a human-created concept and was developed under human creative direction by Petalwake Studios. Generative AI tools were used in the areas listed below.',
+		expandedTwo:
+			'Throughout development, Petalwake guided the work through human selection and revision, and all final decisions were made by Petalwake. We share this openly out of honesty with our audience and respect for artists and creators.',
+		humanHeading: 'Human creative direction & decisions',
+		assistedHeading: 'AI-assisted or AI-generated areas',
+		learnMore: 'Read more about our creative process',
+		href: creativeProcessHref ?? localizedPath('/creative-process/', 'en'),
+	},
+	ja: {
+		ariaLabel: '制作工程と生成AIツールの利用について',
+		compactNote:
+			'制作について：本作品は、Petalwakeによるクリエイティブディレクションのもと、制作に生成AIツールを使用しています。',
+		summary: '制作背景',
+		expandedOne:
+			'本作品は、人が生み出した原案・コンセプトから始まり、人によるクリエイティブディレクションのもとで制作されました。以下の分野では生成AIツールを使用しています。',
+		expandedTwo:
+			'制作の過程では人による選定・修正を重ね、作品に関する最終判断はPetalwakeが行っています。鑑賞してくださる方への誠実さと、アーティストやクリエイターへの敬意を大切にし、この制作背景を明示しています。',
+		humanHeading: '人によるクリエイティブディレクション・最終判断',
+		assistedHeading: 'AIによる生成・支援領域',
+		learnMore: '制作方針とプロセスについて詳しく読む',
+		href: creativeProcessHref ?? localizedPath('/creative-process/', 'ja'),
+	},
+};
+
+const active = {
+	...copy[locale],
+	compactNote: compactNoteByLocale?.[locale] ?? compactNote ?? copy[locale].compactNote,
+	expandedOne: expandedOneByLocale?.[locale] ?? expandedOne ?? copy[locale].expandedOne,
+	expandedTwo: expandedTwoByLocale?.[locale] ?? expandedTwo ?? copy[locale].expandedTwo,
+};
+const resolvedAssisted = assistedAreasByLocale ? assistedAreasByLocale[locale] : assistedAreas;
+const resolvedHuman = humanContributionsByLocale ? humanContributionsByLocale[locale] : humanContributions;
+
+const dynamicPayload = dynamicIshiLanguage
+	? JSON.stringify({
+			en: {
+				...copy.en,
+				compactNote: compactNoteByLocale?.en ?? compactNote ?? copy.en.compactNote,
+				expandedOne: expandedOneByLocale?.en ?? expandedOne ?? copy.en.expandedOne,
+				expandedTwo: expandedTwoByLocale?.en ?? expandedTwo ?? copy.en.expandedTwo,
+				assisted: assistedAreasByLocale?.en ?? assistedAreas,
+				human: humanContributionsByLocale?.en ?? humanContributions,
+			},
+			ja: {
+				...copy.ja,
+				compactNote: compactNoteByLocale?.ja ?? compactNote ?? copy.ja.compactNote,
+				expandedOne: expandedOneByLocale?.ja ?? expandedOne ?? copy.ja.expandedOne,
+				expandedTwo: expandedTwoByLocale?.ja ?? expandedTwo ?? copy.ja.expandedTwo,
+				assisted: assistedAreasByLocale?.ja ?? assistedAreas,
+				human: humanContributionsByLocale?.ja ?? humanContributions,
+			},
+		})
+	: undefined;
+---
+
+<!-- TODO(Parker): Verify exact project-by-project AI-assisted production areas and human contribution lists before publication if any production workflows change. -->
+<aside
+	class:list={[
+		'creative-process-disclosure',
+		compact && 'creative-process-disclosure--compact',
+	]}
+	aria-label={active.ariaLabel}
+	data-creative-process-disclosure
+	data-project-type={projectType}
+	data-disclosure-i18n={dynamicPayload}
+>
+	<div class="creative-process-disclosure__bar">
+		<p class="creative-process-disclosure__note" data-disclosure-compact-note>
+			{active.compactNote}
+		</p>
+		<details
+			class="creative-process-disclosure__details"
+			data-ai-disclosure
+			data-analytics-toggle="ai_disclosure_expanded"
+			data-source-type={projectType}
+			data-source-slug={sourceSlug}
+		>
+			<summary class="creative-process-disclosure__summary">
+				<span data-disclosure-summary>{active.summary}</span>
+			</summary>
+			<div class="creative-process-disclosure__panel">
+				<p data-disclosure-expanded-one>{active.expandedOne}</p>
+				{active.expandedTwo && <p data-disclosure-expanded-two>{active.expandedTwo}</p>}
+
+				<div class="creative-process-disclosure__columns">
+					{resolvedHuman.length > 0 && (
+						<div class="creative-process-disclosure__group">
+							<h3 data-disclosure-human-heading>{active.humanHeading}</h3>
+							<ul data-disclosure-human-list>
+								{resolvedHuman.map((item) => <li>{item}</li>)}
+							</ul>
+						</div>
+					)}
+					{resolvedAssisted.length > 0 && (
+						<div class="creative-process-disclosure__group">
+							<h3 data-disclosure-assisted-heading>{active.assistedHeading}</h3>
+							<ul data-disclosure-assisted-list>
+								{resolvedAssisted.map((item) => <li>{item}</li>)}
+							</ul>
+						</div>
+					)}
+				</div>
+
+				<p class="creative-process-disclosure__link-wrap">
+					<a
+						class="text-link"
+						href={active.href}
+						data-disclosure-link
+						data-analytics-event="creative_process_opened"
+						data-source-type={projectType}
+						data-source-slug={sourceSlug}
+						data-cta-placement={`disclosure-${projectType}`}
+					>
+						<span data-disclosure-learn-more>{active.learnMore}</span>
+						<span aria-hidden="true">↗</span>
+					</a>
+				</p>
+			</div>
+		</details>
+	</div>
+</aside>
+
+{dynamicIshiLanguage && (
+	<script>
+		window.addEventListener('petalwake:ishilanguagechange', (event) => {
+			const language = (event as CustomEvent<{ language?: 'en' | 'ja' }>).detail?.language;
+			if (language !== 'en' && language !== 'ja') return;
+			document
+				.querySelectorAll<HTMLElement>('[data-creative-process-disclosure][data-disclosure-i18n]')
+				.forEach((aside) => {
+					const raw = aside.dataset.disclosureI18n;
+					if (!raw) return;
+					const parsed = JSON.parse(raw) as Record<
+						'en' | 'ja',
+						{
+							ariaLabel: string;
+							compactNote: string;
+							summary: string;
+							expandedOne: string;
+							expandedTwo: string;
+							humanHeading: string;
+							assistedHeading: string;
+							learnMore: string;
+							href: string;
+							assisted: string[];
+							human: string[];
+						}
+					>;
+					const next = parsed[language];
+					if (!next) return;
+					aside.setAttribute('aria-label', next.ariaLabel);
+					const compactNote = aside.querySelector<HTMLElement>('[data-disclosure-compact-note]');
+					const summary = aside.querySelector<HTMLElement>('[data-disclosure-summary]');
+					const expandedOne = aside.querySelector<HTMLElement>('[data-disclosure-expanded-one]');
+					const expandedTwo = aside.querySelector<HTMLElement>('[data-disclosure-expanded-two]');
+					const humanHeading = aside.querySelector<HTMLElement>('[data-disclosure-human-heading]');
+					const assistedHeading = aside.querySelector<HTMLElement>('[data-disclosure-assisted-heading]');
+					const humanList = aside.querySelector<HTMLElement>('[data-disclosure-human-list]');
+					const assistedList = aside.querySelector<HTMLElement>('[data-disclosure-assisted-list]');
+					const link = aside.querySelector<HTMLAnchorElement>('[data-disclosure-link]');
+					const learnMore = aside.querySelector<HTMLElement>('[data-disclosure-learn-more]');
+					if (compactNote) compactNote.textContent = next.compactNote;
+					if (summary) summary.textContent = next.summary;
+					if (expandedOne) expandedOne.textContent = next.expandedOne;
+					if (expandedTwo) expandedTwo.textContent = next.expandedTwo;
+					if (humanHeading) humanHeading.textContent = next.humanHeading;
+					if (assistedHeading) assistedHeading.textContent = next.assistedHeading;
+					if (humanList) {
+						humanList.replaceChildren(
+							...next.human.map((text) => {
+								const li = document.createElement('li');
+								li.textContent = text;
+								return li;
+							}),
+						);
+					}
+					if (assistedList) {
+						assistedList.replaceChildren(
+							...next.assisted.map((text) => {
+								const li = document.createElement('li');
+								li.textContent = text;
+								return li;
+							}),
+						);
+					}
+					if (link) link.href = next.href;
+					if (learnMore) learnMore.textContent = next.learnMore;
+				});
+		});
+	</script>
+)}

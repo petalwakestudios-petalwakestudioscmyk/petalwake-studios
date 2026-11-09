@@ -194,3 +194,151 @@ test('For Tonight and Discover Hope include atmospheric visuals, optional non-au
 		assert.match(page, /scripture-literary/);
 	}
 });
+
+test('CreativeProcessDisclosure, TrustSafetyDisclosure, and /creative-process/ routes provide accurate AI, production history, and trust disclosures without a creator submission portal', async () => {
+	const [
+		creativeDisclosure,
+		trustDisclosure,
+		enCreativeProcess,
+		jaCreativeProcess,
+		enAbout,
+		jaAbout,
+		jaI18n,
+		enPrivacy,
+		jaPrivacy,
+		enLastWinter,
+		jaLastWinter,
+		ishiProject,
+		mangaExperience,
+		artworkExperience,
+	] = await Promise.all([
+		readFile(new URL('../src/components/CreativeProcessDisclosure.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/components/TrustSafetyDisclosure.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/creative-process.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/creative-process.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/about.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/about.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/i18n/ja.ts', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/privacy.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/privacy.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/work/the-last-winter.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/work/the-last-winter.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/components/IshiProject.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/components/MangaExperience.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/components/ArtworkExperience.astro', import.meta.url), 'utf8'),
+	]);
+
+	assert.match(creativeDisclosure, /data-creative-process-disclosure/);
+	assert.match(creativeDisclosure, /data-analytics-toggle="ai_disclosure_expanded"/);
+	assert.match(creativeDisclosure, /制作について/);
+	assert.match(trustDisclosure, /安心してご利用いただくために/);
+	assert.match(trustDisclosure, /Before You Reach Out/);
+
+	for (const workFile of [enLastWinter, jaLastWinter, ishiProject, mangaExperience, artworkExperience]) {
+		assert.match(workFile, /CreativeProcessDisclosure/);
+	}
+
+	// 1. Human review + AI-assisted translation/responses
+	for (const doc of [trustDisclosure, englishLetters, lineComponent, enPrivacy, enCreativeProcess]) {
+		assert.match(doc, /Translation and AI-assisted language tools may help us understand messages across languages or prepare a response/);
+		assert.match(doc, /Personal replies are reviewed by a person before they are sent/);
+	}
+	for (const doc of [trustDisclosure, japaneseLetters, lineComponent, jaPrivacy, jaCreativeProcess]) {
+		assert.match(doc, /言語の違いを越えてメッセージを理解したり、お返事を準備したりするために、翻訳ツールやAIによる言語支援を使用する場合があります/);
+		assert.match(doc, /Petalwakeから個別にお返事する際は、人が内容を確認してからお送りします/);
+	}
+
+	// 2. Warm response time expectations and no rigid reply-time promises
+	assert.match(trustDisclosure, /We currently try to reply as soon as we reasonably can\. Because Petalwake is based in the United States, messages from Japan may arrive overnight in our time zone/);
+	assert.match(trustDisclosure, /できるだけ早くお返事できるよう心がけています。Petalwakeは米国を拠点としているため、日本からのメッセージがこちらの夜間に届くこともあり/);
+	for (const doc of [trustDisclosure, englishLetters, japaneseLetters, lineComponent]) {
+		assert.doesNotMatch(doc, /within three days|within 24 hours|within 48 hours|we always reply within a few days|3日以内|24時間以内|48時間以内/i);
+	}
+
+	// 3. LINE identity language: low-pressure greeting and no real-name or LINE anonymity claims
+	assert.match(lineComponent, /詳しい自己紹介は必要ありません。「こんにちは」の一言だけでも大丈夫です。/);
+	assert.match(lineComponent, /You do not need to introduce yourself in detail\. Even just saying “hello” is enough\./);
+	assert.doesNotMatch(lineComponent, /no real name required|real name|anonymity|anonymous|本名不要|本名は不要|匿名/i);
+
+	// 4. Crisis / professional support language: short, location-neutral, no specific numbers or hotline names
+	assert.match(trustDisclosure, /Petalwake offers creative and spiritual correspondence, not emergency or professional mental-health care\./);
+	assert.match(trustDisclosure, /Petalwakeは、創作と信仰に関する対話の場であり、緊急対応や専門的な医療・心理支援を行うサービスではありません。/);
+	for (const doc of [trustDisclosure, englishLetters, japaneseLetters, enPrivacy, jaPrivacy]) {
+		assert.doesNotMatch(doc, /よりそいホットライン|いのちの電話|988|110|119|0120-|0570-/);
+	}
+
+	// 5. ISHI disclosure explicitly acknowledges all 5 elements
+	assert.match(ishiProject, /ISHI began with an original allegorical concept created by Petalwake Studios/);
+	assert.match(ishiProject, /AI contributed substantially to dialogue development and generated the visual artwork/);
+	assert.match(ishiProject, /The process was iterative rather than autonomous/);
+	assert.match(ishiProject, /maintained creative direction and made the final decisions/);
+	assert.match(ishiProject, /ISHIは、Petalwake Studiosが生み出したオリジナルの寓話的なコンセプトから始まりました/);
+	assert.match(ishiProject, /AIは対話表現の発展に大きく関わり、ビジュアルアートはAIによって生成されていますが、作品全体のクリエイティブディレクションと最終的な判断はPetalwakeが行っています/);
+
+	// 6. Artwork disclosure clearly identifies the gallery visuals as AI-generated under Petalwake's creative direction
+	assert.match(artworkExperience, /The visual artwork in this gallery was generated using AI tools under Petalwake's creative direction\./);
+	assert.match(artworkExperience, /このギャラリーのビジュアルアートは、Petalwakeのクリエイティブディレクションのもと、AIツールを使用して生成されています。/);
+
+	// 7. Creative Process philosophy and varying AI roles across projects
+	assert.match(enCreativeProcess, /AI plays different roles across Petalwake projects\./);
+	assert.match(enCreativeProcess, /What remains consistent is Petalwake&rsquo;s responsibility for creative direction/);
+	assert.match(jaCreativeProcess, /AIが担う役割は、作品ごとに異なります。/);
+	assert.match(jaCreativeProcess, /どの作品でも変わらないのは、Petalwakeがクリエイティブディレクションに責任を持つということです。/);
+
+	// 8. Future human collaboration aspiration wording & no submission portal / portfolio CTA
+	assert.match(enCreativeProcess, /We hope future Petalwake projects will increasingly include the perspectives and craft of other artists and creators, particularly people who understand Japanese language and culture\./);
+	assert.match(enCreativeProcess, /As Petalwake grows, future opportunities for creative collaboration will be shared clearly when they become available\./);
+	assert.match(jaCreativeProcess, /これからのPetalwakeの作品には、特に日本の言葉や文化を深く理解する方々を含め、さまざまなアーティストやクリエイターの感性と技術を取り入れていきたいと考えています。/);
+	assert.match(jaCreativeProcess, /Petalwakeの成長に合わせて、今後、創作に関する協働の機会を設ける場合には、内容を明確にしてお知らせします。/);
+
+	for (const page of [enCreativeProcess, jaCreativeProcess, enAbout, jaAbout, jaI18n, englishLetters, japaneseLetters]) {
+		assert.doesNotMatch(page, /type=["']file["']/i);
+		assert.doesNotMatch(page, /send us your work|submit your portfolio|apply now|ポートフォリオを送る|作品を応募する/i);
+		assert.doesNotMatch(page, /human authorship establishes copyright/i);
+	}
+});
+
+test('For Tonight feeling states, Discover Hope questions, Letters starters, and new privacy-safe analytics events are configured', async () => {
+	const { FOR_TONIGHT_FEELINGS } = await import('../src/data/for-tonight-feelings.ts');
+	const { DISCOVER_HOPE_QUESTIONS } = await import('../src/data/discover-hope-questions.ts');
+
+	assert.equal(FOR_TONIGHT_FEELINGS.length, 7);
+	assert.equal(DISCOVER_HOPE_QUESTIONS.length, 8);
+
+	assert.match(englishLetters, /data-letter-starter/);
+	assert.match(japaneseLetters, /data-letter-starter/);
+	assert.match(japaneseLetters, /うまく書けなくても、大丈夫です。/);
+	assert.doesNotMatch(japaneseLetters, /空欄で匿名送信できます/);
+
+	const stateSelected = sanitizeAnalyticsPayload('for_tonight_state_selected', {
+		locale: 'ja',
+		sourcePage: '/ja/for-tonight/',
+		feelingState: 'cannot-sleep',
+		message: 'must be stripped',
+	});
+	assert.deepEqual(stateSelected, {
+		event: 'for_tonight_state_selected',
+		props: {
+			locale: 'ja',
+			sourcePage: '/ja/for-tonight/',
+			feelingState: 'cannot-sleep',
+		},
+	});
+
+	const questionOpened = sanitizeAnalyticsPayload('discover_hope_question_opened', {
+		locale: 'ja',
+		sourcePage: '/ja/discover-hope/',
+		questionId: 'is-god-real',
+		email: 'strip@example.com',
+	});
+	assert.deepEqual(questionOpened, {
+		event: 'discover_hope_question_opened',
+		props: {
+			locale: 'ja',
+			sourcePage: '/ja/discover-hope/',
+			questionId: 'is-god-real',
+		},
+	});
+});
+
+
