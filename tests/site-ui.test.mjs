@@ -341,4 +341,14 @@ test('For Tonight feeling states, Discover Hope questions, Letters starters, and
 	});
 });
 
+test('Letters desktop layout uses a ~34%/66% grid, vertical LINE editorial stack, single-language pill CTA, 2-column starter chips, and Write-a-Letter-first single-column ordering', () => {
+	assert.match(styles, /\.letters-grid\s*\{[^}]*grid-template-columns:\s*minmax\(340px,\s*0\.68fr\)\s*minmax\(580px,\s*1\.32fr\)/);
+	assert.match(styles, /\.line-contact-card--with-qr\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+	assert.doesNotMatch(lineComponent, /button--line__ja/);
+	assert.match(lineComponent, /class="line-contact-card__connect"/);
+	assert.match(styles, /\.letters-starters__chips\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+	assert.match(styles, /\.contact-form__radio-group\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+	assert.match(styles, /@media \(max-width: 1080px\)\s*\{[\s\S]*?\.letters-card\s*\{\s*order:\s*1;\s*\}[\s\S]*?\.letters-grid__line\s*\{\s*order:\s*2;/);
+});
+
 

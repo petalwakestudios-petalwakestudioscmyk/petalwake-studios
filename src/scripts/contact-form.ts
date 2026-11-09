@@ -241,6 +241,43 @@ form?.querySelectorAll<HTMLInputElement>('input[name="wantsResponse"]').forEach(
 	radio.addEventListener('change', updateEmailRequirementUi);
 });
 
+const starterButtons = Array.from(
+	document.querySelectorAll<HTMLButtonElement>('[data-letter-starter]'),
+);
+const starterTexts = new Set(
+	starterButtons.map((btn) => (btn.dataset.starterText ?? '').trim()).filter(Boolean),
+);
+
+starterButtons.forEach((button) => {
+	button.setAttribute('aria-pressed', 'false');
+	button.addEventListener('click', () => {
+		const topic = (button.dataset.starterTopic ?? '').trim();
+		const text = (button.dataset.starterText ?? '').trim();
+
+		starterButtons.forEach((item) => {
+			const isCurrent = item === button;
+			item.setAttribute('aria-pressed', String(isCurrent));
+			if (isCurrent) item.dataset.selected = 'true';
+			else delete item.dataset.selected;
+		});
+
+		if (topic && topicSelect && CONTACT_TOPICS.includes(topic as (typeof CONTACT_TOPICS)[number])) {
+			topicSelect.value = topic;
+			topicSelect.removeAttribute('aria-invalid');
+		}
+
+		if (text && messageInput) {
+			const current = messageInput.value.trim();
+			if (!current || starterTexts.has(current)) {
+				messageInput.value = `${text}\n\n`;
+			}
+			messageInput.removeAttribute('aria-invalid');
+			messageInput.focus();
+			messageInput.setSelectionRange(messageInput.value.length, messageInput.value.length);
+		}
+	});
+});
+
 form?.addEventListener('focusin', () => {
 	if (formStartedTracked) return;
 	formStartedTracked = true;

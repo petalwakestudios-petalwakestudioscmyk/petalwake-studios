@@ -87,26 +87,48 @@ const copy = {
 	data-source-page={sourcePage}
 >
 	<div class="line-contact-card__content">
-		<p class="eyebrow">{copy.eyebrow}</p>
-		<HeadingTag class="line-contact-card__heading">{copy.heading}</HeadingTag>
-		<p class="line-contact-card__lead">{copy.lead}</p>
-		<p class="line-contact-card__body">{copy.body}</p>
+		<div class="line-contact-card__header">
+			<p class="eyebrow">{copy.eyebrow}</p>
+			<HeadingTag class="line-contact-card__heading">{copy.heading}</HeadingTag>
+			<p class="line-contact-card__lead">{copy.lead}</p>
+			<p class="line-contact-card__body">{copy.body}</p>
+		</div>
 
-		<div class="line-contact-card__actions">
-			<a
-				class="button button--line"
-				href={LINE_URL}
-				target="_blank"
-				rel="noopener noreferrer"
-				data-analytics-event="line_link_clicked"
-				data-source-page={sourcePage}
-				data-cta-placement={placement}
-			>
-				<span class="button--line__badge" aria-hidden="true">LINE</span>
-				<span>{copy.ctaPrimary}</span>
-				{locale === 'en' && <span class="button--line__ja" lang="ja">{copy.ctaSub}</span>}
-				<span aria-hidden="true">↗</span>
-			</a>
+		<div class="line-contact-card__connect">
+			<div class="line-contact-card__actions">
+				<a
+					class="button button--line"
+					href={LINE_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+					data-analytics-event="line_link_clicked"
+					data-source-page={sourcePage}
+					data-cta-placement={placement}
+				>
+					<span class="button--line__badge" aria-hidden="true">LINE</span>
+					<span class="button--line__label">{copy.ctaPrimary}</span>
+					<span class="button--line__arrow" aria-hidden="true">↗</span>
+				</a>
+			</div>
+
+			{showQrCode && (
+				<figure class="line-contact-card__qr">
+					<div class="line-contact-card__qr-frame">
+						<img
+							src={LINE_QR_PATH}
+							alt={copy.qrAlt}
+							width="900"
+							height="900"
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
+					<figcaption>
+						<span>{copy.qrInstruction}</span>
+						<small class="line-contact-card__qr-fallback">{copy.qrFallback}</small>
+					</figcaption>
+				</figure>
+			)}
 		</div>
 
 		<div class="line-contact-card__expectations">
@@ -123,23 +145,4 @@ const copy = {
 			</div>
 		)}
 	</div>
-
-	{showQrCode && (
-		<figure class="line-contact-card__qr">
-			<div class="line-contact-card__qr-frame">
-				<img
-					src={LINE_QR_PATH}
-					alt={copy.qrAlt}
-					width="900"
-					height="900"
-					loading="lazy"
-					decoding="async"
-				/>
-			</div>
-			<figcaption>
-				<span>{copy.qrInstruction}</span>
-				<small class="line-contact-card__qr-fallback">{copy.qrFallback}</small>
-			</figcaption>
-		</figure>
-	)}
 </section>
