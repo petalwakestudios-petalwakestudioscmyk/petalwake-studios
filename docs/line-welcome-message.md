@@ -1,6 +1,6 @@
 # LINE Official Account Welcome Message (External Configuration Reference)
 
-> **Operational Status Note (`TODO(Parker)`):**
+> **Operational Status Note (`TODO(Petalwake Studios)`):**
 > Greeting messages in LINE are sent by the LINE Official Account Manager (`manager.line.biz`) when a user adds the account as a friend, not by the static website itself. Do not state on the public website that an automated welcome message is active unless it has been enabled in the LINE Official Account settings.
 
 ## Recommended Japanese Greeting Message (あいさつメッセージ)

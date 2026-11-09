@@ -40,29 +40,6 @@ const DANGEROUS_MARKUP_PATTERN =
 	/<\s*\/?\s*(?:script|iframe|object|embed|svg|img|style|link|meta|form|input|button)\b|javascript\s*:|data\s*:\s*text\/html|\bon(?:error|load|click|mouseover|focus|blur|submit)\s*=/i;
 const SAFE_SLUG_PATTERN = /^[a-z0-9_-]{1,64}$/i;
 
-const WORK_TITLES: Record<Locale, Record<string, string>> = {
-	ja: {
-		ishi: '『ISHI 石』プロローグ01「静寂」',
-		'the-last-winter': '短編映画『The Last Winter』',
-		'when-you-feel-alone': '今夜のために：「一人だと感じるとき」',
-		'for-tonight': '今夜のために',
-		'discover-hope': '希望を見つける',
-		artwork: 'アートワーク・コレクション',
-		manga: 'オリジナル漫画',
-		films: '映像作品',
-	},
-	en: {
-		ishi: 'ISHI: Prologue 01, Silence',
-		'the-last-winter': 'The Last Winter (Short Film)',
-		'when-you-feel-alone': 'For Tonight: When You Feel Alone',
-		'for-tonight': 'For Tonight',
-		'discover-hope': 'Discover Hope',
-		artwork: 'Artwork Collection',
-		manga: 'Original Manga',
-		films: 'Films & Visual Stories',
-	},
-};
-
 const form = document.querySelector<HTMLFormElement>('#contact-form');
 const status = document.querySelector<HTMLElement>('#contact-form-status');
 const successPanel = document.querySelector<HTMLElement>('[data-letter-success]');
@@ -74,8 +51,6 @@ const topicSelect = form?.querySelector('select[name="topic"]') as HTMLSelectEle
 const messageInput = form?.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
 const emailRequiredBadge = form?.querySelector<HTMLElement>('[data-email-required-badge]');
 const emailOptionalBadge = form?.querySelector<HTMLElement>('[data-email-optional-badge]');
-const contextBanner = document.querySelector<HTMLElement>('[data-letter-context]');
-const contextTitle = document.querySelector<HTMLElement>('[data-letter-context-title]');
 const sourceWorkInput = form?.querySelector<HTMLInputElement>('input[name="sourceWork"]');
 const sourceTypeInput = form?.querySelector<HTMLInputElement>('input[name="sourceType"]');
 const sourcePathInput = form?.querySelector<HTMLInputElement>('input[name="sourcePath"]');
@@ -155,11 +130,6 @@ function applySafeQueryContext() {
 
 	if (rawFrom && SAFE_SLUG_PATTERN.test(rawFrom)) {
 		if (sourceWorkInput) sourceWorkInput.value = rawFrom;
-		const displayTitle = WORK_TITLES[locale][rawFrom] ?? rawFrom;
-		if (contextBanner && contextTitle) {
-			contextTitle.textContent = displayTitle;
-			contextBanner.hidden = false;
-		}
 		if (!rawTopic && topicSelect && !topicSelect.value) {
 			topicSelect.value = 'work';
 		}

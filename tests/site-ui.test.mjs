@@ -349,6 +349,12 @@ test('Letters desktop layout uses a ~34%/66% grid, vertical LINE editorial stack
 	assert.match(styles, /\.letters-starters__chips\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
 	assert.match(styles, /\.contact-form__radio-group\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
 	assert.match(styles, /@media \(max-width: 1080px\)\s*\{[\s\S]*?\.letters-card\s*\{\s*order:\s*1;\s*\}[\s\S]*?\.letters-grid__line\s*\{\s*order:\s*2;/);
+	assert.doesNotMatch(englishLetters, /data-letter-context|Writing after experiencing:/);
+	assert.doesNotMatch(japaneseLetters, /data-letter-context|きっかけとなった作品・ページ：/);
+	assert.match(englishLetters, /Your letter is delivered privately to a Petalwake Studios inbox and read by a person\./);
+	assert.match(japaneseLetters, /送られた手紙はPetalwake Studiosの非公開メールボックスに届き、人の目で大切に読まれます。/);
+	assert.doesNotMatch(englishLetters, /parker|chambliss/i);
+	assert.doesNotMatch(japaneseLetters, /parker|chambliss/i);
 });
 
 
