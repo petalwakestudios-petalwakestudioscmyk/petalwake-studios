@@ -35,3 +35,24 @@ test('the ISHI manga record is unique and available with a real release cover', 
 test('the real LINE QR code image exists with exact case and is unmodified', () => {
 	assert.ok(existsWithExactCase('public/images/contact/petalwake-line-qr.jpg'));
 });
+
+test('the For Tonight and Discover Hope responsive visual assets exist with exact case', () => {
+        const visualAssets = [
+                'public/images/for-tonight/quiet-apartment-night-640.webp',
+                'public/images/for-tonight/quiet-apartment-night-960.webp',
+                'public/images/for-tonight/quiet-apartment-night-1440.webp',
+                'public/images/discover-hope/night-solitude-640.webp',
+                'public/images/discover-hope/night-solitude-960.webp',
+                'public/images/discover-hope/night-solitude-1440.webp',
+                'public/images/discover-hope/blue-hour-stillness-640.webp',
+                'public/images/discover-hope/blue-hour-stillness-960.webp',
+                'public/images/discover-hope/blue-hour-stillness-1440.webp',
+                'public/images/discover-hope/dawn-shoreline-640.webp',
+                'public/images/discover-hope/dawn-shoreline-960.webp',
+                'public/images/discover-hope/dawn-shoreline-1440.webp',
+        ];
+
+        for (const asset of visualAssets) {
+                assert.ok(existsWithExactCase(asset), `missing or mis-cased visual asset: ${asset}`);
+        }
+});

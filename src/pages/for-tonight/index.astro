@@ -1,4 +1,5 @@
 ---
+import AmbientNightAudio from '../../components/AmbientNightAudio.astro';
 import BaseHead from '../../components/BaseHead.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -15,6 +16,10 @@ const publishedEntries = getPublishedForTonightEntries();
 		<BaseHead
 			title={`For Tonight | ${SITE_TITLE}`}
 			description={FOR_TONIGHT_DESCRIPTION}
+			image="/images/for-tonight/quiet-apartment-night-1440.webp"
+			imageAlt="A quiet Japanese apartment at night with soft rain on the balcony window and a warm table lamp beside a cup of tea."
+			imageWidth={1440}
+			imageHeight={810}
 		/>
 	</head>
 	<body class="for-tonight-page">
@@ -26,16 +31,39 @@ const publishedEntries = getPublishedForTonightEntries();
 			data-analytics-view="for_tonight_view"
 			data-source-page="/for-tonight/"
 		>
-			<header class="for-tonight-hero" data-reveal>
-				<p class="eyebrow">For Tonight · <span lang="ja">今夜のために</span></p>
-				<h1>If tonight feels heavy,<br />stay here for a moment.</h1>
-				<p class="for-tonight-hero__jp" lang="ja">
-					今夜が少し重く感じるなら、ここで少し休んでください。
-				</p>
-				<p class="for-tonight-hero__lead">
-					A quiet place for late evenings when the day has taken a lot out of you—with brief
-					reflections, words from Scripture, and a simple prayer.
-				</p>
+			<header class="for-tonight-stage">
+				<div class="for-tonight-hero" data-reveal>
+					<p class="eyebrow">For Tonight · <span lang="ja">今夜のために</span></p>
+					<h1>If tonight feels heavy,<br />stay here for a moment.</h1>
+					<p class="for-tonight-hero__jp" lang="ja">
+						今夜が少し重く感じるなら、ここで少し休んでください。
+					</p>
+					<p class="for-tonight-hero__lead">
+						A quiet place for late evenings when the day has taken a lot out of you—with brief
+						reflections, words from Scripture, and a simple prayer.
+					</p>
+					<AmbientNightAudio locale="en" />
+				</div>
+
+				<figure class="for-tonight-visual">
+					<div class="for-tonight-visual__frame">
+						<img
+							src="/images/for-tonight/quiet-apartment-night-1440.webp"
+							srcset="/images/for-tonight/quiet-apartment-night-640.webp 640w, /images/for-tonight/quiet-apartment-night-960.webp 960w, /images/for-tonight/quiet-apartment-night-1440.webp 1440w"
+							sizes="(max-width: 768px) 92vw, (max-width: 1200px) 84vw, 980px"
+							width="1440"
+							height="810"
+							alt="A quiet Japanese room late at night with rain on the window, distant city lights, and a warm table lamp beside a cup of tea."
+							loading="eager"
+							fetchpriority="high"
+							decoding="async"
+						/>
+					</div>
+					<figcaption class="for-tonight-visual__caption">
+						<span lang="ja">夜更けの静かな部屋で。今夜すべてを解決しなくても大丈夫です。</span>
+						<span>It is late. You do not have to solve everything tonight.</span>
+					</figcaption>
+				</figure>
 			</header>
 
 			<section class="for-tonight-list" aria-labelledby="for-tonight-readings-title" data-reveal>

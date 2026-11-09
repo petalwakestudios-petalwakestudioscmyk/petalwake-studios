@@ -6933,3 +6933,352 @@ html[data-theme="dark"] .project-conversation__form textarea {
 	}
 }
 
+/* ============================================================
+   FOR TONIGHT — ATMOSPHERIC NIGHT STAGE & AMBIENT AUDIO
+   ============================================================ */
+
+.for-tonight-stage {
+	max-width: var(--max-width);
+	margin: 28px auto 0;
+	padding: 0 var(--page-gutter);
+}
+
+.for-tonight-visual {
+	margin: 0;
+	position: relative;
+}
+
+.for-tonight-visual__frame {
+	position: relative;
+	overflow: hidden;
+	border-radius: 26px;
+	border: 1px solid var(--color-border);
+	background: #0d1320;
+	box-shadow: var(--shadow-soft);
+}
+
+.for-tonight-visual__frame::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background:
+		linear-gradient(180deg, rgba(10, 14, 24, 0.14) 0%, rgba(10, 14, 24, 0.02) 48%, rgba(10, 14, 24, 0.42) 100%),
+		radial-gradient(circle at 76% 72%, rgba(235, 179, 108, 0.12), transparent 46%);
+}
+
+.for-tonight-visual__frame img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	object-position: 62% center;
+}
+
+.for-tonight-visual__caption {
+	margin-top: 12px;
+	padding: 0 6px;
+	color: var(--color-text-muted);
+	font-size: 13px;
+	line-height: 1.7;
+	letter-spacing: 0.02em;
+	line-break: strict;
+}
+
+/* Optional Ambient Audio Control */
+.ambient-night-audio {
+	margin-top: 18px;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+}
+
+.ambient-night-audio[hidden] {
+	display: none !important;
+}
+
+.ambient-night-audio--article {
+	margin-top: 22px;
+}
+
+.ambient-night-audio__control {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 9px 16px;
+	border: 1px solid var(--color-border);
+	border-radius: 999px;
+	background: var(--color-surface-soft);
+	color: var(--color-text-secondary);
+	font-family: var(--body-font);
+	font-size: 13px;
+	line-height: 1.4;
+	letter-spacing: 0.02em;
+	cursor: pointer;
+	transition:
+		border-color 180ms ease,
+		background-color 180ms ease,
+		color 180ms ease;
+}
+
+.ambient-night-audio__control:hover:not(:disabled) {
+	border-color: var(--color-border-strong);
+	color: var(--color-text-primary);
+}
+
+.ambient-night-audio__control:focus-visible {
+	outline: 2px solid var(--color-focus);
+	outline-offset: 3px;
+}
+
+.ambient-night-audio__control[data-playing="true"] {
+	border-color: var(--color-border-strong);
+	color: var(--color-text-primary);
+	background: var(--color-surface-elevated);
+}
+
+.ambient-night-audio__indicator {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	color: var(--color-text-accent);
+	font-size: 13px;
+}
+
+.ambient-night-audio__dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 999px;
+	background: var(--color-text-muted);
+	opacity: 0.55;
+	transition: opacity 200ms ease, background-color 200ms ease;
+}
+
+.ambient-night-audio__control[data-playing="true"] .ambient-night-audio__dot {
+	background: var(--color-text-accent);
+	opacity: 1;
+}
+
+@keyframes ambient-night-pulse {
+	0%,
+	100% {
+		transform: scale(1);
+		opacity: 0.95;
+	}
+	50% {
+		transform: scale(1.3);
+		opacity: 0.45;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ambient-night-audio__control[data-playing="true"] .ambient-night-audio__dot {
+		animation: ambient-night-pulse 2.8s ease-in-out infinite;
+	}
+}
+
+.ambient-night-audio__label {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.ambient-night-audio__ja {
+	color: var(--color-text-primary);
+	font-weight: 500;
+}
+
+.ambient-night-audio__en {
+	color: var(--color-text-muted);
+	font-size: 12px;
+}
+
+/* ============================================================
+   DISCOVER HOPE — THREE-STAGE VISUAL & TONE PROGRESSION
+   ============================================================ */
+
+.discover-hope-visual {
+	max-width: var(--max-width);
+	margin: 34px auto 0;
+	padding: 0 var(--page-gutter);
+}
+
+.discover-hope-visual__frame {
+	position: relative;
+	overflow: hidden;
+	border-radius: 26px;
+	border: 1px solid var(--color-border);
+	background: #101726;
+	box-shadow: var(--shadow-soft);
+}
+
+.discover-hope-visual__frame::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: linear-gradient(180deg, rgba(12, 16, 26, 0.1) 0%, rgba(12, 16, 26, 0.02) 55%, rgba(12, 16, 26, 0.3) 100%);
+}
+
+.discover-hope-visual--dawn .discover-hope-visual__frame::after {
+	background: linear-gradient(180deg, rgba(246, 224, 186, 0.06) 0%, rgba(18, 22, 30, 0.02) 60%, rgba(18, 22, 30, 0.2) 100%);
+}
+
+.discover-hope-visual__frame img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	object-position: center;
+}
+
+.discover-hope-visual__caption {
+	margin-top: 12px;
+	padding: 0 6px;
+	color: var(--color-text-muted);
+	font-size: 13px;
+	line-height: 1.7;
+	letter-spacing: 0.02em;
+	line-break: strict;
+}
+
+/* Subtle Night -> Blue Hour -> Dawn section surface progression */
+.discover-hope__section.discover-hope-tone--night {
+	background:
+		radial-gradient(circle at 18% 18%, rgba(62, 86, 128, 0.07), transparent 55%),
+		var(--color-surface-elevated);
+}
+
+.discover-hope__section.discover-hope-tone--night-soft {
+	background:
+		radial-gradient(circle at 82% 24%, rgba(74, 98, 138, 0.06), transparent 58%),
+		var(--color-surface-elevated);
+}
+
+.discover-hope__section.discover-hope-tone--slate {
+	background:
+		radial-gradient(circle at 24% 20%, rgba(92, 114, 152, 0.07), transparent 58%),
+		var(--color-surface-elevated);
+}
+
+.discover-hope__section.discover-hope-tone--blue-hour {
+	background:
+		radial-gradient(circle at 75% 22%, rgba(116, 134, 176, 0.08), transparent 58%),
+		linear-gradient(180deg, var(--color-surface-elevated), var(--color-surface-soft));
+}
+
+.discover-hope__section.discover-hope-tone--morning {
+	background:
+		radial-gradient(circle at 26% 24%, rgba(196, 150, 96, 0.07), transparent 58%),
+		var(--color-surface-elevated);
+}
+
+.discover-hope__section.discover-hope-tone--dawn {
+	background:
+		radial-gradient(circle at 78% 20%, rgba(214, 162, 102, 0.1), transparent 62%),
+		linear-gradient(180deg, var(--color-surface-elevated), var(--color-surface-soft));
+}
+
+/* ============================================================
+   LITERARY SCRIPTURE PRESENTATION
+   ============================================================ */
+
+.scripture-literary {
+	margin: 30px 0 0;
+	padding: clamp(24px, 3.8vw, 38px) clamp(22px, 4vw, 40px);
+	border-radius: 20px;
+	border: 1px solid var(--color-border);
+	border-left: 2px solid var(--color-text-accent);
+	background:
+		linear-gradient(135deg, rgba(182, 138, 92, 0.05), transparent 64%),
+		var(--color-surface-soft);
+}
+
+.scripture-literary__quote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.scripture-literary__text {
+	margin: 0 !important;
+	color: var(--color-text-primary) !important;
+	font-family: var(--display-font);
+	font-size: clamp(19px, 2.35vw, 25px);
+	font-weight: 400;
+	line-height: 1.88 !important;
+	letter-spacing: 0.015em;
+	line-break: strict;
+	overflow-wrap: anywhere;
+}
+
+html:lang(ja) .scripture-literary__text,
+.scripture-literary[lang="ja"] .scripture-literary__text {
+	font-size: clamp(18px, 2.2vw, 23px);
+	line-height: 2.02 !important;
+	letter-spacing: 0.03em;
+}
+
+.scripture-literary__subtext {
+	margin: 12px 0 0 !important;
+	color: var(--color-text-muted) !important;
+	font-size: 14px;
+	line-height: 1.75 !important;
+	letter-spacing: 0.02em;
+}
+
+.scripture-literary__footer {
+	margin-top: 18px;
+	padding-top: 14px;
+	border-top: 1px solid var(--color-border);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px 18px;
+}
+
+.scripture-literary__cite {
+	color: var(--color-text-accent);
+	font-style: normal;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+}
+
+.scripture-literary__note {
+	color: var(--color-text-muted);
+	font-size: 13px;
+	line-height: 1.65;
+	line-break: strict;
+}
+
+@media (max-width: 760px) {
+	.for-tonight-visual__frame,
+	.discover-hope-visual__frame {
+		border-radius: 18px;
+	}
+
+	.for-tonight-visual__frame img {
+		aspect-ratio: 16 / 10;
+		object-position: 66% center;
+	}
+
+	.discover-hope-visual__frame img {
+		aspect-ratio: 16 / 10;
+	}
+
+	.scripture-literary {
+		padding: 22px 20px;
+		border-radius: 16px;
+	}
+
+	.scripture-literary__footer {
+		flex-direction: column;
+		gap: 6px;
+	}
+}
+

@@ -1,4 +1,5 @@
 ---
+import AmbientNightAudio from '../../../components/AmbientNightAudio.astro';
 import BaseHead from '../../../components/BaseHead.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
@@ -18,6 +19,10 @@ const publishedEntries = getPublishedForTonightEntries();
 			language="ja"
 			title={ja.metadata.forTonightTitle}
 			description={ja.metadata.forTonightDescription}
+			image="/images/for-tonight/quiet-apartment-night-1440.webp"
+			imageAlt="雨粒のつく窓の向こうに遠くの街明かりが滲み、小さなランプと温かいお茶が置かれた夜の静かな和室"
+			imageWidth={1440}
+			imageHeight={810}
 		/>
 	</head>
 	<body class="for-tonight-page" lang="ja">
@@ -30,12 +35,34 @@ const publishedEntries = getPublishedForTonightEntries();
 			data-source-page="/ja/for-tonight/"
 		>
 			<!-- Japanese ministry copy marked for final native Japanese Christian review -->
-			<header class="for-tonight-hero" data-reveal>
-				<p class="eyebrow">今夜のために · FOR TONIGHT</p>
-				<h1>今夜が少し重く感じるなら、<br />ここで少し休んでください。</h1>
-				<p class="for-tonight-hero__lead">
-					一日を終えて心が疲れている夜、誰にも言えない思いを抱えている夜のために、短い言葉と聖書の箇所、そして静かな祈りを用意しました。
-				</p>
+			<header class="for-tonight-stage">
+				<div class="for-tonight-hero" data-reveal>
+					<p class="eyebrow">今夜のために · FOR TONIGHT</p>
+					<h1>今夜が少し重く感じるなら、<br />ここで少し休んでください。</h1>
+					<p class="for-tonight-hero__lead">
+						一日を終えて心が疲れている夜、誰にも言えない思いを抱えている夜のために、短い言葉と聖書の箇所、そして静かな祈りを用意しました。
+					</p>
+					<AmbientNightAudio locale="ja" />
+				</div>
+
+				<figure class="for-tonight-visual">
+					<div class="for-tonight-visual__frame">
+						<img
+							src="/images/for-tonight/quiet-apartment-night-1440.webp"
+							srcset="/images/for-tonight/quiet-apartment-night-640.webp 640w, /images/for-tonight/quiet-apartment-night-960.webp 960w, /images/for-tonight/quiet-apartment-night-1440.webp 1440w"
+							sizes="(max-width: 768px) 92vw, (max-width: 1200px) 84vw, 980px"
+							width="1440"
+							height="810"
+							alt="雨の降る夜、窓の外に遠くの街の灯りが滲み、小さなランプと湯気の立つ湯呑みが置かれた静かな日本の部屋"
+							loading="eager"
+							fetchpriority="high"
+							decoding="async"
+						/>
+					</div>
+					<figcaption class="for-tonight-visual__caption">
+						<span>夜更けの静かな部屋で。今夜、すべてに答えを出さなくても大丈夫です。</span>
+					</figcaption>
+				</figure>
 			</header>
 
 			<section class="for-tonight-list" aria-labelledby="for-tonight-readings-title" data-reveal>

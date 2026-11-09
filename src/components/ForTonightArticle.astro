@@ -1,4 +1,5 @@
 ---
+import AmbientNightAudio from './AmbientNightAudio.astro';
 import { LINE_URL } from '../consts';
 import type { ForTonightEntry } from '../data/for-tonight';
 import { buildLettersHref, localizedPath, type Locale } from '../i18n/routing';
@@ -60,6 +61,7 @@ const sourcePage = localizedPath(`/for-tonight/${entry.slug}/`, locale);
 		<p class="eyebrow">{labels.eyebrow}</p>
 		<h1>{content.title}</h1>
 		<p class="for-tonight-article__subtitle">{content.subtitle}</p>
+		<AmbientNightAudio locale={locale} />
 	</header>
 
 	<section class="for-tonight-article__section for-tonight-article__section--opening" aria-label={locale === 'ja' ? '導入' : 'Opening'}>
@@ -71,13 +73,15 @@ const sourcePage = localizedPath(`/for-tonight/${entry.slug}/`, locale);
 		{content.reflection.map((paragraph) => <p>{paragraph}</p>)}
 	</section>
 
-	<section class="for-tonight-article__section for-tonight-article__scripture" aria-labelledby="for-tonight-scripture-title">
-		<p class="eyebrow" id="for-tonight-scripture-title">{content.scriptureHeading}</p>
-		<blockquote>
-			<p>{content.scriptureQuote}</p>
-			<cite>{content.scriptureReference}</cite>
+	<section class="for-tonight-article__section for-tonight-article__scripture scripture-literary" aria-labelledby="for-tonight-scripture-title">
+		<p class="eyebrow scripture-literary__eyebrow" id="for-tonight-scripture-title">{content.scriptureHeading}</p>
+		<blockquote class="scripture-literary__quote">
+			<p class="scripture-literary__text">{content.scriptureQuote}</p>
+			<footer class="scripture-literary__footer">
+				<cite class="scripture-literary__cite">{content.scriptureReference}</cite>
+			</footer>
 		</blockquote>
-		<p class="for-tonight-article__scripture-note">{content.scriptureNote}</p>
+		<p class="for-tonight-article__scripture-note scripture-literary__note">{content.scriptureNote}</p>
 	</section>
 
 	<section class="for-tonight-article__section for-tonight-article__prayer" aria-labelledby="for-tonight-prayer-title">

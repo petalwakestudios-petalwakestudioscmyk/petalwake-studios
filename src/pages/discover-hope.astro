@@ -13,6 +13,10 @@ import { buildLettersHref } from '../i18n/routing';
 		<BaseHead
 			title={`Discover Hope | ${SITE_TITLE}`}
 			description={DISCOVER_HOPE_DESCRIPTION}
+			image="/images/discover-hope/dawn-shoreline-1440.webp"
+			imageAlt="Gentle morning sunlight over a quiet Japanese coastal shoreline at dawn."
+			imageWidth={1440}
+			imageHeight={810}
 		/>
 	</head>
 	<body class="gospel-page discover-hope-page">
@@ -35,7 +39,7 @@ import { buildLettersHref } from '../i18n/routing';
 				</p>
 			</header>
 
-			<section class="gospel-section" aria-labelledby="hope-not-alone-title" data-reveal>
+			<section class="gospel-section discover-hope-tone--night" aria-labelledby="hope-not-alone-title" data-reveal>
 				<p class="eyebrow">01 · You are not alone</p>
 				<div>
 					<h2 id="hope-not-alone-title">Perhaps you have been carrying a quiet weight alone.</h2>
@@ -58,7 +62,26 @@ import { buildLettersHref } from '../i18n/routing';
 				</div>
 			</section>
 
-			<section class="gospel-section gospel-section--light" aria-labelledby="hope-created-title" data-reveal>
+			<figure class="discover-hope-visual discover-hope-visual--night" data-reveal>
+				<div class="discover-hope-visual__frame">
+					<img
+						src="/images/discover-hope/night-solitude-1440.webp"
+						srcset="/images/discover-hope/night-solitude-640.webp 640w, /images/discover-hope/night-solitude-960.webp 960w, /images/discover-hope/night-solitude-1440.webp 1440w"
+						sizes="(max-width: 768px) 92vw, (max-width: 1200px) 86vw, 1080px"
+						width="1440"
+						height="810"
+						alt="A quiet Japanese residential street after rain at night, with a single warm lit window among dark homes."
+						loading="eager"
+						decoding="async"
+					/>
+				</div>
+				<figcaption class="discover-hope-visual__caption">
+					<span lang="ja">静かな夜の街角で——誰も見ていないと思う場所でも。</span>
+					<span>Even in the quiet hours when no one else sees.</span>
+				</figcaption>
+			</figure>
+
+			<section class="gospel-section gospel-section--light discover-hope-tone--night-soft" aria-labelledby="hope-created-title" data-reveal>
 				<p class="eyebrow">02 · Created and known</p>
 				<div>
 					<h2 id="hope-created-title">Your existence is not an accident.</h2>
@@ -73,10 +96,23 @@ import { buildLettersHref } from '../i18n/routing';
 						knows you completely—even the parts no one else sees. We were created to live in
 						relationship with our Maker.
 					</p>
+					<aside class="scripture-literary" aria-label="Scripture excerpt: Psalm 139">
+						<blockquote class="scripture-literary__quote">
+							<p class="scripture-literary__text" lang="ja">
+								主よ、あなたは私を探り、私を知っておられます。あなたは私の座るのも立つのも知っておられ、私の思いを遠くから読み取られます。
+							</p>
+							<p class="scripture-literary__subtext">
+								O Lord, You have searched me and known me. You know when I sit down and when I rise up; You discern my thoughts from afar.
+							</p>
+							<footer class="scripture-literary__footer">
+								<cite class="scripture-literary__cite">Psalm 139:1–2 · <span lang="ja">詩篇 139篇1–2節</span></cite>
+							</footer>
+						</blockquote>
+					</aside>
 				</div>
 			</section>
 
-			<section class="gospel-section" aria-labelledby="hope-sin-title" data-reveal>
+			<section class="gospel-section discover-hope-tone--slate" aria-labelledby="hope-sin-title" data-reveal>
 				<p class="eyebrow">03 · What does the Bible mean by sin?</p>
 				<div>
 					<h2 id="hope-sin-title">More than breaking rules—turning away from the One who made us.</h2>
@@ -97,7 +133,7 @@ import { buildLettersHref } from '../i18n/routing';
 				</div>
 			</section>
 
-			<section class="gospel-section gospel-section--light" aria-labelledby="hope-hidden-title" data-reveal>
+			<section class="gospel-section gospel-section--light discover-hope-tone--slate" aria-labelledby="hope-hidden-title" data-reveal>
 				<p class="eyebrow">04 · The parts we hide</p>
 				<div>
 					<h2 id="hope-hidden-title">Guilt, shame, and the fear of being truly known.</h2>
@@ -118,7 +154,26 @@ import { buildLettersHref } from '../i18n/routing';
 				</div>
 			</section>
 
-			<section class="gospel-section" aria-labelledby="hope-jesus-title" data-reveal>
+			<figure class="discover-hope-visual discover-hope-visual--blue-hour" data-reveal>
+				<div class="discover-hope-visual__frame">
+					<img
+						src="/images/discover-hope/blue-hour-stillness-1440.webp"
+						srcset="/images/discover-hope/blue-hour-stillness-640.webp 640w, /images/discover-hope/blue-hour-stillness-960.webp 960w, /images/discover-hope/blue-hour-stillness-1440.webp 1440w"
+						sizes="(max-width: 768px) 92vw, (max-width: 1200px) 86vw, 1080px"
+						width="1440"
+						height="810"
+						alt="An empty coastal train platform in Japan during the still blue hour just before sunrise, with faint warm light along the horizon."
+						loading="lazy"
+						decoding="async"
+					/>
+				</div>
+				<figcaption class="discover-hope-visual__caption">
+					<span lang="ja">夜明け前の静けさ——暗闇のただ中へ、光が近づいてくる。</span>
+					<span>Before daybreak—stillness where light begins to meet the dark.</span>
+				</figcaption>
+			</figure>
+
+			<section class="gospel-section discover-hope-tone--blue-hour" aria-labelledby="hope-jesus-title" data-reveal>
 				<p class="eyebrow">05 · Jesus Christ</p>
 				<div>
 					<h2 id="hope-jesus-title">Jesus does not turn away from your pain or shame.</h2>
@@ -138,10 +193,23 @@ import { buildLettersHref } from '../i18n/routing';
 						sins upon Himself so that we could be forgiven and reconciled to God (1 Corinthians
 						15:3–4; Romans 5:8; 1 Peter 2:24).
 					</p>
+					<aside class="scripture-literary" aria-label="Scripture excerpt: Romans 5:8">
+						<blockquote class="scripture-literary__quote">
+							<p class="scripture-literary__text" lang="ja">
+								私たちがまだ罪人であったとき、キリストが私たちのために死んでくださったことにより、神は私たちに対するご自身の愛を明らかにされました。
+							</p>
+							<p class="scripture-literary__subtext">
+								God shows His love for us in that while we were still sinners, Christ died for us.
+							</p>
+							<footer class="scripture-literary__footer">
+								<cite class="scripture-literary__cite">Romans 5:8 · <span lang="ja">ローマ人への手紙 5章8節</span></cite>
+							</footer>
+						</blockquote>
+					</aside>
 				</div>
 			</section>
 
-			<section class="gospel-section gospel-section--light" aria-labelledby="hope-grace-title" data-reveal>
+			<section class="gospel-section gospel-section--light discover-hope-tone--morning" aria-labelledby="hope-grace-title" data-reveal>
 				<p class="eyebrow">06 · Grace</p>
 				<div>
 					<h2 id="hope-grace-title">You do not have to earn God’s love by trying harder.</h2>
@@ -159,7 +227,26 @@ import { buildLettersHref } from '../i18n/routing';
 				</div>
 			</section>
 
-			<section class="gospel-section" aria-labelledby="hope-resurrection-title" data-reveal>
+			<figure class="discover-hope-visual discover-hope-visual--dawn" data-reveal>
+				<div class="discover-hope-visual__frame">
+					<img
+						src="/images/discover-hope/dawn-shoreline-1440.webp"
+						srcset="/images/discover-hope/dawn-shoreline-640.webp 640w, /images/discover-hope/dawn-shoreline-960.webp 960w, /images/discover-hope/dawn-shoreline-1440.webp 1440w"
+						sizes="(max-width: 768px) 92vw, (max-width: 1200px) 86vw, 1080px"
+						width="1440"
+						height="810"
+						alt="Soft warm gold morning sunlight breaking over calm water along a quiet Japanese shoreline at dawn."
+						loading="lazy"
+						decoding="async"
+					/>
+				</div>
+				<figcaption class="discover-hope-visual__caption">
+					<span lang="ja">夜が明け、新しい朝が始まる。</span>
+					<span>Night gives way to dawn—a living hope and another beginning.</span>
+				</figcaption>
+			</figure>
+
+			<section class="gospel-section discover-hope-tone--dawn" aria-labelledby="hope-resurrection-title" data-reveal>
 				<p class="eyebrow">07 · Resurrection</p>
 				<div>
 					<h2 id="hope-resurrection-title">Jesus physically rose from the dead.</h2>
@@ -174,6 +261,19 @@ import { buildLettersHref } from '../i18n/routing';
 						<p>With Jesus, you can begin a new life.</p>
 						<cite lang="ja">イエスと共に、新しく歩み始めることができます。</cite>
 					</blockquote>
+					<aside class="scripture-literary" aria-label="Scripture excerpt: 1 Peter 1:3">
+						<blockquote class="scripture-literary__quote">
+							<p class="scripture-literary__text" lang="ja">
+								神は、ご自分の大きなあわれみのゆえに、イエス・キリストが死者の中からよみがえられたことによって、私たちを新しく生まれさせ、生ける望みを持つようにしてくださいました。
+							</p>
+							<p class="scripture-literary__subtext">
+								According to His great mercy, He has caused us to be born again to a living hope through the resurrection of Jesus Christ from the dead.
+							</p>
+							<footer class="scripture-literary__footer">
+								<cite class="scripture-literary__cite">1 Peter 1:3 · <span lang="ja">ペテロの第一の手紙 1章3節</span></cite>
+							</footer>
+						</blockquote>
+					</aside>
 				</div>
 			</section>
 

@@ -164,3 +164,33 @@ test('For Tonight defines 6 themes with only completed articles published and an
 	});
 	assert.equal(sanitizeAnalyticsPayload('unknown_event', { locale: 'ja' }), null);
 });
+
+test('For Tonight and Discover Hope include atmospheric visuals, optional non-autoplaying ambient audio, and literary Scripture text', async () => {
+	const ambientAudioSource = await readFile(new URL('../src/components/AmbientNightAudio.astro', import.meta.url), 'utf8');
+	const enForTonight = await readFile(new URL('../src/pages/for-tonight/index.astro', import.meta.url), 'utf8');
+	const jaForTonight = await readFile(new URL('../src/pages/ja/for-tonight/index.astro', import.meta.url), 'utf8');
+	const enDiscoverHope = await readFile(new URL('../src/pages/discover-hope.astro', import.meta.url), 'utf8');
+	const jaDiscoverHope = await readFile(new URL('../src/pages/ja/discover-hope.astro', import.meta.url), 'utf8');
+
+	assert.match(ambientAudioSource, /\/audio\/for-tonight\/quiet-night-rain\.mp3/);
+	assert.match(ambientAudioSource, /preload="none"/);
+	assert.doesNotMatch(ambientAudioSource, /\bautoplay\b/i);
+	assert.match(ambientAudioSource, /aria-pressed="false"/);
+	assert.match(ambientAudioSource, /今夜、少し休む/);
+	assert.match(ambientAudioSource, /Rest for a while tonight/);
+	assert.match(ambientAudioSource, /pagehide/);
+
+	for (const page of [enForTonight, jaForTonight]) {
+		assert.match(page, /quiet-apartment-night-960\.webp/);
+		assert.match(page, /loading="eager"/);
+		assert.match(page, /fetchpriority="high"/);
+		assert.match(page, /AmbientNightAudio/);
+	}
+
+	for (const page of [enDiscoverHope, jaDiscoverHope]) {
+		assert.match(page, /night-solitude-960\.webp/);
+		assert.match(page, /blue-hour-stillness-960\.webp/);
+		assert.match(page, /dawn-shoreline-960\.webp/);
+		assert.match(page, /scripture-literary/);
+	}
+});

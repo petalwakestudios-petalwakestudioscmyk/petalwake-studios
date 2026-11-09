@@ -1,0 +1,169 @@
+---
+import type { Locale } from '../i18n/routing';
+
+interface Props {
+	locale: Locale;
+	audioSrc?: string;
+}
+
+const {
+	locale,
+	audioSrc = '/audio/for-tonight/quiet-night-rain.mp3',
+} = Astro.props;
+
+const bundledAudioFiles = import.meta.glob('/public/audio/for-tonight/*.{mp3,m4a,ogg,wav}');
+const expectedPublicFile = `/public${audioSrc.startsWith('/') ? audioSrc : `/${audioSrc}`}`;
+const audioAvailable = expectedPublicFile in bundledAudioFiles;
+
+const copy = {
+	ja: {
+		idlePrimary: '♪ 今夜、少し休む',
+		idleSecondary: '静かな夜の音（再生）',
+		playingPrimary: '♪ 今夜、少し休む',
+		playingSecondary: '一時停止',
+		ariaIdle: '今夜、少し休む — 静かな夜の環境音を再生する',
+		ariaPlaying: '今夜、少し休む — 静かな夜の環境音を一時停止する',
+	},
+	en: {
+		idlePrimary: '♪ 今夜、少し休む',
+		idleSecondary: 'Rest for a while tonight',
+		playingPrimary: '♪ 今夜、少し休む',
+		playingSecondary: 'Pause quiet night sound',
+		ariaIdle: 'Rest for a while tonight — Play quiet ambient night sound',
+		ariaPlaying: 'Rest for a while tonight — Pause quiet ambient night sound',
+	},
+}[locale];
+---
+
+<div
+	class="ambient-night-audio"
+	data-ambient-audio-root
+	data-audio-available={audioAvailable ? 'true' : 'false'}
+	hidden={!audioAvailable}
+>
+	<button
+		type="button"
+		class="ambient-night-audio__control"
+		data-ambient-audio-toggle
+		data-playing="false"
+		aria-pressed="false"
+		aria-label={copy.ariaIdle}
+		data-aria-idle={copy.ariaIdle}
+		data-aria-playing={copy.ariaPlaying}
+		disabled={!audioAvailable}
+	>
+		<span class="ambient-night-audio__indicator" aria-hidden="true">
+			<span class="ambient-night-audio__dot"></span>
+		</span>
+		<span class="ambient-night-audio__primary" lang="ja">{copy.idlePrimary}</span>
+		<span class="ambient-night-audio__divider" aria-hidden="true">·</span>
+		<span
+			class="ambient-night-audio__secondary"
+			data-ambient-audio-status
+			data-idle-text={copy.idleSecondary}
+			data-playing-text={copy.playingSecondary}
+		>
+			{copy.idleSecondary}
+		</span>
+	</button>
+	<audio
+		preload="none"
+		loop
+		data-ambient-audio-element
+		data-src={audioSrc}
+		aria-hidden="true"
+	></audio>
+</div>
+
+<script>
+	const roots = document.querySelectorAll<HTMLElement>('[data-ambient-audio-root]');
+
+	roots.forEach((root) => {
+		const isAvailable = root.dataset.audioAvailable === 'true';
+		const button = root.querySelector<HTMLButtonElement>('[data-ambient-audio-toggle]');
+		const statusText = root.querySelector<HTMLElement>('[data-ambient-audio-status]');
+		const audio = root.querySelector<HTMLAudioElement>('[data-ambient-audio-element]');
+
+		if (!button || !audio || !statusText) return;
+
+		if (!isAvailable) {
+			root.hidden = true;
+			button.disabled = true;
+			return;
+		}
+
+		let isPlaying = false;
+		let sourceLoaded = false;
+
+		function updateUi(playing: boolean) {
+			if (!button || !statusText) return;
+			isPlaying = playing;
+			button.dataset.playing = String(playing);
+			button.setAttribute('aria-pressed', String(playing));
+			button.setAttribute(
+				'aria-label',
+				playing ? (button.dataset.ariaPlaying ?? '') : (button.dataset.ariaIdle ?? ''),
+			);
+			statusText.textContent = playing
+				? (statusText.dataset.playingText ?? '')
+				: (statusText.dataset.idleText ?? '');
+		}
+
+		function disableGracefully() {
+			if (!audio || !button) return;
+			audio.pause();
+			updateUi(false);
+			button.disabled = true;
+			root.hidden = true;
+			root.dataset.audioAvailable = 'false';
+		}
+
+		function stopAndCleanup() {
+			if (!audio) return;
+			if (!audio.paused) {
+				audio.pause();
+			}
+			updateUi(false);
+		}
+
+		audio.addEventListener('error', disableGracefully);
+		audio.addEventListener('pause', () => updateUi(false));
+		audio.addEventListener('play', () => updateUi(true));
+
+		button.addEventListener('click', async () => {
+			if (isPlaying) {
+				audio.pause();
+				updateUi(false);
+				return;
+			}
+
+			try {
+				if (!sourceLoaded) {
+					const configuredSrc = audio.dataset.src;
+					if (!configuredSrc) {
+						disableGracefully();
+						return;
+					}
+					audio.src = configuredSrc;
+					audio.volume = 0.42;
+					sourceLoaded = true;
+				}
+				await audio.play();
+				updateUi(true);
+			} catch {
+				disableGracefully();
+			}
+		});
+
+		button.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && isPlaying) {
+				audio.pause();
+				updateUi(false);
+			}
+		});
+
+		window.addEventListener('pagehide', stopAndCleanup);
+		window.addEventListener('beforeunload', stopAndCleanup);
+		document.addEventListener('astro:before-swap', stopAndCleanup);
+	});
+</script>
