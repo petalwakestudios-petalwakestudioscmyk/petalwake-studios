@@ -1,5 +1,5 @@
 ---
-import { ishiCopy, type IshiLanguage } from '../data/ishi';
+import { ishiCopy, ISHI_PATH, type IshiLanguage } from '../data/ishi';
 
 interface Props {
 	language: IshiLanguage;
@@ -7,6 +7,10 @@ interface Props {
 
 const { language } = Astro.props;
 const copy = ishiCopy[language];
+const canonicalIshiUrl = new URL(`${ISHI_PATH}?lang=${language}`, Astro.site).href;
+const encodedInitialUrl = encodeURIComponent(canonicalIshiUrl);
+const encodedInitialText = encodeURIComponent(copy.shareText);
+const encodedInitialTitle = encodeURIComponent(copy.shareTitle);
 ---
 
 <div
@@ -34,10 +38,10 @@ const copy = ishiCopy[language];
 	</button>
 	<div id="ishi-share-options" class="ishi-share__menu" data-share-menu hidden role="group" aria-label={copy.shareMenu}>
 		<button type="button" data-copy-link>{copy.copyLink}</button>
-		<a href="#" data-share-facebook target="_blank" rel="noopener noreferrer">Facebook</a>
-		<a href="#" data-share-x target="_blank" rel="noopener noreferrer">X</a>
-		<a href="#" data-share-linkedin target="_blank" rel="noopener noreferrer">LinkedIn</a>
-		<a href="#" data-share-email>Email</a>
+		<a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedInitialUrl}`} data-share-facebook target="_blank" rel="noopener noreferrer">Facebook</a>
+		<a href={`https://twitter.com/intent/tweet?text=${encodedInitialText}&url=${encodedInitialUrl}`} data-share-x target="_blank" rel="noopener noreferrer">X</a>
+		<a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedInitialUrl}`} data-share-linkedin target="_blank" rel="noopener noreferrer">LinkedIn</a>
+		<a href={`mailto:?subject=${encodedInitialTitle}&body=${encodedInitialText}%0A%0A${encodedInitialUrl}`} data-share-email>Email</a>
 	</div>
 	<p class="ishi-share__status" role="status" aria-live="polite" data-share-status></p>
 </div>

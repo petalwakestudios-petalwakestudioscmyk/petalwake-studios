@@ -1,0 +1,246 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import LineContactCTA from '../../components/LineContactCTA.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+import { TURNSTILE_SITE_KEY } from '../../consts';
+import { CONTACT_TOPICS, PREFERRED_LANGUAGES } from '../../lib/contact-contract';
+import { common } from '../../i18n/common';
+import { contactTopicLabels, preferredLanguageLabels } from '../../i18n/contact-topics';
+import { ja } from '../../i18n/ja';
+import { localizedPath } from '../../i18n/routing';
+
+const t = ja.contact;
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead
+			language="ja"
+			title={ja.metadata.lettersTitle}
+			description={ja.metadata.lettersDescription}
+		/>
+	</head>
+	<body class="contact-page letters-page" lang="ja">
+		<a class="skip-link" href="#main-content">{common.ja.skipToContent}</a>
+		<SiteHeader />
+		<main
+			id="main-content"
+			tabindex="-1"
+			data-analytics-view="letters_view"
+			data-source-page="/ja/letters/"
+		>
+			<!-- Japanese ministry copy marked for final native Japanese Christian review -->
+			<header class="letters-hero" data-reveal>
+				<p class="eyebrow">手紙 · LETTERS</p>
+				<h1>あなたの話を聞かせてください。</h1>
+				<div class="letters-hero__welcome">
+					<p>
+						クリスチャンでなくても大丈夫です。Petalwakeの考えにすべて同意していなくても、今なにを信じているのか言葉にできなくても構いません。
+					</p>
+					<p>
+						物語に触れたとき、あるいは日々の暮らしのなかで、何かを考えたり、心が痛んだり、小さな希望を探したり、ふと立ち止まったりしたなら——ここは、あなたのための場所です。
+					</p>
+				</div>
+				<nav class="letters-hero__jump" aria-label="対話の方法を選ぶ">
+					<a class="button button--primary" href="#line-conversation">
+						<span>LINEで話す</span>
+						<span aria-hidden="true">↓</span>
+					</a>
+					<a class="button button--quiet" href="#write-a-letter">
+						<span>手紙を書く</span>
+						<span aria-hidden="true">↓</span>
+					</a>
+				</nav>
+			</header>
+
+			<div class="letters-grid" data-reveal>
+				<div id="line-conversation" class="letters-grid__line">
+					<LineContactCTA
+						locale="ja"
+						showQrCode={true}
+						sourcePage="/ja/letters/"
+						placement="letters-page"
+					/>
+				</div>
+
+				<section id="write-a-letter" class="contact-card letters-card" aria-labelledby="letter-form-heading">
+					<div class="letters-card__header">
+						<p class="eyebrow">フォームから送る</p>
+						<h2 id="letter-form-heading">手紙を書く</h2>
+						<p class="contact-form__note">
+							あなたのペースで書いていただけます。お返事をご希望いただくことも、お名前やメールアドレスを伏せたまま「ただ読んでほしい手紙」として送ることもできます。
+						</p>
+					</div>
+
+					<p class="letters-context" data-letter-context hidden>
+						<span>きっかけとなった作品・ページ：</span>
+						<strong data-letter-context-title></strong>
+					</p>
+
+					<noscript>
+						<p class="contact-form__note">{t.noscript}</p>
+					</noscript>
+
+					<form
+						id="contact-form"
+						class="contact-form"
+						method="post"
+						action="/api/contact"
+						novalidate
+						data-turnstile-site-key={TURNSTILE_SITE_KEY}
+						data-locale="ja"
+					>
+						<input type="hidden" name="sourceWork" value="" />
+						<input type="hidden" name="sourceType" value="" />
+						<input type="hidden" name="sourcePath" value="/ja/letters/" />
+
+						<div class="contact-form__row">
+							<label>
+								<span>{t.name} <small class="contact-form__badge">（任意）</small></span>
+								<input
+									type="text"
+									name="name"
+									autocomplete="name"
+									maxlength="120"
+									placeholder="お名前やニックネーム（空欄でも構いません）"
+								/>
+							</label>
+							<label>
+								<span>希望する言語</span>
+								<select name="preferredLanguage">
+									{PREFERRED_LANGUAGES.map((lang) => (
+										<option value={lang} selected={lang === 'ja'}>
+											{preferredLanguageLabels.ja[lang]}
+										</option>
+									))}
+								</select>
+							</label>
+						</div>
+
+						<fieldset class="contact-form__fieldset">
+							<legend>返信を希望しますか？</legend>
+							<div class="contact-form__radio-group">
+								<label class="contact-form__radio">
+									<input type="radio" name="wantsResponse" value="yes" checked />
+									<span>はい</span>
+								</label>
+								<label class="contact-form__radio">
+									<input type="radio" name="wantsResponse" value="no" />
+									<span>いいえ、読んでもらえれば十分です</span>
+								</label>
+							</div>
+						</fieldset>
+
+						<label>
+							<span>
+								{t.email}
+								<small class="contact-form__badge" data-email-required-badge>（返信をご希望の場合は必須）</small>
+								<small class="contact-form__badge" data-email-optional-badge hidden>（任意・空欄で匿名送信できます）</small>
+							</span>
+							<input
+								type="email"
+								name="email"
+								autocomplete="email"
+								required
+								maxlength="254"
+								placeholder="you@domain.com"
+							/>
+						</label>
+
+						<label>
+							<span>何について話したいですか？</span>
+							<select name="topic" required>
+								<option value="">{t.selectTopic}</option>
+								{CONTACT_TOPICS.map((topic) => <option value={topic}>{contactTopicLabels.ja[topic]}</option>)}
+							</select>
+						</label>
+
+						<label>
+							<span>{t.message}</span>
+							<textarea
+								name="message"
+								rows="7"
+								required
+								maxlength="2500"
+								placeholder="作品の感想、日々のなかで抱えている思い、信仰や聖書についての疑問、祈ってほしいことなど、自由にお書きください。"
+							></textarea>
+						</label>
+
+						<div class="contact-form__honeypot" aria-hidden="true">
+							<label for="contact-website">{t.honeypot}</label>
+							<input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+						</div>
+
+						<div class="contact-form__turnstile">
+							<div id="contact-turnstile" aria-live="polite"></div>
+							{TURNSTILE_SITE_KEY ? null : <p class="contact-form__note">{t.turnstileNotConfigured}</p>}
+							<button class="contact-form__retry" type="button" data-turnstile-retry hidden>
+								{t.retryTurnstile}
+							</button>
+						</div>
+
+						<p class="contact-form__privacy">
+							個人の対話窓口は原則として成人（18歳以上）の方を対象としています。{t.privacyIntro}<a href={localizedPath('/privacy/', 'ja')}>{t.privacyLink}</a>{t.privacyTail}やり取りの終了や送信内容の削除はいつでもお申し出いただけます。
+						</p>
+
+						<div class="contact-form__actions">
+							<button class="button button--primary" type="submit">手紙を送る</button>
+						</div>
+						<p id="contact-form-status" class="contact-form__status" role="status" aria-live="polite"></p>
+					</form>
+
+					<section
+						class="letters-success"
+						aria-labelledby="letters-success-heading"
+						tabindex="-1"
+						data-letter-success
+						hidden
+					>
+						<p class="eyebrow">送信完了</p>
+						<h3 id="letters-success-heading">手紙を送ってくださり、ありがとうございます。</h3>
+						<p>
+							あなたの言葉を大切に読ませていただきます。返信をご希望の場合は、できる限り丁寧にお返事します。
+						</p>
+						<div class="letters-success__actions">
+							<a class="button button--primary" href={localizedPath('/', 'ja')}>Petalwakeへ戻る</a>
+							<a class="button button--quiet" href={localizedPath('/work/', 'ja')}>作品を見る</a>
+							<a class="button button--quiet" href={localizedPath('/discover-hope/', 'ja')}>希望を見つける</a>
+						</div>
+					</section>
+				</section>
+			</div>
+
+			<section class="letters-secondary section-wrap" aria-labelledby="business-inquiries-heading" data-reveal>
+				<div class="letters-secondary__block">
+					<p class="eyebrow">スタジオ・制作に関するお問い合わせ</p>
+					<h2 id="business-inquiries-heading">ビジネス・創作のご相談</h2>
+					<p>
+						協働・コラボレーション、ライセンス、音楽、出版、取材・プレス、上映、クリエイティブプロジェクト、ウェブサイトに関するご連絡は、上のフォームにて「<strong>ビジネス・創作のご相談</strong>」を選び、返信先メールアドレスを添えてお送りください。
+					</p>
+				</div>
+
+				<div class="letters-secondary__block letters-secondary__block--safety" aria-labelledby="safety-notice-heading">
+					<p class="eyebrow">大切なご案内</p>
+					<h2 id="safety-notice-heading">安心してご利用いただくために</h2>
+					<p>
+						Petalwake Studiosは、耳を傾けること、対話、祈り、そして人生やキリスト教の希望について共に考える場を開いています。ただし、医療行為、精神科医療、専門的なカウンセリング、緊急時の危機介入、または24時間体制の相談窓口ではありません。
+					</p>
+					<p>
+						命に関わる緊急事態や、医療・専門的なケアが直ちに必要な状況にある場合は、お住まいの地域の救急機関や専門の医療機関へご相談ください。
+					</p>
+				</div>
+			</section>
+
+			<p class="contact-page__note">
+				{t.followCopy} Instagram または {t.followYouTube}{t.followSuffix}
+			</p>
+			<SocialLinks class="contact-page__social" label={common.ja.socialLabel} />
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>
+
+<script src="../../scripts/contact-form.ts"></script>

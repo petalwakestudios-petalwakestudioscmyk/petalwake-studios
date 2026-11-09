@@ -10,15 +10,24 @@ export const ja = {
 		workTitle: '映像作品 | Petalwake Studios',
 		workDescription:
 			'Petalwake Studiosの映像作品をご覧ください。記憶、責任、赦しを描くアニメーション短編映画「The Last Winter」を公開しています。',
-		gospelTitle: 'キリスト教の福音 | Petalwake Studios',
+		discoverHopeTitle: '希望を見つける | Petalwake Studios',
+		discoverHopeDescription:
+			'あなたの存在の意味、聖書が語る罪と恵み、そしてイエス・キリストの十字架の死と復活による赦しと新しい歩み——Petalwake Studiosが信じるキリスト教の希望をご紹介します。',
+		gospelTitle: '希望を見つける | Petalwake Studios',
 		gospelDescription:
-			'人間の罪、イエス・キリストの死と復活、恵みによる救い、そしてキリストに従う歩みについて、キリスト教の福音をご紹介します。',
-		contactTitle: 'お問い合わせ | Petalwake Studios',
+			'あなたの存在の意味、聖書が語る罪と恵み、そしてイエス・キリストの十字架の死と復活による赦しと新しい歩み——Petalwake Studiosが信じるキリスト教の希望をご紹介します。',
+		lettersTitle: '手紙 | Petalwake Studios',
+		lettersDescription:
+			'作品の感想、人生や孤独、信仰についての問い、祈りのリクエスト、制作のご相談まで。LINEまたはフォームからPetalwake Studiosへ手紙を送ることができます。',
+		contactTitle: '手紙 | Petalwake Studios',
 		contactDescription:
-			'映像作品、創作のこと、キリスト教、協働のご相談など、Petalwake Studiosへのお問い合わせはこちらから。',
+			'作品の感想、人生や孤独、信仰についての問い、祈りのリクエスト、制作のご相談まで。LINEまたはフォームからPetalwake Studiosへ手紙を送ることができます。',
+		forTonightTitle: '今夜のために | Petalwake Studios',
+		forTonightDescription:
+			'今夜が少し重く感じるなら、ここで少し休んでください。孤独や不安を抱える夜のための静かな言葉、聖書の箇所、そして短い祈り。',
 		privacyTitle: 'プライバシーポリシー | Petalwake Studios',
 		privacyDescription:
-			'お問い合わせフォーム、メール配信、CAPTCHA、Cookie、アナリティクス、外部コンテンツに関するPetalwake Studiosのプライバシーポリシーです。',
+			'手紙フォーム（匿名送信を含む）、メール配信、LINEでの対話、CAPTCHA、ローカルストレージ、外部コンテンツに関するPetalwake Studiosのプライバシーポリシーです。',
 		filmTitle: 'The Last Winter（短編映画） | Petalwake Studios',
 		filmDescription:
 			'長い年月を経て、かつて裏切られた女性は、死を迎えようとする元夫を訪ねます。「The Last Winter」は記憶、責任、赦しを描くアニメーション短編映画です。',
@@ -48,9 +57,9 @@ export const ja = {
 		faithEyebrow: '信仰と意味',
 		faithHeading: '揺るがない希望を<br /><em>土台に。</em>',
 		faithCopy:
-			'キリスト教信仰は、Petalwakeの創作の土台のひとつです。美しさ、人の尊厳、希望へのまなざしを形づくっています。信仰については「福音」のページでご紹介しています。',
-		readGospel: '福音を読む',
-		getInTouch: 'お問い合わせ',
+			'キリスト教信仰は、Petalwakeの創作の土台のひとつです。美しさ、人の尊厳、そしてイエス・キリストにある希望については「希望を見つける」のページで詳しくご紹介しています。',
+		readGospel: '希望を見つける',
+		getInTouch: '手紙を書く',
 	},
 	artwork: {
 		metadataTitle: '注目のアートワーク | Petalwake Studios',
@@ -112,11 +121,11 @@ export const ja = {
 		futureCopy:
 			'人の歴史、選択、痛み、希望から物語が始まります。それぞれの作品は、届ける準備ができたときに公開します。',
 		exploreFilms: '映像作品を見る',
-		readGospel: '福音を読む',
+		readGospel: '希望を見つける',
 		visitYouTube: 'YouTubeを見る',
 	},
 	gospel: {
-		eyebrow: 'キリスト教の福音',
+		eyebrow: '希望を見つける',
 		title: 'イエス・キリストの良い知らせ。',
 		lead:
 			'福音とは神からの良い知らせです。罪ある人間は、イエス・キリストの生涯、死、そして肉体を伴う復活を通して、聖なる創造主と和解することができます。',
@@ -148,42 +157,42 @@ export const ja = {
 		questionsCopy:
 			'キリスト教やイエスに従うことについて質問があれば、',
 		questionsTail:
-			'へメールをお送りいただくか、',
-		questionsContact: 'お問い合わせページ',
+			'へメッセージをお送りいただくか、',
+		questionsContact: '手紙のページ',
 		questionsFinal:
 			'をご利用ください。キリスト教を知るにあたって、地域の教会にも相談されることをおすすめします。',
 		askQuestion: '質問する',
-		emailPetalwake: 'Petalwakeにメールする',
+		emailPetalwake: '手紙を書く',
 	},
 	contact: {
-		eyebrow: 'お問い合わせ',
-		title: 'お話ししませんか。',
+		eyebrow: '手紙',
+		title: 'あなたの話を聞かせてください。',
 		intro:
-			'映像作品や創作のこと、キリスト教、協働のご相談、または伝えたいことなど、どうぞお気軽にご連絡ください。',
+			'作品の感想、人生のこと、キリスト教への質問、または誰かに聞いてほしいことなど、どうぞあなたのペースでお送りください。',
 		formNote:
 			'このフォームは安全なサーバー経由で送信され、メッセージはこのサイトに保存されません。',
 		name: 'お名前',
 		email: 'メールアドレス',
-		topic: 'お問い合わせの種類',
-		selectTopic: 'お問い合わせの種類を選択',
+		topic: '何について話したいですか？',
+		selectTopic: '話したいテーマを選択してください',
 		message: 'メッセージ',
 		honeypot: '空欄のままにしてください',
 		privacyIntro: 'このフォームを送信すると、',
 		privacyLink: 'プライバシーポリシー',
-		privacyTail: 'に同意したものとみなします。お問い合わせへの対応と送信の検証・保護のため、入力情報と技術的なリクエスト情報を処理します。',
+		privacyTail: 'に同意したものとみなします。手紙への対応と送信の検証・保護のため、入力情報と技術的なリクエスト情報を処理します。',
 		turnstileUnavailable: 'CAPTCHAが現在利用できません。しばらくしてからお試しください。',
 		blockedSpam: 'スパムとしてブロックされました。',
-		requiredMessage: 'お名前、メールアドレス、お問い合わせの種類、メッセージをご入力ください。',
+		requiredMessage: '話したいテーマとメッセージをご入力ください。',
 		invalidEmailMessage: '有効なメールアドレスをご入力ください。',
 		turnstileRequired: 'CAPTCHAの確認を完了してください。',
 		retryTurnstile: 'セキュリティ確認を再読み込み',
 		turnstileNotConfigured: 'このビルドではセキュリティ確認が設定されていません。設定が完了するまでフォームは送信できません。',
 		sending: '送信中...',
-		sendingMessage: 'メッセージを送信しています...',
-		genericError: 'メッセージを送信できませんでした。しばらくしてからもう一度お試しください。',
-		success: 'メッセージを送信しました。ありがとうございます。',
-		send: '送信する',
-		noscript: 'JavaScriptが必要です。ブラウザでJavaScriptを有効にしてもう一度お試しください。',
+		sendingMessage: '手紙を送信しています...',
+		genericError: '手紙を送信できませんでした。しばらくしてからもう一度お試しください。',
+		success: '手紙を送ってくださり、ありがとうございます。',
+		send: '手紙を送る',
+		noscript: 'フォームの送信にはJavaScriptが必要です。ブラウザでJavaScriptを有効にするか、上のLINEボタンをご利用ください。',
 		followCopy: '新作やスタジオの近況は',
 		followYouTube: 'YouTube',
 		followSuffix: 'でご覧いただけます。',
@@ -232,7 +241,7 @@ export const ja = {
 		scriptureCitation: 'ローマ人への手紙5章8節（Petalwake Studiosによる訳）',
 		faithTwo:
 			'神の赦しは、悔い改めとキリストへの信仰によって受け取る恵みの贈り物です。他者を赦すことで得る報酬ではありません。人間の赦しは、受けた傷をなかったことにするものではなく、危険な関係にとどまること、信頼を取り戻すこと、真実と安全を欠いた和解を求めることを意味しません。詩篇103篇10–12節は、神を畏れる者へのあわれみを語っています。',
-		exploreGospel: 'イエス・キリストの福音を読む',
+		exploreGospel: '希望を見つける（イエス・キリストの福音）',
 		reflectionEyebrow: '心に留めてほしい問い',
 		moreQuestions: 'さらに問いを考える',
 		questions: [
@@ -241,10 +250,10 @@ export const ja = {
 			'過去の影響が残るなかで、希望はどのように見えるでしょうか。',
 		],
 		furtherEyebrow: 'さらに考えるために',
-		furtherHeading: '対話を、もう少し先へ。',
+		furtherHeading: 'この物語は、あなたに何を感じさせましたか？',
 		furtherCopy:
-			'作品や作品が投げかける問いについて個別にお話しされたい方は、お問い合わせフォームをご利用ください。作品の土台にあるキリスト教の希望については、福音のページをご覧ください。',
-		privateReflection: '作品について問い合わせる',
+			'うまく説明できなくても大丈夫です。心に残ったことがあれば、私たちに聞かせてください。作品の土台にあるキリスト教の希望については、「希望を見つける」をご覧ください。',
+		privateReflection: '手紙を書く',
 		visitYouTube: 'YouTubeチャンネルを見る',
 		projectNav: '作品ナビゲーション',
 		backToWork: '映像作品一覧へ戻る',

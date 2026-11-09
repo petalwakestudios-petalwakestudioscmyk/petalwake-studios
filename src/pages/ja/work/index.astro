@@ -1,5 +1,6 @@
 ---
 import BaseHead from '../../../components/BaseHead.astro';
+import ReflectionCTA from '../../../components/ReflectionCTA.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import { common } from '../../../i18n/common';
@@ -59,7 +60,14 @@ import { localizedPath } from '../../../i18n/routing';
 				</article>
 			</section>
 
+			<ReflectionCTA
+				locale="ja"
+				contentType="film"
+				sourcePath="/ja/work/"
+				sourceSlug="films"
+				compact={true}
+			/>
 		</main>
-		<SiteFooter />
+		<SiteFooter showConversationCta={false} />
 	</body>
 </html>

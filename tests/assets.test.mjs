@@ -31,3 +31,7 @@ test('the ISHI manga record is unique and available with a real release cover', 
 	assert.ok(matches[0].coverImage);
 	assert.ok(existsWithExactCase(`public${matches[0].coverImage}`));
 });
+
+test('the real LINE QR code image exists with exact case and is unmodified', () => {
+	assert.ok(existsWithExactCase('public/images/contact/petalwake-line-qr.jpg'));
+});

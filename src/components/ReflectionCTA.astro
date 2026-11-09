@@ -1,0 +1,184 @@
+---
+import { buildLettersHref, localizedPath, type Locale } from '../i18n/routing';
+
+interface Props {
+	locale: Locale;
+	contentType: 'manga' | 'film' | 'artwork' | 'music' | 'story';
+	title?: string;
+	sourcePath?: string;
+	sourceSlug?: string;
+	compact?: boolean;
+	heading?: string;
+	body?: string[];
+	dynamicIshiLanguage?: boolean;
+}
+
+const {
+	locale,
+	contentType,
+	title,
+	sourcePath = Astro.url.pathname,
+	sourceSlug,
+	compact = false,
+	heading,
+	body,
+	dynamicIshiLanguage = false,
+} = Astro.props;
+
+const defaultCopy = {
+	ja: {
+		eyebrow: contentType === 'artwork' ? '作品を見つめたあとに' : '物語の余韻のなかで',
+		heading: 'この物語は、あなたに何を感じさせましたか？',
+		body: [
+			'うまく説明できなくても大丈夫です。',
+			'心に残ったことがあれば、私たちに聞かせてください。',
+		],
+		primary: '手紙を書く',
+		secondary: '希望を見つける',
+		ariaLabel: '感想や心に残ったことを分かち合う',
+	},
+	en: {
+		eyebrow: contentType === 'artwork' ? 'After viewing the collection' : 'After the story',
+		heading: 'What did this story make you feel?',
+		body: [
+			'You do not have to explain it perfectly.',
+			'If something stayed with you, you are welcome to share it with us.',
+		],
+		primary: 'Write a Letter',
+		secondary: 'Discover Hope',
+		ariaLabel: 'Share your reflection or discover hope',
+	},
+};
+
+const activeCopy = defaultCopy[locale];
+const resolvedHeading = heading ?? activeCopy.heading;
+const resolvedBody = body ?? activeCopy.body;
+
+const lettersHrefEn = buildLettersHref('en', {
+	from: sourceSlug,
+	type: contentType,
+	topic: 'work',
+});
+const lettersHrefJa = buildLettersHref('ja', {
+	from: sourceSlug,
+	type: contentType,
+	topic: 'work',
+});
+const hopeHrefEn = localizedPath('/discover-hope/', 'en');
+const hopeHrefJa = localizedPath('/discover-hope/', 'ja');
+
+const lettersHref = locale === 'ja' ? lettersHrefJa : lettersHrefEn;
+const hopeHref = locale === 'ja' ? hopeHrefJa : hopeHrefEn;
+
+const clientCopyPayload = dynamicIshiLanguage
+	? JSON.stringify({
+			en: {
+				...defaultCopy.en,
+				lettersHref: lettersHrefEn,
+				hopeHref: hopeHrefEn,
+			},
+			ja: {
+				...defaultCopy.ja,
+				lettersHref: lettersHrefJa,
+				hopeHref: hopeHrefJa,
+			},
+		})
+	: undefined;
+---
+
+<!-- Editorial & Japanese ministry copy flagged for native Japanese Christian review -->
+<section
+	class:list={['reflection-cta', compact && 'reflection-cta--compact']}
+	aria-label={activeCopy.ariaLabel}
+	data-reflection-cta
+	data-content-type={contentType}
+	data-source-title={title}
+	data-reflection-i18n={clientCopyPayload}
+	data-reveal
+>
+	<div class="reflection-cta__inner">
+		<p class="eyebrow" data-reflection-eyebrow>{activeCopy.eyebrow}</p>
+		<div class="reflection-cta__body">
+			<h2 data-reflection-heading>{resolvedHeading}</h2>
+			<div class="reflection-cta__paragraphs" data-reflection-paragraphs>
+				{resolvedBody.map((line) => <p>{line}</p>)}
+			</div>
+			<div class="reflection-cta__actions">
+				<a
+					class="button button--primary"
+					href={lettersHref}
+					data-reflection-primary
+					data-analytics-event="reflection_cta_click"
+					data-source-page={sourcePath}
+					data-source-type={contentType}
+					data-source-slug={sourceSlug}
+					data-cta-placement="reflection-write-letter"
+				>
+					<span data-reflection-primary-label>{activeCopy.primary}</span>
+					<span aria-hidden="true">↗</span>
+				</a>
+				<a
+					class="button button--quiet"
+					href={hopeHref}
+					data-reflection-secondary
+					data-analytics-event="reflection_cta_click"
+					data-source-page={sourcePath}
+					data-source-type={contentType}
+					data-source-slug={sourceSlug}
+					data-cta-placement="reflection-discover-hope"
+				>
+					<span data-reflection-secondary-label>{activeCopy.secondary}</span>
+					<span aria-hidden="true">↗</span>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+{dynamicIshiLanguage && (
+	<script>
+		window.addEventListener('petalwake:ishilanguagechange', (event) => {
+			const language = (event as CustomEvent<{ language?: 'en' | 'ja' }>).detail?.language;
+			if (language !== 'en' && language !== 'ja') return;
+			document.querySelectorAll<HTMLElement>('[data-reflection-cta][data-reflection-i18n]').forEach((section) => {
+				const raw = section.dataset.reflectionI18n;
+				if (!raw) return;
+				const parsed = JSON.parse(raw) as Record<'en' | 'ja', {
+					eyebrow: string;
+					heading: string;
+					body: string[];
+					primary: string;
+					secondary: string;
+					ariaLabel: string;
+					lettersHref: string;
+					hopeHref: string;
+				}>;
+				const next = parsed[language];
+				if (!next) return;
+				section.setAttribute('aria-label', next.ariaLabel);
+				const eyebrow = section.querySelector<HTMLElement>('[data-reflection-eyebrow]');
+				const headingEl = section.querySelector<HTMLElement>('[data-reflection-heading]');
+				const paragraphsEl = section.querySelector<HTMLElement>('[data-reflection-paragraphs]');
+				const primaryLink = section.querySelector<HTMLAnchorElement>('[data-reflection-primary]');
+				const primaryLabel = section.querySelector<HTMLElement>('[data-reflection-primary-label]');
+				const secondaryLink = section.querySelector<HTMLAnchorElement>('[data-reflection-secondary]');
+				const secondaryLabel = section.querySelector<HTMLElement>('[data-reflection-secondary-label]');
+				if (eyebrow) eyebrow.textContent = next.eyebrow;
+				if (headingEl) headingEl.textContent = next.heading;
+				if (paragraphsEl) {
+					paragraphsEl.replaceChildren(
+						...next.body.map((line) => {
+							const p = document.createElement('p');
+							p.textContent = line;
+							return p;
+						}),
+					);
+				}
+				if (primaryLink) primaryLink.href = next.lettersHref;
+				if (primaryLabel) primaryLabel.textContent = next.primary;
+				if (secondaryLink) secondaryLink.href = next.hopeHref;
+				if (secondaryLabel) secondaryLabel.textContent = next.secondary;
+			});
+		});
+	</script>
+)}

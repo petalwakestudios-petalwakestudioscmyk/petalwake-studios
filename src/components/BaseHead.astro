@@ -1,4 +1,4 @@
-y and secondary down---
+---
 import '../styles/studio.css';
 import type { Locale } from '../i18n/routing';
 import { pairedEnglishRoutes, localizedPath } from '../i18n/routing';
@@ -159,6 +159,9 @@ const organization = {
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
 <script>
+	import { trackPetalwakeEvent, type SafeAnalyticsEvent } from '../lib/analytics';
+	import type { Locale } from '../i18n/routing';
+
 	const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 	let revealObserver: IntersectionObserver | undefined;
 
@@ -185,5 +188,34 @@ const organization = {
 		revealObserver?.disconnect();
 		document.documentElement.classList.remove('has-reveal');
 		document.querySelectorAll('[data-reveal]').forEach((element) => element.classList.add('is-visible'));
+	});
+
+	const currentLocale = (): Locale => (document.documentElement.lang === 'ja' ? 'ja' : 'en');
+
+	document.querySelectorAll<HTMLElement>('[data-analytics-view]').forEach((element) => {
+		const eventName = element.dataset.analyticsView as SafeAnalyticsEvent | undefined;
+		if (!eventName) return;
+		trackPetalwakeEvent(eventName, {
+			locale: currentLocale(),
+			sourcePage: element.dataset.sourcePage || window.location.pathname,
+			sourceContentType: element.dataset.sourceType,
+			sourceSlug: element.dataset.sourceSlug,
+		});
+	});
+
+	document.addEventListener('click', (event) => {
+		if (!(event.target instanceof Element)) return;
+		const trigger = event.target.closest<HTMLElement>('[data-analytics-event]');
+		if (!trigger) return;
+		const eventName = trigger.dataset.analyticsEvent as SafeAnalyticsEvent | undefined;
+		if (!eventName) return;
+		trackPetalwakeEvent(eventName, {
+			locale: currentLocale(),
+			sourcePage: trigger.dataset.sourcePage || window.location.pathname,
+			sourceContentType: trigger.dataset.sourceType,
+			sourceSlug: trigger.dataset.sourceSlug,
+			ctaPlacement: trigger.dataset.ctaPlacement,
+			topicCategory: trigger.dataset.topicCategory,
+		});
 	});
 </script>

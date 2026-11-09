@@ -137,12 +137,13 @@ const t = ja.home;
 					<h2 id="home-purpose-title" set:html={t.faithHeading} />
 					<p>{t.faithCopy}</p>
 					<div class="home-purpose__links">
-						<a href={localizedPath('/gospel/', 'ja')}>{t.readGospel} <span aria-hidden="true">↗</span></a>
-						<a href={localizedPath('/contact/', 'ja')}>{t.getInTouch} <span aria-hidden="true">↗</span></a>
+						<a href={localizedPath('/discover-hope/', 'ja')}>{t.readGospel} <span aria-hidden="true">↗</span></a>
+						<a href={localizedPath('/letters/', 'ja')}>{t.getInTouch} <span aria-hidden="true">↗</span></a>
+						<a href={localizedPath('/for-tonight/', 'ja')}>今夜のために <span aria-hidden="true">↗</span></a>
 					</div>
 				</div>
 			</section>
 		</main>
-		<SiteFooter />
+		<SiteFooter showConversationCta={true} />
 	</body>
 </html>

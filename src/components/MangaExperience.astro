@@ -1,5 +1,6 @@
 ---
 import { MANGA_PROJECTS } from '../data/manga';
+import ReflectionCTA from './ReflectionCTA.astro';
 
 interface Props {
 	locale: 'en' | 'ja';
@@ -69,4 +70,10 @@ const projectLabel = (project: (typeof MANGA_PROJECTS)[number]) => locale === 'j
 	<section class="manga-page__closing" aria-label={copy.inDevelopment}>
 		<p>{copy.inDevelopment}</p>
 	</section>
+	<ReflectionCTA
+		locale={locale}
+		contentType="manga"
+		sourceSlug="manga"
+		compact={true}
+	/>
 </main>

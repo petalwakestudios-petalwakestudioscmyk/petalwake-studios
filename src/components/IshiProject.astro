@@ -3,6 +3,7 @@ import { ISHI_PAGE_COUNT, ishiCopy, ISHI_PATH, type IshiLanguage } from '../data
 import { MANGA_PROJECTS } from '../data/manga';
 import IshiShare from './IshiShare.astro';
 import MangaReader from './MangaReader.astro';
+import ReflectionCTA from './ReflectionCTA.astro';
 
 interface Props {
 	language: IshiLanguage;
@@ -108,4 +109,13 @@ const readerCopy = {
 		<p lang="ja">終</p>
 		<a class="ishi-project__back" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'}><span data-reader-copy-key="back">{copy.backToFeatured}</span> <span aria-hidden="true">↗</span></a>
 	</section>
+
+	<ReflectionCTA
+		locale={language}
+		contentType="manga"
+		title={titles[language]}
+		sourcePath={ISHI_PATH}
+		sourceSlug="ishi"
+		dynamicIshiLanguage={true}
+	/>
 </main>

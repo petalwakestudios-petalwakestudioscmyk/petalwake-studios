@@ -7,8 +7,13 @@ const headSource = await readFile(new URL('../src/components/BaseHead.astro', im
 const headerSource = await readFile(new URL('../src/components/SiteHeader.astro', import.meta.url), 'utf8');
 const styles = await readFile(new URL('../src/styles/studio.css', import.meta.url), 'utf8');
 const contactClient = await readFile(new URL('../src/scripts/contact-form.ts', import.meta.url), 'utf8');
-const englishContact = await readFile(new URL('../src/pages/contact.astro', import.meta.url), 'utf8');
-const japaneseContact = await readFile(new URL('../src/pages/ja/contact.astro', import.meta.url), 'utf8');
+const englishLetters = await readFile(new URL('../src/pages/letters.astro', import.meta.url), 'utf8');
+const japaneseLetters = await readFile(new URL('../src/pages/ja/letters.astro', import.meta.url), 'utf8');
+const lineComponent = await readFile(new URL('../src/components/LineContactCTA.astro', import.meta.url), 'utf8');
+const reflectionComponent = await readFile(new URL('../src/components/ReflectionCTA.astro', import.meta.url), 'utf8');
+import { sanitizeAnalyticsPayload } from '../src/lib/analytics.ts';
+import { FOR_TONIGHT_ENTRIES, getPublishedForTonightEntries } from '../src/data/for-tonight.ts';
+import { LINE_QR_PATH, LINE_URL } from '../src/consts.ts';
 
 function runAppearanceScript({ savedPreference, systemDark = false } = {}) {
 	const inlineScript = headSource.match(/<script is:inline>\s*([\s\S]*?)\s*<\/script>/)?.[1];
@@ -106,11 +111,14 @@ test('the header keeps language and theme controls outside a compact, accessible
 	assert.match(styles, /html\[data-theme="dark"\] \.site-nav__links/);
 });
 
-test('English and Japanese contact pages include a localized CAPTCHA retry control', () => {
-	for (const [page, label] of [[englishContact, 'Retry security check'], [japaneseContact, 'retryTurnstile']]) {
+test('English and Japanese Letters pages include a localized CAPTCHA retry control and conditional email behavior', () => {
+	for (const [page, label] of [[englishLetters, 'Retry security check'], [japaneseLetters, 'retryTurnstile']]) {
 		assert.match(page, /data-turnstile-retry/);
 		assert.match(page, new RegExp(label));
 		assert.match(page, /action="\/api\/contact"/);
+		assert.match(page, /LineContactCTA/);
+		assert.match(page, /business-inquiries-heading/);
+		assert.match(page, /data-letter-success/);
 	}
 	assert.match(contactClient, /function loadTurnstileScript\(\)/);
 	assert.match(contactClient, /showCaptchaFailure\('captcha_script_failed'\)/);
@@ -118,4 +126,41 @@ test('English and Japanese contact pages include a localized CAPTCHA retry contr
 	assert.match(contactClient, /formData\.set\('cf-turnstile-response', token\)/);
 	assert.match(contactClient, /window\.turnstile\.reset\(widgetId\)/);
 	assert.match(contactClient, /setSubmitDisabled\(false\)/);
+	assert.match(contactClient, /updateEmailRequirementUi/);
+});
+
+test('LINE CTA uses the verified URL and QR code asset path and ReflectionCTA builds safe Letters context', () => {
+	assert.equal(LINE_URL, 'https://line.me/ti/p/T5XCLqFt88');
+	assert.equal(LINE_QR_PATH, '/images/contact/petalwake-line-qr.jpg');
+	assert.match(lineComponent, /LINE_URL/);
+	assert.match(lineComponent, /LINE_QR_PATH/);
+	assert.match(lineComponent, /target="_blank"/);
+	assert.match(lineComponent, /rel="noopener noreferrer"/);
+	assert.match(reflectionComponent, /buildLettersHref/);
+});
+
+test('For Tonight defines 6 themes with only completed articles published and analytics strips PII', () => {
+	assert.equal(FOR_TONIGHT_ENTRIES.length, 6);
+	const published = getPublishedForTonightEntries();
+	assert.equal(published.length, 1);
+	assert.equal(published[0].slug, 'when-you-feel-alone');
+
+	const sanitized = sanitizeAnalyticsPayload('letter_form_submit_success', {
+		locale: 'ja',
+		topicCategory: 'personal_reflection',
+		sourceContentType: 'manga',
+		name: 'Secret Name',
+		email: 'secret@example.com',
+		message: 'Private personal struggle',
+		prayer: 'Private prayer text',
+	});
+	assert.deepEqual(sanitized, {
+		event: 'letter_form_submit_success',
+		props: {
+			locale: 'ja',
+			topicCategory: 'personal_reflection',
+			sourceContentType: 'manga',
+		},
+	});
+	assert.equal(sanitizeAnalyticsPayload('unknown_event', { locale: 'ja' }), null);
 });

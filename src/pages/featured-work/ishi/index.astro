@@ -45,6 +45,6 @@ if (!ishi?.coverImage) throw new Error('The ISHI cover image is missing from src
 		<a class="skip-link" href="#main-content">{language === 'ja' ? '本文へ移動' : 'Skip to content'}</a>
 		<SiteHeader />
 		<IshiProject language={language} titles={titles} descriptions={descriptions} />
-		<SiteFooter />
+		<SiteFooter showConversationCta={false} />
 	</body>
 </html>

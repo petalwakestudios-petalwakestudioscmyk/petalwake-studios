@@ -1,0 +1,37 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ForTonightArticle from '../../components/ForTonightArticle.astro';
+import { getForTonightEntry } from '../../data/for-tonight';
+
+const entry = getForTonightEntry('when-you-feel-alone');
+if (!entry?.content?.en) {
+	throw new Error('Published For Tonight article "when-you-feel-alone" is missing.');
+}
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={entry.content.en.metaTitle}
+			description={entry.content.en.metaDescription}
+		/>
+	</head>
+	<body class="for-tonight-page for-tonight-article-page">
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<SiteHeader />
+		<main
+			id="main-content"
+			tabindex="-1"
+			data-analytics-view="for_tonight_view"
+			data-source-page="/for-tonight/when-you-feel-alone/"
+			data-source-type="for-tonight"
+			data-source-slug="when-you-feel-alone"
+		>
+			<ForTonightArticle entry={entry} locale="en" />
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

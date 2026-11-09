@@ -1,0 +1,305 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import LineContactCTA from '../../components/LineContactCTA.astro';
+import { LINE_URL } from '../../consts';
+import { common } from '../../i18n/common';
+import { ja } from '../../i18n/ja';
+import { buildLettersHref } from '../../i18n/routing';
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead
+			language="ja"
+			title={ja.metadata.discoverHopeTitle}
+			description={ja.metadata.discoverHopeDescription}
+		/>
+	</head>
+	<body class="gospel-page discover-hope-page" lang="ja">
+		<a class="skip-link" href="#main-content">{common.ja.skipToContent}</a>
+		<SiteHeader />
+		<main
+			id="main-content"
+			tabindex="-1"
+			data-analytics-view="discover_hope_view"
+			data-source-page="/ja/discover-hope/"
+		>
+			<!-- Japanese ministry and theological copy marked for final review by a fluent/native Japanese Christian and pastor -->
+			<header class="gospel-intro discover-hope-hero" data-reveal>
+				<p class="eyebrow">希望を見つける · DISCOVER HOPE</p>
+				<h1>大丈夫なふりをしなくてもいい、本当の希望について。</h1>
+				<p class="gospel-intro__lead">
+					Petalwake Studiosが信じる希望は、ただ「きっとうまくいく」と言い聞かせる楽観主義ではありません。私たちが信じるキリスト教の本当の希望は、神の御子イエス・キリストのうちにあります。
+				</p>
+			</header>
+
+			<section class="gospel-section" aria-labelledby="hope-not-alone-title" data-reveal>
+				<p class="eyebrow">01 · あなたは、一人ではありません。</p>
+				<div>
+					<h2 id="hope-not-alone-title">あなたは、一人ではありません。</h2>
+					<p>
+						もしかしたら、誰かをがっかりさせたくなくて、本当は苦しいのに「大丈夫」と笑ってきたことがあるかもしれません。誰かの重荷になりたくない、弱さを見せたら居場所がなくなってしまうのではないか——そんな思いを抱えたまま、一人で夜を過ごしたことがあるかもしれません。
+					</p>
+					<p>
+						周囲の期待に応えようと懸命に走り続けながら、ふと立ち止まったとき、心の奥で深い孤独や不安を感じたり、「自分の人生にはどんな意味があるのだろう」と問いかけたりしたことはないでしょうか。もし、そう感じたことがあるなら——ここで少し、耳を傾けてみてください。
+					</p>
+					<blockquote class="discover-hope__question">
+						<p>もし、あなたの価値が、誰かの期待によって決まるものではないとしたら？</p>
+					</blockquote>
+				</div>
+			</section>
+
+			<section class="gospel-section gospel-section--light" aria-labelledby="hope-created-title" data-reveal>
+				<p class="eyebrow">02 · 造られ、知られている存在</p>
+				<div>
+					<h2 id="hope-created-title">あなたの存在には、最初から意味と価値があります。</h2>
+					<p>
+						キリスト教は、人間の努力や道徳的なルールから始まるのではありません。すべてを造られた聖なる創造主なる神から始まります（創世記1章1節、26–27節）。
+					</p>
+					<p>
+						あなたは偶然この世界に生まれたのではありません。神はあなたを造り、あなたの名前と人生を知っておられます（詩篇139篇）。人間は、造り主である神を知り、神との愛と信頼の交わりのうちに生きるために造られました。あなたの本当の価値は、成果や評価によって上下するものではなく、あなたを造られた創造主ご自身から与えられています。
+					</p>
+				</div>
+			</section>
+
+			<section class="gospel-section" aria-labelledby="hope-sin-title" data-reveal>
+				<p class="eyebrow">03 · 罪とは何ですか？</p>
+				<div>
+					<h2 id="hope-sin-title">罪とは何ですか？</h2>
+					<p>
+						日本語で「罪」と聞くと、多くの人は法律に背く「犯罪」や、他の人よりも悪い人間であることを思い浮かべます。しかし、聖書が語る「罪」はそれだけではありません。
+					</p>
+					<p>
+						聖書が語る罪とは、私たちを造られた神から背を向け、まるで自分自身の所有物であるかのように神なしで生きようとすることです。それは誇り（高慢）、自己中心、憎しみ、偽り、誰かを利用すること、そして神と人とを本来あるべきように愛せない私たちの心の姿勢として現れます。
+					</p>
+					<p>
+						どれほど誠実に生きようとしても、すべての人がこの罪の影響を受けており、私たち一人ひとりが聖なる創造主の前に道徳的な責任を負っています。この罪が、私たちと神とのあいだに本当の隔たりを生んでいます（ローマ人への手紙3章23節、イザヤ書59章2節）。
+					</p>
+				</div>
+			</section>
+
+			<section class="gospel-section gospel-section--light" aria-labelledby="hope-hidden-title" data-reveal>
+				<p class="eyebrow">04 · 隠したい自分</p>
+				<div>
+					<h2 id="hope-hidden-title">隠したい自分——罪悪感、恥、そして傷。</h2>
+					<p>
+						私たちの心には、誰にも見せたくない部分があります。取り消すことのできない言葉、傷つけてしまった誰かの記憶、後悔、そして「本当の自分を知られたら受け入れられないのではないか」という恐れです。
+					</p>
+					<p>
+						ここで、はっきりとお伝えしたい大切な区別があります。<strong>私たち自身が犯した過ちから生まれる罪責感や恥と、誰かから不当に傷つけられたことによって背負わされた恥とは、まったく別のものです。</strong>もしあなたが誰かから虐待や裏切り、理不尽な暴力を受けたのなら、その悪の道徳的な責任は被害を受けたあなたにはありません。神は、私たちが犯した罪と、私たちが受けた傷を決して混同されません。
+					</p>
+				</div>
+			</section>
+
+			<section class="gospel-section" aria-labelledby="hope-jesus-title" data-reveal>
+				<p class="eyebrow">05 · イエス・キリスト</p>
+				<div>
+					<h2 id="hope-jesus-title">イエスは、あなたの痛みや恥から目をそらしません。</h2>
+					<blockquote class="discover-hope__question">
+						<p>イエスは、あなたの痛みや恥から目をそらしません。</p>
+					</blockquote>
+					<p>
+						イエス・キリストは、単なる優れた教師や道徳の手本ではありません。イエスは永遠の神の御子でありながら、ひとりの人間としてこの世界に来られました。イエスは一度も罪を犯すことなく、完全な愛と真実のうちに歩まれました（ヘブル人への手紙4章15節）。それにもかかわらず、拒絶され、裏切られ、辱めを受けられました。
+					</p>
+					<p>
+						そしてイエスは、ご自分の意思で十字架へと向かわれました。十字架の上で、イエスは私たちの身代わりとなり、私たちの罪に対する正しい裁き、罪責、そして恥をご自身の身に引き受けて死なれました（コリント人への第一の手紙15章3–4節、ペテロの第一の手紙2章24節）。私たちがまだ罪人であったときにキリストが私たちのために死なれたことによって、神は私たちへの愛を示されました（ローマ人への手紙5章8節）。イエスを通して、私たちは神と和解することができます。
+					</p>
+				</div>
+			</section>
+
+			<section class="gospel-section gospel-section--light" aria-labelledby="hope-grace-title" data-reveal>
+				<p class="eyebrow">06 · 恵み</p>
+				<div>
+					<h2 id="hope-grace-title">もっと頑張ることで、神の愛を獲得する必要はありません。</h2>
+					<p>
+						聖書が語る「恵み」とは、受けるに値しない者に神が惜しみなく与えてくださる贈り物のことです。
+					</p>
+					<p>
+						どれほど良い行いを積み重ねても、宗教的な努力をしても、社会的に立派な人間になろうともっと頑張っても、私たちは自分の力で過去の罪を消し去ることはできません。救いは、私たちの功績に対する報酬ではなく、イエス・キリストが十字架で成し遂げてくださったわざによって、神から無償で与えられる贈り物です（エペソ人への手紙2章8–9節）。この恵みが、本当の赦しと、内側から変えられていく新しい歩みをもたらします。
+					</p>
+				</div>
+			</section>
+
+			<section class="gospel-section" aria-labelledby="hope-resurrection-title" data-reveal>
+				<p class="eyebrow">07 · 復活と新しいいのち</p>
+				<div>
+					<h2 id="hope-resurrection-title">イエスは、実際に死からよみがえられました。</h2>
+					<p>
+						十字架で死なれ、葬られたイエスは、三日目に肉体をもって死からよみがえられました（コリント人への第一の手紙15章3–4節、20節）。なぜこのことがそれほど大切なのでしょうか。もしイエスが墓の中に眠ったままなら、十字架は過去の悲劇にすぎません。しかし、イエスが現実に死に打ち勝って復活されたからこそ、罪の赦しは確かなものとなり、イエスは今も生きておられます。
+					</p>
+					<blockquote class="discover-hope__question">
+						<p>イエスと共に、新しく歩み始めることができます。</p>
+					</blockquote>
+				</div>
+			</section>
+
+			<section class="gospel-section gospel-section--invitation" aria-labelledby="hope-response-title" data-reveal>
+				<p class="eyebrow">08 · 応答</p>
+				<div>
+					<h2 id="hope-response-title">悔い改めと信仰——そのままの心で、イエスに向き合う。</h2>
+					<p>
+						聖書は私たちに、<strong>悔い改め</strong>と<strong>信仰</strong>をもってイエスに応答するよう招いています（マルコの福音書1章15節、ローマ人への手紙10章9–13節）。悔い改めとは、神に背を向けていた生き方から立ち返り、神のもとへ戻ることです。信仰とは、自分の努力ではなくイエス・キリストの十字架の死と復活に信頼を置き、イエスを主また救い主として受け入れ、共に歩んでいくことです。
+					</p>
+					<p>
+						イエスに従うことは、西洋の文化に変わることでも、日本人らしさを捨てることでもありません。すべての人と文化を造られた創造主は、日本の地に生きるあなたのことも深く知り、愛しておられます。また、疑問を抱いたり、じっくり調べたりすることも歓迎されています。
+					</p>
+					<div class="gospel-next-steps discover-hope__prayer-box">
+						<h3>祈りの言葉の一例（ご希望の方へ）</h3>
+						<p>
+							決まった言葉を唱えること自体が人を救うわけではありません。神は、あなたの率直な心の向きを見ておられます。もし今、神に語りかけてみたいと思われるなら、ご自分の言葉で、あるいは次のような言葉で静かに祈ることができます。
+						</p>
+						<blockquote class="discover-hope__prayer">
+							<p>
+								「すべてを造られた神様。私を造り、私のすべてを知っていてくださりありがとうございます。私はあなたから目をそらし、自分の力で生きようとして罪を犯してきました。自分の努力では自分を救えないことを認めます。イエス・キリストが私の罪のために十字架で死に、死からよみがえられたことを感謝します。どうか私の罪を赦し、あなたとの関係を回復してください。これからイエスを信頼し、イエスと共に新しく歩むことを教えてください。イエスのお名前によって祈ります。アーメン。」
+							</p>
+						</blockquote>
+					</div>
+				</div>
+			</section>
+
+			<section class="gospel-section gospel-section--light" aria-labelledby="hope-next-steps-title" data-reveal>
+				<p class="eyebrow">09 · 次のステップ</p>
+				<div>
+					<h2 id="hope-next-steps-title">あなたのペースで、次の一歩を。</h2>
+					<p>
+						アカウント登録や自動配信メールなどは一切ありません。今あなたの心にあることに合わせて、自由にお選びください。
+					</p>
+					<div class="discover-hope__pathways" role="list">
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={buildLettersHref('ja', { topic: 'jesus', from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="jesus_question_interest"
+							data-source-page="/ja/discover-hope/"
+							data-cta-placement="next-step-jesus"
+							data-topic-category="jesus"
+						>
+							<strong>イエスについてもっと知りたい</strong>
+							<span>イエスの生涯や言葉について</span>
+						</a>
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={buildLettersHref('ja', { topic: 'bible', from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="bible_interest"
+							data-source-page="/ja/discover-hope/"
+							data-cta-placement="next-step-bible"
+							data-topic-category="bible"
+						>
+							<strong>聖書を読んでみたい</strong>
+							<span>どこから読めばよいか知りたい方へ</span>
+						</a>
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={buildLettersHref('ja', { topic: 'prayer', from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="prayer_interest"
+							data-source-page="/ja/discover-hope/"
+							data-cta-placement="next-step-prayer"
+							data-topic-category="prayer"
+						>
+							<strong>祈ってほしい</strong>
+							<span>今抱えていることのために</span>
+						</a>
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={buildLettersHref('ja', { topic: 'faith', from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="discover_hope_next_step"
+							data-source-page="/ja/discover-hope/"
+							data-cta-placement="next-step-question"
+							data-topic-category="faith"
+						>
+							<strong>質問があります</strong>
+							<span>疑問や引っかかっていること</span>
+						</a>
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={buildLettersHref('ja', { topic: 'life', from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="discover_hope_next_step"
+							data-source-page="/ja/discover-hope/"
+							data-cta-placement="next-step-talk"
+							data-topic-category="life"
+						>
+							<strong>誰かと話したい</strong>
+							<span>一対一の静かな対話</span>
+						</a>
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={buildLettersHref('ja', { from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="discover_hope_next_step"
+							data-source-page="/ja/discover-hope/"
+							data-cta-placement="next-step-letter"
+						>
+							<strong>手紙を書く</strong>
+							<span>返信なし・匿名でも送れます</span>
+						</a>
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={LINE_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							data-analytics-event="line_click"
+							data-source-page="/ja/discover-hope/"
+							data-cta-placement="next-step-line"
+						>
+							<strong>LINEで話す <span aria-hidden="true">↗</span></strong>
+							<span>短いメッセージからでも大丈夫です</span>
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="gospel-callout discover-hope-ending" aria-labelledby="gospel-questions-title" data-reveal>
+				<p class="eyebrow">対話への招き</p>
+				<div>
+					<h2 id="gospel-questions-title">まだ何を信じているのかわからなくても、大丈夫です。</h2>
+					<p class="discover-hope__ending-sub">
+						質問があれば、話してみませんか？
+					</p>
+					<div class="gospel-callout__actions">
+						<a
+							class="button button--primary"
+							href={LINE_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							data-analytics-event="line_click"
+							data-source-page="/ja/discover-hope/"
+							data-cta-placement="discover-hope-ending-line"
+						>
+							<span>LINEで話す</span>
+							<span aria-hidden="true">↗</span>
+						</a>
+						<a
+							class="button button--quiet"
+							href={buildLettersHref('ja', { from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="discover_hope_next_step"
+							data-source-page="/ja/discover-hope/"
+							data-cta-placement="discover-hope-ending-letter"
+						>
+							<span>手紙を書く</span>
+							<span aria-hidden="true">↗</span>
+						</a>
+					</div>
+					<div class="discover-hope__line-embed">
+						<LineContactCTA
+							locale="ja"
+							compact={true}
+							showQrCode={true}
+							sourcePage="/ja/discover-hope/"
+							placement="discover-hope-qr"
+							headingLevel="h3"
+						/>
+					</div>
+				</div>
+			</section>
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

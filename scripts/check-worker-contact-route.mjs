@@ -59,17 +59,27 @@ for (const marker of ['invalid_content_type', 'captcha_missing', 'siteverify', '
 	assert.ok(workerSource.includes(marker), `Generated Worker is missing contact-handler marker: ${marker}`);
 }
 
-for (const route of ['contact', 'ja/contact']) {
+for (const legacyRoute of ['/contact', '/ja/contact', '/gospel', '/ja/gospel']) {
+	assert.ok(
+		routeManifest.include.some((pattern) => matchesRoute(pattern, legacyRoute)),
+		`Cloudflare routes must include legacy redirect route ${legacyRoute}`,
+	);
+}
+
+for (const route of ['letters', 'ja/letters']) {
 	await readFile(join('dist', route, 'index.html'), 'utf8');
 }
-for (const route of ['contact', 'ja/contact']) {
+for (const route of ['letters', 'ja/letters']) {
 	const html = await readFile(join('dist', route, 'index.html'), 'utf8');
 	assert.ok(html.includes('action="/api/contact"'), `${route} form must submit to /api/contact`);
 	const siteKey = html.match(/data-turnstile-site-key="([^"]+)"/);
 	assert.ok(siteKey?.[1].trim(), `${route} must include the public Turnstile site key at build time`);
-	const clientScript = html.match(/<script type="module" src="([^"]+)"><\/script>/);
-	assert.ok(clientScript, `${route} must load its contact-form client script`);
-	const clientSource = await loadClientModuleGraph(join('dist', clientScript[1].replace(/^\//, '')));
+	const clientScripts = [...html.matchAll(/<script type="module" src="([^"]+)"><\/script>/g)];
+	assert.ok(clientScripts.length > 0, `${route} must load its contact-form client script`);
+	const clientSources = await Promise.all(
+		clientScripts.map((match) => loadClientModuleGraph(join('dist', match[1].replace(/^\//, '')))),
+	);
+	const clientSource = clientSources.join('\n');
 	for (const marker of ['challenges.cloudflare.com/turnstile/v0/api.js', 'cf-turnstile-response']) {
 		assert.ok(clientSource.includes(marker), `${route} client module is missing contact-form marker: ${marker}`);
 	}

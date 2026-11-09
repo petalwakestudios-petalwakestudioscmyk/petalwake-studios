@@ -11,20 +11,34 @@ import { contactMessages } from '../src/i18n/contact-messages.ts';
 const wranglerConfig = JSON.parse(await readFile(new URL('../wrangler.json', import.meta.url), 'utf8'));
 
 const expectedRoutes = {
+	work: 'hello@petalwakestudios.com',
+	life: 'japan@petalwakestudios.com',
+	anxiety_loneliness: 'japan@petalwakestudios.com',
+	expectations: 'japan@petalwakestudios.com',
+	faith: 'ministry@petalwakestudios.com',
+	jesus: 'ministry@petalwakestudios.com',
+	bible: 'ministry@petalwakestudios.com',
+	prayer: 'ministry@petalwakestudios.com',
+	business: 'media@petalwakestudios.com',
+	other: 'contact@petalwakestudios.com',
+};
+
+const expectedLegacyRoutes = {
 	general: 'hello@petalwakestudios.com',
 	ministry: 'ministry@petalwakestudios.com',
 	japan: 'japan@petalwakestudios.com',
 	media: 'media@petalwakestudios.com',
 	collaboration: 'contact@petalwakestudios.com',
-	other: 'contact@petalwakestudios.com',
 };
 
 function createRequest(fields = {}, headers = {}) {
 	const formData = new FormData();
 	for (const [key, value] of Object.entries({
 		name: 'Test Visitor',
+		preferredLanguage: 'ja',
+		wantsResponse: 'yes',
 		email: 'visitor@example.net',
-		topic: 'general',
+		topic: 'work',
 		message: 'A sufficiently long test message.',
 		'cf-turnstile-response': 'test-token',
 		...fields,
@@ -85,6 +99,9 @@ test('all six private addresses are centralized and topic routing is exact', () 
 		'ministry@petalwakestudios.com',
 	].sort());
 	assert.deepEqual(Object.fromEntries(CONTACT_TOPICS.map((topic) => [topic, getContactDestination(topic)])), expectedRoutes);
+	for (const [legacyTopic, destination] of Object.entries(expectedLegacyRoutes)) {
+		assert.equal(getContactDestination(legacyTopic), destination);
+	}
 	assert.equal(getContactDestination('visitor@example.net'), undefined);
 	assert.equal(getContactDestination('toString'), undefined);
 });
@@ -103,11 +120,11 @@ test('English and Japanese labels share the same stable topic identifiers and bo
 	assert.deepEqual(Object.keys(contactTopicLabels.en), CONTACT_TOPICS);
 	assert.deepEqual(Object.keys(contactTopicLabels.ja), CONTACT_TOPICS);
 	for (const locale of ['en', 'ja']) {
-		await t.test(`${locale} form sends the general identifier`, async () => {
+		await t.test(`${locale} form sends the work identifier`, async () => {
 			const { env } = createEnvironment();
 			const calls = [];
 			const response = await handleContactPost(
-				createRequest({ topic: 'general' }, { 'accept-language': locale }),
+				createRequest({ topic: 'work' }, { 'accept-language': locale }),
 				env,
 				createSuccessfulFetch(calls),
 			);
@@ -120,6 +137,51 @@ test('English and Japanese labels share the same stable topic identifiers and bo
 	}
 	assert.equal(contactMessages.en.sent.length > 0, true);
 	assert.equal(contactMessages.ja.sent.length > 0, true);
+});
+
+test('supports anonymous submissions without name or email and reply-requested submissions with email', async (t) => {
+	await t.test('anonymous submission succeeds when wantsResponse is no and name/email are omitted', async () => {
+		const { env } = createEnvironment();
+		const calls = [];
+		const response = await handleContactPost(
+			createRequest({
+				name: '',
+				wantsResponse: 'no',
+				email: '',
+				topic: 'anxiety_loneliness',
+				sourceWork: 'Ishi',
+				sourceType: 'manga',
+				sourcePath: '/featured-work/ishi/',
+			}),
+			env,
+			createSuccessfulFetch(calls),
+		);
+		assert.equal(response.status, 200);
+		assert.equal(await responseCode(response), 'sent');
+		const resendRequest = calls.find(({ url }) => url.includes('api.resend.com/emails'));
+		assert.ok(resendRequest);
+		const emailPayload = JSON.parse(resendRequest.init.body);
+		assert.deepEqual(emailPayload.to, ['japan@petalwakestudios.com']);
+		assert.equal(Object.hasOwn(emailPayload, 'reply_to'), false);
+		assert.match(emailPayload.text, /Anonymous \(not provided\)/);
+		assert.match(emailPayload.text, /Originating Work: Ishi/);
+		assert.match(emailPayload.text, /Originating Type: manga/);
+		assert.match(emailPayload.text, /Originating Path: \/featured-work\/ishi\//);
+	});
+
+	await t.test('reply-requested submission requires a valid email address', async () => {
+		const { env } = createEnvironment();
+		const response = await handleContactPost(
+			createRequest({
+				wantsResponse: 'yes',
+				email: '',
+			}),
+			env,
+			createSuccessfulFetch(),
+		);
+		assert.equal(response.status, 400);
+		assert.equal(await responseCode(response), 'invalid_email');
+	});
 });
 
 test('Astro API route delegates requests and mocked verification to the contact handler', async (t) => {
@@ -225,20 +287,40 @@ test('requires the expected Turnstile hostname and action', async (t) => {
 	}
 });
 
-test('Turnstile service errors and timeouts fail closed', async (t) => {
+test('Turnstile service errors, timeouts, and Resend delivery failures fail closed without false success', async (t) => {
 	for (const fetcher of [
 		async () => new Response('unavailable', { status: 503 }),
 		async () => {
 			throw new Error('simulated timeout');
 		},
 	]) {
-		await t.test('service failure', async () => {
+		await t.test('Turnstile service failure', async () => {
 			const { env } = createEnvironment();
 			const response = await handleContactPost(createRequest(), env, fetcher);
 			assert.equal(response.status, 503);
 			assert.equal(await responseCode(response), 'captcha_unavailable');
 		});
 	}
+
+	await t.test('Resend delivery failure returns 502 delivery_failed', async () => {
+		const { env } = createEnvironment();
+		const response = await handleContactPost(
+			createRequest(),
+			env,
+			async (url) => {
+				if (String(url).includes('/siteverify')) {
+					return Response.json({
+						success: true,
+						hostname: 'petalwakestudios.com',
+						action: 'contact',
+					});
+				}
+				return new Response('Resend error', { status: 502 });
+			},
+		);
+		assert.equal(response.status, 502);
+		assert.equal(await responseCode(response), 'delivery_failed');
+	});
 });
 
 test('rate limits by trusted CF-Connecting-IP and fails closed if unavailable', async () => {
@@ -293,34 +375,60 @@ test('checks content type and request length before parsing the body', async (t)
 	});
 });
 
-test('validates required fields, field limits, and the honeypot', async (t) => {
+test('validates required fields, field limits, malicious HTML/scripts, honeypot, timing, and duplicate submissions', async (t) => {
 	const cases = [
-		['missing name', { name: '' }, 'invalid_name'],
-		['missing email', { email: '' }, 'invalid_email'],
-		['missing topic', { topic: '' }, 'invalid_topic'],
-		['missing message', { message: '' }, 'invalid_message'],
-		['long name', { name: 'n'.repeat(121) }, 'invalid_name'],
-		['long email', { email: `${'a'.repeat(244)}@example.net` }, 'invalid_email'],
-		['long message', { message: 'm'.repeat(2501) }, 'invalid_message'],
-		['honeypot', { website: 'filled by a bot' }, 'spam_detected'],
+		['missing email when response is requested', { wantsResponse: 'yes', email: '' }, 400, 'invalid_email'],
+		['invalid email format when provided', { wantsResponse: 'no', email: 'not-an-email' }, 400, 'invalid_email'],
+		['missing topic', { topic: '' }, 400, 'invalid_topic'],
+		['missing message', { message: '' }, 400, 'invalid_message'],
+		['long name', { name: 'n'.repeat(121) }, 400, 'invalid_name'],
+		['long email', { email: `${'a'.repeat(244)}@example.net` }, 400, 'invalid_email'],
+		['long message', { message: 'm'.repeat(2501) }, 400, 'invalid_message'],
+		['script injection in message', { message: 'Hello <script>alert(1)</script>' }, 400, 'invalid_message'],
+		['event handler injection in name', { name: 'Visitor onerror=alert(1)' }, 400, 'invalid_name'],
+		['honeypot', { website: 'filled by a bot' }, 400, 'spam_detected'],
+		['instant bot timing', { elapsedMs: '120' }, 400, 'spam_detected'],
 	];
-	for (const [label, fields, expectedCode] of cases) {
+	for (const [label, fields, expectedStatus, expectedCode] of cases) {
 		await t.test(label, async () => {
 			const response = await handleContactPost(
 				createRequest(fields),
 				createEnvironment().env,
 				createSuccessfulFetch(),
 			);
-			assert.equal(response.status, 400);
+			assert.equal(response.status, expectedStatus);
 			assert.equal(await responseCode(response), expectedCode);
 		});
 	}
+
+	await t.test('rejects duplicate submissionId', async () => {
+		const { env } = createEnvironment();
+		const first = await handleContactPost(
+			createRequest({ submissionId: 'unique-submission-id-1' }),
+			env,
+			createSuccessfulFetch(),
+		);
+		assert.equal(first.status, 200);
+		assert.equal(await responseCode(first), 'sent');
+
+		const second = await handleContactPost(
+			createRequest({ submissionId: 'unique-submission-id-1' }),
+			env,
+			createSuccessfulFetch(),
+		);
+		assert.equal(second.status, 409);
+		assert.equal(await responseCode(second), 'duplicate_submission');
+	});
 });
 
-test('English and Japanese contact pages render the shared topic identifiers', async () => {
-	const [english, japanese] = await Promise.all([
+test('English and Japanese Letters pages render the shared topic identifiers and legacy routes redirect', async () => {
+	const [english, japanese, legacyContactEn, legacyContactJa, legacyGospelEn, legacyGospelJa] = await Promise.all([
+		readFile(new URL('../src/pages/letters.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/letters.astro', import.meta.url), 'utf8'),
 		readFile(new URL('../src/pages/contact.astro', import.meta.url), 'utf8'),
 		readFile(new URL('../src/pages/ja/contact.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/gospel.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/gospel.astro', import.meta.url), 'utf8'),
 	]);
 	for (const [page, locale] of [[english, 'en'], [japanese, 'ja']]) {
 		assert.match(page, /CONTACT_TOPICS\.map/);
@@ -329,4 +437,8 @@ test('English and Japanese contact pages render the shared topic identifiers', a
 		assert.match(page, /data-locale=/);
 		assert.match(page, /contact-form\.ts/);
 	}
+	assert.match(legacyContactEn, /Astro\.redirect\('\/letters\/', 301\)/);
+	assert.match(legacyContactJa, /Astro\.redirect\('\/ja\/letters\/', 301\)/);
+	assert.match(legacyGospelEn, /Astro\.redirect\('\/discover-hope\/', 301\)/);
+	assert.match(legacyGospelJa, /Astro\.redirect\('\/ja\/discover-hope\/', 301\)/);
 });

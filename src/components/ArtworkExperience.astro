@@ -1,5 +1,6 @@
 ---
 import { ARTWORK, type ArtworkCollection } from '../data/artwork';
+import ReflectionCTA from './ReflectionCTA.astro';
 
 interface Props {
 	locale: 'en' | 'ja';
@@ -72,6 +73,12 @@ const collectionLabel = (collection: ArtworkCollection) =>
 			))}
 		</div>
 	</section>
+	<ReflectionCTA
+		locale={locale}
+		contentType="artwork"
+		sourceSlug="artwork"
+		compact={true}
+	/>
 	<dialog class="artwork-dialog" aria-label={copy.title} data-artwork-dialog data-position-label={copy.position}>
 		<div class="artwork-dialog__toolbar">
 			<p data-artwork-counter aria-live="polite"></p>

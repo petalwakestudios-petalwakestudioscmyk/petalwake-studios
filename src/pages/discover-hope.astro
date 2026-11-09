@@ -1,0 +1,364 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import LineContactCTA from '../components/LineContactCTA.astro';
+import { DISCOVER_HOPE_DESCRIPTION, LINE_URL, SITE_TITLE } from '../consts';
+import { buildLettersHref } from '../i18n/routing';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Discover Hope | ${SITE_TITLE}`}
+			description={DISCOVER_HOPE_DESCRIPTION}
+		/>
+	</head>
+	<body class="gospel-page discover-hope-page">
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<SiteHeader />
+		<main
+			id="main-content"
+			tabindex="-1"
+			data-analytics-view="discover_hope_view"
+			data-source-page="/discover-hope/"
+		>
+			<!-- Pastoral & theological content marked for pastoral and native Japanese Christian review -->
+			<header class="gospel-intro discover-hope-hero" data-reveal>
+				<p class="eyebrow">Discover Hope · <span lang="ja">希望を見つける</span></p>
+				<h1>A hope that does not depend on pretending everything is fine.</h1>
+				<p class="gospel-intro__lead">
+					Petalwake Studios believes hope is more than optimism or positive thinking. True Christian
+					hope is anchored in a real person and a real historical event: the life, sacrificial
+					death, and bodily resurrection of Jesus Christ, the Son of God.
+				</p>
+			</header>
+
+			<section class="gospel-section" aria-labelledby="hope-not-alone-title" data-reveal>
+				<p class="eyebrow">01 · You are not alone</p>
+				<div>
+					<h2 id="hope-not-alone-title">Perhaps you have been carrying a quiet weight alone.</h2>
+					<p class="discover-hope__jp-echo" lang="ja">あなたは、一人ではありません。</p>
+					<p>
+						Perhaps you know what it is like to smile in front of others while feeling exhausted
+						inside. You may have experienced the pressure to meet expectations, the fear of
+						disappointing family or colleagues, or the quiet dread of becoming a burden if you ever
+						admitted how much you were hurting.
+					</p>
+					<p>
+						If this describes you—hiding weakness, feeling unseen in a crowd, or wondering in the
+						stillness of the night whether your life has lasting meaning—you are not the only one
+						who has stood there.
+					</p>
+					<blockquote class="discover-hope__question">
+						<p>What if your worth is not determined by whether you meet everyone’s expectations?</p>
+						<cite lang="ja">もし、あなたの価値が、誰かの期待によって決まるものではないとしたら？</cite>
+					</blockquote>
+				</div>
+			</section>
+
+			<section class="gospel-section gospel-section--light" aria-labelledby="hope-created-title" data-reveal>
+				<p class="eyebrow">02 · Created and known</p>
+				<div>
+					<h2 id="hope-created-title">Your existence is not an accident.</h2>
+					<p>
+						The Christian faith begins not with human effort, but with a holy, loving Creator. God
+						made the universe and formed human beings in His own image—with inherent dignity, moral
+						worth, and a capacity to know Him (Genesis 1:1, 1:26–27; Psalm 139:1–14).
+					</p>
+					<p>
+						Your value does not rise or fall with your usefulness, achievement, social standing, or
+						other people’s approval. Because God is your Creator, your life has meaning, and He
+						knows you completely—even the parts no one else sees. We were created to live in
+						relationship with our Maker.
+					</p>
+				</div>
+			</section>
+
+			<section class="gospel-section" aria-labelledby="hope-sin-title" data-reveal>
+				<p class="eyebrow">03 · What does the Bible mean by sin?</p>
+				<div>
+					<h2 id="hope-sin-title">More than breaking rules—turning away from the One who made us.</h2>
+					<p class="discover-hope__jp-echo" lang="ja">罪とは何ですか？</p>
+					<p>
+						In both English and Japanese (<span lang="ja">罪</span>), the word “sin” is often
+						mistaken for a criminal offense or simply being worse than our neighbors. In the Bible,
+						sin reaches much deeper.
+					</p>
+					<p>
+						Sin is turning away from God and living as though we belong only to ourselves. It shows
+						itself not only in outward actions, but in pride, selfishness, hatred, deceit,
+						exploitation, and our failure to love God and one another as we ought. Every human being
+						is affected, and each of us carries personal moral responsibility before our holy
+						Creator. Sin fractures our world and separates humanity from God (Romans 3:23; Isaiah
+						59:2; Romans 6:23).
+					</p>
+				</div>
+			</section>
+
+			<section class="gospel-section gospel-section--light" aria-labelledby="hope-hidden-title" data-reveal>
+				<p class="eyebrow">04 · The parts we hide</p>
+				<div>
+					<h2 id="hope-hidden-title">Guilt, shame, and the fear of being truly known.</h2>
+					<p class="discover-hope__jp-echo" lang="ja">隠したい自分</p>
+					<p>
+						Many of us carry memories we wish we could erase: words we cannot take back, people we
+						have hurt, regrets we hide behind a composed face, and the fear that if anyone knew the
+						whole truth about us, we would be rejected.
+					</p>
+					<p>
+						At the same time, it is vital to speak with clarity and compassion: <strong>the moral
+						guilt of our own wrongdoing is completely different from the shame imposed on someone
+						because another person harmed them.</strong> If you have been mistreated, betrayed, or
+						abused, you are not morally guilty for the evil committed against you. God sees both the
+						wrongs we have committed and the wounds we have suffered, and He does not confuse the
+						two.
+					</p>
+				</div>
+			</section>
+
+			<section class="gospel-section" aria-labelledby="hope-jesus-title" data-reveal>
+				<p class="eyebrow">05 · Jesus Christ</p>
+				<div>
+					<h2 id="hope-jesus-title">Jesus does not turn away from your pain or shame.</h2>
+					<blockquote class="discover-hope__question">
+						<p lang="ja">イエスは、あなたの痛みや恥から目をそらしません。</p>
+						<cite>Jesus does not turn away from your pain or shame.</cite>
+					</blockquote>
+					<p>
+						Jesus Christ is not merely a wise teacher or an inspirational example. He is the eternal
+						Son of God who entered our world as a real human being. He lived a life of complete love
+						and holiness, without sin (Hebrews 4:15). Yet He experienced betrayal, rejection,
+						injustice, and public humiliation.
+					</p>
+					<p>
+						Out of love, Jesus voluntarily went to the cross. In His death, He stood in our place as
+						our substitute and sacrifice—bearing the righteous judgment, guilt, and shame of our
+						sins upon Himself so that we could be forgiven and reconciled to God (1 Corinthians
+						15:3–4; Romans 5:8; 1 Peter 2:24).
+					</p>
+				</div>
+			</section>
+
+			<section class="gospel-section gospel-section--light" aria-labelledby="hope-grace-title" data-reveal>
+				<p class="eyebrow">06 · Grace</p>
+				<div>
+					<h2 id="hope-grace-title">You do not have to earn God’s love by trying harder.</h2>
+					<p class="discover-hope__jp-echo" lang="ja">もっと頑張ることで、神の愛を獲得する必要はありません。</p>
+					<p>
+						Grace is God’s undeserved gift. We cannot erase our sin or make ourselves right with God
+						through good behavior, religious effort, social respectability, or exhausting ourselves
+						trying to be enough.
+					</p>
+					<p>
+						Salvation is given by God’s grace through faith in Jesus Christ—not as a wage for the
+						deserving, but as a gift of mercy for those who know they need forgiveness (Ephesians
+						2:8–9). Grace forgives our past and begins a genuinely changed life from the inside out.
+					</p>
+				</div>
+			</section>
+
+			<section class="gospel-section" aria-labelledby="hope-resurrection-title" data-reveal>
+				<p class="eyebrow">07 · Resurrection</p>
+				<div>
+					<h2 id="hope-resurrection-title">Jesus physically rose from the dead.</h2>
+					<p>
+						On the third day after His crucifixion and burial, Jesus bodily rose from the dead (1
+						Corinthians 15:3–4, 20; Luke 24:36–43). Why does this matter? Because if Jesus had stayed
+						in the grave, His cross would be only a tragic memory. His physical resurrection proves
+						that His sacrifice was accepted, that sin and death have been defeated, and that He is
+						alive today.
+					</p>
+					<blockquote class="discover-hope__question">
+						<p>With Jesus, you can begin a new life.</p>
+						<cite lang="ja">イエスと共に、新しく歩み始めることができます。</cite>
+					</blockquote>
+				</div>
+			</section>
+
+			<section class="gospel-section gospel-section--invitation" aria-labelledby="hope-response-title" data-reveal>
+				<p class="eyebrow">08 · Response</p>
+				<div>
+					<h2 id="hope-response-title">Coming to Jesus in honesty and trust.</h2>
+					<p>
+						Jesus invites us to respond through <strong>repentance</strong> and
+						<strong>faith</strong> (Mark 1:15; Romans 10:9–13). Repentance means turning away from
+						sin and self-reliance to return to God. Faith means placing your trust in Jesus Christ
+						as your Lord and Savior—relying on His death and resurrection for forgiveness and
+						reconciliation with God, and learning to follow Him in everyday life.
+					</p>
+					<p>
+						Following Jesus does not mean becoming culturally Western or dejarising who you are. The
+						living God is the Creator of all peoples, and following Christ in Japan means walking
+						with Him right where you live. Honest questions, doubts, and careful investigation are
+						always welcome.
+					</p>
+					<div class="gospel-next-steps discover-hope__prayer-box">
+						<h3>An optional simple prayer</h3>
+						<p>
+							Merely repeating particular words does not save anyone—God listens to the honest
+							posture of your heart. If you want to speak to God today—even with remaining
+							questions—you can pray in your own words, or quietly pray something like this:
+						</p>
+						<blockquote class="discover-hope__prayer">
+							<p>
+								“Living God, thank You for making me and knowing me. I admit that I have turned away
+								from You and sinned, and that I cannot save myself. Thank You that Jesus Christ died
+								on the cross for my sins and rose bodily from the dead. Please forgive me, reconcile
+								me to Yourself, and teach me to trust and follow Jesus. Amen.”
+							</p>
+						</blockquote>
+					</div>
+				</div>
+			</section>
+
+			<section class="gospel-section gospel-section--light" aria-labelledby="hope-next-steps-title" data-reveal>
+				<p class="eyebrow">09 · Next steps</p>
+				<div>
+					<h2 id="hope-next-steps-title">Move at your own pace.</h2>
+					<p>
+						There is no pressure, no account creation, and no mailing list. Choose whatever would be
+						helpful for you today:
+					</p>
+					<div class="discover-hope__pathways" role="list">
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={buildLettersHref('en', { topic: 'jesus', from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="jesus_question_interest"
+							data-source-page="/discover-hope/"
+							data-cta-placement="next-step-jesus"
+							data-topic-category="jesus"
+						>
+							<strong>Learn more about Jesus</strong>
+							<span lang="ja">イエスについてもっと知りたい</span>
+						</a>
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={buildLettersHref('en', { topic: 'bible', from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="bible_interest"
+							data-source-page="/discover-hope/"
+							data-cta-placement="next-step-bible"
+							data-topic-category="bible"
+						>
+							<strong>Read the Bible</strong>
+							<span lang="ja">聖書を読んでみたい</span>
+						</a>
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={buildLettersHref('en', { topic: 'prayer', from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="prayer_interest"
+							data-source-page="/discover-hope/"
+							data-cta-placement="next-step-prayer"
+							data-topic-category="prayer"
+						>
+							<strong>Ask for prayer</strong>
+							<span lang="ja">祈ってほしい</span>
+						</a>
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={buildLettersHref('en', { topic: 'faith', from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="discover_hope_next_step"
+							data-source-page="/discover-hope/"
+							data-cta-placement="next-step-question"
+							data-topic-category="faith"
+						>
+							<strong>Ask a question</strong>
+							<span lang="ja">質問があります</span>
+						</a>
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={buildLettersHref('en', { topic: 'life', from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="discover_hope_next_step"
+							data-source-page="/discover-hope/"
+							data-cta-placement="next-step-talk"
+							data-topic-category="life"
+						>
+							<strong>Talk to someone</strong>
+							<span lang="ja">誰かと話したい</span>
+						</a>
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={buildLettersHref('en', { from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="discover_hope_next_step"
+							data-source-page="/discover-hope/"
+							data-cta-placement="next-step-letter"
+						>
+							<strong>Write a Letter</strong>
+							<span lang="ja">手紙を書く</span>
+						</a>
+						<a
+							role="listitem"
+							class="discover-hope__pathway"
+							href={LINE_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							data-analytics-event="line_click"
+							data-source-page="/discover-hope/"
+							data-cta-placement="next-step-line"
+						>
+							<strong>Chat on LINE <span aria-hidden="true">↗</span></strong>
+							<span lang="ja">LINEで話す</span>
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="gospel-callout discover-hope-ending" aria-labelledby="gospel-questions-title" data-reveal>
+				<p class="eyebrow">Conversation</p>
+				<div>
+					<h2 id="gospel-questions-title">It is okay if you are still unsure what you believe.</h2>
+					<p class="discover-hope__ending-sub">
+						If you have questions, you are welcome to talk with us.
+					</p>
+					<p class="discover-hope__jp-echo" lang="ja">
+						まだ何を信じているのかわからなくても、大丈夫です。質問があれば、話してみませんか？
+					</p>
+					<div class="gospel-callout__actions">
+						<a
+							class="button button--primary"
+							href={LINE_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							data-analytics-event="line_click"
+							data-source-page="/discover-hope/"
+							data-cta-placement="discover-hope-ending-line"
+						>
+							<span>Chat on LINE</span>
+							<span lang="ja">LINEで話す</span>
+							<span aria-hidden="true">↗</span>
+						</a>
+						<a
+							class="button button--quiet"
+							href={buildLettersHref('en', { from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="discover_hope_next_step"
+							data-source-page="/discover-hope/"
+							data-cta-placement="discover-hope-ending-letter"
+						>
+							<span>Write a Letter</span>
+							<span lang="ja">手紙を書く</span>
+							<span aria-hidden="true">↗</span>
+						</a>
+					</div>
+					<div class="discover-hope__line-embed">
+						<LineContactCTA
+							locale="en"
+							compact={true}
+							showQrCode={true}
+							sourcePage="/discover-hope/"
+							placement="discover-hope-qr"
+							headingLevel="h3"
+						/>
+					</div>
+				</div>
+			</section>
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

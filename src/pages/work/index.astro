@@ -1,5 +1,6 @@
 ---
 import BaseHead from '../../components/BaseHead.astro';
+import ReflectionCTA from '../../components/ReflectionCTA.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { SITE_TITLE, WORK_DESCRIPTION } from '../../consts';
@@ -62,7 +63,14 @@ const featuredFilms = FILMS.filter((film) => film.featured);
 				))}
 			</section>
 
+			<ReflectionCTA
+				locale="en"
+				contentType="film"
+				sourcePath="/work/"
+				sourceSlug="films"
+				compact={true}
+			/>
 		</main>
-		<SiteFooter />
+		<SiteFooter showConversationCta={false} />
 	</body>
 </html>

@@ -1,6 +1,8 @@
 ---
 import { getIshiLanguage, getIshiPage, ISHI_PATH } from '../../../data/ishi';
 
+export const prerender = false;
+
 const language = getIshiLanguage(Astro.url.searchParams.get('lang'));
 const page = getIshiPage(Astro.url.searchParams.get('page'));
 return Astro.redirect(`${ISHI_PATH}?lang=${language}#page-${page}`, 301);

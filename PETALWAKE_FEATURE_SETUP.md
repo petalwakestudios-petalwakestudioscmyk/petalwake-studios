@@ -2,20 +2,27 @@
 
 This guide covers the contact form, its Cloudflare services, browser storage, and appearance preferences. Do not deploy until the provider configuration below is complete.
 
-## Contact email routing
+## Letters (`/letters/`, `/ja/letters/`) email routing & LINE integration
 
-The Worker sends email through Resend. Topic values are stable identifiers shared by the English and Japanese forms; translated labels are presentation only.
+The Worker sends email through Resend. Topic values are stable identifiers shared by the English and Japanese Letters forms; translated labels are presentation only.
 
-| Topic | Destination |
-| --- | --- |
-| `general` | `hello@petalwakestudios.com` |
-| `ministry` | `ministry@petalwakestudios.com` |
-| `japan` | `japan@petalwakestudios.com` |
-| `media` | `media@petalwakestudios.com` |
-| `collaboration` | `contact@petalwakestudios.com` |
-| `other` | `contact@petalwakestudios.com` |
+| Topic (`LETTER_TOPICS`) | Category | Destination |
+| --- | --- | --- |
+| `work` | `work` | `hello@petalwakestudios.com` |
+| `life` | `personal_reflection` | `japan@petalwakestudios.com` |
+| `anxiety_loneliness` | `personal_reflection` | `japan@petalwakestudios.com` |
+| `expectations` | `personal_reflection` | `japan@petalwakestudios.com` |
+| `faith` | `faith_exploration` | `ministry@petalwakestudios.com` |
+| `jesus` | `faith_exploration` | `ministry@petalwakestudios.com` |
+| `bible` | `faith_exploration` | `ministry@petalwakestudios.com` |
+| `prayer` | `prayer` | `ministry@petalwakestudios.com` |
+| `business` | `business` | `media@petalwakestudios.com` |
+| `other` | `other` | `contact@petalwakestudios.com` |
 
-The centralized server configuration also defines `info@petalwakestudios.com` for appropriate administrative notifications. It is not currently a contact-form destination. Visitors cannot choose a recipient.
+Legacy topic identifiers (`general`, `ministry`, `japan`, `media`, `collaboration`) remain supported in `src/server/contact-routing.ts` for backward compatibility. The centralized server configuration also defines `info@petalwakestudios.com` for appropriate administrative notifications. Visitors cannot choose a raw email recipient.
+
+- **Reply vs. Anonymous submissions**: When `wantsResponse` is `yes`, a valid `email` is required and set as `reply_to` on the outbound Resend email. When `wantsResponse` is `no`, both `name` and `email` are optional so a visitor may write anonymously without receiving a reply.
+- **LINE integration**: The verified LINE URL (`https://line.me/ti/p/T5XCLqFt88`) and unmodified QR code (`/images/contact/petalwake-line-qr.jpg`, 900×900) are configured in `src/consts.ts` and rendered by `src/components/LineContactCTA.astro`. Do not recolor, crop, blur, or overlay effects onto the QR code image.
 
 ### Resend setup
 

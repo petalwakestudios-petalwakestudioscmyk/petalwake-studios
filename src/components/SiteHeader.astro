@@ -15,7 +15,9 @@ const ishiHref = `/featured-work/ishi/?lang=${locale}`;
 const mangaHref = localizedPath('/manga/', locale);
 const artworkHref = localizedPath('/artwork/', locale);
 const aboutHref = localizedPath('/about/', locale);
-const contactHref = localizedPath('/contact/', locale);
+const discoverHopeHref = localizedPath('/discover-hope/', locale);
+const forTonightHref = localizedPath('/for-tonight/', locale);
+const lettersHref = localizedPath('/letters/', locale);
 const ishiLanguageHref = (language: 'en' | 'ja') => {
 	const url = new URL(Astro.url);
 	url.searchParams.set('lang', language);
@@ -25,7 +27,7 @@ const englishHref = ishiRoute ? ishiLanguageHref('en') : localizedPath(Astro.url
 const japaneseHref = ishiRoute ? ishiLanguageHref('ja') : localizedPath(Astro.url.pathname, 'ja');
 ---
 
-<header class="site-header" data-japanese-href={japaneseHref}>
+<header class="site-header" data-japanese-href={japaneseHref} data-ishi-route={ishiRoute ? 'true' : undefined}>
 	<a class="site-header__wordmark" href={homeHref} aria-label={`${SITE_TITLE} ${labels.home}`}>
 		<span>PETALWAKE<br />STUDIOS</span>
 	</a>
@@ -50,7 +52,9 @@ const japaneseHref = ishiRoute ? ishiLanguageHref('ja') : localizedPath(Astro.ur
 				<a href={mangaHref} aria-current={Astro.url.pathname === mangaHref ? 'page' : undefined}>{labels.manga}</a>
 				<a href={artworkHref} aria-current={Astro.url.pathname === artworkHref ? 'page' : undefined}>{labels.artwork}</a>
 				<a href={aboutHref} aria-current={Astro.url.pathname === aboutHref ? 'page' : undefined}>{labels.about}</a>
-				<a href={contactHref} aria-current={Astro.url.pathname === contactHref ? 'page' : undefined}>{labels.contact}</a>
+				<a href={discoverHopeHref} aria-current={Astro.url.pathname === discoverHopeHref ? 'page' : undefined}>{labels.discoverHope}</a>
+				<a href={forTonightHref} aria-current={Astro.url.pathname.startsWith(forTonightHref) ? 'page' : undefined}>{labels.forTonight}</a>
+				<a href={lettersHref} aria-current={Astro.url.pathname === lettersHref ? 'page' : undefined}>{labels.letters}</a>
 				<a class="site-header__cta" href={ishiHref}>{labels.readIshi}</a>
 			</div>
 		</nav>
@@ -131,17 +135,25 @@ const japaneseHref = ishiRoute ? ishiLanguageHref('ja') : localizedPath(Astro.ur
 		window.petalwakeAppearance?.setPreference(nextPreference);
 	});
 
+	const headerElement = document.querySelector<HTMLElement>('.site-header');
+	const isIshiPage = headerElement?.dataset.ishiRoute === 'true';
+
 	try {
 		const selectedLanguage = localStorage.getItem('petalwake-language');
-		const japaneseDestination = document.querySelector<HTMLElement>('.site-header')?.dataset.japaneseHref;
+		const japaneseDestination = headerElement?.dataset.japaneseHref;
 		if (
 			document.documentElement.lang === 'en' &&
-			!ishiRoute &&
+			!isIshiPage &&
 			selectedLanguage === 'ja' &&
 			japaneseDestination &&
 			window.location.pathname !== japaneseDestination
 		) {
-			window.location.replace(japaneseDestination);
+			const currentSearch = window.location.search;
+			window.location.replace(
+				currentSearch && !japaneseDestination.includes('?')
+					? `${japaneseDestination}${currentSearch}`
+					: japaneseDestination,
+			);
 		}
 	} catch (error) {
 		console.warn('The saved language preference could not be read in this browser.', error);

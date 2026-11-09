@@ -1,0 +1,112 @@
+---
+import { LINE_QR_PATH, LINE_URL } from '../consts';
+import type { Locale } from '../i18n/routing';
+
+interface Props {
+	locale: Locale;
+	compact?: boolean;
+	showQrCode?: boolean;
+	sourcePage?: string;
+	placement?: string;
+	headingLevel?: 'h2' | 'h3';
+}
+
+const {
+	locale,
+	compact = false,
+	showQrCode = !compact,
+	sourcePage,
+	placement = compact ? 'compact-line' : 'letters-line',
+	headingLevel = 'h2',
+} = Astro.props;
+
+const HeadingTag = headingLevel;
+
+const copy = {
+	ja: {
+		eyebrow: 'LINE · 気軽な対話',
+		heading: 'LINEで話す',
+		lead: 'メールより気軽に話したい方は、LINEからでもメッセージを送ることができます。',
+		body: '物語のこと、日々のこと、信仰のこと。どんなことからでも大丈夫です。',
+		ctaPrimary: 'LINEで話す',
+		ctaSub: 'LINEアプリを開く',
+		qrInstruction: 'スマートフォンでQRコードを読み取ってください。',
+		qrAlt: 'Petalwake StudiosをLINEで追加するQRコード',
+		trust: [
+			'信仰を強制したり、無理に勧誘したりすることはありません。',
+			'話したくないことを話す必要もありません。',
+			'あなたのペースで大丈夫です。',
+		],
+	},
+	en: {
+		eyebrow: 'LINE · Casual conversation',
+		heading: 'Prefer a simple conversation?',
+		lead: 'You can also message Petalwake Studios on LINE.',
+		body: 'Stories, everyday life, faith, or simply something on your mind. You are welcome to start wherever you are.',
+		ctaPrimary: 'Chat on LINE',
+		ctaSub: 'LINEで話す',
+		qrInstruction: 'Scan with your phone to connect.',
+		qrAlt: 'QR code to connect with Petalwake Studios on LINE',
+		trust: [
+			'We will not pressure you to believe or participate in anything.',
+			'You never have to discuss something you are uncomfortable sharing.',
+			'You are welcome to move at your own pace.',
+		],
+	},
+}[locale];
+---
+
+<!-- Editorial & Japanese ministry copy flagged for native Japanese Christian review -->
+<section
+	class:list={[
+		'line-contact-card',
+		compact && 'line-contact-card--compact',
+		showQrCode && 'line-contact-card--with-qr',
+	]}
+	aria-label={copy.heading}
+	data-line-contact
+>
+	<div class="line-contact-card__content">
+		<p class="eyebrow">{copy.eyebrow}</p>
+		<HeadingTag class="line-contact-card__heading">{copy.heading}</HeadingTag>
+		<p class="line-contact-card__lead">{copy.lead}</p>
+		<p class="line-contact-card__body">{copy.body}</p>
+
+		<div class="line-contact-card__actions">
+			<a
+				class="button button--line"
+				href={LINE_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				data-analytics-event="line_click"
+				data-source-page={sourcePage}
+				data-cta-placement={placement}
+			>
+				<span class="button--line__badge" aria-hidden="true">LINE</span>
+				<span>{copy.ctaPrimary}</span>
+				{locale === 'en' && <span class="button--line__ja" lang="ja">{copy.ctaSub}</span>}
+				<span aria-hidden="true">↗</span>
+			</a>
+		</div>
+
+		<ul class="line-contact-card__trust" aria-label={locale === 'ja' ? '安心してお話しいただくために' : 'Our commitment to your pace'}>
+			{copy.trust.map((line) => <li>{line}</li>)}
+		</ul>
+	</div>
+
+	{showQrCode && (
+		<figure class="line-contact-card__qr">
+			<div class="line-contact-card__qr-frame">
+				<img
+					src={LINE_QR_PATH}
+					alt={copy.qrAlt}
+					width="900"
+					height="900"
+					loading="lazy"
+					decoding="async"
+				/>
+			</div>
+			<figcaption>{copy.qrInstruction}</figcaption>
+		</figure>
+	)}
+</section>

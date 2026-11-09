@@ -1,6 +1,7 @@
 ---
 import BaseHead from '../../components/BaseHead.astro';
 import ProductionNotes from '../../components/ProductionNotes.astro';
+import ReflectionCTA from '../../components/ReflectionCTA.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { SITE_TITLE, YOUTUBE_CHANNEL } from '../../consts';
@@ -155,7 +156,7 @@ const description =
 						require anyone to remain in an unsafe relationship, restore trust, or reconcile without
 						truth and safety. Psalm 103:10-12 speaks of the mercy God shows those who fear Him.
 					</p>
-					<a href="/gospel/">Explore the gospel of Jesus Christ <span aria-hidden="true">↗</span></a>
+					<a href="/discover-hope/">Discover the hope found in Jesus Christ <span aria-hidden="true">↗</span></a>
 				</div>
 			</section>
 
@@ -172,26 +173,19 @@ const description =
 				</details>
 			</section>
 
-			<section class="project-watch section-wrap" aria-labelledby="watch-title" data-reveal>
-				<p class="eyebrow">Further exploration</p>
-				<div>
-					<h2 id="watch-title">Carry the conversation further.</h2>
-					<p>
-						For a private conversation about the film or its questions, use the contact form. To
-						explore the Christian hope behind our work, read the gospel.
-					</p>
-					<a class="button button--primary" href="/gospel/">Read the gospel <span aria-hidden="true">↗</span></a>
-					<a class="project-watch__channel" href="/contact/">
-						Use the contact form <span aria-hidden="true">↗</span>
-					</a>
-					<a class="project-watch__channel" href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer">
-						Visit Petalwake Studios on YouTube <span aria-hidden="true">↗</span>
-					</a>
-				</div>
-			</section>
+			<ReflectionCTA
+				locale="en"
+				contentType="film"
+				title={film.title}
+				sourcePath="/work/the-last-winter/"
+				sourceSlug="the-last-winter"
+			/>
 
 			<nav class="project-back" aria-label="Project navigation">
 				<a href="/work/"><span aria-hidden="true">←</span> Back to Work</a>
+				<a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer">
+					Visit Petalwake Studios on YouTube <span aria-hidden="true">↗</span>
+				</a>
 			</nav>
 			<noscript>
 				<p class="project-noscript">
@@ -201,7 +195,7 @@ const description =
 				</p>
 			</noscript>
 		</main>
-		<SiteFooter />
+		<SiteFooter showConversationCta={false} />
 	</body>
 </html>
 

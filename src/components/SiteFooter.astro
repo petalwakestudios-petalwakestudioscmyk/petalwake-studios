@@ -1,13 +1,31 @@
 ---
 import { SITE_TITLE } from '../consts';
 import SocialLinks from './SocialLinks.astro';
+import GlobalConversationCTA from './GlobalConversationCTA.astro';
 import { common } from '../i18n/common';
 import { localeFromPath, localizedPath } from '../i18n/routing';
 
+interface Props {
+	showConversationCta?: boolean;
+}
+
 const year = new Date().getFullYear();
-const locale = localeFromPath(Astro.url.pathname);
+const pathname = Astro.url.pathname;
+const ishiRoute = pathname.startsWith('/featured-work/ishi');
+const locale = ishiRoute
+	? (Astro.url.searchParams.get('lang') === 'ja' ? 'ja' : 'en')
+	: localeFromPath(pathname);
 const labels = common[locale];
+
+const defaultShowCta =
+	pathname === '/' ||
+	pathname === '/ja/' ||
+	pathname === '/about/' ||
+	pathname === '/ja/about/';
+const { showConversationCta = defaultShowCta } = Astro.props;
 ---
+
+{showConversationCta && <GlobalConversationCTA locale={locale} sourcePath={pathname} />}
 
 <footer class="site-footer">
 	<a class="site-footer__name" href={localizedPath('/', locale)}>{SITE_TITLE}</a>
@@ -19,8 +37,9 @@ const labels = common[locale];
 		<a href={localizedPath('/manga/', locale)}>{labels.manga}</a>
 		<a href={localizedPath('/artwork/', locale)}>{labels.artwork}</a>
 		<a href={localizedPath('/about/', locale)}>{labels.about}</a>
-		<a href={localizedPath('/gospel/', locale)}>{labels.gospel}</a>
-		<a href={localizedPath('/contact/', locale)}>{labels.contact}</a>
+		<a href={localizedPath('/discover-hope/', locale)}>{labels.discoverHope}</a>
+		<a href={localizedPath('/for-tonight/', locale)}>{labels.forTonight}</a>
+		<a href={localizedPath('/letters/', locale)}>{labels.letters}</a>
 		<a href={localizedPath('/privacy/', locale)}>{labels.privacy}</a>
 	</nav>
 	<SocialLinks class="site-footer__social" label={labels.socialLabel} />

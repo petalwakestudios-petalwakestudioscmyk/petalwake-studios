@@ -10,12 +10,22 @@ const localizedRoutePairs = {
 	'ja/index.html': { en: '/', ja: '/ja/' },
 	'about/index.html': { en: '/about/', ja: '/ja/about/' },
 	'ja/about/index.html': { en: '/about/', ja: '/ja/about/' },
-	'contact/index.html': { en: '/contact/', ja: '/ja/contact/' },
-	'ja/contact/index.html': { en: '/contact/', ja: '/ja/contact/' },
+	'letters/index.html': { en: '/letters/', ja: '/ja/letters/' },
+	'ja/letters/index.html': { en: '/letters/', ja: '/ja/letters/' },
 	'privacy/index.html': { en: '/privacy/', ja: '/ja/privacy/' },
 	'ja/privacy/index.html': { en: '/privacy/', ja: '/ja/privacy/' },
-	'gospel/index.html': { en: '/gospel/', ja: '/ja/gospel/' },
-	'ja/gospel/index.html': { en: '/gospel/', ja: '/ja/gospel/' },
+	'discover-hope/index.html': { en: '/discover-hope/', ja: '/ja/discover-hope/' },
+	'ja/discover-hope/index.html': { en: '/discover-hope/', ja: '/ja/discover-hope/' },
+	'for-tonight/index.html': { en: '/for-tonight/', ja: '/ja/for-tonight/' },
+	'ja/for-tonight/index.html': { en: '/for-tonight/', ja: '/ja/for-tonight/' },
+	'for-tonight/when-you-feel-alone/index.html': {
+		en: '/for-tonight/when-you-feel-alone/',
+		ja: '/ja/for-tonight/when-you-feel-alone/',
+	},
+	'ja/for-tonight/when-you-feel-alone/index.html': {
+		en: '/for-tonight/when-you-feel-alone/',
+		ja: '/ja/for-tonight/when-you-feel-alone/',
+	},
 	'work/index.html': { en: '/work/', ja: '/ja/work/' },
 	'ja/work/index.html': { en: '/work/', ja: '/ja/work/' },
 	'work/the-last-winter/index.html': {
@@ -25,6 +35,15 @@ const localizedRoutePairs = {
 	'ja/work/the-last-winter/index.html': {
 		en: '/work/the-last-winter/',
 		ja: '/ja/work/the-last-winter/',
+	},
+	'manga/index.html': { en: '/manga/', ja: '/ja/manga/' },
+	'ja/manga/index.html': { en: '/manga/', ja: '/ja/manga/' },
+	'artwork/index.html': { en: '/artwork/', ja: '/ja/artwork/' },
+	'ja/artwork/index.html': { en: '/artwork/', ja: '/ja/artwork/' },
+	'featured-work/ishi/index.html': {
+		en: '/featured-work/ishi/?lang=en',
+		ja: '/featured-work/ishi/?lang=ja',
+		queryLocalized: true,
 	},
 };
 
@@ -464,7 +483,9 @@ const canonicalUrls = new Set(indexablePages.map((page) => page.canonical));
 for (const page of indexablePages) {
 	if (!sitemapUrls.has(page.canonical)) error(page.relativePath, `canonical is missing from the sitemap: ${page.canonical}`);
 }
-for (const pathname of Object.values(localizedRoutePairs).map((pair) => pair.ja)) {
+for (const pathname of Object.values(localizedRoutePairs)
+	.filter((pair) => !pair.queryLocalized)
+	.map((pair) => pair.ja)) {
 	const localizedUrl = new URL(pathname, siteOrigin).href;
 	if (!sitemapUrls.has(localizedUrl)) error('sitemap', `Japanese URL is missing: ${localizedUrl}`);
 }

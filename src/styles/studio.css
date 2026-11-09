@@ -6121,3 +6121,815 @@ html[data-theme="dark"] .project-conversation__form textarea {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+
+/* ==========================================================================
+   Japanese-Forward Hope & Conversation Journey
+   Letters / 手紙 · Discover Hope / 希望を見つける · For Tonight / 今夜のために
+   ========================================================================== */
+
+.letters-page .site-header,
+.discover-hope-page .site-header,
+.for-tonight-page .site-header {
+	color: var(--color-accent-foreground);
+}
+
+/* Reflection CTA (end of creative works) */
+.reflection-cta {
+	width: min(1160px, 100%);
+	margin: clamp(56px, 7vw, 96px) auto 0;
+	padding: 0 clamp(24px, 6vw, 80px) clamp(56px, 7vw, 88px);
+}
+
+.reflection-cta__inner {
+	display: grid;
+	grid-template-columns: minmax(140px, 0.36fr) minmax(0, 1.64fr);
+	gap: clamp(24px, 5vw, 72px);
+	padding: clamp(36px, 5vw, 64px) clamp(28px, 5vw, 68px);
+	border: 1px solid var(--color-border);
+	border-radius: 22px;
+	background: var(--color-surface);
+	color: var(--color-text-primary);
+}
+
+.reflection-cta--compact .reflection-cta__inner {
+	padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 52px);
+}
+
+.reflection-cta__body h2 {
+	margin: 0;
+	font-family: var(--display-font);
+	font-size: clamp(26px, 3.2vw, 40px);
+	font-weight: 400;
+	line-height: 1.25;
+	color: var(--color-text-primary);
+}
+
+.reflection-cta__paragraphs {
+	margin-top: 16px;
+}
+
+.reflection-cta__paragraphs p {
+	max-width: 62ch;
+	margin: 8px 0 0;
+	color: var(--color-text-secondary);
+	font-size: 16px;
+	line-height: 1.85;
+}
+
+.reflection-cta__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+	margin-top: 28px;
+}
+
+.reflection-cta__actions .button--quiet,
+.global-conversation-cta__actions .button--quiet,
+.letters-hero__jump .button--quiet,
+.letters-success__actions .button--quiet,
+.for-tonight-article__actions .button--quiet,
+.discover-hope-ending .button--quiet {
+	border-color: var(--color-border);
+	background: var(--color-surface-soft);
+	color: var(--color-text-primary);
+}
+
+.reflection-cta__actions .button--quiet:hover,
+.global-conversation-cta__actions .button--quiet:hover,
+.letters-hero__jump .button--quiet:hover,
+.letters-success__actions .button--quiet:hover,
+.for-tonight-article__actions .button--quiet:hover,
+.discover-hope-ending .button--quiet:hover {
+	border-color: var(--color-accent);
+	background: var(--color-surface-lavender);
+	color: var(--color-text-primary);
+}
+
+.reflection-cta__actions .button--quiet span,
+.global-conversation-cta__actions .button--quiet span,
+.letters-hero__jump .button--quiet span,
+.letters-success__actions .button--quiet span,
+.for-tonight-article__actions .button--quiet span,
+.discover-hope-ending .button--quiet span {
+	color: inherit;
+}
+
+/* Global Conversation CTA (near footer) */
+.global-conversation-cta {
+	border-top: 1px solid var(--color-border);
+	background: var(--color-surface-soft);
+	color: var(--color-text-primary);
+}
+
+.global-conversation-cta__inner {
+	display: flex;
+	width: min(1440px, 100%);
+	margin-inline: auto;
+	padding: clamp(44px, 6vw, 76px) clamp(24px, 7vw, 120px);
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 28px 48px;
+}
+
+.global-conversation-cta__text {
+	max-width: 600px;
+}
+
+.global-conversation-cta__text h2 {
+	margin: 10px 0 0;
+	font-family: var(--display-font);
+	font-size: clamp(24px, 2.8vw, 34px);
+	font-weight: 400;
+	line-height: 1.25;
+	color: var(--color-text-primary);
+}
+
+.global-conversation-cta__text p:not(.eyebrow) {
+	margin: 10px 0 0;
+	color: var(--color-text-secondary);
+	font-size: 15px;
+}
+
+.global-conversation-cta__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+}
+
+/* LINE Contact Card */
+.line-contact-card {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 28px;
+	padding: clamp(28px, 4vw, 44px);
+	border: 1px solid var(--color-border);
+	border-radius: 22px;
+	background: var(--color-surface);
+	color: var(--color-text-primary);
+}
+
+.line-contact-card--with-qr {
+	grid-template-columns: minmax(0, 1.25fr) minmax(200px, 240px);
+	align-items: start;
+}
+
+.line-contact-card--compact {
+	margin-top: 28px;
+	padding: clamp(22px, 3vw, 32px);
+	background: var(--color-surface);
+}
+
+.line-contact-card__heading {
+	margin: 10px 0 0;
+	font-family: var(--display-font);
+	font-size: clamp(26px, 3vw, 36px);
+	font-weight: 400;
+	line-height: 1.25;
+	color: var(--color-text-primary);
+}
+
+.line-contact-card__lead {
+	margin: 14px 0 0;
+	color: var(--color-text-primary);
+	font-size: 16px;
+	line-height: 1.8;
+}
+
+.line-contact-card__body {
+	margin: 10px 0 0;
+	color: var(--color-text-secondary);
+	font-size: 15px;
+	line-height: 1.8;
+}
+
+.line-contact-card__actions {
+	margin-top: 22px;
+}
+
+.button--line {
+	border: 1px solid var(--color-border);
+	border-radius: 999px;
+	background: var(--color-surface-lavender);
+	color: var(--color-text-primary);
+	font-weight: 700;
+	padding-inline: 22px;
+}
+
+.button--line:hover {
+	border-color: var(--color-accent);
+	background: var(--color-accent-warm);
+	color: var(--color-text-on-accent);
+}
+
+.button--line span {
+	color: inherit;
+}
+
+.button--line__badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #06c755;
+	color: #091d10 !important;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+}
+
+.button--line__ja {
+	font-size: 12px;
+	opacity: 0.88;
+}
+
+.line-contact-card__trust {
+	margin: 22px 0 0;
+	padding: 16px 0 0 18px;
+	border-top: 1px solid var(--color-border);
+	color: var(--color-text-secondary);
+	font-size: 13.5px;
+	line-height: 1.75;
+}
+
+.line-contact-card__trust li + li {
+	margin-top: 4px;
+}
+
+.line-contact-card__qr {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+/* Preserve the supplied QR code cleanly with untouched quiet zone */
+.line-contact-card__qr-frame {
+	padding: 12px;
+	border: 1px solid var(--color-border);
+	border-radius: 16px;
+	background: #ffffff;
+	box-shadow: 0 8px 24px rgb(18 16 32 / 8%);
+}
+
+.line-contact-card__qr-frame img {
+	display: block;
+	width: 196px;
+	height: 196px;
+	max-width: 100%;
+	object-fit: contain;
+	filter: none !important;
+	mix-blend-mode: normal !important;
+	opacity: 1 !important;
+}
+
+.line-contact-card__qr figcaption {
+	margin-top: 10px;
+	color: var(--color-text-secondary);
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+
+/* Letters / 手紙 Page */
+.letters-page main {
+	width: min(1320px, 100%);
+	margin-inline: auto;
+	padding: clamp(140px, 16vh, 200px) clamp(20px, 5vw, 88px) 96px;
+}
+
+.letters-hero {
+	max-width: 820px;
+}
+
+.letters-hero h1 {
+	margin: 12px 0 0;
+	font-family: var(--display-font);
+	font-size: clamp(38px, 5vw, 62px);
+	font-weight: 400;
+	line-height: 1.12;
+	color: var(--color-text-primary);
+}
+
+.letters-hero__ja-sub {
+	margin: 10px 0 0;
+	color: var(--color-text-accent);
+	font-size: 18px;
+}
+
+.letters-hero__welcome {
+	margin-top: 20px;
+}
+
+.letters-hero__welcome p {
+	max-width: 66ch;
+	margin: 10px 0 0;
+	color: var(--color-text-secondary);
+	font-size: 16px;
+	line-height: 1.85;
+}
+
+.letters-hero__jump {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	margin-top: 26px;
+}
+
+.letters-grid {
+	display: grid;
+	grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.18fr);
+	gap: clamp(24px, 3.5vw, 44px);
+	align-items: start;
+	margin-top: clamp(36px, 5vw, 56px);
+}
+
+.letters-card {
+	margin-top: 0 !important;
+}
+
+.letters-card__header h2 {
+	margin: 8px 0 0;
+	font-family: var(--display-font);
+	font-size: clamp(26px, 3vw, 36px);
+	font-weight: 400;
+	line-height: 1.25;
+	color: var(--color-text-primary);
+}
+
+.letters-context {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 18px 0 0;
+	padding: 12px 16px;
+	border: 1px solid var(--color-border);
+	border-radius: 12px;
+	background: var(--color-surface-lavender);
+	color: var(--color-text-primary);
+	font-size: 14px;
+}
+
+.contact-form__badge {
+	margin-left: 6px;
+	color: var(--color-text-secondary);
+	font-weight: 400;
+	font-size: 12px;
+}
+
+.contact-form__fieldset {
+	margin: 0;
+	padding: 14px 18px;
+	border: 1px solid var(--color-border);
+	border-radius: 14px;
+	background: var(--color-surface-soft);
+}
+
+.contact-form__fieldset legend {
+	padding: 0 6px;
+	color: var(--color-text-primary);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.contact-form__radio-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 24px;
+	margin-top: 6px;
+}
+
+.contact-form__radio {
+	display: inline-flex !important;
+	flex-direction: row !important;
+	align-items: center;
+	gap: 10px !important;
+	min-height: 44px;
+	cursor: pointer;
+}
+
+.contact-form__radio input[type="radio"] {
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	accent-color: var(--color-accent);
+}
+
+.letters-success {
+	margin-top: 28px;
+	padding: clamp(24px, 3.5vw, 36px);
+	border: 1px solid var(--color-border);
+	border-radius: 18px;
+	background: var(--color-surface-lavender);
+	color: var(--color-text-primary);
+}
+
+.letters-success h3 {
+	margin: 8px 0 0;
+	font-family: var(--display-font);
+	font-size: clamp(22px, 2.5vw, 30px);
+	font-weight: 400;
+}
+
+.letters-success p:not(.eyebrow) {
+	margin: 12px 0 0;
+	color: var(--color-text-secondary);
+	line-height: 1.8;
+}
+
+.letters-success__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 22px;
+}
+
+.letters-secondary {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(24px, 4vw, 44px);
+	margin-top: clamp(44px, 6vw, 72px);
+	padding: 0 !important;
+}
+
+.letters-secondary__block {
+	padding: clamp(26px, 3.5vw, 40px);
+	border: 1px solid var(--color-border);
+	border-radius: 20px;
+	background: var(--color-surface);
+}
+
+.letters-secondary__block--safety {
+	background: var(--color-surface-soft);
+}
+
+.letters-secondary__block h2 {
+	margin: 10px 0 0;
+	font-family: var(--display-font);
+	font-size: clamp(22px, 2.4vw, 30px);
+	font-weight: 400;
+	line-height: 1.3;
+	color: var(--color-text-primary);
+}
+
+.letters-secondary__block p:not(.eyebrow) {
+	margin: 14px 0 0;
+	color: var(--color-text-secondary);
+	font-size: 15px;
+	line-height: 1.8;
+}
+
+/* Discover Hope / 希望を見つける */
+.discover-hope__jp-echo {
+	margin: 10px 0 0 !important;
+	color: var(--color-text-accent) !important;
+	font-size: 15px !important;
+}
+
+.discover-hope__question {
+	margin: 24px 0 0;
+	padding: 20px 24px;
+	border-left: 3px solid var(--color-accent);
+	border-radius: 0 14px 14px 0;
+	background: var(--color-surface-lavender);
+}
+
+.discover-hope__question p {
+	margin: 0 !important;
+	color: var(--color-text-primary) !important;
+	font-family: var(--display-font);
+	font-size: clamp(19px, 2.2vw, 24px) !important;
+	line-height: 1.55 !important;
+}
+
+.discover-hope__question cite {
+	display: block;
+	margin-top: 8px;
+	color: var(--color-text-secondary);
+	font-style: normal;
+	font-size: 14px;
+}
+
+.discover-hope__prayer {
+	margin: 16px 0 0;
+	padding: 20px 24px;
+	border: 1px solid var(--color-border);
+	border-radius: 14px;
+	background: var(--color-surface);
+	color: var(--color-text-primary);
+}
+
+.discover-hope__prayer p {
+	margin: 0 !important;
+	color: var(--color-text-primary) !important;
+	font-style: italic;
+	line-height: 1.85 !important;
+}
+
+.discover-hope__pathways {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 14px;
+	margin-top: 24px;
+}
+
+.discover-hope__pathway {
+	display: flex;
+	min-height: 76px;
+	flex-direction: column;
+	justify-content: center;
+	gap: 4px;
+	padding: 16px 18px;
+	border: 1px solid var(--color-border);
+	border-radius: 14px;
+	background: var(--color-surface);
+	color: var(--color-text-primary);
+	text-decoration: none;
+	transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.discover-hope__pathway:hover {
+	border-color: var(--color-accent);
+	background: var(--color-surface-lavender);
+	transform: translateY(-2px);
+}
+
+.discover-hope__pathway strong {
+	font-size: 15px;
+	color: var(--color-text-primary);
+}
+
+.discover-hope__pathway span {
+	font-size: 13px;
+	color: var(--color-text-secondary);
+}
+
+.discover-hope__ending-sub {
+	font-size: 18px !important;
+	color: var(--color-text-primary) !important;
+}
+
+.discover-hope__line-embed {
+	margin-top: 28px;
+}
+
+/* For Tonight / 今夜のために */
+.for-tonight-page main {
+	width: min(1080px, 100%);
+	margin-inline: auto;
+	padding: clamp(140px, 16vh, 200px) clamp(24px, 6vw, 96px) 96px;
+}
+
+.for-tonight-hero {
+	max-width: 760px;
+}
+
+.for-tonight-hero h1 {
+	margin: 14px 0 0;
+	font-family: var(--display-font);
+	font-size: clamp(36px, 5vw, 58px);
+	font-weight: 400;
+	line-height: 1.22;
+	color: var(--color-text-primary);
+}
+
+.for-tonight-hero__jp {
+	margin: 14px 0 0;
+	color: var(--color-text-accent);
+	font-size: 17px;
+}
+
+.for-tonight-hero__lead {
+	margin: 20px 0 0;
+	color: var(--color-text-secondary);
+	font-size: 17px;
+	line-height: 1.85;
+}
+
+.for-tonight-list {
+	margin-top: clamp(48px, 6vw, 76px);
+}
+
+.for-tonight-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 24px;
+}
+
+.for-tonight-card {
+	padding: clamp(28px, 4vw, 40px);
+	border: 1px solid var(--color-border);
+	border-radius: 20px;
+	background: var(--color-surface);
+	color: var(--color-text-primary);
+}
+
+.for-tonight-card h3 {
+	margin: 10px 0 0;
+	font-family: var(--display-font);
+	font-size: clamp(24px, 2.8vw, 32px);
+	font-weight: 400;
+}
+
+.for-tonight-card h3 a {
+	text-decoration: none;
+}
+
+.for-tonight-card h3 a:hover {
+	text-decoration: underline;
+}
+
+.for-tonight-card p:not(.eyebrow) {
+	margin: 14px 0 0;
+	color: var(--color-text-secondary);
+	line-height: 1.8;
+}
+
+.for-tonight-card__cta {
+	display: inline-flex;
+	min-height: 44px;
+	align-items: center;
+	gap: 8px;
+	margin-top: 18px;
+	color: var(--color-text-accent);
+	font-size: 14px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.for-tonight-card__cta:hover {
+	text-decoration: underline;
+}
+
+.for-tonight-article {
+	max-width: 760px;
+	margin: 0 auto;
+}
+
+.for-tonight-article__back {
+	margin-bottom: 24px;
+}
+
+.for-tonight-article__back a {
+	display: inline-flex;
+	min-height: 44px;
+	align-items: center;
+	gap: 6px;
+	color: var(--color-text-accent);
+	font-size: 14px;
+	text-decoration: none;
+}
+
+.for-tonight-article__header h1 {
+	margin: 12px 0 0;
+	font-family: var(--display-font);
+	font-size: clamp(34px, 4.6vw, 52px);
+	font-weight: 400;
+	line-height: 1.24;
+	color: var(--color-text-primary);
+}
+
+.for-tonight-article__subtitle {
+	margin: 14px 0 0;
+	color: var(--color-text-accent);
+	font-size: 17px;
+	line-height: 1.75;
+}
+
+.for-tonight-article__section {
+	margin-top: 36px;
+	padding: clamp(26px, 4vw, 42px);
+	border: 1px solid var(--color-border);
+	border-radius: 20px;
+	background: var(--color-surface);
+}
+
+.for-tonight-article__section h2 {
+	margin: 0 0 14px;
+	font-family: var(--display-font);
+	font-size: clamp(22px, 2.6vw, 30px);
+	font-weight: 400;
+	line-height: 1.3;
+	color: var(--color-text-primary);
+}
+
+.for-tonight-article__section p:not(.eyebrow) {
+	margin: 14px 0 0;
+	color: var(--color-text-secondary);
+	font-size: 16px;
+	line-height: 1.9;
+}
+
+.for-tonight-article__section p:first-child {
+	margin-top: 0;
+}
+
+.for-tonight-article__scripture {
+	background: var(--color-surface-lavender);
+}
+
+.for-tonight-article__scripture blockquote,
+.for-tonight-article__prayer blockquote {
+	margin: 14px 0 0;
+	padding: 18px 22px;
+	border-left: 3px solid var(--color-accent);
+	background: var(--color-surface);
+	border-radius: 0 12px 12px 0;
+}
+
+.for-tonight-article__scripture blockquote p,
+.for-tonight-article__prayer blockquote p {
+	margin: 0;
+	color: var(--color-text-primary);
+	font-family: var(--display-font);
+	font-size: 18px;
+	line-height: 1.75;
+}
+
+.for-tonight-article__scripture cite {
+	display: block;
+	margin-top: 10px;
+	color: var(--color-text-accent);
+	font-style: normal;
+	font-size: 14px;
+}
+
+.for-tonight-article__invitation,
+.for-tonight-closing {
+	margin-top: 44px;
+	padding: clamp(30px, 4.5vw, 48px);
+	border: 1px solid var(--color-border);
+	border-radius: 22px;
+	background: var(--color-surface-soft);
+}
+
+.for-tonight-article__invitation h2,
+.for-tonight-closing h2 {
+	margin: 10px 0 0;
+	font-family: var(--display-font);
+	font-size: clamp(24px, 3vw, 34px);
+	font-weight: 400;
+	line-height: 1.28;
+	color: var(--color-text-primary);
+}
+
+.for-tonight-article__invitation p:not(.eyebrow),
+.for-tonight-closing p:not(.eyebrow) {
+	margin: 14px 0 0;
+	color: var(--color-text-secondary);
+	line-height: 1.85;
+}
+
+.for-tonight-article__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	margin-top: 24px;
+}
+
+@media (max-width: 960px) {
+	.letters-grid,
+	.letters-secondary,
+	.reflection-cta__inner {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 760px) {
+	.line-contact-card--with-qr {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* On mobile phones, prioritize the direct LINE button and omit redundant same-device QR */
+	.line-contact-card--compact .line-contact-card__qr {
+		display: none;
+	}
+
+	.line-contact-card__qr-frame img {
+		width: 156px;
+		height: 156px;
+	}
+
+	html:lang(ja) .letters-hero h1,
+	html:lang(ja) .for-tonight-hero h1,
+	html:lang(ja) .for-tonight-article__header h1 {
+		font-size: clamp(30px, 7.2vw, 44px);
+		line-height: 1.32;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.discover-hope__pathway,
+	.button {
+		transition: none;
+	}
+
+	.discover-hope__pathway:hover,
+	.button:hover {
+		transform: none;
+	}
+}
+

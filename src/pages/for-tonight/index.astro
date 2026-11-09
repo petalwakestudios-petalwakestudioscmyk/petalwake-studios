@@ -1,0 +1,113 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { FOR_TONIGHT_DESCRIPTION, LINE_URL, SITE_TITLE } from '../../consts';
+import { getPublishedForTonightEntries } from '../../data/for-tonight';
+import { buildLettersHref, localizedPath } from '../../i18n/routing';
+
+const publishedEntries = getPublishedForTonightEntries();
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`For Tonight | ${SITE_TITLE}`}
+			description={FOR_TONIGHT_DESCRIPTION}
+		/>
+	</head>
+	<body class="for-tonight-page">
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<SiteHeader />
+		<main
+			id="main-content"
+			tabindex="-1"
+			data-analytics-view="for_tonight_view"
+			data-source-page="/for-tonight/"
+		>
+			<header class="for-tonight-hero" data-reveal>
+				<p class="eyebrow">For Tonight · <span lang="ja">今夜のために</span></p>
+				<h1>If tonight feels heavy,<br />stay here for a moment.</h1>
+				<p class="for-tonight-hero__jp" lang="ja">
+					今夜が少し重く感じるなら、ここで少し休んでください。
+				</p>
+				<p class="for-tonight-hero__lead">
+					A quiet place for late evenings when the day has taken a lot out of you—with brief
+					reflections, words from Scripture, and a simple prayer.
+				</p>
+			</header>
+
+			<section class="for-tonight-list" aria-labelledby="for-tonight-readings-title" data-reveal>
+				<div class="section-heading">
+					<p class="eyebrow">Quiet readings</p>
+					<h2 id="for-tonight-readings-title">Available tonight</h2>
+				</div>
+				<div class="for-tonight-grid">
+					{publishedEntries.map((entry) => (
+						<article class="for-tonight-card">
+							<p class="eyebrow" lang="ja">{entry.titles.ja}</p>
+							<h3>
+								<a href={localizedPath(`/for-tonight/${entry.slug}/`, 'en')}>
+									{entry.titles.en}
+								</a>
+							</h3>
+							<p>{entry.summaries.en}</p>
+							<a class="for-tonight-card__cta" href={localizedPath(`/for-tonight/${entry.slug}/`, 'en')}>
+								<span>Read quietly</span>
+								<span aria-hidden="true">→</span>
+							</a>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<section class="for-tonight-closing" aria-labelledby="for-tonight-closing-title" data-reveal>
+				<p class="eyebrow">Open conversation</p>
+				<h2 id="for-tonight-closing-title">Would you rather talk or write tonight?</h2>
+				<p>
+					You do not have to carry everything by yourself. You can write a private letter—with or
+					without your name—explore the Christian hope at the heart of Petalwake, or send a simple
+					message on LINE.
+				</p>
+				<div class="for-tonight-article__actions">
+					<a
+						class="button button--primary"
+						href={buildLettersHref('en', { from: 'for-tonight', type: 'for-tonight', topic: 'anxiety_loneliness' })}
+						data-analytics-event="reflection_cta_click"
+						data-source-page="/for-tonight/"
+						data-source-type="for-tonight"
+						data-cta-placement="for-tonight-index-letter"
+					>
+						<span>Write a Letter</span>
+						<span aria-hidden="true">↗</span>
+					</a>
+					<a
+						class="button button--quiet"
+						href="/discover-hope/"
+						data-analytics-event="reflection_cta_click"
+						data-source-page="/for-tonight/"
+						data-source-type="for-tonight"
+						data-cta-placement="for-tonight-index-hope"
+					>
+						<span>Discover Hope</span>
+						<span aria-hidden="true">↗</span>
+					</a>
+					<a
+						class="button button--quiet"
+						href={LINE_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						data-analytics-event="line_click"
+						data-source-page="/for-tonight/"
+						data-cta-placement="for-tonight-index-line"
+					>
+						<span>Chat on LINE</span>
+						<span aria-hidden="true">↗</span>
+					</a>
+				</div>
+			</section>
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

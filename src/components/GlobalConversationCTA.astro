@@ -1,0 +1,65 @@
+---
+import { buildLettersHref, localizedPath, type Locale } from '../i18n/routing';
+
+interface Props {
+	locale: Locale;
+	sourcePath?: string;
+}
+
+const { locale, sourcePath = Astro.url.pathname } = Astro.props;
+
+const copy = {
+	ja: {
+		eyebrow: '静かな対話への招き',
+		heading: '誰かと話したいですか？',
+		body: 'すべてを一人で抱えなくても大丈夫です。',
+		letters: '手紙を書く',
+		hope: '希望を見つける',
+		ariaLabel: '対話と希望への案内',
+	},
+	en: {
+		eyebrow: 'An open door',
+		heading: 'Would you like someone to talk to?',
+		body: 'You do not have to carry everything alone.',
+		letters: 'Write a Letter',
+		hope: 'Discover Hope',
+		ariaLabel: 'Conversation and hope invitation',
+	},
+}[locale];
+
+const lettersHref = buildLettersHref(locale);
+const hopeHref = localizedPath('/discover-hope/', locale);
+---
+
+<!-- Editorial & Japanese ministry copy flagged for native Japanese Christian review -->
+<aside class="global-conversation-cta" aria-label={copy.ariaLabel} data-global-conversation-cta>
+	<div class="global-conversation-cta__inner">
+		<div class="global-conversation-cta__text">
+			<p class="eyebrow">{copy.eyebrow}</p>
+			<h2>{copy.heading}</h2>
+			<p>{copy.body}</p>
+		</div>
+		<div class="global-conversation-cta__actions">
+			<a
+				class="button button--primary"
+				href={lettersHref}
+				data-analytics-event="reflection_cta_click"
+				data-source-page={sourcePath}
+				data-cta-placement="footer-write-letter"
+			>
+				<span>{copy.letters}</span>
+				<span aria-hidden="true">↗</span>
+			</a>
+			<a
+				class="button button--quiet"
+				href={hopeHref}
+				data-analytics-event="reflection_cta_click"
+				data-source-page={sourcePath}
+				data-cta-placement="footer-discover-hope"
+			>
+				<span>{copy.hope}</span>
+				<span aria-hidden="true">↗</span>
+			</a>
+		</div>
+	</div>
+</aside>

@@ -1,4 +1,11 @@
-import type { ContactResponseCode, ContactTopic } from '../lib/contact-contract';
+import {
+	PREFERRED_LANGUAGES,
+	RESPONSE_PREFERENCES,
+	type ContactResponseCode,
+	type ContactTopic,
+	type PreferredLanguage,
+	type ResponsePreference,
+} from '../lib/contact-contract.ts';
 import { CONTACT_ROUTING, getContactDestination } from './contact-routing.ts';
 
 const MAX_REQUEST_BYTES = 16_384;
@@ -6,6 +13,8 @@ const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 254;
 const MAX_MESSAGE_LENGTH = 2_500;
 const MAX_TOKEN_LENGTH = 2_048;
+const MAX_CONTEXT_LENGTH = 120;
+const MIN_ELAPSED_MS = 600;
 const SITEVERIFY_TIMEOUT_MS = 5_000;
 const RESEND_TIMEOUT_MS = 10_000;
 const EXPECTED_ACTION = 'contact';
@@ -13,11 +22,31 @@ const PRODUCTION_HOSTNAMES = new Set(['petalwakestudios.com', 'www.petalwakestud
 const ALLOWED_FIELDS = new Set([
 	'name',
 	'email',
+	'preferredLanguage',
 	'topic',
 	'message',
+	'wantsResponse',
+	'sourceWork',
+	'sourceType',
+	'sourcePath',
+	'elapsedMs',
+	'submissionId',
 	'website',
 	'cf-turnstile-response',
 ]);
+
+const DANGEROUS_MARKUP_PATTERN =
+	/<\s*\/?\s*(?:script|iframe|object|embed|svg|img|style|link|meta|form|input|button)\b|javascript\s*:|data\s*:\s*text\/html|\bon(?:error|load|click|mouseover|focus|blur|submit)\s*=/i;
+const CONTROL_CHAR_PATTERN = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
+const HEADER_INJECTION_PATTERN = /[\r\n\0]/;
+const SAFE_CONTEXT_PATTERN = /^[a-zA-Z0-9/_:?=&.\- ]{1,120}$/;
+const SAFE_SUBMISSION_ID_PATTERN = /^[a-zA-Z0-9_-]{8,80}$/;
+
+const recentSubmissionIds = new Set<string>();
+
+export function resetRecentSubmissionsForTest() {
+	recentSubmissionIds.clear();
+}
 
 export interface ContactEnvironment {
 	CONTACT_RATE_LIMITER?: Pick<RateLimit, 'limit'>;
@@ -101,6 +130,10 @@ function readFormFields(formData: FormData) {
 		values.set(key, value.trim());
 	}
 	return values;
+}
+
+function sanitizePlainText(input: string): string {
+	return input.replaceAll('<', '‹').replaceAll('>', '›');
 }
 
 async function verifyTurnstile(
@@ -190,21 +223,97 @@ export async function handleContactPost(
 
 	const name = fields.get('name') ?? '';
 	const email = fields.get('email') ?? '';
+	const rawPreferredLanguage = fields.get('preferredLanguage') ?? '';
+	const rawWantsResponse = fields.get('wantsResponse') ?? '';
 	const topic = fields.get('topic') ?? '';
 	const message = fields.get('message') ?? '';
+	const sourceWork = fields.get('sourceWork') ?? '';
+	const sourceType = fields.get('sourceType') ?? '';
+	const sourcePath = fields.get('sourcePath') ?? '';
+	const elapsedMs = fields.get('elapsedMs') ?? '';
+	const submissionId = fields.get('submissionId') ?? '';
 	const honeypot = fields.get('website') ?? '';
 	const token = fields.get('cf-turnstile-response') ?? '';
 
 	if (honeypot) return jsonResponse(400, 'spam_detected');
-	if (name.length < 2 || name.length > MAX_NAME_LENGTH) return jsonResponse(400, 'invalid_name');
+
+	if (elapsedMs) {
+		if (!/^\d{1,10}$/.test(elapsedMs) || Number(elapsedMs) < MIN_ELAPSED_MS) {
+			return jsonResponse(400, 'spam_detected');
+		}
+	}
+
+	if (submissionId) {
+		if (!SAFE_SUBMISSION_ID_PATTERN.test(submissionId)) {
+			return jsonResponse(400, 'invalid_fields');
+		}
+		if (recentSubmissionIds.has(submissionId)) {
+			return jsonResponse(409, 'duplicate_submission');
+		}
+	}
+
 	if (
-		email.length > MAX_EMAIL_LENGTH
-		|| !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-	) return jsonResponse(400, 'invalid_email');
+		name.length > MAX_NAME_LENGTH
+		|| HEADER_INJECTION_PATTERN.test(name)
+		|| CONTROL_CHAR_PATTERN.test(name)
+		|| DANGEROUS_MARKUP_PATTERN.test(name)
+	) {
+		return jsonResponse(400, 'invalid_name');
+	}
+
+	const preferredLanguage: PreferredLanguage = rawPreferredLanguage
+		? (PREFERRED_LANGUAGES.includes(rawPreferredLanguage as PreferredLanguage)
+			? (rawPreferredLanguage as PreferredLanguage)
+			: (null as never))
+		: 'either';
+	if (!preferredLanguage) return jsonResponse(400, 'invalid_language');
+
+	const wantsResponse: ResponsePreference = rawWantsResponse
+		? (RESPONSE_PREFERENCES.includes(rawWantsResponse as ResponsePreference)
+			? (rawWantsResponse as ResponsePreference)
+			: (null as never))
+		: 'yes';
+	if (!wantsResponse) return jsonResponse(400, 'invalid_response_preference');
+
+	const emailRequired = wantsResponse === 'yes';
+	if (emailRequired && !email) {
+		return jsonResponse(400, 'invalid_email');
+	}
+	if (
+		email
+		&& (
+			email.length > MAX_EMAIL_LENGTH
+			|| HEADER_INJECTION_PATTERN.test(email)
+			|| !/^[^\s@\r\n]+@[^\s@\r\n]+\.[^\s@\r\n]+$/.test(email)
+		)
+	) {
+		return jsonResponse(400, 'invalid_email');
+	}
+
 	if (!Object.hasOwn(CONTACT_ROUTING, topic)) return jsonResponse(400, 'invalid_topic');
-	if (message.length < 10 || message.length > MAX_MESSAGE_LENGTH) {
+
+	if (
+		message.length < 10
+		|| message.length > MAX_MESSAGE_LENGTH
+		|| CONTROL_CHAR_PATTERN.test(message)
+		|| DANGEROUS_MARKUP_PATTERN.test(message)
+	) {
 		return jsonResponse(400, 'invalid_message');
 	}
+
+	for (const contextValue of [sourceWork, sourceType, sourcePath]) {
+		if (
+			contextValue
+			&& (
+				contextValue.length > MAX_CONTEXT_LENGTH
+				|| HEADER_INJECTION_PATTERN.test(contextValue)
+				|| !SAFE_CONTEXT_PATTERN.test(contextValue)
+			)
+		) {
+			return jsonResponse(400, 'invalid_fields');
+		}
+	}
+
 	if (!token) return jsonResponse(400, 'captcha_missing');
 	if (token.length > MAX_TOKEN_LENGTH) return jsonResponse(400, 'captcha_invalid');
 
@@ -226,14 +335,37 @@ export async function handleContactPost(
 	if (!destination) return jsonResponse(400, 'invalid_topic');
 	const route = CONTACT_ROUTING[topic as ContactTopic];
 	const sender = resendFrom.includes('<') ? resendFrom : `Petalwake Studios <${resendFrom}>`;
+	const safeName = name ? sanitizePlainText(name) : 'Anonymous (not provided)';
+	const safeEmail = email || 'Not provided (no reply requested)';
+	const safeMessage = sanitizePlainText(message);
+
+	const contextLines = [
+		sourceWork ? `Originating Work: ${sanitizePlainText(sourceWork)}` : '',
+		sourceType ? `Originating Type: ${sanitizePlainText(sourceType)}` : '',
+		sourcePath ? `Originating Path: ${sanitizePlainText(sourcePath)}` : '',
+	].filter(Boolean);
+
 	const emailBody = [
-		`Name: ${name}`,
-		`Email: ${email}`,
+		`Name: ${safeName}`,
+		`Email: ${safeEmail}`,
+		`Response Requested: ${wantsResponse === 'yes' ? 'Yes' : 'No (read-only / anonymous)'}`,
+		`Preferred Language: ${preferredLanguage}`,
 		`Topic: ${route.label}`,
+		...contextLines,
 		'',
 		'Message:',
-		message,
+		safeMessage,
 	].join('\n');
+
+	const resendPayload: Record<string, unknown> = {
+		from: sender,
+		to: [destination],
+		subject: `[Petalwake Letters] ${route.label}`,
+		text: emailBody,
+	};
+	if (email) {
+		resendPayload.reply_to = email;
+	}
 
 	try {
 		const sendResult = await fetcher('https://api.resend.com/emails', {
@@ -242,13 +374,7 @@ export async function handleContactPost(
 				Authorization: `Bearer ${resendApiKey}`,
 				'Content-Type': 'application/json',
 			},
-			body: JSON.stringify({
-				from: sender,
-				to: [destination],
-				reply_to: email,
-				subject: `[Petalwake Studios] ${route.label}`,
-				text: emailBody,
-			}),
+			body: JSON.stringify(resendPayload),
 			signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
 		});
 		if (!sendResult.ok) {
@@ -258,6 +384,14 @@ export async function handleContactPost(
 	} catch (error) {
 		console.error('Resend email request failed', error instanceof Error ? error.name : 'unknown error');
 		return jsonResponse(502, 'delivery_failed');
+	}
+
+	if (submissionId) {
+		if (recentSubmissionIds.size >= 500) {
+			const oldest = recentSubmissionIds.values().next().value;
+			if (oldest) recentSubmissionIds.delete(oldest);
+		}
+		recentSubmissionIds.add(submissionId);
 	}
 
 	return jsonResponse(200, 'sent');

@@ -1,0 +1,256 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import LineContactCTA from '../components/LineContactCTA.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { LETTERS_DESCRIPTION, SITE_TITLE, TURNSTILE_SITE_KEY } from '../consts';
+import { CONTACT_TOPICS, PREFERRED_LANGUAGES } from '../lib/contact-contract';
+import { contactTopicLabels, preferredLanguageLabels } from '../i18n/contact-topics';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Letters | ${SITE_TITLE}`}
+			description={LETTERS_DESCRIPTION}
+		/>
+	</head>
+	<body class="contact-page letters-page">
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<SiteHeader />
+		<main
+			id="main-content"
+			tabindex="-1"
+			data-analytics-view="letters_view"
+			data-source-page="/letters/"
+		>
+			<header class="letters-hero" data-reveal>
+				<p class="eyebrow">Letters · <span lang="ja">手紙</span></p>
+				<h1>We would be honored to hear your story.</h1>
+				<p class="letters-hero__ja-sub" lang="ja">あなたの話を聞かせてください。</p>
+				<div class="letters-hero__welcome">
+					<p>
+						You do not need to be Christian. You do not need to agree with Petalwake. You do not
+						need to know exactly what you believe.
+					</p>
+					<p>
+						If something in a story—or in your own life—made you think, hurt, hope, remember, or
+						wonder, you are welcome here.
+					</p>
+				</div>
+				<nav class="letters-hero__jump" aria-label="Ways to connect">
+					<a class="button button--primary" href="#write-a-letter">
+						<span>Write a Letter</span>
+						<span aria-hidden="true">↓</span>
+					</a>
+					<a class="button button--quiet" href="#line-conversation">
+						<span>Chat on LINE</span>
+						<span lang="ja">LINEで話す</span>
+					</a>
+				</nav>
+			</header>
+
+			<div class="letters-grid" data-reveal>
+				<div id="line-conversation" class="letters-grid__line">
+					<LineContactCTA
+						locale="en"
+						showQrCode={true}
+						sourcePage="/letters/"
+						placement="letters-page"
+					/>
+				</div>
+
+				<section id="write-a-letter" class="contact-card letters-card" aria-labelledby="letter-form-heading">
+					<div class="letters-card__header">
+						<p class="eyebrow">Private web form · <span lang="ja">手紙を書く</span></p>
+						<h2 id="letter-form-heading">Write a Letter</h2>
+						<p class="contact-form__note">
+							Write at your own pace. You may ask for a thoughtful reply or simply share something
+							anonymously without leaving your name or email address.
+						</p>
+					</div>
+
+					<p class="letters-context" data-letter-context hidden>
+						<span>Writing after experiencing:</span>
+						<strong data-letter-context-title></strong>
+					</p>
+
+					<noscript>
+						<p class="contact-form__note">
+							JavaScript is required for the secure letter form. Please enable scripting or connect
+							with us on LINE above.
+						</p>
+					</noscript>
+
+					<form
+						id="contact-form"
+						class="contact-form"
+						method="post"
+						action="/api/contact"
+						novalidate
+						data-turnstile-site-key={TURNSTILE_SITE_KEY}
+						data-locale="en"
+					>
+						<input type="hidden" name="sourceWork" value="" />
+						<input type="hidden" name="sourceType" value="" />
+						<input type="hidden" name="sourcePath" value="/letters/" />
+
+						<div class="contact-form__row">
+							<label>
+								<span>Name <small class="contact-form__badge">(Optional)</small></span>
+								<input
+									type="text"
+									name="name"
+									autocomplete="name"
+									maxlength="120"
+									placeholder="Your name or nickname, if you wish"
+								/>
+							</label>
+							<label>
+								<span>Preferred language</span>
+								<select name="preferredLanguage">
+									{PREFERRED_LANGUAGES.map((lang) => (
+										<option value={lang} selected={lang === 'en'}>
+											{preferredLanguageLabels.en[lang]}
+										</option>
+									))}
+								</select>
+							</label>
+						</div>
+
+						<fieldset class="contact-form__fieldset">
+							<legend>Would you like a response?</legend>
+							<div class="contact-form__radio-group">
+								<label class="contact-form__radio">
+									<input type="radio" name="wantsResponse" value="yes" checked />
+									<span>Yes, I would welcome a reply</span>
+								</label>
+								<label class="contact-form__radio">
+									<input type="radio" name="wantsResponse" value="no" />
+									<span>No, I only wanted someone to read this</span>
+								</label>
+							</div>
+						</fieldset>
+
+						<label>
+							<span>
+								Email address
+								<small class="contact-form__badge" data-email-required-badge>(Required for a reply)</small>
+								<small class="contact-form__badge" data-email-optional-badge hidden>(Optional — leave blank to stay anonymous)</small>
+							</span>
+							<input
+								type="email"
+								name="email"
+								autocomplete="email"
+								required
+								maxlength="254"
+								placeholder="you@domain.com"
+							/>
+						</label>
+
+						<label>
+							<span>What would you like to talk about?</span>
+							<select name="topic" required>
+								<option value="">Select a topic</option>
+								{CONTACT_TOPICS.map((topic) => <option value={topic}>{contactTopicLabels.en[topic]}</option>)}
+							</select>
+						</label>
+
+						<label>
+							<span>Your letter</span>
+							<textarea
+								name="message"
+								rows="7"
+								required
+								maxlength="2500"
+								placeholder="Share whatever is on your heart—a thought from a story, a question about life or faith, a prayer request, or a creative inquiry."
+							></textarea>
+						</label>
+
+						<div class="contact-form__honeypot" aria-hidden="true">
+							<label for="contact-website">Leave this blank</label>
+							<input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+						</div>
+
+						<div class="contact-form__turnstile">
+							<div id="contact-turnstile" aria-live="polite"></div>
+							{TURNSTILE_SITE_KEY ? null : <p class="contact-form__note">The security check is not configured in this build. The form cannot be submitted until it is configured.</p>}
+							<button class="contact-form__retry" type="button" data-turnstile-retry hidden>
+								Retry security check
+							</button>
+						</div>
+
+						<p class="contact-form__privacy">
+							Private conversations through Petalwake Studios are intended for adults (18+). By
+							sending a letter, you agree to our <a href="/privacy/">Privacy policy</a>. You may ask
+							to end communication or request deletion of your message at any time.
+						</p>
+
+						<div class="contact-form__actions">
+							<button class="button button--primary" type="submit">Send letter</button>
+						</div>
+						<p id="contact-form-status" class="contact-form__status" role="status" aria-live="polite"></p>
+					</form>
+
+					<section
+						class="letters-success"
+						aria-labelledby="letters-success-heading"
+						tabindex="-1"
+						data-letter-success
+						hidden
+					>
+						<p class="eyebrow">Letter received</p>
+						<h3 id="letters-success-heading">Thank you for writing to us.</h3>
+						<p>
+							Your words will be read with care. If you requested a response, we will do our best to
+							reply thoughtfully.
+						</p>
+						<div class="letters-success__actions">
+							<a class="button button--primary" href="/">Return to Petalwake</a>
+							<a class="button button--quiet" href="/work/">Explore creative work</a>
+							<a class="button button--quiet" href="/discover-hope/">Discover Hope</a>
+						</div>
+					</section>
+				</section>
+			</div>
+
+			<section class="letters-secondary section-wrap" aria-labelledby="business-inquiries-heading" data-reveal>
+				<div class="letters-secondary__block">
+					<p class="eyebrow">Studio & creative collaborations · <span lang="ja">ビジネス・創作のご相談</span></p>
+					<h2 id="business-inquiries-heading">Business & Creative Inquiries</h2>
+					<p>
+						For professional and studio matters—including creative collaborations, licensing, music,
+						publishing, press, screenings, creative projects, or website inquiries—please use the
+						letter form above and select <strong>Business or creative inquiry</strong>, with a reply
+						email address so the appropriate member of the studio can respond.
+					</p>
+				</div>
+
+				<div class="letters-secondary__block letters-secondary__block--safety" aria-labelledby="safety-notice-heading">
+					<p class="eyebrow">Care & scope</p>
+					<h2 id="safety-notice-heading">A quiet human conversation, not clinical or emergency care</h2>
+					<p>
+						Petalwake Studios offers a thoughtful space for listening, personal conversation, prayer,
+						and exploring questions about life and the Christian faith. We are a creative studio—not
+						a medical provider, psychiatric service, licensed counseling practice, crisis center, or
+						24-hour emergency support line.
+					</p>
+					<p>
+						If you are in immediate danger or experiencing a medical or mental-health crisis, please
+						contact local emergency services or a qualified healthcare professional in your area right away.
+					</p>
+				</div>
+			</section>
+
+			<p class="contact-page__note">
+				For new releases and studio updates, follow Petalwake Studios on Instagram or YouTube.
+			</p>
+			<SocialLinks class="contact-page__social" />
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>
+
+<script src="../scripts/contact-form.ts"></script>
