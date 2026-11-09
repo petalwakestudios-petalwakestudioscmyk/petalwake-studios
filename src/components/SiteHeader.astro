@@ -11,7 +11,6 @@ const locale = ishiRoute
 const labels = common[locale];
 const homeHref = localizedPath('/', locale);
 const workHref = localizedPath('/work/', locale);
-const ishiHref = `/featured-work/ishi/?lang=${locale}`;
 const mangaHref = localizedPath('/manga/', locale);
 const artworkHref = localizedPath('/artwork/', locale);
 const aboutHref = localizedPath('/about/', locale);
@@ -55,7 +54,6 @@ const japaneseHref = ishiRoute ? ishiLanguageHref('ja') : localizedPath(Astro.ur
 				<a href={discoverHopeHref} aria-current={Astro.url.pathname === discoverHopeHref ? 'page' : undefined}>{labels.discoverHope}</a>
 				<a href={forTonightHref} aria-current={Astro.url.pathname.startsWith(forTonightHref) ? 'page' : undefined}>{labels.forTonight}</a>
 				<a href={lettersHref} aria-current={Astro.url.pathname === lettersHref ? 'page' : undefined}>{labels.letters}</a>
-				<a class="site-header__cta" href={ishiHref}>{labels.readIshi}</a>
 			</div>
 		</nav>
 		<nav class="language-switch" aria-label={labels.languageLabel}>
