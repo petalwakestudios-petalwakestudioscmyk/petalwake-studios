@@ -1,0 +1,103 @@
+---
+export const prerender = true;
+
+import BaseHead from '../../../components/BaseHead.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import StoryFeatured from '../../../components/StoryFeatured.astro';
+import StoryCollectionBanner from '../../../components/StoryCollectionBanner.astro';
+import StoryTopicExplore from '../../../components/StoryTopicExplore.astro';
+import StoryCard from '../../../components/StoryCard.astro';
+import { getFeaturedStory, STORIES_LIST, STORY_COLLECTIONS } from '../../../data/stories';
+import { SITE_TITLE } from '../../../consts';
+import { localizedPath } from '../../../i18n/routing';
+
+const featuredStory = getFeaturedStory();
+const collection = STORY_COLLECTIONS['beyond-the-night'];
+const lettersHref = localizedPath('/letters/', 'ja');
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead
+			language="ja"
+			title={`物語 | ${SITE_TITLE}`}
+			description="Petalwake Studios が届ける物語、詩、随筆。喪失や孤独、赦し、そしてキリスト教の希望をめぐる静かな文学的思索。"
+			image="/images/letters/topics/letters-loss-hero.webp"
+			imageAlt="夕暮れの光のなか、石段の隅に寄り添うように積もった落ち葉。"
+			imageWidth={1536}
+			imageHeight={1024}
+		/>
+	</head>
+	<body class="stories-page">
+		<a class="skip-link" href="#main-content">本文へ移動</a>
+		<SiteHeader />
+		<main
+			id="main-content"
+			tabindex="-1"
+			data-analytics-view="stories_view"
+			data-source-page="/ja/stories/"
+		>
+			<header class="stories-hero" data-reveal>
+				<p class="eyebrow">物語 · STORIES</p>
+				<h1>心に、小さな灯りをともす物語。</h1>
+				<p class="stories-hero__ja-sub">日常の片隅で、あるいは誰もが寝静まった夜のために。</p>
+				<div class="stories-hero__welcome">
+					<p>
+						短編小説、詩、随筆、そして個人的な語りの記録。喪失や孤独、言えなかった言葉、そして静かに訪れる赦しと希望の気配を、急ぐことなく丁寧に紡いでいます。
+					</p>
+					<p>
+						ご自身のペースでお読みください。今日すべてを読み終える必要はありません。いつでも、静けさが必要になったときにここへお戻りください。
+					</p>
+				</div>
+			</header>
+
+			<!-- 注目作品 -->
+			<StoryFeatured story={featuredStory} locale="ja" />
+
+			<!-- 特集: 夜の向こう -->
+			{collection && <StoryCollectionBanner collection={collection} locale="ja" />}
+
+			<!-- 形式・テーマ別一覧 -->
+			<section class="stories-catalog section-wrap" aria-labelledby="all-stories-heading" data-reveal>
+				<div class="section-heading">
+					<p class="eyebrow">物語の目録</p>
+					<h2 id="all-stories-heading">最近の作品と思索</h2>
+				</div>
+
+				<StoryTopicExplore locale="ja" />
+
+				<div class="stories-grid" id="stories-grid" aria-label="作品一覧">
+					{STORIES_LIST.map((story) => (
+						<div data-story-format={story.format} class="stories-grid__item">
+							<StoryCard story={story} locale="ja" />
+						</div>
+					))}
+				</div>
+			</section>
+
+			<!-- 手紙の部屋への扉 -->
+			<section class="stories-letters-doorway section-wrap" aria-labelledby="stories-doorway-heading" data-reveal>
+				<div class="stories-letters-doorway__inner">
+					<p class="eyebrow">静かな対話のために</p>
+					<h2 id="stories-doorway-heading">物語を読んで、心に浮かんだ思いはありませんか。</h2>
+					<p>
+						物語は時に、自分一人では言葉にできなかった感情にそっと光を当てます。もし心の中に、誰にも言えなかった記憶や、抱えきれない迷いが残っているなら、「手紙」の部屋へお越しください。
+					</p>
+					<div class="stories-letters-doorway__actions">
+						<a href={lettersHref} class="button button--primary">
+							<span>手紙を書く</span>
+							<span aria-hidden="true">→</span>
+						</a>
+						<a href={`${lettersHref}#letters-topics-directory`} class="button button--quiet">
+							<span>十二の問いをめぐる</span>
+							<span aria-hidden="true">↗</span>
+						</a>
+					</div>
+				</div>
+			</section>
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

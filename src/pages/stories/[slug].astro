@@ -1,0 +1,53 @@
+---
+export const prerender = true;
+
+import BaseHead from '../../components/BaseHead.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import StoryReadingView from '../../components/StoryReadingView.astro';
+import { getAllStorySlugs, getStoryBySlug, storyPath } from '../../data/stories';
+
+export function getStaticPaths() {
+	return getAllStorySlugs().map((slug) => ({
+		params: { slug },
+	}));
+}
+
+const { slug } = Astro.params;
+const story = slug ? getStoryBySlug(slug) : undefined;
+if (!story) {
+	throw new Error(`Story "${slug}" not found.`);
+}
+
+const content = story.content.en;
+const currentPath = storyPath(story.slug, 'en');
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={content.metaTitle}
+			description={content.metaDescription}
+			image={story.coverImage?.src}
+			imageAlt={story.coverImage?.alt.en}
+			imageWidth={1536}
+			imageHeight={1024}
+		/>
+	</head>
+	<body class="stories-page story-detail-page">
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<SiteHeader />
+		<main
+			id="main-content"
+			tabindex="-1"
+			data-analytics-view="story_viewed"
+			data-source-page={currentPath}
+			data-source-slug={story.slug}
+			data-source-format={story.format}
+		>
+			<StoryReadingView story={story} locale="en" />
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

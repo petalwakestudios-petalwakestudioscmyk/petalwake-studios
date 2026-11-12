@@ -10,6 +10,7 @@ const locale = ishiRoute
 	: localeFromPath(Astro.url.pathname);
 const labels = common[locale];
 const homeHref = localizedPath('/', locale);
+const storiesHref = localizedPath('/stories/', locale);
 const workHref = localizedPath('/work/', locale);
 const mangaHref = localizedPath('/manga/', locale);
 const artworkHref = localizedPath('/artwork/', locale);
@@ -47,6 +48,7 @@ const japaneseHref = ishiRoute ? ishiLanguageHref('ja') : localizedPath(Astro.ur
 			</button>
 			<div id="site-navigation" class="site-nav__links">
 				<a href={homeHref} aria-current={Astro.url.pathname === homeHref ? 'page' : undefined}>{labels.home}</a>
+				<a href={storiesHref} aria-current={Astro.url.pathname.startsWith(storiesHref) ? 'page' : undefined}>{labels.stories}</a>
 				<a href={workHref} aria-current={Astro.url.pathname.startsWith(workHref) ? 'page' : undefined}>{labels.films}</a>
 				<a href={mangaHref} aria-current={Astro.url.pathname === mangaHref ? 'page' : undefined}>{labels.manga}</a>
 				<a href={artworkHref} aria-current={Astro.url.pathname === artworkHref ? 'page' : undefined}>{labels.artwork}</a>

@@ -1,0 +1,291 @@
+---
+import type { Story } from '../data/stories/types';
+import { getStoryAuthor } from '../data/stories/authors';
+import { STORY_FORMAT_INFOS } from '../data/stories/collections';
+import { LETTERS_TOPIC_META_BY_SLUG } from '../data/letters-topics/meta';
+import { getRelatedStories, storyPath } from '../data/stories';
+import StoryCard from './StoryCard.astro';
+import { buildLettersHref, localizedPath, type Locale } from '../i18n/routing';
+import { LINE_URL } from '../consts';
+
+interface Props {
+	story: Story;
+	locale: Locale;
+}
+
+const { story, locale } = Astro.props;
+const content = story.content[locale];
+const author = getStoryAuthor(story.authorId);
+const formatInfo = STORY_FORMAT_INFOS[story.format];
+const relatedStories = getRelatedStories(story.slug, 2);
+
+const backHref = localizedPath('/stories/', locale);
+const topicMeta = story.letterTopic ? LETTERS_TOPIC_META_BY_SLUG[story.letterTopic] : undefined;
+
+const letterHref = buildLettersHref(locale, {
+	topic: story.letterTopic,
+	from: story.slug,
+	type: 'story',
+});
+
+const hopeHref = localizedPath('/discover-hope/', locale);
+
+const labels = {
+	ja: {
+		back: '物語一覧へ戻る',
+		minRead: `${story.readingTimeMinutes}分で読めます`,
+		published: '公開日',
+		pauseTitle: '今日はここまででも大丈夫です。',
+		pauseBody: '物語を読んだあと、言葉にならない静けさや余韻が残ったなら、急いで何かを考える必要はありません。どうぞそのまま、穏やかな夜をお過ごしください。',
+		shareEyebrow: '静かに共有する',
+		shareLine: 'LINEで送る',
+		copyLink: 'リンクをコピー',
+		copiedMessage: 'リンクをコピーしました',
+		letterEyebrow: '言葉にならない思いを、文字にしてみる',
+		letterTitle: '心に残った思いを、手紙にしてみませんか。',
+		letterBody: '誰にも言えなかったこと、物語を読んでふと思い出した記憶や迷い。うまくまとまっていなくても構いません。匿名で、数行から送ることができます。',
+		letterCta: 'このテーマで手紙を書く',
+		hopeEyebrow: '信仰と希望の問い',
+		hopeTitle: '物語の根底にある希望を探す。',
+		hopeBody: '苦しみや孤独のただ中にあっても、キリスト教の信仰が語る確かな希望について、静かに問いと答えを深めることができます。',
+		hopeCta: '希望についての問いを読む',
+		relatedTitle: 'あわせて読みたい作品',
+	},
+	en: {
+		back: 'Back to Stories',
+		minRead: `${story.readingTimeMinutes} min read`,
+		published: 'Published',
+		pauseTitle: 'It is okay to pause here.',
+		pauseBody: 'If this story leaves you with quiet thoughts or an unspoken ache, there is no need to rush into conclusions. You are welcome to simply rest with what was stirred.',
+		shareEyebrow: 'Quietly Share',
+		shareLine: 'Share on LINE',
+		copyLink: 'Copy link',
+		copiedMessage: 'Link copied',
+		letterEyebrow: 'When you are ready to write',
+		letterTitle: 'Would you like to write a quiet letter?',
+		letterBody: 'Something this story brought to mind, a memory you carry, or words you have never spoken aloud. Your words do not need to be polished. You are welcome to write privately, even in just a few lines.',
+		letterCta: 'Write a Letter on this Theme',
+		hopeEyebrow: 'Exploring Faith & Hope',
+		hopeTitle: 'Seeking the hope beneath the story.',
+		hopeBody: 'Discover the quiet Christian foundation that shapes our work—honest reflections on suffering, grace, and eternal love.',
+		hopeCta: 'Explore Reflections on Hope',
+		relatedTitle: 'Related Stories & Reflections',
+	},
+}[locale];
+
+const pageUrl = `https://petalwakestudios.com${storyPath(story.slug, locale)}`;
+const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(pageUrl)}`;
+---
+
+<article class="story-reading" data-reveal>
+	<nav class="story-reading__back" aria-label={labels.back}>
+		<a href={backHref}>
+			<span aria-hidden="true">← </span>
+			<span>{labels.back}</span>
+		</a>
+	</nav>
+
+	<header class="story-reading__header">
+		<div class="story-reading__meta-top">
+			<span class="story-reading__format-tag">{formatInfo.label[locale]}</span>
+			<span class="story-reading__separator" aria-hidden="true">·</span>
+			<span class="story-reading__time">{labels.minRead}</span>
+			<span class="story-reading__separator" aria-hidden="true">·</span>
+			<time datetime={story.publishedDate}>{story.publishedDate}</time>
+		</div>
+
+		<h1 class="story-reading__title">{content.title}</h1>
+		{content.subtitle && <p class="story-reading__subtitle">{content.subtitle}</p>}
+
+		<div class="story-reading__author-bar">
+			<div class="story-reading__author-info">
+				<span class="story-reading__author-name">{author.name[locale]}</span>
+				<span class="story-reading__author-role">（{author.role[locale]}）</span>
+				<p class="story-reading__author-bio">{author.bio[locale]}</p>
+			</div>
+		</div>
+
+		{story.coverImage && (
+			<div class="story-reading__hero-image-wrap">
+				<img
+					src={story.coverImage.src}
+					alt={story.coverImage.alt[locale]}
+					class="story-reading__hero-image"
+					loading="eager"
+					decoding="async"
+				/>
+				<p class="story-reading__image-caption">{story.coverImage.alt[locale]}</p>
+			</div>
+		)}
+
+		<div class="story-reading__lead-container">
+			<p class="story-reading__lead">{content.lead}</p>
+		</div>
+	</header>
+
+	<div class="story-reading__body">
+		{content.blocks.map((block) => {
+			if (block.type === 'paragraph') {
+				// Handle potential multi-line verses in poetry
+				const hasLineBreaks = block.text.includes('\n');
+				if (hasLineBreaks) {
+					return (
+						<div class="story-reading__verse">
+							{block.text.split('\n\n').map((stanza) => (
+								<p class="story-reading__stanza">
+									{stanza.split('\n').map((line, i, arr) => (
+										<>
+											{line}
+											{i < arr.length - 1 && <br />}
+										</>
+									))}
+								</p>
+							))}
+						</div>
+					);
+				}
+				return <p class="story-reading__p">{block.text}</p>;
+			}
+			if (block.type === 'heading') {
+				return <h2 class="story-reading__h2">{block.text}</h2>;
+			}
+			if (block.type === 'pullquote') {
+				return (
+					<blockquote class="story-reading__pullquote">
+						<p class="story-reading__pullquote-text">{block.text}</p>
+						{block.attribution && (
+							<cite class="story-reading__pullquote-cite">{block.attribution}</cite>
+						)}
+					</blockquote>
+				);
+			}
+			if (block.type === 'divider') {
+				return (
+					<div class="story-reading__divider" aria-hidden="true">
+						<span>·</span>
+						<span>·</span>
+						<span>·</span>
+					</div>
+				);
+			}
+			return null;
+		})}
+	</div>
+
+	<!-- Contemplative Pause -->
+	<section class="story-reading__pause" aria-labelledby="story-pause-title">
+		<h2 id="story-pause-title" class="story-reading__pause-title">{labels.pauseTitle}</h2>
+		<p class="story-reading__pause-body">{labels.pauseBody}</p>
+		{content.contemplationPrompt && (
+			<p class="story-reading__pause-prompt">
+				<em>{content.contemplationPrompt}</em>
+			</p>
+		)}
+	</section>
+
+	<!-- Restrained Sharing Bar -->
+	<section class="story-reading__share" aria-label={labels.shareEyebrow}>
+		<p class="eyebrow">{labels.shareEyebrow}</p>
+		<div class="story-reading__share-buttons">
+			<a
+				href={lineShareUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="button button--quiet story-reading__share-btn"
+				data-analytics-event="story_shared"
+				data-share-target="line"
+			>
+				<span>{labels.shareLine}</span>
+				<span aria-hidden="true">↗</span>
+			</a>
+			<button
+				type="button"
+				class="button button--quiet story-reading__share-btn"
+				data-copy-link-btn
+				data-copied-text={labels.copiedMessage}
+				data-analytics-event="story_shared"
+				data-share-target="copy"
+			>
+				<span data-copy-label>{labels.copyLink}</span>
+			</button>
+		</div>
+	</section>
+
+	<!-- The Quiet Bridge: Letters & Discover Hope -->
+	<div class="story-reading__bridges">
+		<section class="story-reading__bridge-card" aria-labelledby="story-letter-bridge-title">
+			<p class="eyebrow">{labels.letterEyebrow}</p>
+			<h2 id="story-letter-bridge-title">{labels.letterTitle}</h2>
+			<p>{labels.letterBody}</p>
+			<div class="story-reading__bridge-action">
+				<a
+					href={letterHref}
+					class="button button--primary"
+					data-analytics-event="story_letter_bridge_clicked"
+					data-source-slug={story.slug}
+					data-topic={story.letterTopic}
+				>
+					<span>{labels.letterCta}</span>
+					<span aria-hidden="true">→</span>
+				</a>
+			</div>
+		</section>
+
+		<section class="story-reading__bridge-card" aria-labelledby="story-hope-bridge-title">
+			<p class="eyebrow">{labels.hopeEyebrow}</p>
+			<h2 id="story-hope-bridge-title">{labels.hopeTitle}</h2>
+			<p>{labels.hopeBody}</p>
+			<div class="story-reading__bridge-action">
+				<a
+					href={hopeHref}
+					class="button button--quiet"
+					data-analytics-event="story_hope_bridge_clicked"
+					data-source-slug={story.slug}
+				>
+					<span>{labels.hopeCta}</span>
+					<span aria-hidden="true">↗</span>
+				</a>
+			</div>
+		</section>
+	</div>
+
+	<!-- Related Stories -->
+	{relatedStories.length > 0 && (
+		<section class="story-reading__related" aria-labelledby="story-related-title">
+			<div class="section-heading">
+				<p class="eyebrow">{locale === 'ja' ? '次の物語' : 'Next Reading'}</p>
+				<h2 id="story-related-title">{labels.relatedTitle}</h2>
+			</div>
+			<div class="story-reading__related-grid">
+				{relatedStories.map((rel) => (
+					<StoryCard story={rel} locale={locale} compact={true} />
+				))}
+			</div>
+		</section>
+	)}
+</article>
+
+<script>
+	const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-link-btn]');
+	copyButtons.forEach((button) => {
+		button.addEventListener('click', async () => {
+			const labelSpan = button.querySelector<HTMLSpanElement>('[data-copy-label]');
+			const originalText = labelSpan?.textContent ?? '';
+			const copiedText = button.dataset.copiedText || 'Link copied';
+
+			try {
+				await navigator.clipboard.writeText(window.location.href);
+				if (labelSpan) {
+					labelSpan.textContent = copiedText;
+					button.setAttribute('aria-live', 'polite');
+					setTimeout(() => {
+						labelSpan.textContent = originalText;
+					}, 2500);
+				}
+			} catch {
+				// Fallback
+				prompt('Copy this link:', window.location.href);
+			}
+		});
+	});
+</script>

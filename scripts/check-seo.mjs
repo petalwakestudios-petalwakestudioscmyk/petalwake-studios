@@ -71,6 +71,48 @@ const localizedRoutePairs = {
 	'ja/letters/memory/index.html': { en: '/letters/memory/', ja: '/ja/letters/memory/' },
 	'letters/home/index.html': { en: '/letters/home/', ja: '/ja/letters/home/' },
 	'ja/letters/home/index.html': { en: '/letters/home/', ja: '/ja/letters/home/' },
+	'stories/index.html': { en: '/stories/', ja: '/ja/stories/' },
+	'ja/stories/index.html': { en: '/stories/', ja: '/ja/stories/' },
+	'stories/the-sound-of-rain-clearing/index.html': {
+		en: '/stories/the-sound-of-rain-clearing/',
+		ja: '/ja/stories/the-sound-of-rain-clearing/',
+	},
+	'ja/stories/the-sound-of-rain-clearing/index.html': {
+		en: '/stories/the-sound-of-rain-clearing/',
+		ja: '/ja/stories/the-sound-of-rain-clearing/',
+	},
+	'stories/salt-and-winter-stars/index.html': {
+		en: '/stories/salt-and-winter-stars/',
+		ja: '/ja/stories/salt-and-winter-stars/',
+	},
+	'ja/stories/salt-and-winter-stars/index.html': {
+		en: '/stories/salt-and-winter-stars/',
+		ja: '/ja/stories/salt-and-winter-stars/',
+	},
+	'stories/unwritten-letters/index.html': {
+		en: '/stories/unwritten-letters/',
+		ja: '/ja/stories/unwritten-letters/',
+	},
+	'ja/stories/unwritten-letters/index.html': {
+		en: '/stories/unwritten-letters/',
+		ja: '/ja/stories/unwritten-letters/',
+	},
+	'stories/lights-along-the-sumida/index.html': {
+		en: '/stories/lights-along-the-sumida/',
+		ja: '/ja/stories/lights-along-the-sumida/',
+	},
+	'ja/stories/lights-along-the-sumida/index.html': {
+		en: '/stories/lights-along-the-sumida/',
+		ja: '/ja/stories/lights-along-the-sumida/',
+	},
+	'stories/the-carpenter-by-the-sea/index.html': {
+		en: '/stories/the-carpenter-by-the-sea/',
+		ja: '/ja/stories/the-carpenter-by-the-sea/',
+	},
+	'ja/stories/the-carpenter-by-the-sea/index.html': {
+		en: '/stories/the-carpenter-by-the-sea/',
+		ja: '/ja/stories/the-carpenter-by-the-sea/',
+	},
 };
 
 async function listFiles(directory, prefix = '') {

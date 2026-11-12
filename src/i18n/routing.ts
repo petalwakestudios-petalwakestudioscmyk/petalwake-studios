@@ -32,6 +32,12 @@ const englishRoutes = new Set([
 	'/letters/wounds/',
 	'/letters/memory/',
 	'/letters/home/',
+	'/stories/',
+	'/stories/the-sound-of-rain-clearing/',
+	'/stories/salt-and-winter-stars/',
+	'/stories/unwritten-letters/',
+	'/stories/lights-along-the-sumida/',
+	'/stories/the-carpenter-by-the-sea/',
 ]);
 
 export function localeFromPath(pathname: string): Locale {

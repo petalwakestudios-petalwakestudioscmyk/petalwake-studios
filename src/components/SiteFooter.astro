@@ -33,6 +33,7 @@ const { showConversationCta = defaultShowCta } = Astro.props;
 	<p class="site-footer__discipline">{labels.footerDiscipline}</p>
 	<nav aria-label={labels.footerNavLabel}>
 		<a href={localizedPath('/', locale)}>{labels.home}</a>
+		<a href={localizedPath('/stories/', locale)}>{labels.stories}</a>
 		<a href={localizedPath('/work/', locale)}>{labels.films}</a>
 		<a href={localizedPath('/manga/', locale)}>{labels.manga}</a>
 		<a href={localizedPath('/artwork/', locale)}>{labels.artwork}</a>

@@ -1,0 +1,103 @@
+---
+export const prerender = true;
+
+import BaseHead from '../../components/BaseHead.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import StoryFeatured from '../../components/StoryFeatured.astro';
+import StoryCollectionBanner from '../../components/StoryCollectionBanner.astro';
+import StoryTopicExplore from '../../components/StoryTopicExplore.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import { getFeaturedStory, STORIES_LIST, STORY_COLLECTIONS } from '../../data/stories';
+import { SITE_TITLE } from '../../consts';
+import { localizedPath } from '../../i18n/routing';
+
+const featuredStory = getFeaturedStory();
+const remainingStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slug);
+const collection = STORY_COLLECTIONS['beyond-the-night'];
+const lettersHref = localizedPath('/letters/', 'en');
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Stories | ${SITE_TITLE}`}
+			description="Quiet stories, poems, and essays from Petalwake Studios. Literary reflections on memory, loneliness, forgiveness, and Christian hope."
+			image="/images/letters/topics/letters-loss-hero.webp"
+			imageAlt="Quiet autumn leaves gathered in evening light along stone steps."
+			imageWidth={1536}
+			imageHeight={1024}
+		/>
+	</head>
+	<body class="stories-page">
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<SiteHeader />
+		<main
+			id="main-content"
+			tabindex="-1"
+			data-analytics-view="stories_view"
+			data-source-page="/stories/"
+		>
+			<header class="stories-hero" data-reveal>
+				<p class="eyebrow">Stories · <span lang="ja">物語</span></p>
+				<h1>Stories for the quiet places in us.</h1>
+				<p class="stories-hero__ja-sub" lang="ja">心に小さな灯りをともす物語、詩、随筆の記録。</p>
+				<div class="stories-hero__welcome">
+					<p>
+						Written for ordinary days and solitary nights. Here you will find short stories, poetry, personal narratives, and reflections that linger on memory, grief, forgiveness, and the quiet arrival of grace.
+					</p>
+					<p>
+						Read at your own pace. You do not have to finish everything today, and you are welcome to pause whenever you need.
+					</p>
+				</div>
+			</header>
+
+			<!-- Featured Story -->
+			<StoryFeatured story={featuredStory} locale="en" />
+
+			<!-- Editorial Feature: Beyond the Night -->
+			{collection && <StoryCollectionBanner collection={collection} locale="en" />}
+
+			<!-- Explore by Format and Theme -->
+			<section class="stories-catalog section-wrap" aria-labelledby="all-stories-heading" data-reveal>
+				<div class="section-heading">
+					<p class="eyebrow">Stories Directory</p>
+					<h2 id="all-stories-heading">Recent Works &amp; Reflections</h2>
+				</div>
+
+				<StoryTopicExplore locale="en" />
+
+				<div class="stories-grid" id="stories-grid" aria-label="Stories catalog">
+					{STORIES_LIST.map((story) => (
+						<div data-story-format={story.format} class="stories-grid__item">
+							<StoryCard story={story} locale="en" />
+						</div>
+					))}
+				</div>
+			</section>
+
+			<!-- Quiet Bridge to Letters -->
+			<section class="stories-letters-doorway section-wrap" aria-labelledby="stories-doorway-heading" data-reveal>
+				<div class="stories-letters-doorway__inner">
+					<p class="eyebrow">A Quiet Conversation</p>
+					<h2 id="stories-doorway-heading">If a story stirred something you carry alone.</h2>
+					<p>
+						Stories often touch the places we could not put into words on our own. If something you read here reminded you of a memory, an unresolved question, or an ache you have carried in silence, our Letters room is open.
+					</p>
+					<div class="stories-letters-doorway__actions">
+						<a href={lettersHref} class="button button--primary">
+							<span>Write a Quiet Letter</span>
+							<span aria-hidden="true">→</span>
+						</a>
+						<a href={`${lettersHref}#letters-topics-directory`} class="button button--quiet">
+							<span>Explore the Twelve Questions</span>
+							<span aria-hidden="true">↗</span>
+						</a>
+					</div>
+				</div>
+			</section>
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

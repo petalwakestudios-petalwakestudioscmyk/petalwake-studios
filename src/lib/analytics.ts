@@ -29,6 +29,13 @@ export const SAFE_ANALYTICS_EVENTS = [
 	'letters_write_cta_opened',
 	'letters_write_intent_selected',
 	'letters_related_topic_opened',
+	'story_viewed',
+	'story_read_started',
+	'story_read_completed',
+	'story_format_selected',
+	'story_letter_bridge_clicked',
+	'story_hope_bridge_clicked',
+	'story_shared',
 ] as const;
 
 export type SafeAnalyticsEvent = (typeof SAFE_ANALYTICS_EVENTS)[number];

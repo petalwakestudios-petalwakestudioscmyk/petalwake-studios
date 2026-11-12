@@ -1,0 +1,85 @@
+---
+import type { Story } from '../data/stories/types';
+import { getStoryAuthor } from '../data/stories/authors';
+import { STORY_FORMAT_INFOS } from '../data/stories/collections';
+import { LETTERS_TOPIC_META_BY_SLUG } from '../data/letters-topics/meta';
+import { storyPath } from '../data/stories';
+import type { Locale } from '../i18n/routing';
+
+interface Props {
+	story: Story;
+	locale: Locale;
+}
+
+const { story, locale } = Astro.props;
+const content = story.content[locale];
+const author = getStoryAuthor(story.authorId);
+const formatInfo = STORY_FORMAT_INFOS[story.format];
+const path = storyPath(story.slug, locale);
+
+const readTimeLabel = locale === 'ja'
+	? `${story.readingTimeMinutes}分で読めます`
+	: `${story.readingTimeMinutes} min read`;
+
+const featuredEyebrow = locale === 'ja' ? '注目の作品 · FEATURED STORY' : 'Featured Story · 今月の作品';
+const readCtaLabel = locale === 'ja' ? '物語を読む' : 'Read Story';
+---
+
+<section class="story-featured section-wrap" aria-labelledby="featured-story-title" data-reveal>
+	<div class="story-featured__inner">
+		{story.coverImage && (
+			<a href={path} class="story-featured__image-link" tabindex="-1" aria-hidden="true">
+				<div class="story-featured__image-wrap">
+					<img
+						src={story.coverImage.src}
+						alt={story.coverImage.alt[locale]}
+						class="story-featured__image"
+						loading="eager"
+						decoding="async"
+					/>
+				</div>
+			</a>
+		)}
+		<div class="story-featured__content">
+			<div class="story-featured__eyebrow-row">
+				<p class="eyebrow">{featuredEyebrow}</p>
+				<span class="story-featured__format-badge">{formatInfo.label[locale]}</span>
+			</div>
+			<h2 id="featured-story-title" class="story-featured__title">
+				<a href={path}>{content.title}</a>
+			</h2>
+			{content.subtitle && <p class="story-featured__subtitle">{content.subtitle}</p>}
+			<p class="story-featured__lead">{content.lead}</p>
+			
+			<div class="story-featured__meta">
+				<div class="story-featured__byline">
+					<span class="story-featured__author-name">{author.name[locale]}</span>
+					<span class="story-featured__separator" aria-hidden="true">·</span>
+					<span class="story-featured__time">{readTimeLabel}</span>
+				</div>
+				<div class="story-featured__topics">
+					{story.topics.map((topicSlug) => {
+						const topicMeta = LETTERS_TOPIC_META_BY_SLUG[topicSlug];
+						return (
+							<span class="story-featured__topic-tag">
+								{topicMeta ? topicMeta.title[locale] : topicSlug}
+							</span>
+						);
+					})}
+				</div>
+			</div>
+
+			<div class="story-featured__action">
+				<a
+					href={path}
+					class="button button--primary"
+					data-analytics-event="story_read_started"
+					data-source-slug={story.slug}
+				>
+					<span>{readCtaLabel}</span>
+					<span aria-hidden="true">→</span>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,101 @@
+---
+import { STORY_FORMATS, type StoryFormat } from '../data/stories/types';
+import { STORY_FORMAT_INFOS } from '../data/stories/collections';
+import { LETTERS_TOPIC_META } from '../data/letters-topics/meta';
+import { lettersTopicPath } from '../data/letters-topics';
+import type { Locale } from '../i18n/routing';
+
+interface Props {
+	locale: Locale;
+	activeFormat?: StoryFormat | 'all';
+}
+
+const { locale } = Astro.props;
+
+const labels = {
+	ja: {
+		formatHeading: '形式から探す',
+		all: 'すべて',
+		topicsHeading: '心の問いから探す',
+		topicsSub: '物語の背景にあるテーマは、手紙の部屋や希望の思索へと続いています。',
+	},
+	en: {
+		formatHeading: 'Explore by Format',
+		all: 'All',
+		topicsHeading: 'Explore by Heart’s Questions',
+		topicsSub: 'The themes weaving through our stories connect with Letters topic rooms and reflections on hope.',
+	},
+}[locale];
+---
+
+<div class="story-explore" data-reveal>
+	<div class="story-explore__formats" role="tablist" aria-label={labels.formatHeading}>
+		<button
+			type="button"
+			role="tab"
+			class="story-explore__tab is-active"
+			data-format-tab="all"
+			aria-selected="true"
+		>
+			{labels.all}
+		</button>
+		{STORY_FORMATS.map((fmt) => {
+			const info = STORY_FORMAT_INFOS[fmt];
+			return (
+				<button
+					type="button"
+					role="tab"
+					class="story-explore__tab"
+					data-format-tab={fmt}
+					aria-selected="false"
+				>
+					{info.label[locale]}
+				</button>
+			);
+		})}
+	</div>
+
+	<div class="story-explore__topics-section">
+		<div class="story-explore__topics-header">
+			<p class="eyebrow">{labels.topicsHeading}</p>
+			<p class="story-explore__topics-sub">{labels.topicsSub}</p>
+		</div>
+		<div class="story-explore__topics-pills">
+			{LETTERS_TOPIC_META.slice(0, 8).map((topic) => {
+				const path = lettersTopicPath(topic.slug, locale);
+				return (
+					<a href={path} class="story-explore__topic-chip">
+						<span>{topic.title[locale]}</span>
+						<span class="story-explore__topic-chip-arrow" aria-hidden="true">↗</span>
+					</a>
+				);
+			})}
+		</div>
+	</div>
+</div>
+
+<script>
+	const formatTabs = document.querySelectorAll<HTMLButtonElement>('[data-format-tab]');
+	const storyCards = document.querySelectorAll<HTMLElement>('[data-story-format]');
+
+	formatTabs.forEach((tab) => {
+		tab.addEventListener('click', () => {
+			const targetFormat = tab.dataset.formatTab;
+			formatTabs.forEach((t) => {
+				t.classList.remove('is-active');
+				t.setAttribute('aria-selected', 'false');
+			});
+			tab.classList.add('is-active');
+			tab.setAttribute('aria-selected', 'true');
+
+			storyCards.forEach((card) => {
+				const cardFormat = card.dataset.storyFormat;
+				if (!targetFormat || targetFormat === 'all' || cardFormat === targetFormat) {
+					card.style.display = '';
+				} else {
+					card.style.display = 'none';
+				}
+			});
+		});
+	});
+</script>
