@@ -1,10 +1,13 @@
 ---
+export const prerender = true;
+
 import BaseHead from '../../components/BaseHead.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import LineContactCTA from '../../components/LineContactCTA.astro';
 import SocialLinks from '../../components/SocialLinks.astro';
 import TrustSafetyDisclosure from '../../components/TrustSafetyDisclosure.astro';
+import LettersTopicDirectory from '../../components/LettersTopicDirectory.astro';
 import { TURNSTILE_SITE_KEY } from '../../consts';
 import { CONTACT_TOPICS, PREFERRED_LANGUAGES } from '../../lib/contact-contract';
 import { common } from '../../i18n/common';
@@ -79,7 +82,11 @@ const starterPrompts = [
 					</p>
 				</div>
 				<nav class="letters-hero__jump" aria-label="対話の方法を選ぶ">
-					<a class="button button--primary" href="#line-conversation">
+					<a class="button button--primary" href="#letters-topics-directory">
+						<span>十二の問いを見る · <span lang="en">Twelve Questions</span></span>
+						<span aria-hidden="true">↓</span>
+					</a>
+					<a class="button button--quiet" href="#line-conversation">
 						<span>LINEで「こんにちは」だけ送る</span>
 						<span aria-hidden="true">↓</span>
 					</a>
@@ -145,6 +152,43 @@ const starterPrompts = [
 						<input type="hidden" name="sourceWork" value="" />
 						<input type="hidden" name="sourceType" value="" />
 						<input type="hidden" name="sourcePath" value="/ja/letters/" />
+
+						<div class="letters-topic-context" data-letters-topic-context hidden>
+							<div class="letters-topic-context__inner">
+								<p class="letters-topic-context__label">
+									この問いへの手紙として書いています：<strong data-letters-topic-title>問いの振り返り</strong>
+								</p>
+								<button
+									type="button"
+									class="letters-topic-context__clear"
+									data-clear-topic-context
+								>
+									テーマの指定を解除 ✕
+								</button>
+							</div>
+						</div>
+
+						<fieldset class="contact-form__fieldset letters-intent-fieldset">
+							<legend>どのような気持ちで書きますか？ <small class="contact-form__badge">（任意）</small></legend>
+							<div class="contact-form__radio-group letters-intent-group">
+								<label class="contact-form__radio">
+									<input type="radio" name="writingIntent" value="topic" />
+									<span>このテーマについて話したい</span>
+								</label>
+								<label class="contact-form__radio">
+									<input type="radio" name="writingIntent" value="faith" />
+									<span>キリスト教について質問したい</span>
+								</label>
+								<label class="contact-form__radio">
+									<input type="radio" name="writingIntent" value="listen" />
+									<span>ただ誰かに聞いてほしい</span>
+								</label>
+								<label class="contact-form__radio">
+									<input type="radio" name="writingIntent" value="anonymous" />
+									<span>匿名で送りたい</span>
+								</label>
+							</div>
+						</fieldset>
 
 						<div class="contact-form__row">
 							<label>
@@ -272,6 +316,8 @@ const starterPrompts = [
 					</div>
 				</section>
 			</div>
+
+			<LettersTopicDirectory locale="ja" />
 
 			<div class="section-wrap">
 				<TrustSafetyDisclosure locale="ja" />

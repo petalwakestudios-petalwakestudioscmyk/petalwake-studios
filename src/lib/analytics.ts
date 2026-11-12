@@ -24,6 +24,11 @@ export const SAFE_ANALYTICS_EVENTS = [
 	'bible_interest',
 	'reflection_cta_click',
 	'for_tonight_view',
+	'letters_topic_card_opened',
+	'letters_topic_page_viewed',
+	'letters_write_cta_opened',
+	'letters_write_intent_selected',
+	'letters_related_topic_opened',
 ] as const;
 
 export type SafeAnalyticsEvent = (typeof SAFE_ANALYTICS_EVENTS)[number];

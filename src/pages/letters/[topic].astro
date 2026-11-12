@@ -1,0 +1,20 @@
+---
+import LettersTopicPage from '../../components/LettersTopicPage.astro';
+import { LETTERS_TOPIC_SLUGS, type LettersTopicSlug } from '../../data/letters-topics';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+	return LETTERS_TOPIC_SLUGS.map((slug) => ({
+		params: { topic: slug },
+	}));
+}
+
+interface Params {
+	topic: LettersTopicSlug;
+}
+
+const { topic } = Astro.params as Params;
+---
+
+<LettersTopicPage slug={topic} locale="en" />

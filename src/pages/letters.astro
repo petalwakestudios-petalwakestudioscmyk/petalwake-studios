@@ -1,10 +1,13 @@
 ---
+export const prerender = true;
+
 import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import LineContactCTA from '../components/LineContactCTA.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import TrustSafetyDisclosure from '../components/TrustSafetyDisclosure.astro';
+import LettersTopicDirectory from '../components/LettersTopicDirectory.astro';
 import { LETTERS_DESCRIPTION, SITE_TITLE, TURNSTILE_SITE_KEY } from '../consts';
 import { CONTACT_TOPICS, PREFERRED_LANGUAGES } from '../lib/contact-contract';
 import { contactTopicLabels, preferredLanguageLabels } from '../i18n/contact-topics';
@@ -73,7 +76,11 @@ const starterPrompts = [
 					</p>
 				</div>
 				<nav class="letters-hero__jump" aria-label="Ways to connect">
-					<a class="button button--primary" href="#write-a-letter">
+					<a class="button button--primary" href="#letters-topics-directory">
+						<span>Explore Twelve Questions · <span lang="ja">十二の問い</span></span>
+						<span aria-hidden="true">↓</span>
+					</a>
+					<a class="button button--quiet" href="#write-a-letter">
 						<span>Write a Letter</span>
 						<span aria-hidden="true">↓</span>
 					</a>
@@ -142,6 +149,43 @@ const starterPrompts = [
 						<input type="hidden" name="sourceWork" value="" />
 						<input type="hidden" name="sourceType" value="" />
 						<input type="hidden" name="sourcePath" value="/letters/" />
+
+						<div class="letters-topic-context" data-letters-topic-context hidden>
+							<div class="letters-topic-context__inner">
+								<p class="letters-topic-context__label">
+									Writing in response to: <strong data-letters-topic-title>Topic reflection</strong>
+								</p>
+								<button
+									type="button"
+									class="letters-topic-context__clear"
+									data-clear-topic-context
+								>
+									Clear topic context ✕
+								</button>
+							</div>
+						</div>
+
+						<fieldset class="contact-form__fieldset letters-intent-fieldset">
+							<legend>Why are you writing? <small class="contact-form__badge">(Optional)</small></legend>
+							<div class="contact-form__radio-group letters-intent-group">
+								<label class="contact-form__radio">
+									<input type="radio" name="writingIntent" value="topic" />
+									<span>Talk about this topic</span>
+								</label>
+								<label class="contact-form__radio">
+									<input type="radio" name="writingIntent" value="faith" />
+									<span>Question about Christianity</span>
+								</label>
+								<label class="contact-form__radio">
+									<input type="radio" name="writingIntent" value="listen" />
+									<span>Just want someone to listen</span>
+								</label>
+								<label class="contact-form__radio">
+									<input type="radio" name="writingIntent" value="anonymous" />
+									<span>Send anonymously</span>
+								</label>
+							</div>
+						</fieldset>
 
 						<div class="contact-form__row">
 							<label>
@@ -271,6 +315,8 @@ const starterPrompts = [
 					</div>
 				</section>
 			</div>
+
+			<LettersTopicDirectory locale="en" />
 
 			<div class="section-wrap">
 				<TrustSafetyDisclosure locale="en" />

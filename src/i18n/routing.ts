@@ -20,6 +20,18 @@ const englishRoutes = new Set([
 	'/for-tonight/when-you-feel-alone/',
 	'/privacy/',
 	'/films/the-last-winter/',
+	'/letters/loneliness/',
+	'/letters/belonging/',
+	'/letters/anxiety/',
+	'/letters/loss/',
+	'/letters/forgiveness/',
+	'/letters/regret/',
+	'/letters/hope/',
+	'/letters/meaning/',
+	'/letters/love/',
+	'/letters/wounds/',
+	'/letters/memory/',
+	'/letters/home/',
 ]);
 
 export function localeFromPath(pathname: string): Locale {
@@ -45,6 +57,8 @@ export interface SafeLettersContext {
 	topic?: string;
 	from?: string;
 	type?: string;
+	intent?: string;
+	hash?: string;
 }
 
 const SAFE_SLUG_PATTERN = /^[a-z0-9-]{1,64}$/;
@@ -63,6 +77,13 @@ export function buildLettersHref(locale: Locale, context?: SafeLettersContext): 
 	if (context.type && SAFE_SLUG_PATTERN.test(context.type)) {
 		params.set('type', context.type);
 	}
+	if (context.intent && SAFE_SLUG_PATTERN.test(context.intent)) {
+		params.set('intent', context.intent);
+	}
 	const query = params.toString();
-	return query ? `${base}?${query}` : base;
+	const pathWithQuery = query ? `${base}?${query}` : base;
+	if (context.hash && SAFE_SLUG_PATTERN.test(context.hash)) {
+		return `${pathWithQuery}#${context.hash}`;
+	}
+	return pathWithQuery;
 }

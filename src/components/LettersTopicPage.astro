@@ -1,0 +1,361 @@
+---
+import BaseHead from './BaseHead.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import LettersRelatedTopics from './LettersRelatedTopics.astro';
+import TrustSafetyDisclosure from './TrustSafetyDisclosure.astro';
+import {
+	LETTERS_TOPIC_META_BY_SLUG,
+	getLettersTopicContent,
+	lettersTopicImageSet,
+	lettersTopicPath,
+	type LettersTopicSlug,
+} from '../data/letters-topics';
+import { buildLettersHref, localizedPath, type Locale } from '../i18n/routing';
+
+interface Props {
+	slug: LettersTopicSlug;
+	locale: Locale;
+}
+
+const { slug, locale } = Astro.props;
+
+const meta = LETTERS_TOPIC_META_BY_SLUG[slug];
+if (!meta) {
+	throw new Error(`Letters topic metadata not found for slug "${slug}"`);
+}
+
+const content = getLettersTopicContent(slug, locale);
+const images = lettersTopicImageSet(slug);
+const title = meta.title[locale];
+const secondaryTitle = locale === 'ja' ? meta.title.en : meta.title.ja;
+const subtitle = meta.subtitle[locale];
+const imageAlt = meta.image.alt[locale];
+
+const ui = {
+	ja: {
+		parentLink: 'ことばの場所 · 手紙へ戻る',
+		parentLinkShort: '手紙へ戻る',
+		directoryJump: '十二の問いを見る',
+		writeCta: 'この問いについて手紙を書く',
+		writeCtaShort: '手紙を書く',
+		intentEyebrow: 'あなたの話も、聞かせてください。',
+		intentLead: content.invitationLead,
+		intentPrompt: content.writingPrompt,
+		intentsHeading: 'どのような気持ちで書きますか？',
+		intents: [
+			{ id: 'topic', label: 'このテーマについて話したい', desc: 'この問いについて考えていること、感じていることを書く' },
+			{ id: 'faith', label: 'キリスト教について質問したい', desc: '聖書やイエス・キリスト、キリスト教の教えについて質問する' },
+			{ id: 'listen', label: 'ただ誰かに聞いてほしい', desc: '返信は求めず、静かに読んでほしい言葉を送る' },
+			{ id: 'anonymous', label: '匿名で送りたい', desc: 'お名前やメールアドレスを残さず、ニックネームで送る' },
+		],
+		intentAction: 'この気持ちで手紙を書く',
+		safetyNote:
+			'Petalwake Studiosは、創作と信仰に関する対話の場です。医療、専門的カウンセリング、緊急対応を行う機関ではありません。お急ぎの相談や差し迫った危険がある場合は、お住まいの地域の公的な相談窓口や医療機関にご連絡ください。',
+		breadcrumbLetters: '手紙',
+		scriptureEyebrow: '聖書の視点',
+		furtherReadingLabel: 'さらに読むための箇所：',
+	},
+	en: {
+		parentLink: 'A Place for Words · Back to Letters',
+		parentLinkShort: 'Back to Letters',
+		directoryJump: 'Explore all twelve questions',
+		writeCta: 'Write a letter about this question',
+		writeCtaShort: 'Write a Letter',
+		intentEyebrow: 'If you’d like, tell us your story too.',
+		intentLead: content.invitationLead,
+		intentPrompt: content.writingPrompt,
+		intentsHeading: 'How would you like to write?',
+		intents: [
+			{ id: 'topic', label: 'I want to talk about this topic', desc: 'Share what this question brought to mind for you' },
+			{ id: 'faith', label: 'I have a question about Christianity', desc: 'Ask about the Bible, Jesus Christ, or Christian hope' },
+			{ id: 'listen', label: 'I simply want someone to listen', desc: 'Write without expecting a reply; someone will quietly read' },
+			{ id: 'anonymous', label: 'I would like to send this anonymously', desc: 'Send with a nickname and no email address' },
+		],
+		intentAction: 'Begin with this intention',
+		safetyNote:
+			'Petalwake Studios is a conversational, creative, and faith-based studio. It is not professional counseling, medical care, psychiatric treatment, emergency response, or crisis intervention. If you are facing an emergency or acute distress, please reach out to your local healthcare provider or recognized regional support service.',
+		breadcrumbLetters: 'Letters',
+		scriptureEyebrow: 'A Biblical Idea',
+		furtherReadingLabel: 'Passages for deeper reading:',
+	},
+}[locale];
+
+const lettersBase = localizedPath('/letters/', locale);
+const topicPath = lettersTopicPath(slug, locale);
+---
+
+<!doctype html>
+<html lang={locale}>
+	<head>
+		<BaseHead
+			title={content.metaTitle}
+			description={content.metaDescription}
+			image={meta.image.src}
+			imageAlt={imageAlt}
+			imageWidth={meta.image.width}
+			imageHeight={meta.image.height}
+			language={locale}
+		/>
+	</head>
+	<body class="letters-topic-page">
+		<a class="skip-link" href="#main-content">
+			{locale === 'ja' ? '本文へスキップ' : 'Skip to content'}
+		</a>
+		<SiteHeader />
+		<main
+			id="main-content"
+			tabindex="-1"
+			data-analytics-view="letters_topic_page_viewed"
+			data-source-page={topicPath}
+			data-source-type="letters-topic"
+			data-source-slug={slug}
+		>
+			<!-- Topic breadcrumb / return navigation -->
+			<nav class="letters-topic-nav" aria-label={locale === 'ja' ? '手紙のナビゲーション' : 'Letters navigation'}>
+				<div class="letters-topic-nav__inner">
+					<a
+						class="letters-topic-nav__back"
+						href={lettersBase}
+						data-analytics-event="letters_topic_card_opened"
+						data-source-page={topicPath}
+						data-source-slug={slug}
+						data-cta-placement="topic-nav-back"
+					>
+						<span aria-hidden="true">←</span>
+						<span>{ui.parentLink}</span>
+					</a>
+					<a
+						class="letters-topic-nav__jump"
+						href={`${lettersBase}#letters-topics-directory`}
+					>
+						<span>{ui.directoryJump}</span>
+					</a>
+				</div>
+			</nav>
+
+			<!-- 1. Immersive Hero Artwork -->
+			<header class="letters-topic-hero" data-reveal>
+				<div class="letters-topic-hero__media">
+					<img
+						src={images.w960}
+						srcset={`${images.w640} 640w, ${images.w960} 960w, ${images.full} ${images.fullWidth}w`}
+						sizes="100vw"
+						alt={imageAlt}
+						loading="eager"
+						fetchpriority="high"
+						decoding="async"
+						width={meta.image.width}
+						height={meta.image.height}
+						style={`--hero-pos-desktop: ${meta.image.heroPosition.desktop}; --hero-pos-mobile: ${meta.image.heroPosition.mobile};`}
+					/>
+				</div>
+				<div class="letters-topic-hero__scrim" aria-hidden="true"></div>
+				<div class="letters-topic-hero__caption">
+					<p class="eyebrow letters-topic-hero__eyebrow">
+						{locale === 'ja' ? 'ことばの場所 · 手紙' : 'A Place for Words · Letters'}
+					</p>
+					<!-- 2 & 3. Titles: One H1 per page -->
+					<h1 class="letters-topic-hero__title">
+						<span class="letters-topic-hero__primary">{title}</span>
+						<span
+							class="letters-topic-hero__secondary"
+							lang={locale === 'ja' ? 'en' : 'ja'}
+						>
+							{secondaryTitle}
+						</span>
+					</h1>
+					<!-- 4. Subtitle -->
+					<p class="letters-topic-hero__subtitle">{subtitle}</p>
+				</div>
+			</header>
+
+			<!-- Core Reading Container -->
+			<article class="letters-topic-article" data-reveal>
+				<!-- 5. Primary Human Question(s) -->
+				<section class="letters-topic-section letters-topic-section--question" aria-label={locale === 'ja' ? '中心の問い' : 'Central question'}>
+					{content.questions.map((question) => (
+						<p class="letters-topic-question">{question}</p>
+					))}
+				</section>
+
+				<!-- 6. Opening Reflection -->
+				<section class="letters-topic-section letters-topic-section--reflection">
+					{content.openingReflection.map((paragraph) => (
+						<p>{paragraph}</p>
+					))}
+				</section>
+
+				<!-- 7. Typographic Pause -->
+				<div class="letters-topic-pause" role="separator" aria-label={locale === 'ja' ? '静かな間' : 'Pause'}>
+					<hr class="letters-topic-pause__rule" aria-hidden="true" />
+					<blockquote class="letters-topic-pause__text">
+						<p>{content.pause}</p>
+					</blockquote>
+					<hr class="letters-topic-pause__rule" aria-hidden="true" />
+				</div>
+
+				<!-- 8. Second Reflection -->
+				<section class="letters-topic-section letters-topic-section--reflection">
+					{content.secondReflection.map((paragraph) => (
+						<p>{paragraph}</p>
+					))}
+				</section>
+
+				<!-- Optional Interlude (list, compare, or narrative scenes) -->
+				{content.interlude && (
+					<section class={`letters-topic-interlude letters-topic-interlude--${content.interlude.variant}`}>
+						<h2 class="letters-topic-interlude__heading">{content.interlude.heading}</h2>
+						{content.interlude.intro && (
+							<p class="letters-topic-interlude__intro">{content.interlude.intro}</p>
+						)}
+						<div class="letters-topic-interlude__items">
+							{content.interlude.items.map((item, idx) => (
+								<div class="letters-topic-interlude__item">
+									{item.label ? (
+										<div class="letters-topic-interlude__label">{item.label}</div>
+									) : (
+										<div class="letters-topic-interlude__index" aria-hidden="true">
+											{String(idx + 1).padStart(2, '0')}
+										</div>
+									)}
+									<p class="letters-topic-interlude__text">{item.text}</p>
+								</div>
+							))}
+						</div>
+						{content.interlude.outro && (
+							<p class="letters-topic-interlude__outro">{content.interlude.outro}</p>
+						)}
+					</section>
+				)}
+
+				<!-- 9. Introduction of a Biblical Idea -->
+				<section class="letters-topic-section letters-topic-section--bridge">
+					<p class="eyebrow">{ui.scriptureEyebrow}</p>
+					<h2>{content.bridge.heading}</h2>
+					{content.bridge.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
+				</section>
+
+				<!-- 10 & 11. Scripture Reference and Contextual Paraphrase -->
+				<section class="letters-topic-scripture" aria-labelledby="topic-scripture-ref">
+					<div class="letters-topic-scripture__frame">
+						<p class="eyebrow">{locale === 'ja' ? '聖書' : 'Scripture'}</p>
+						<h3 id="topic-scripture-ref" class="letters-topic-scripture__ref">
+							{content.scripture.reference}
+						</h3>
+						<div class="letters-topic-scripture__paraphrase">
+							{content.scripture.paraphrase.map((p) => (
+								<p>{p}</p>
+							))}
+						</div>
+						<div class="letters-topic-scripture__context">
+							{content.scripture.context.map((p) => (
+								<p>{p}</p>
+							))}
+						</div>
+						{content.furtherReading && content.furtherReading.length > 0 && (
+							<div class="letters-topic-scripture__further">
+								<span class="letters-topic-scripture__further-label">{ui.furtherReadingLabel}</span>
+								<ul class="letters-topic-scripture__further-list">
+									{content.furtherReading.map((ref) => (
+										<li>{ref}</li>
+									))}
+								</ul>
+							</div>
+						)}
+					</div>
+				</section>
+
+				<!-- Visual breath before Christ section -->
+				{content.keyLine && (
+					<div class="letters-topic-keyline">
+						<p>{content.keyLine}</p>
+					</div>
+				)}
+
+				<!-- 12. Connection to Jesus Christ and Christian Hope -->
+				<section class="letters-topic-section letters-topic-section--christ">
+					<p class="eyebrow">{locale === 'ja' ? 'イエス・キリスト' : 'Jesus Christ'}</p>
+					<h2>{content.christ.heading}</h2>
+					{content.christ.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
+				</section>
+
+				<!-- 13. Question for the Visitor -->
+				<section class="letters-topic-section letters-topic-section--closing">
+					<div class="letters-topic-closing-card">
+						<p class="eyebrow">{locale === 'ja' ? 'あなたへの問い' : 'A question for you'}</p>
+						<p class="letters-topic-closing-question">{content.closingQuestion}</p>
+					</div>
+				</section>
+
+				<!-- 14. Invitation to Write -->
+				<section
+					id="topic-write-invitation"
+					class="letters-topic-invitation"
+					aria-labelledby="topic-invitation-heading"
+				>
+					<div class="letters-topic-invitation__header">
+						<p class="eyebrow">{locale === 'ja' ? '手紙を送る' : 'Write a Letter'}</p>
+						<h2 id="topic-invitation-heading">{ui.intentEyebrow}</h2>
+						<p class="letters-topic-invitation__lead">{ui.intentLead}</p>
+					</div>
+
+					<div class="letters-topic-intents">
+						<p class="letters-topic-intents__label">{ui.intentsHeading}</p>
+						<div class="letters-topic-intents__grid">
+							{ui.intents.map((intent) => {
+								const href = buildLettersHref(locale, {
+									topic: meta.contactCategory,
+									from: slug,
+									type: 'letters-topic',
+									intent: intent.id,
+									hash: 'write-a-letter',
+								});
+								return (
+									<a
+										class="letters-topic-intent-card"
+										href={href}
+										data-analytics-event="letters_write_cta_opened"
+										data-source-page={topicPath}
+										data-source-slug={slug}
+										data-cta-placement={`intent-${intent.id}`}
+										data-topic-category={meta.contactCategory}
+									>
+										<span class="letters-topic-intent-card__title">{intent.label}</span>
+										<span class="letters-topic-intent-card__desc">{intent.desc}</span>
+										<span class="letters-topic-intent-card__cta" aria-hidden="true">
+											<span>{ui.writeCtaShort}</span>
+											<span>→</span>
+										</span>
+									</a>
+								);
+							})}
+						</div>
+					</div>
+
+					<!-- Safety & Pastoral Boundary -->
+					<div class="letters-topic-safety" role="note">
+						<p class="letters-topic-safety__text">{ui.safetyNote}</p>
+					</div>
+				</section>
+			</article>
+
+			<!-- 15. Related Topics -->
+			<LettersRelatedTopics
+				relatedSlugs={meta.related}
+				locale={locale}
+				currentSlug={slug}
+			/>
+
+			<!-- Studio trust and safety statement -->
+			<div class="section-wrap">
+				<TrustSafetyDisclosure locale={locale} />
+			</div>
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

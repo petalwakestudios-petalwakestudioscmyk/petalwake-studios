@@ -117,12 +117,71 @@ function updateEmailRequirementUi() {
 	if (emailOptionalBadge) emailOptionalBadge.hidden = wantsReply;
 }
 
+const contextBanner = document.querySelector<HTMLElement>('[data-letters-topic-context]');
+const clearTopicButton = document.querySelector<HTMLButtonElement>('[data-clear-topic-context]');
+
+const SAFE_INTENT_VALUES = ['topic', 'faith', 'listen', 'anonymous'] as const;
+type SafeIntent = (typeof SAFE_INTENT_VALUES)[number];
+
+const intentStarters: Record<Locale, Record<SafeIntent, string>> = {
+	ja: {
+		topic: 'このテーマについて、今考えていることを書いてみたいと思いました。\n\n',
+		faith: 'キリスト教や聖書について、ひとつ聞いてみたいことがあります。\n\n',
+		listen: '返信はなくても大丈夫ですが、誰かに静かに読んでほしくて書いています。\n\n',
+		anonymous: '誰にも話せなかったことですが、匿名で少しだけ書いてみます。\n\n',
+	},
+	en: {
+		topic: 'I wanted to share what has been on my mind about this topic:\n\n',
+		faith: 'I have an honest question about Christianity or the Bible:\n\n',
+		listen: 'I do not need a reply, but I wanted someone to quietly read this:\n\n',
+		anonymous: 'Something I haven’t been able to say out loud, written anonymously:\n\n',
+	},
+};
+
+function applyIntent(intent: SafeIntent) {
+	trackPetalwakeEvent('letters_write_intent_selected', {
+		locale,
+		sourcePage: window.location.pathname,
+		topicCategory: topicSelect?.value || undefined,
+		ctaPlacement: intent,
+	});
+
+	if (intent === 'anonymous' || intent === 'listen') {
+		const noRadio = form?.querySelector<HTMLInputElement>('input[name="wantsResponse"][value="no"]');
+		if (noRadio) {
+			noRadio.checked = true;
+			updateEmailRequirementUi();
+		}
+	} else if (intent === 'faith') {
+		if (topicSelect && !topicSelect.value) {
+			topicSelect.value = 'faith';
+		}
+	}
+
+	const intentRadios = document.querySelectorAll<HTMLInputElement>('input[name="writingIntent"]');
+	intentRadios.forEach((radio) => {
+		radio.checked = radio.value === intent;
+	});
+
+	const starter = intentStarters[locale][intent];
+	if (messageInput && starter) {
+		const current = messageInput.value.trim();
+		const allStarters = Object.values(intentStarters[locale]);
+		if (!current || allStarters.some((s) => s.trim() === current)) {
+			messageInput.value = starter;
+			messageInput.focus();
+			messageInput.setSelectionRange(messageInput.value.length, messageInput.value.length);
+		}
+	}
+}
+
 function applySafeQueryContext() {
 	if (!form) return;
 	const params = new URLSearchParams(window.location.search);
 	const rawTopic = params.get('topic')?.trim() ?? '';
 	const rawFrom = params.get('from')?.trim() ?? '';
 	const rawType = params.get('type')?.trim() ?? '';
+	const rawIntent = params.get('intent')?.trim() ?? '';
 
 	if (rawTopic && CONTACT_TOPICS.includes(rawTopic as (typeof CONTACT_TOPICS)[number]) && topicSelect) {
 		topicSelect.value = rawTopic;
@@ -142,7 +201,62 @@ function applySafeQueryContext() {
 	if (sourcePathInput && !sourcePathInput.value) {
 		sourcePathInput.value = window.location.pathname;
 	}
+
+	if (rawIntent && SAFE_INTENT_VALUES.includes(rawIntent as SafeIntent)) {
+		applyIntent(rawIntent as SafeIntent);
+	}
+
+	if (contextBanner && rawFrom) {
+		const topicTitles: Record<string, { en: string; ja: string }> = {
+			loneliness: { ja: '孤独', en: 'Loneliness' },
+			belonging: { ja: '居場所', en: 'Belonging' },
+			anxiety: { ja: '不安', en: 'Anxiety' },
+			loss: { ja: '喪失', en: 'Loss' },
+			forgiveness: { ja: '赦し', en: 'Forgiveness' },
+			regret: { ja: '後悔', en: 'Regret' },
+			hope: { ja: '希望', en: 'Hope' },
+			meaning: { ja: '生きる意味', en: 'Meaning' },
+			love: { ja: '愛', en: 'Love' },
+			wounds: { ja: '傷', en: 'Wounds' },
+			memory: { ja: '記憶', en: 'Memory' },
+			home: { ja: '帰る場所', en: 'A Place to Return' },
+		};
+		const matched = topicTitles[rawFrom];
+		const titleEl = contextBanner.querySelector<HTMLElement>('[data-letters-topic-title]');
+		if (titleEl && matched) {
+			titleEl.textContent = matched[locale];
+		}
+		if (messageInput && matched) {
+			const prompt = locale === 'ja'
+				? `「${matched.ja}」の問いについて、今考えていることを書いてみてください。`
+				: `Write whatever has been on your mind about this question of ${matched.en}.`;
+			messageInput.setAttribute('placeholder', prompt);
+		}
+		contextBanner.hidden = false;
+	}
 }
+
+clearTopicButton?.addEventListener('click', () => {
+	if (sourceWorkInput) sourceWorkInput.value = '';
+	if (sourceTypeInput) sourceTypeInput.value = '';
+	if (contextBanner) contextBanner.hidden = true;
+	if (topicSelect) topicSelect.value = '';
+	const url = new URL(window.location.href);
+	url.searchParams.delete('from');
+	url.searchParams.delete('type');
+	url.searchParams.delete('topic');
+	url.searchParams.delete('intent');
+	window.history.replaceState({}, '', url.toString());
+});
+
+document.querySelectorAll<HTMLInputElement>('input[name="writingIntent"]').forEach((radio) => {
+	radio.addEventListener('change', () => {
+		const val = radio.value;
+		if (SAFE_INTENT_VALUES.includes(val as SafeIntent)) {
+			applyIntent(val as SafeIntent);
+		}
+	});
+});
 
 function renderTurnstile() {
 	if (!form || !window.turnstile || !siteKey) {

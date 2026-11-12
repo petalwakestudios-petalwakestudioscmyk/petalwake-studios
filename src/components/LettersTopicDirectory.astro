@@ -1,0 +1,115 @@
+---
+import { LETTERS_TOPIC_META, lettersTopicImageSet, lettersTopicPath } from '../data/letters-topics';
+import type { Locale } from '../i18n/routing';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const copy = {
+	ja: {
+		eyebrow: 'ことばの場所 · A Place for Words',
+		heading: '心に残っていることがありますか？',
+		subheading: '言葉にできなかったことを、ここで。',
+		description: [
+			'言葉にできなかったこと。',
+			'誰かに聞いてほしかったこと。',
+			'まだ答えの見つからない問い。',
+			'ここから、一つ選んでみてください。',
+		],
+		cardLink: 'この問いをひらく',
+		cardLinkAria: (title: string) => `「${title}」の問いをひらく`,
+	},
+	en: {
+		eyebrow: 'A Place for Words · ことばの場所',
+		heading: 'Is something still on your mind?',
+		subheading: 'For the things you haven’t been able to put into words.',
+		description: [
+			'Things you haven’t been able to put into words.',
+			'Things you wished someone would listen to.',
+			'Questions you still haven’t answered.',
+			'Choose somewhere to begin.',
+		],
+		cardLink: 'Explore this question',
+		cardLinkAria: (title: string) => `Explore the question of ${title}`,
+	},
+}[locale];
+---
+
+<section
+	id="letters-topics-directory"
+	class="letters-directory section-wrap"
+	aria-labelledby="letters-directory-heading"
+	data-reveal
+>
+	<header class="letters-directory__header">
+		<p class="eyebrow">{copy.eyebrow}</p>
+		<h2 id="letters-directory-heading">{copy.heading}</h2>
+		<p class="letters-directory__lead">{copy.subheading}</p>
+		<div class="letters-directory__intro">
+			{copy.description.map((line) => (
+				<p>{line}</p>
+			))}
+		</div>
+	</header>
+
+	<div class="letters-directory__grid" role="list">
+		{LETTERS_TOPIC_META.map((topic) => {
+			const href = lettersTopicPath(topic.slug, locale);
+			const title = topic.title[locale];
+			const secondaryTitle = locale === 'ja' ? topic.title.en : topic.title.ja;
+			const subtitle = topic.subtitle[locale];
+			const images = lettersTopicImageSet(topic.slug);
+			const alt = topic.image.alt[locale];
+
+			return (
+				<article class="letters-topic-card" role="listitem">
+					<a
+						class="letters-topic-card__link"
+						href={href}
+						aria-label={copy.cardLinkAria(title)}
+						data-analytics-event="letters_topic_card_opened"
+						data-source-page={locale === 'ja' ? '/ja/letters/' : '/letters/'}
+						data-source-type="letters-directory"
+						data-source-slug={topic.slug}
+						data-topic-category={topic.contactCategory}
+					>
+						<div class="letters-topic-card__media">
+							<img
+								src={images.w640}
+								srcset={`${images.w640} 640w, ${images.w960} 960w, ${images.full} ${images.fullWidth}w`}
+								sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw"
+								alt={alt}
+								loading="lazy"
+								decoding="async"
+								width="640"
+								height="426"
+								style={`object-position: ${topic.image.cardPosition}`}
+							/>
+						</div>
+						<div class="letters-topic-card__body">
+							<div class="letters-topic-card__titles">
+								<h3 class="letters-topic-card__title">
+									<span class="letters-topic-card__primary-title">{title}</span>
+									<span
+										class="letters-topic-card__secondary-title"
+										lang={locale === 'ja' ? 'en' : 'ja'}
+									>
+										{secondaryTitle}
+									</span>
+								</h3>
+							</div>
+							<p class="letters-topic-card__subtitle">{subtitle}</p>
+							<span class="letters-topic-card__cta" aria-hidden="true">
+								<span>{copy.cardLink}</span>
+								<span class="letters-topic-card__arrow">→</span>
+							</span>
+						</div>
+					</a>
+				</article>
+			);
+		})}
+	</div>
+</section>

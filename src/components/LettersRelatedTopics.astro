@@ -1,0 +1,99 @@
+---
+import {
+	LETTERS_TOPIC_META_BY_SLUG,
+	lettersTopicImageSet,
+	lettersTopicPath,
+	type LettersTopicSlug,
+} from '../data/letters-topics';
+import type { Locale } from '../i18n/routing';
+
+interface Props {
+	relatedSlugs: LettersTopicSlug[];
+	locale: Locale;
+	currentSlug: LettersTopicSlug;
+}
+
+const { relatedSlugs, locale, currentSlug } = Astro.props;
+
+const copy = {
+	ja: {
+		eyebrow: 'つながり',
+		heading: 'この問いとつながっているもの',
+		cardLink: 'この問いをひらく',
+		cardLinkAria: (title: string) => `関連する問い「${title}」をひらく`,
+	},
+	en: {
+		eyebrow: 'Connections',
+		heading: 'Related questions',
+		cardLink: 'Explore this question',
+		cardLinkAria: (title: string) => `Explore the related question of ${title}`,
+	},
+}[locale];
+
+const topics = relatedSlugs
+	.map((slug) => LETTERS_TOPIC_META_BY_SLUG[slug])
+	.filter(Boolean);
+---
+
+<section class="letters-related section-wrap" aria-labelledby="letters-related-heading" data-reveal>
+	<div class="letters-related__header">
+		<p class="eyebrow">{copy.eyebrow}</p>
+		<h2 id="letters-related-heading">{copy.heading}</h2>
+	</div>
+
+	<div class="letters-related__grid" role="list">
+		{topics.map((topic) => {
+			const href = lettersTopicPath(topic.slug, locale);
+			const title = topic.title[locale];
+			const secondaryTitle = locale === 'ja' ? topic.title.en : topic.title.ja;
+			const subtitle = topic.subtitle[locale];
+			const images = lettersTopicImageSet(topic.slug);
+			const alt = topic.image.alt[locale];
+
+			return (
+				<article class="letters-related-card" role="listitem">
+					<a
+						class="letters-related-card__link"
+						href={href}
+						aria-label={copy.cardLinkAria(title)}
+						data-analytics-event="letters_related_topic_opened"
+						data-source-page={lettersTopicPath(currentSlug, locale)}
+						data-source-type="letters-topic"
+						data-source-slug={currentSlug}
+						data-topic-category={topic.contactCategory}
+					>
+						<div class="letters-related-card__media">
+							<img
+								src={images.w640}
+								srcset={`${images.w640} 640w, ${images.w960} 960w`}
+								sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw"
+								alt={alt}
+								loading="lazy"
+								decoding="async"
+								width="640"
+								height="426"
+								style={`object-position: ${topic.image.cardPosition}`}
+							/>
+						</div>
+						<div class="letters-related-card__body">
+							<h3 class="letters-related-card__title">
+								<span>{title}</span>
+								<span
+									class="letters-related-card__secondary-title"
+									lang={locale === 'ja' ? 'en' : 'ja'}
+								>
+									{secondaryTitle}
+								</span>
+							</h3>
+							<p class="letters-related-card__subtitle">{subtitle}</p>
+							<span class="letters-related-card__cta" aria-hidden="true">
+								<span>{copy.cardLink}</span>
+								<span>→</span>
+							</span>
+						</div>
+					</a>
+				</article>
+			);
+		})}
+	</div>
+</section>
