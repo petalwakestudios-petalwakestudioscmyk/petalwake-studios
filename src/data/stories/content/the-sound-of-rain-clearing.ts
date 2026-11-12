@@ -3,11 +3,10 @@ import type { Story } from '../types.ts';
 export const theSoundOfRainClearing: Story = {
 	slug: 'the-sound-of-rain-clearing',
 	format: 'short-story',
-	featured: true,
-	collectionId: 'beyond-the-night',
+	featured: false,
 	publishedDate: '2025-02-14',
 	readingTimeMinutes: 6,
-	authorId: 'harada',
+	authorId: 'petalwake',
 	topics: ['loss', 'memory', 'hope'],
 	letterTopic: 'loss',
 	discoverHopeId: 'why-does-god-allow-suffering',

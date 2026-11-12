@@ -1,6 +1,6 @@
 ---
 import type { Story } from '../data/stories/types';
-import { getStoryAuthor } from '../data/stories/authors';
+import { getStoryPublishingInfo } from '../data/stories/authors';
 import { STORY_FORMAT_INFOS } from '../data/stories/collections';
 import { LETTERS_TOPIC_META_BY_SLUG } from '../data/letters-topics/meta';
 import { getRelatedStories, storyPath } from '../data/stories';
@@ -15,12 +15,13 @@ interface Props {
 
 const { story, locale } = Astro.props;
 const content = story.content[locale];
-const author = getStoryAuthor(story.authorId);
+const publishing = getStoryPublishingInfo(story);
 const formatInfo = STORY_FORMAT_INFOS[story.format];
 const relatedStories = getRelatedStories(story.slug, 2);
 
 const backHref = localizedPath('/stories/', locale);
 const topicMeta = story.letterTopic ? LETTERS_TOPIC_META_BY_SLUG[story.letterTopic] : undefined;
+const creativeProcessHref = localizedPath('/creative-process/', locale);
 
 const letterHref = buildLettersHref(locale, {
 	topic: story.letterTopic,
@@ -97,12 +98,16 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 		<h1 class="story-reading__title">{content.title}</h1>
 		{content.subtitle && <p class="story-reading__subtitle">{content.subtitle}</p>}
 
-		<div class="story-reading__author-bar">
-			<div class="story-reading__author-info">
-				<span class="story-reading__author-name">{author.name[locale]}</span>
-				<span class="story-reading__author-role">（{author.role[locale]}）</span>
-				<p class="story-reading__author-bio">{author.bio[locale]}</p>
-			</div>
+		<div class="story-reading__imprint">
+			<p class="story-reading__imprint-kicker">{locale === 'ja' ? '制作・出版' : 'A STORY FROM'}</p>
+			<p class="story-reading__imprint-name">{publishing.publisherName}</p>
+			{publishing.hasHumanAuthor && publishing.author && (
+				<div class="story-reading__author-info">
+					<span class="story-reading__author-name">{publishing.author.name[locale]}</span>
+					{publishing.author.role && <span class="story-reading__author-role">（{publishing.author.role[locale]}）</span>}
+					{publishing.author.bio && <p class="story-reading__author-bio">{publishing.author.bio[locale]}</p>}
+				</div>
+			)}
 		</div>
 
 		{story.coverImage && (
@@ -171,6 +176,18 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 			return null;
 		})}
 	</div>
+
+	{publishing.aiDisclosure.hasAiInvolvement && (
+		<aside class="story-reading__disclosure" aria-label={locale === 'ja' ? '制作について' : 'Creative Process'}>
+			<p class="story-reading__disclosure-text">{publishing.aiDisclosure.disclosureText[locale]}</p>
+			<p class="story-reading__disclosure-link-wrap">
+				<a href={creativeProcessHref} class="story-reading__disclosure-link">
+					{locale === 'ja' ? '制作方針とAI利用の開示について詳しく見る' : 'Learn more about our creative process and AI disclosure'}
+					<span aria-hidden="true"> ↗</span>
+				</a>
+			</p>
+		</aside>
+	)}
 
 	<!-- Contemplative Pause -->
 	<section class="story-reading__pause" aria-labelledby="story-pause-title">

@@ -1,25 +1,28 @@
 import type { StoryCollection, StoryFormat, StoryFormatInfo } from './types.ts';
 
 export const STORY_COLLECTIONS: Record<string, StoryCollection> = {
-	'beyond-the-night': {
-		id: 'beyond-the-night',
+	'the-wonder-of-grace': {
+		id: 'the-wonder-of-grace',
 		title: {
-			en: 'Beyond the Night',
-			ja: '特集: 夜の向こう',
+			en: 'The Wonder of Grace',
+			ja: '特集: 恵みの驚き',
 		},
 		subtitle: {
-			en: 'Stories for those awake in the stillness',
-			ja: '誰もが眠りに就いたあとの、静かな時間の物語',
+			en: 'Stories of surrender, unearned rest, and new life',
+			ja: '自力への執着を手放し、思いがけない恵みに出会う物語',
 		},
 		description: {
-			en: 'When the world grows quiet and thoughts carry unexpected weight, these stories offer patience, warmth, and steady companionship.',
-			ja: '街が寝静まり、心に抱えたものがふと重く感じられる夜のために。急がず、押しつけず、静かに寄り添う言葉を集めました。',
+			en: 'From mountain pilgrim trails and Tokyo alleys to deep cedar forests, these original stories explore what happens when human striving ends and Christ’s quiet grace meets us in our weakness.',
+			ja: '山深い巡礼路から東京の街角、そして静かな原生林まで。人間の力みが尽きた場所で、キリストの静かな恵みが弱さを包み込む瞬間を描く作品集。',
 		},
-		leadStorySlug: 'the-sound-of-rain-clearing',
+		leadStorySlug: 'the-pilgrim-of-the-eighth-station',
 		storySlugs: [
-			'the-sound-of-rain-clearing',
-			'salt-and-winter-stars',
-			'unwritten-letters',
+			'the-pilgrim-of-the-eighth-station',
+			'the-keeper-of-the-green-sprout',
+			'the-constellation-of-empty-cups',
+			'the-shoot-beneath-the-frost',
+			'the-petal-and-the-current',
+			'from-familiarity-to-grace',
 		],
 	},
 };
@@ -78,6 +81,28 @@ export const STORY_FORMAT_INFOS: Record<StoryFormat, StoryFormatInfo> = {
 		description: {
 			en: 'Reimagined encounters exploring the warmth and gravity of Jesus.',
 			ja: '歴史の情景とイエスの温もりに迫る物語。',
+		},
+	},
+	'childrens-fantasy': {
+		id: 'childrens-fantasy',
+		label: {
+			en: "Children's Fantasy",
+			ja: '児童文学',
+		},
+		description: {
+			en: 'Woodland wonders, sacrificial friendship, and adventure for young readers and families.',
+			ja: '豊かな自然のなかで紡がれる、自己犠牲と友情、冒険の物語。',
+		},
+	},
+	reflection: {
+		id: 'reflection',
+		label: {
+			en: 'Reflection & Memoir',
+			ja: '手記・証し',
+		},
+		description: {
+			en: 'Honest personal testimonies and spiritual reflections on grace and repentance.',
+			ja: '信仰と恵みの実感を率直に綴る個人的な手記と思索。',
 		},
 	},
 };

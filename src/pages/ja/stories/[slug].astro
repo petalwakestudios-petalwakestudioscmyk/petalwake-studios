@@ -6,6 +6,7 @@ import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import StoryReadingView from '../../../components/StoryReadingView.astro';
 import { getAllStorySlugs, getStoryBySlug, storyPath } from '../../../data/stories';
+import { getStoryPublishingInfo } from '../../../data/stories/authors';
 
 export function getStaticPaths() {
 	return getAllStorySlugs().map((slug) => ({
@@ -21,6 +22,36 @@ if (!story) {
 
 const content = story.content.ja;
 const currentPath = storyPath(story.slug, 'ja');
+const publishing = getStoryPublishingInfo(story);
+
+const articleJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	inLanguage: 'ja',
+	headline: content.title,
+	description: content.metaDescription,
+	datePublished: story.publishedDate,
+	mainEntityOfPage: {
+		'@type': 'WebPage',
+		'@id': new URL(currentPath, Astro.site).href,
+	},
+	publisher: {
+		'@type': 'Organization',
+		name: 'Petalwake Studios',
+		url: 'https://petalwakestudios.com',
+	},
+	author: publishing.hasHumanAuthor && publishing.author
+		? {
+				'@type': 'Person',
+				name: publishing.author.name.ja,
+		  }
+		: {
+				'@type': 'Organization',
+				name: 'Petalwake Studios',
+				url: 'https://petalwakestudios.com',
+		  },
+	...(story.coverImage ? { image: [new URL(story.coverImage.src, Astro.site).href] } : {}),
+};
 ---
 
 <!doctype html>
@@ -34,6 +65,7 @@ const currentPath = storyPath(story.slug, 'ja');
 			imageAlt={story.coverImage?.alt.ja}
 			imageWidth={1536}
 			imageHeight={1024}
+			jsonLd={articleJsonLd}
 		/>
 	</head>
 	<body class="stories-page story-detail-page">

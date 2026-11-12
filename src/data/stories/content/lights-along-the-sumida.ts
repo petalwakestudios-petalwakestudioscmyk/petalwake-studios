@@ -6,7 +6,7 @@ export const lightsAlongTheSumida: Story = {
 	featured: false,
 	publishedDate: '2025-01-10',
 	readingTimeMinutes: 7,
-	authorId: 'sato',
+	authorId: 'petalwake',
 	topics: ['anxiety', 'home', 'hope'],
 	letterTopic: 'anxiety',
 	discoverHopeId: 'why-jesus',

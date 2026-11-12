@@ -73,45 +73,53 @@ const localizedRoutePairs = {
 	'ja/letters/home/index.html': { en: '/letters/home/', ja: '/ja/letters/home/' },
 	'stories/index.html': { en: '/stories/', ja: '/ja/stories/' },
 	'ja/stories/index.html': { en: '/stories/', ja: '/ja/stories/' },
-	'stories/the-sound-of-rain-clearing/index.html': {
-		en: '/stories/the-sound-of-rain-clearing/',
-		ja: '/ja/stories/the-sound-of-rain-clearing/',
+	'stories/the-pilgrim-of-the-eighth-station/index.html': {
+		en: '/stories/the-pilgrim-of-the-eighth-station/',
+		ja: '/ja/stories/the-pilgrim-of-the-eighth-station/',
 	},
-	'ja/stories/the-sound-of-rain-clearing/index.html': {
-		en: '/stories/the-sound-of-rain-clearing/',
-		ja: '/ja/stories/the-sound-of-rain-clearing/',
+	'ja/stories/the-pilgrim-of-the-eighth-station/index.html': {
+		en: '/stories/the-pilgrim-of-the-eighth-station/',
+		ja: '/ja/stories/the-pilgrim-of-the-eighth-station/',
 	},
-	'stories/salt-and-winter-stars/index.html': {
-		en: '/stories/salt-and-winter-stars/',
-		ja: '/ja/stories/salt-and-winter-stars/',
+	'stories/the-keeper-of-the-green-sprout/index.html': {
+		en: '/stories/the-keeper-of-the-green-sprout/',
+		ja: '/ja/stories/the-keeper-of-the-green-sprout/',
 	},
-	'ja/stories/salt-and-winter-stars/index.html': {
-		en: '/stories/salt-and-winter-stars/',
-		ja: '/ja/stories/salt-and-winter-stars/',
+	'ja/stories/the-keeper-of-the-green-sprout/index.html': {
+		en: '/stories/the-keeper-of-the-green-sprout/',
+		ja: '/ja/stories/the-keeper-of-the-green-sprout/',
 	},
-	'stories/unwritten-letters/index.html': {
-		en: '/stories/unwritten-letters/',
-		ja: '/ja/stories/unwritten-letters/',
+	'stories/the-constellation-of-empty-cups/index.html': {
+		en: '/stories/the-constellation-of-empty-cups/',
+		ja: '/ja/stories/the-constellation-of-empty-cups/',
 	},
-	'ja/stories/unwritten-letters/index.html': {
-		en: '/stories/unwritten-letters/',
-		ja: '/ja/stories/unwritten-letters/',
+	'ja/stories/the-constellation-of-empty-cups/index.html': {
+		en: '/stories/the-constellation-of-empty-cups/',
+		ja: '/ja/stories/the-constellation-of-empty-cups/',
 	},
-	'stories/lights-along-the-sumida/index.html': {
-		en: '/stories/lights-along-the-sumida/',
-		ja: '/ja/stories/lights-along-the-sumida/',
+	'stories/the-shoot-beneath-the-frost/index.html': {
+		en: '/stories/the-shoot-beneath-the-frost/',
+		ja: '/ja/stories/the-shoot-beneath-the-frost/',
 	},
-	'ja/stories/lights-along-the-sumida/index.html': {
-		en: '/stories/lights-along-the-sumida/',
-		ja: '/ja/stories/lights-along-the-sumida/',
+	'ja/stories/the-shoot-beneath-the-frost/index.html': {
+		en: '/stories/the-shoot-beneath-the-frost/',
+		ja: '/ja/stories/the-shoot-beneath-the-frost/',
 	},
-	'stories/the-carpenter-by-the-sea/index.html': {
-		en: '/stories/the-carpenter-by-the-sea/',
-		ja: '/ja/stories/the-carpenter-by-the-sea/',
+	'stories/the-petal-and-the-current/index.html': {
+		en: '/stories/the-petal-and-the-current/',
+		ja: '/ja/stories/the-petal-and-the-current/',
 	},
-	'ja/stories/the-carpenter-by-the-sea/index.html': {
-		en: '/stories/the-carpenter-by-the-sea/',
-		ja: '/ja/stories/the-carpenter-by-the-sea/',
+	'ja/stories/the-petal-and-the-current/index.html': {
+		en: '/stories/the-petal-and-the-current/',
+		ja: '/ja/stories/the-petal-and-the-current/',
+	},
+	'stories/from-familiarity-to-grace/index.html': {
+		en: '/stories/from-familiarity-to-grace/',
+		ja: '/ja/stories/from-familiarity-to-grace/',
+	},
+	'ja/stories/from-familiarity-to-grace/index.html': {
+		en: '/stories/from-familiarity-to-grace/',
+		ja: '/ja/stories/from-familiarity-to-grace/',
 	},
 };
 

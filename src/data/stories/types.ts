@@ -8,6 +8,8 @@ export const STORY_FORMATS = [
 	'poetry',
 	'narrative',
 	'novella',
+	'childrens-fantasy',
+	'reflection',
 ] as const;
 
 export type StoryFormat = (typeof STORY_FORMATS)[number];
@@ -19,10 +21,35 @@ export interface StoryFormatInfo {
 }
 
 export interface StoryAuthor {
-	id: string;
+	id?: string;
 	name: LocalizedText;
-	role: LocalizedText;
-	bio: LocalizedText;
+	role?: LocalizedText;
+	bio?: LocalizedText;
+	avatar?: string;
+}
+
+export type AiDisclosureTier =
+	| 'reimagined-source'
+	| 'human-testimony-edited'
+	| 'human-edited'
+	| 'human-illustrated'
+	| 'studio-ai'
+	| 'contributor';
+
+export interface StoryAiDisclosure {
+	hasAiInvolvement: boolean;
+	tier?: AiDisclosureTier;
+	textAssisted?: boolean;
+	artAssisted?: boolean;
+	summary?: LocalizedText;
+}
+
+export interface StoryAttribution {
+	publisher: LocalizedText;
+	creator?: LocalizedText;
+	author?: StoryAuthor;
+	contributor?: LocalizedText;
+	aiDisclosure?: StoryAiDisclosure;
 }
 
 export interface StoryCollection {
@@ -57,11 +84,13 @@ export interface StoryMeta {
 	collectionId?: string;
 	publishedDate: string;
 	readingTimeMinutes: number;
-	authorId: string;
+	authorId?: string;
+	attribution?: StoryAttribution;
+	aiDisclosure?: StoryAiDisclosure;
 	topics: LettersTopicSlug[];
 	letterTopic: LettersTopicSlug;
 	discoverHopeId?: string;
-	coverImage: {
+	coverImage?: {
 		src: string;
 		alt: LocalizedText;
 	};

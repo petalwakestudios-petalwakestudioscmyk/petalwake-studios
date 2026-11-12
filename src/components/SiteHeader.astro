@@ -15,6 +15,7 @@ const workHref = localizedPath('/work/', locale);
 const mangaHref = localizedPath('/manga/', locale);
 const artworkHref = localizedPath('/artwork/', locale);
 const aboutHref = localizedPath('/about/', locale);
+const creativeProcessHref = localizedPath('/creative-process/', locale);
 const discoverHopeHref = localizedPath('/discover-hope/', locale);
 const forTonightHref = localizedPath('/for-tonight/', locale);
 const lettersHref = localizedPath('/letters/', locale);
@@ -47,15 +48,25 @@ const japaneseHref = ishiRoute ? ishiLanguageHref('ja') : localizedPath(Astro.ur
 				<span data-menu-label>{labels.menu}</span>
 			</button>
 			<div id="site-navigation" class="site-nav__links">
-				<a href={homeHref} aria-current={Astro.url.pathname === homeHref ? 'page' : undefined}>{labels.home}</a>
-				<a href={storiesHref} aria-current={Astro.url.pathname.startsWith(storiesHref) ? 'page' : undefined}>{labels.stories}</a>
-				<a href={workHref} aria-current={Astro.url.pathname.startsWith(workHref) ? 'page' : undefined}>{labels.films}</a>
-				<a href={mangaHref} aria-current={Astro.url.pathname === mangaHref ? 'page' : undefined}>{labels.manga}</a>
-				<a href={artworkHref} aria-current={Astro.url.pathname === artworkHref ? 'page' : undefined}>{labels.artwork}</a>
-				<a href={aboutHref} aria-current={Astro.url.pathname === aboutHref ? 'page' : undefined}>{labels.about}</a>
-				<a href={discoverHopeHref} aria-current={Astro.url.pathname === discoverHopeHref ? 'page' : undefined}>{labels.discoverHope}</a>
-				<a href={forTonightHref} aria-current={Astro.url.pathname.startsWith(forTonightHref) ? 'page' : undefined}>{labels.forTonight}</a>
-				<a href={lettersHref} aria-current={Astro.url.pathname === lettersHref ? 'page' : undefined}>{labels.letters}</a>
+				<a class="site-nav__home" href={homeHref} aria-current={Astro.url.pathname === homeHref ? 'page' : undefined}>{labels.home}</a>
+				<div class="site-nav__group" role="group" aria-label={labels.navGroupCreative}>
+					<span class="site-nav__group-title">{labels.navGroupCreative}</span>
+					<a href={storiesHref} aria-current={Astro.url.pathname.startsWith(storiesHref) ? 'page' : undefined}>{labels.stories}</a>
+					<a href={workHref} aria-current={Astro.url.pathname.startsWith(workHref) ? 'page' : undefined}>{labels.films}</a>
+					<a href={mangaHref} aria-current={Astro.url.pathname === mangaHref ? 'page' : undefined}>{labels.manga}</a>
+					<a href={artworkHref} aria-current={Astro.url.pathname === artworkHref ? 'page' : undefined}>{labels.artwork}</a>
+				</div>
+				<div class="site-nav__group" role="group" aria-label={labels.navGroupStudio}>
+					<span class="site-nav__group-title">{labels.navGroupStudio}</span>
+					<a href={aboutHref} aria-current={Astro.url.pathname === aboutHref ? 'page' : undefined}>{labels.about}</a>
+					<a href={creativeProcessHref} aria-current={Astro.url.pathname === creativeProcessHref ? 'page' : undefined}>{labels.creativeProcess}</a>
+				</div>
+				<div class="site-nav__group" role="group" aria-label={labels.navGroupReflection}>
+					<span class="site-nav__group-title">{labels.navGroupReflection}</span>
+					<a href={forTonightHref} aria-current={Astro.url.pathname.startsWith(forTonightHref) ? 'page' : undefined}>{labels.forTonight}</a>
+					<a href={discoverHopeHref} aria-current={Astro.url.pathname === discoverHopeHref ? 'page' : undefined}>{labels.discoverHope}</a>
+					<a href={lettersHref} aria-current={Astro.url.pathname === lettersHref ? 'page' : undefined}>{labels.letters}</a>
+				</div>
 			</div>
 		</nav>
 		<nav class="language-switch" aria-label={labels.languageLabel}>

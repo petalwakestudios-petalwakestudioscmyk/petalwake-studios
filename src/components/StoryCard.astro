@@ -1,6 +1,6 @@
 ---
 import type { Story } from '../data/stories/types';
-import { getStoryAuthor } from '../data/stories/authors';
+import { getStoryPublishingInfo } from '../data/stories/authors';
 import { STORY_FORMAT_INFOS } from '../data/stories/collections';
 import { LETTERS_TOPIC_META_BY_SLUG } from '../data/letters-topics/meta';
 import { storyPath } from '../data/stories';
@@ -14,7 +14,7 @@ interface Props {
 
 const { story, locale, compact = false } = Astro.props;
 const content = story.content[locale];
-const author = getStoryAuthor(story.authorId);
+const publishing = getStoryPublishingInfo(story);
 const formatInfo = STORY_FORMAT_INFOS[story.format];
 const path = storyPath(story.slug, locale);
 
@@ -24,7 +24,7 @@ const readTimeLabel = locale === 'ja'
 ---
 
 <article class={`story-card ${compact ? 'story-card--compact' : ''}`} data-reveal>
-	<a href={path} class="story-card__link" aria-label={`${content.title} - ${author.name[locale]}`}>
+	<a href={path} class="story-card__link" aria-label={`${content.title} - ${publishing.byline[locale]}`}>
 		{story.coverImage && (
 			<div class="story-card__image-wrap">
 				<img
@@ -54,7 +54,7 @@ const readTimeLabel = locale === 'ja'
 			<p class="story-card__lead">{content.lead}</p>
 			
 			<div class="story-card__footer">
-				<span class="story-card__author">{author.name[locale]}</span>
+				<span class="story-card__author">{publishing.byline[locale]}</span>
 				<div class="story-card__topics" aria-label={locale === 'ja' ? '関連テーマ' : 'Related themes'}>
 					{story.topics.map((topicSlug) => {
 						const topicMeta = LETTERS_TOPIC_META_BY_SLUG[topicSlug];

@@ -33,11 +33,12 @@ const englishRoutes = new Set([
 	'/letters/memory/',
 	'/letters/home/',
 	'/stories/',
-	'/stories/the-sound-of-rain-clearing/',
-	'/stories/salt-and-winter-stars/',
-	'/stories/unwritten-letters/',
-	'/stories/lights-along-the-sumida/',
-	'/stories/the-carpenter-by-the-sea/',
+	'/stories/the-pilgrim-of-the-eighth-station/',
+	'/stories/the-keeper-of-the-green-sprout/',
+	'/stories/the-constellation-of-empty-cups/',
+	'/stories/the-shoot-beneath-the-frost/',
+	'/stories/the-petal-and-the-current/',
+	'/stories/from-familiarity-to-grace/',
 ]);
 
 export function localeFromPath(pathname: string): Locale {
