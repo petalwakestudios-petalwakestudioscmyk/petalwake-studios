@@ -1,6 +1,12 @@
+import { fromFamiliarityToGrace } from './content/from-familiarity-to-grace.ts';
 import { lightsAlongTheSumida } from './content/lights-along-the-sumida.ts';
 import { saltAndWinterStars } from './content/salt-and-winter-stars.ts';
 import { theCarpenterByTheSea } from './content/the-carpenter-by-the-sea.ts';
+import { theConstellationOfEmptyCups } from './content/the-constellation-of-empty-cups.ts';
+import { theKeeperOfTheGreenSprout } from './content/the-keeper-of-the-green-sprout.ts';
+import { thePetalAndTheCurrent } from './content/the-petal-and-the-current.ts';
+import { thePilgrimOfTheEighthStation } from './content/the-pilgrim-of-the-eighth-station.ts';
+import { theShootBeneathTheFrost } from './content/the-shoot-beneath-the-frost.ts';
 import { theSoundOfRainClearing } from './content/the-sound-of-rain-clearing.ts';
 import { unwrittenLetters } from './content/unwritten-letters.ts';
 import type { LettersTopicSlug, TopicLocale } from '../letters-topics/types.ts';
@@ -9,8 +15,32 @@ import type { Story, StoryFormat } from './types.ts';
 export * from './types.ts';
 export * from './authors.ts';
 export * from './collections.ts';
+export * from './source-archive.ts';
 
 export const STORIES_DATA: Record<string, Story> = {
+	'the-pilgrim-of-the-eighth-station': thePilgrimOfTheEighthStation,
+	'the-keeper-of-the-green-sprout': theKeeperOfTheGreenSprout,
+	'the-constellation-of-empty-cups': theConstellationOfEmptyCups,
+	'the-shoot-beneath-the-frost': theShootBeneathTheFrost,
+	'the-petal-and-the-current': thePetalAndTheCurrent,
+	'from-familiarity-to-grace': fromFamiliarityToGrace,
+};
+
+export const STORIES_LIST: Story[] = [
+	thePilgrimOfTheEighthStation,
+	theKeeperOfTheGreenSprout,
+	theConstellationOfEmptyCups,
+	theShootBeneathTheFrost,
+	thePetalAndTheCurrent,
+	fromFamiliarityToGrace,
+];
+
+/**
+ * Earlier nocturnal stories preserved in the repository for future editorial revision.
+ * Per Option B, these five stories are not featured, not in public collections, and
+ * not indexed as finished published works.
+ */
+export const ARCHIVED_STORIES_DATA: Record<string, Story> = {
 	'the-sound-of-rain-clearing': theSoundOfRainClearing,
 	'salt-and-winter-stars': saltAndWinterStars,
 	'unwritten-letters': unwrittenLetters,
@@ -18,7 +48,7 @@ export const STORIES_DATA: Record<string, Story> = {
 	'the-carpenter-by-the-sea': theCarpenterByTheSea,
 };
 
-export const STORIES_LIST: Story[] = [
+export const ARCHIVED_STORIES_LIST: Story[] = [
 	theSoundOfRainClearing,
 	saltAndWinterStars,
 	unwrittenLetters,
@@ -30,8 +60,12 @@ export function getAllStorySlugs(): string[] {
 	return Object.keys(STORIES_DATA);
 }
 
+export function getAllArchivedStorySlugs(): string[] {
+	return Object.keys(ARCHIVED_STORIES_DATA);
+}
+
 export function getStoryBySlug(slug: string): Story | undefined {
-	return STORIES_DATA[slug];
+	return STORIES_DATA[slug] ?? ARCHIVED_STORIES_DATA[slug];
 }
 
 export function getFeaturedStory(): Story {

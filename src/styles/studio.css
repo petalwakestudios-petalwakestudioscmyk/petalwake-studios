@@ -4738,14 +4738,19 @@ html[data-theme="dark"] .site-nav__appearance {
 	color: var(--color-accent-on-dark);
 }
 
+html:lang(ja) {
+	--display-font: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", "Iowan Old Style", Georgia, serif;
+	--body-font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+}
+
 html:lang(ja) body {
-	font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+	font-family: var(--body-font);
 	line-height: 1.9;
 	letter-spacing: 0.015em;
 }
 
 html:lang(ja) :is(h1, h2, h3, .hero__descriptor, .site-footer > p) {
-	font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+	font-family: var(--display-font);
 	letter-spacing: 0;
 	line-height: 1.35;
 }
@@ -4835,15 +4840,70 @@ html:lang(ja) :is(.eyebrow, .site-nav a, .site-footer nav a, .language-switch) {
 	display: flex;
 }
 
-.site-nav__links > a {
-	min-height: 48px;
+.site-nav__links > a,
+.site-nav__home {
+	min-height: 42px;
 	padding: 10px 0;
 	border-bottom: 1px solid var(--surface-border);
 	font-size: 13px;
+	font-weight: 600;
+	color: var(--ink);
+	text-decoration: none;
+	display: flex;
+	align-items: center;
 }
 
-.site-nav__links > a:last-child {
+.site-nav__home:hover {
+	color: var(--color-accent);
+}
+
+.site-nav__home[aria-current="page"] {
+	color: var(--color-accent);
+}
+
+.site-nav__group {
+	display: flex;
+	flex-direction: column;
+	padding: 8px 0;
+	border-bottom: 1px solid var(--surface-border);
+}
+
+.site-nav__group:last-child {
 	border-bottom: 0;
+}
+
+.site-nav__group-title {
+	margin: 4px 0 6px;
+	color: var(--color-text-muted);
+	font-size: 9.5px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+html:lang(ja) .site-nav__group-title {
+	font-size: 10.5px;
+	letter-spacing: 0.06em;
+}
+
+.site-nav__group a {
+	min-height: 38px;
+	display: flex;
+	align-items: center;
+	padding: 4px 0;
+	font-size: 13px;
+	color: var(--ink);
+	text-decoration: none;
+	transition: color 150ms ease;
+}
+
+.site-nav__group a:hover {
+	color: var(--color-accent);
+}
+
+.site-nav__group a[aria-current="page"] {
+	font-weight: 600;
+	color: var(--color-accent);
 }
 
 .site-nav__links > .site-header__cta {
@@ -9663,12 +9723,36 @@ html:lang(ja) .letters-card__header h2,
 	margin: 0 0 28px;
 }
 
+.story-reading__imprint,
 .story-reading__author-bar {
 	padding: 16px 20px;
 	background: var(--surface-paper);
 	border: 1px solid var(--surface-border);
 	border-radius: 12px;
 	margin-bottom: 32px;
+}
+
+.story-reading__imprint-kicker {
+	font-family: var(--font-family-mono, monospace);
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--color-text-muted);
+	margin: 0 0 4px;
+}
+
+.story-reading__imprint-name {
+	font-weight: 700;
+	font-size: 16px;
+	color: var(--color-text-primary);
+	margin: 0;
+	letter-spacing: -0.01em;
+}
+
+.story-reading__author-info {
+	margin-top: 10px;
+	padding-top: 10px;
+	border-top: 1px dashed var(--surface-border);
 }
 
 .story-reading__author-name {
@@ -9687,6 +9771,38 @@ html:lang(ja) .letters-card__header h2,
 	line-height: 1.6;
 	color: var(--color-text-secondary);
 	margin: 4px 0 0;
+}
+
+.story-reading__disclosure {
+	margin: 48px 0 36px;
+	padding: 20px 24px;
+	border-left: 3px solid var(--color-accent, #6366f1);
+	background: var(--surface-paper);
+	border-radius: 0 12px 12px 0;
+	font-size: 13.5px;
+	line-height: 1.65;
+	color: var(--color-text-secondary);
+}
+
+.story-reading__disclosure-text {
+	margin: 0 0 10px;
+}
+
+.story-reading__disclosure-link-wrap {
+	margin: 0;
+}
+
+.story-reading__disclosure-link {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--color-text-primary);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	transition: color 0.2s ease;
+}
+
+.story-reading__disclosure-link:hover {
+	color: var(--color-accent, #6366f1);
 }
 
 .story-reading__hero-image-wrap {
@@ -9939,6 +10055,106 @@ html:lang(ja) .story-reading__pullquote-text {
 	}
 }
 
+/* Japanese Homepage Explore CTA */
+.hero__explore--ja .hero__explore-label {
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+}
 
+/* Homepage Creative Disciplines Index */
+.home-disciplines {
+	padding-top: clamp(48px, 6vw, 72px);
+	padding-bottom: clamp(16px, 2vw, 32px);
+	background: var(--color-page);
+}
 
+.home-disciplines__grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: clamp(14px, 1.8vw, 24px);
+}
 
+.home-discipline-card {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: clamp(20px, 2.4vw, 28px);
+	border: 1px solid var(--surface-border);
+	border-radius: 14px;
+	background: var(--surface-paper);
+	text-decoration: none;
+	color: var(--ink);
+	transition: transform 220ms var(--ease-petal), border-color 200ms ease, box-shadow 220ms ease;
+}
+
+.home-discipline-card:hover {
+	transform: translateY(-2px);
+	border-color: var(--color-accent);
+	box-shadow: 0 10px 28px rgb(22 20 34 / 8%);
+}
+
+.home-discipline-card:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+.home-discipline-card__header {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.home-discipline-card__title {
+	font-family: var(--display-font);
+	font-size: clamp(19px, 2.2vw, 24px);
+	font-weight: 500;
+	line-height: 1.25;
+	color: var(--color-text-primary);
+}
+
+.home-discipline-card__ja {
+	font-size: 11px;
+	color: var(--color-text-muted);
+	letter-spacing: 0.04em;
+}
+
+.home-discipline-card__desc {
+	margin: 0 0 18px;
+	font-size: 13px;
+	line-height: 1.65;
+	color: var(--color-text-secondary);
+	flex-grow: 1;
+}
+
+html:lang(ja) .home-discipline-card__desc {
+	font-size: 12.5px;
+	line-height: 1.75;
+}
+
+.home-discipline-card__link {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--color-accent);
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	transition: gap 180ms ease;
+}
+
+.home-discipline-card:hover .home-discipline-card__link {
+	gap: 8px;
+}
+
+@media (max-width: 960px) {
+	.home-disciplines__grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 540px) {
+	.home-disciplines__grid {
+		grid-template-columns: 1fr;
+	}
+}

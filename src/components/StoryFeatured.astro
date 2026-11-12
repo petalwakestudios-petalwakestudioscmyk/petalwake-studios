@@ -1,6 +1,6 @@
 ---
 import type { Story } from '../data/stories/types';
-import { getStoryAuthor } from '../data/stories/authors';
+import { getStoryPublishingInfo } from '../data/stories/authors';
 import { STORY_FORMAT_INFOS } from '../data/stories/collections';
 import { LETTERS_TOPIC_META_BY_SLUG } from '../data/letters-topics/meta';
 import { storyPath } from '../data/stories';
@@ -13,7 +13,7 @@ interface Props {
 
 const { story, locale } = Astro.props;
 const content = story.content[locale];
-const author = getStoryAuthor(story.authorId);
+const publishing = getStoryPublishingInfo(story);
 const formatInfo = STORY_FORMAT_INFOS[story.format];
 const path = storyPath(story.slug, locale);
 
@@ -53,7 +53,7 @@ const readCtaLabel = locale === 'ja' ? '物語を読む' : 'Read Story';
 			
 			<div class="story-featured__meta">
 				<div class="story-featured__byline">
-					<span class="story-featured__author-name">{author.name[locale]}</span>
+					<span class="story-featured__author-name">{publishing.byline[locale]}</span>
 					<span class="story-featured__separator" aria-hidden="true">·</span>
 					<span class="story-featured__time">{readTimeLabel}</span>
 				</div>

@@ -1,12 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+	ARCHIVED_STORIES_DATA,
+	ARCHIVED_STORIES_LIST,
+	FOUNDER_ORIGINAL_POEMS,
+	FOUNDER_SOURCE_ALVIN,
+	FOUNDER_SOURCE_FIFTH_PILLAR,
+	FOUNDER_SOURCE_TESTIMONY,
 	STORIES_DATA,
 	STORIES_LIST,
 	STORY_AUTHORS,
 	STORY_COLLECTIONS,
 	STORY_FORMAT_INFOS,
 	STORY_FORMATS,
+	getAllArchivedStorySlugs,
 	getAllStorySlugs,
 	getFeaturedStory,
 	getRelatedStories,
@@ -15,6 +22,7 @@ import {
 	getStoriesByTopic,
 	getStoryAuthor,
 	getStoryBySlug,
+	getStoryPublishingInfo,
 	storyPath,
 } from '../src/data/stories/index.ts';
 import { LETTERS_TOPIC_SLUGS } from '../src/data/letters-topics/types.ts';
@@ -32,9 +40,10 @@ test('all stories have valid metadata, formats, authors, and topics', () => {
 		assert.ok(story.readingTimeMinutes > 0, `reading time must be > 0 in ${story.slug}`);
 		assert.match(story.publishedDate, /^\d{4}-\d{2}-\d{2}$/, `invalid date format in ${story.slug}`);
 
-		const author = getStoryAuthor(story.authorId);
-		assert.ok(author, `author "${story.authorId}" must exist`);
-		assert.ok(author.name.en && author.name.ja, `author name must have en and ja in ${story.slug}`);
+		const pub = getStoryPublishingInfo(story);
+		assert.equal(pub.publisherName, 'Petalwake Studios');
+		assert.equal(pub.byline.en, 'Petalwake Studios');
+		assert.equal(pub.byline.ja, 'Petalwake Studios');
 
 		assert.ok(story.topics.length > 0, `story ${story.slug} must have at least one topic`);
 		for (const t of story.topics) {
@@ -128,4 +137,131 @@ test('story paths map bidirectionally via localizedPath', () => {
 	assert.equal(localizedPath('/stories/', 'en'), '/stories/');
 	assert.equal(localizedPath('/stories/', 'ja'), '/ja/stories/');
 	assert.ok(pairedEnglishRoutes.includes('/stories/'));
+});
+
+test('stories attribution is studio-owned with transparent AI disclosure and no fabricated authors', () => {
+	// 1. Author registry should contain zero fabricated authors
+	assert.equal(Object.keys(STORY_AUTHORS).length, 0, 'STORY_AUTHORS registry should have no fabricated profiles');
+
+	const fabricatedNames = [
+		'Kenji Harada',
+		'原田 健司',
+		'Aoi Tachibana',
+		'立花 葵',
+		'Minato Sato',
+		'佐藤 湊',
+		'S. M.',
+	];
+
+	for (const story of STORIES_LIST) {
+		const pub = getStoryPublishingInfo(story);
+		assert.equal(pub.isStudioOriginal, true);
+		assert.equal(pub.hasHumanAuthor, false);
+		assert.equal(pub.byline.en, 'Petalwake Studios');
+		assert.equal(pub.byline.ja, 'Petalwake Studios');
+		assert.equal(pub.credit.en, 'A story from Petalwake Studios');
+		assert.equal(pub.credit.ja, 'Petalwake Studios による物語');
+
+		assert.equal(pub.aiDisclosure.hasAiInvolvement, true);
+		if (story.slug === 'from-familiarity-to-grace') {
+			assert.equal(pub.aiDisclosure.tier, 'human-testimony-edited');
+		}
+		assert.ok(pub.aiDisclosure.disclosureText.en.includes('Petalwake Studios'));
+		assert.ok(pub.aiDisclosure.disclosureText.ja.includes('Petalwake Studios'));
+
+		for (const name of fabricatedNames) {
+			assert.ok(!pub.byline.en.includes(name), `byline must not contain fabricated name ${name}`);
+			assert.ok(!pub.byline.ja.includes(name), `byline must not contain fabricated name ${name}`);
+			assert.ok(!story.content.en.title.includes(name));
+			assert.ok(!story.content.ja.title.includes(name));
+		}
+	}
+});
+
+test('publishing architecture cleanly supports future genuine human author attribution', () => {
+	const mockHumanStory = {
+		slug: 'future-story',
+		format: 'short-story',
+		publishedDate: '2025-01-01',
+		readingTimeMinutes: 5,
+		topics: ['hope'],
+		letterTopic: 'hope',
+		attribution: {
+			author: {
+				id: 'genuine-author',
+				name: { en: 'Jane Doe', ja: 'ジェーン・ドウ' },
+				role: { en: 'Guest Writer', ja: '客員作家' },
+				bio: { en: 'A writer from Tokyo.', ja: '東京在住の作家。' },
+			},
+		},
+		content: {
+			en: { title: 'Test', subtitle: '', lead: 'Test', metaTitle: 'Test', metaDescription: 'Test', blocks: [] },
+			ja: { title: 'テスト', subtitle: '', lead: 'テスト', metaTitle: 'テスト', metaDescription: 'テスト', blocks: [] },
+		},
+	};
+
+	const pub = getStoryPublishingInfo(mockHumanStory);
+	assert.equal(pub.hasHumanAuthor, true);
+	assert.equal(pub.isStudioOriginal, false);
+	assert.equal(pub.byline.en, 'Jane Doe');
+	assert.equal(pub.byline.ja, 'ジェーン・ドウ');
+	assert.equal(pub.credit.en, 'By Jane Doe');
+	assert.equal(pub.credit.ja, 'ジェーン・ドウ 作');
+	assert.equal(pub.author?.role?.en, 'Guest Writer');
+	assert.equal(pub.author?.role?.ja, '客員作家');
+});
+
+test('source archive preserves founder poems and concept seeds verbatim', () => {
+	assert.equal(FOUNDER_ORIGINAL_POEMS.length, 4, 'must preserve all 4 original poems');
+	assert.ok(FOUNDER_ORIGINAL_POEMS[0].originalText.includes('A brisk wind'));
+	assert.ok(FOUNDER_ORIGINAL_POEMS[1].originalText.includes('Dreaming while awake'));
+	assert.ok(FOUNDER_ORIGINAL_POEMS[2].originalText.includes('A petal'));
+	assert.ok(FOUNDER_ORIGINAL_POEMS[3].originalText.includes('A mountain moves'));
+
+	assert.ok(FOUNDER_SOURCE_ALVIN.title.includes('Alvin the Acorn'));
+	assert.ok(FOUNDER_SOURCE_FIFTH_PILLAR.originalText.includes('Surab'));
+	assert.ok(FOUNDER_SOURCE_TESTIMONY.originalText.includes('The Church at Brook Hills'));
+});
+
+test('Option B editorial policy: 6 published works in public catalog and 5 preserved archived stories', () => {
+	// 1. Exactly 6 published works in STORIES_LIST and getAllStorySlugs
+	const publishedSlugs = getAllStorySlugs();
+	assert.equal(publishedSlugs.length, 6, 'exactly 6 published stories');
+	assert.equal(STORIES_LIST.length, 6);
+	assert.deepEqual(publishedSlugs.sort(), [
+		'from-familiarity-to-grace',
+		'the-constellation-of-empty-cups',
+		'the-keeper-of-the-green-sprout',
+		'the-petal-and-the-current',
+		'the-pilgrim-of-the-eighth-station',
+		'the-shoot-beneath-the-frost',
+	].sort());
+
+	// 2. Exactly 5 earlier nocturnal stories preserved in repository
+	const archivedSlugs = getAllArchivedStorySlugs();
+	assert.equal(archivedSlugs.length, 5, 'exactly 5 archived stories preserved');
+	assert.equal(ARCHIVED_STORIES_LIST.length, 5);
+	assert.deepEqual(archivedSlugs.sort(), [
+		'lights-along-the-sumida',
+		'salt-and-winter-stars',
+		'the-carpenter-by-the-sea',
+		'the-sound-of-rain-clearing',
+		'unwritten-letters',
+	].sort());
+
+	// 3. Beyond the Night collection is removed from public collections
+	assert.equal(STORY_COLLECTIONS['beyond-the-night'], undefined, 'beyond-the-night must not be in public collections');
+	assert.ok(STORY_COLLECTIONS['the-wonder-of-grace'], 'the-wonder-of-grace must be the active collection');
+
+	// 4. Archived stories are not in STORIES_LIST or getAllStorySlugs
+	for (const slug of archivedSlugs) {
+		assert.equal(STORIES_DATA[slug], undefined);
+		assert.ok(!publishedSlugs.includes(slug));
+		assert.ok(!STORIES_LIST.some((s) => s.slug === slug));
+		// But their content is preserved and readable via getStoryBySlug
+		const archived = getStoryBySlug(slug);
+		assert.ok(archived, `archived story ${slug} must be readable`);
+		assert.ok(archived.content.en.title.length > 0);
+		assert.ok(archived.content.ja.title.length > 0);
+	}
 });

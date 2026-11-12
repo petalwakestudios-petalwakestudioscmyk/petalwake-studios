@@ -1,93 +1,120 @@
-import type { StoryAuthor } from './types.ts';
+import type { AiDisclosureTier, StoryAuthor, StoryMeta } from './types.ts';
 
-export const STORY_AUTHORS: Record<string, StoryAuthor> = {
-	harada: {
-		id: 'harada',
-		name: {
-			en: 'Kenji Harada',
-			ja: '原田 健司',
-		},
-		role: {
-			en: 'Fiction',
-			ja: '小説',
-		},
-		bio: {
-			en: 'Writes quiet fiction exploring memory, craft, and urban solitude in Tokyo.',
-			ja: '東京の下町を舞台に、記憶や職人の手仕事、都市の孤独を静かに描く。',
-		},
+/**
+ * Registry of real, verified human contributors.
+ *
+ * Current Petalwake stories are original studio works developed by Petalwake Studios
+ * with generative AI assistance or based on the founder's personal testimony.
+ * No fabricated authors, pseudonyms, or fictional credentials are permitted.
+ * Genuine human contributors will be registered here when verified and authorized.
+ */
+export const STORY_AUTHORS: Record<string, StoryAuthor> = {};
+
+export const DEFAULT_STUDIO_AUTHOR: StoryAuthor = {
+	id: 'petalwake',
+	name: {
+		en: 'Petalwake Studios',
+		ja: 'Petalwake Studios',
 	},
-	tachibana: {
-		id: 'tachibana',
-		name: {
-			en: 'Aoi Tachibana',
-			ja: '立花 葵',
-		},
-		role: {
-			en: 'Essays',
-			ja: '随筆',
-		},
-		bio: {
-			en: 'Reflects on coastlines, quiet seasons, and faith in everyday moments.',
-			ja: '海辺の風景や季節の移ろい、日々の暮らしのなかの信仰について言葉を綴る。',
-		},
+	role: {
+		en: 'Publisher',
+		ja: '出版・制作',
 	},
-	sm: {
-		id: 'sm',
-		name: {
-			en: 'S. M.',
-			ja: 'S. M.',
-		},
-		role: {
-			en: 'Poetry',
-			ja: '詩',
-		},
-		bio: {
-			en: 'Contemplative poetry on unspoken grief, wounds, and quiet grace.',
-			ja: '言葉にならなかった痛みと、静かに寄り添う恵みを詩として書きとめる。',
-		},
-	},
-	sato: {
-		id: 'sato',
-		name: {
-			en: 'Minato Sato',
-			ja: '佐藤 湊',
-		},
-		role: {
-			en: 'Narrative',
-			ja: '語り',
-		},
-		bio: {
-			en: 'Personal narratives on anxiety, ordinary encounters, and unexpected peace.',
-			ja: '青年期の不安と挫折、そして日常の思いがけない出会いがもたらした平安を語る。',
-		},
-	},
-	petalwake: {
-		id: 'petalwake',
-		name: {
-			en: 'Petalwake Editorial',
-			ja: 'ペタルウェイク編集室',
-		},
-		role: {
-			en: 'Editorial',
-			ja: '編集部',
-		},
-		bio: {
-			en: 'Collaborative storytelling and reflections from the Petalwake Studios creative team.',
-			ja: 'ペタルウェイク・スタジオの制作陣による、思索と物語の試み。',
-		},
+	bio: {
+		en: 'Original stories published by Petalwake Studios.',
+		ja: 'Petalwake Studios による物語。',
 	},
 };
 
-export function getStoryAuthor(id: string): StoryAuthor {
-	return (
-		STORY_AUTHORS[id] ?? {
-			id,
-			name: { en: 'Petalwake Studios', ja: 'Petalwake Studios' },
-			role: { en: 'Studio', ja: 'スタジオ' },
-			bio: {
-				en: 'Original storytelling from Petalwake Studios.',
-				ja: 'ペタルウェイク・スタジオによる物語。',
-			},
-		}
-	);
+export function getStoryAuthor(id?: string): StoryAuthor {
+	if (id && STORY_AUTHORS[id]) {
+		return STORY_AUTHORS[id];
+	}
+	return DEFAULT_STUDIO_AUTHOR;
+}
+
+export const AI_DISCLOSURE_TEXTS: Record<AiDisclosureTier, { en: string; ja: string }> = {
+	'reimagined-source': {
+		en: 'This story was developed by Petalwake Studios from original source material and concepts, then substantially reimagined with generative AI. Petalwake Studios guided the creative development and is responsible for its publication.',
+		ja: 'この物語は、Petalwake Studiosに提供されたオリジナルの文章や着想をもとに、生成AIを活用して大幅に再構成・制作したものです。Petalwake Studiosが創作の方向性を定め、公開に責任を持っています。',
+	},
+	'human-testimony-edited': {
+		en: 'This reflection is based on the genuine personal testimony of the studio founder. The published narrative was developed and arranged by Petalwake Studios with generative AI assistance. Petalwake Studios directed the creative development and is responsible for its publication.',
+		ja: 'この手記は、スタジオ創設者の実際の信仰の証しをもとに、生成AIツールの支援を活用してPetalwake Studiosが文章を構成・執筆したものです。Petalwake Studiosが創作の方向性を定め、公開に責任を持っています。',
+	},
+	'human-edited': {
+		en: 'This work was written by a human author and refined with the assistance of language and editorial tools. Petalwake Studios is responsible for its publication.',
+		ja: 'この作品は人間の執筆者によって書かれ、言語・推敲支援ツールを活用して編集されたものです。Petalwake Studiosが公開に責任を持っています。',
+	},
+	'human-illustrated': {
+		en: 'This narrative was written by a human author. Visual illustrations were generated using AI tools under Petalwake Studios creative direction.',
+		ja: 'この文章は人間の執筆者によって書かれました。挿絵はPetalwake Studiosのクリエイティブディレクションのもと、AIツールを用いて生成されています。',
+	},
+	'studio-ai': {
+		en: 'This story was created by Petalwake Studios with the assistance of generative AI tools. The studio directed and developed the creative work and is responsible for its publication.',
+		ja: 'この物語は、生成AIツールを活用しながら、Petalwake Studiosが制作したものです。スタジオが創作の方向性を定め、作品の公開に責任を持っています。',
+	},
+	contributor: {
+		en: 'This work was created by an invited contributor and published under Petalwake Studios editorial direction.',
+		ja: 'この作品は寄稿者によって執筆され、Petalwake Studiosの編集方針のもとで公開されたものです。',
+	},
+};
+
+export interface StoryPublishingInfo {
+	publisherName: string;
+	byline: {
+		en: string;
+		ja: string;
+	};
+	credit: {
+		en: string;
+		ja: string;
+	};
+	isStudioOriginal: boolean;
+	hasHumanAuthor: boolean;
+	author?: StoryAuthor;
+	aiDisclosure: {
+		tier: AiDisclosureTier;
+		hasAiInvolvement: boolean;
+		disclosureText: {
+			en: string;
+			ja: string;
+		};
+	};
+}
+
+export function getStoryPublishingInfo(story: StoryMeta): StoryPublishingInfo {
+	const humanAuthor = story.attribution?.author ?? (story.authorId && STORY_AUTHORS[story.authorId] ? STORY_AUTHORS[story.authorId] : undefined);
+	const hasHumanAuthor = Boolean(humanAuthor);
+
+	const tier: AiDisclosureTier = story.aiDisclosure?.tier ?? 'studio-ai';
+	const tierText = AI_DISCLOSURE_TEXTS[tier] ?? AI_DISCLOSURE_TEXTS['studio-ai'];
+
+	const aiDisclosure = story.aiDisclosure
+		? {
+				tier,
+				hasAiInvolvement: story.aiDisclosure.hasAiInvolvement,
+				disclosureText: story.aiDisclosure.summary ?? tierText,
+		  }
+		: {
+				tier,
+				hasAiInvolvement: true,
+				disclosureText: tierText,
+		  };
+
+	return {
+		publisherName: 'Petalwake Studios',
+		byline: {
+			en: hasHumanAuthor && humanAuthor ? humanAuthor.name.en : 'Petalwake Studios',
+			ja: hasHumanAuthor && humanAuthor ? humanAuthor.name.ja : 'Petalwake Studios',
+		},
+		credit: {
+			en: hasHumanAuthor && humanAuthor ? `By ${humanAuthor.name.en}` : 'A story from Petalwake Studios',
+			ja: hasHumanAuthor && humanAuthor ? `${humanAuthor.name.ja} 作` : 'Petalwake Studios による物語',
+		},
+		isStudioOriginal: !hasHumanAuthor,
+		hasHumanAuthor,
+		author: humanAuthor,
+		aiDisclosure,
+	};
 }

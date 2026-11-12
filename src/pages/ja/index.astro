@@ -54,16 +54,48 @@ const t = ja.home;
 					<p class="hero__localized-name" lang="ja" data-hero-enter>ペタルウェイク・スタジオ</p>
 					<p class="hero__descriptor" data-hero-enter>{t.tagline}</p>
 					<a
-						class="hero__explore"
+						class="hero__explore hero__explore--ja"
 						href="#featured-work"
-						aria-label="注目作品を見る"
+						aria-label="作品を見る"
 						data-hero-enter
 						data-analytics-event="homepage_primary_cta_clicked"
 						data-cta-placement="hero-explore"
 					>
-						<span class="hero__explore-label">EXPLORE</span>
-						<span class="hero__explore-ja" lang="ja">探索する</span>
+						<span class="hero__explore-label">作品を見る</span>
 						<span class="hero__explore-arrow" aria-hidden="true">↓</span>
+					</a>
+				</div>
+			</section>
+
+			<section class="home-disciplines section-wrap" aria-label="創作領域" data-reveal>
+				<div class="home-disciplines__grid">
+					<a class="home-discipline-card" href={localizedPath('/stories/', 'ja')}>
+						<div class="home-discipline-card__header">
+							<span class="home-discipline-card__title">物語</span>
+						</div>
+						<p class="home-discipline-card__desc">言葉と祈りが静かに紡ぐ、オリジナルの文学・読切作品。</p>
+						<span class="home-discipline-card__link">物語を読む <span aria-hidden="true">→</span></span>
+					</a>
+					<a class="home-discipline-card" href={localizedPath('/work/', 'ja')}>
+						<div class="home-discipline-card__header">
+							<span class="home-discipline-card__title">映画</span>
+						</div>
+						<p class="home-discipline-card__desc">記憶、責任、そして赦しを描くアニメーション短編映画。</p>
+						<span class="home-discipline-card__link">映像作品を見る <span aria-hidden="true">→</span></span>
+					</a>
+					<a class="home-discipline-card" href={localizedPath('/manga/', 'ja')}>
+						<div class="home-discipline-card__header">
+							<span class="home-discipline-card__title">漫画</span>
+						</div>
+						<p class="home-discipline-card__desc">静寂と問いから始まる、日米バイリンガルの寓話漫画『ISHI』。</p>
+						<span class="home-discipline-card__link">漫画を読む <span aria-hidden="true">→</span></span>
+					</a>
+					<a class="home-discipline-card" href={localizedPath('/artwork/', 'ja')}>
+						<div class="home-discipline-card__header">
+							<span class="home-discipline-card__title">アート</span>
+						</div>
+						<p class="home-discipline-card__desc">光と安らぎ、聖書のことばに心を向ける静かなビジュアルアート。</p>
+						<span class="home-discipline-card__link">コレクションを見る <span aria-hidden="true">→</span></span>
 					</a>
 				</div>
 			</section>

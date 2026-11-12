@@ -1,7 +1,7 @@
 export const ja = {
 	metadata: {
-		homeTitle: 'Petalwake Studios | 映画・アニメーション・漫画・アート',
-		homeDescription: '映画、アニメーション、漫画、アートを通して物語をつくる独立系クリエイティブスタジオ、Petalwake Studios。オリジナル漫画『ISHI 石』を英語版・日本語版で公開中。',
+		homeTitle: 'Petalwake Studios | 物語・映画・アニメーション・漫画・アート',
+		homeDescription: '物語、映画、アニメーション、漫画、アートを通してオリジナルの作品をつくる独立系クリエイティブスタジオ、Petalwake Studios。物語が、心に驚きを呼び覚ます。',
 		aboutTitle: 'スタジオについて | Petalwake Studios',
 		aboutDescription:
 			'映画、アニメーション、漫画、ビジュアルアートを通したPetalwake Studiosの創作姿勢と、作品の根底にあるキリスト教信仰をご紹介します。',
@@ -46,7 +46,7 @@ export const ja = {
 		films: '映像作品を見る',
 	},
 	home: {
-		heroOverline: '映画 · アニメーション · 漫画 · アート',
+		heroOverline: '物語 · 映画 · アニメーション · 漫画 · アート',
 		tagline: '物語が、心に驚きを呼び覚ます。',
 		subtagline: '心の静かな場所に届く物語を。',
 		heroImageAlt: '花びらが舞う、夕暮れの山あいの湖。',
@@ -58,7 +58,7 @@ export const ja = {
 		artworkLink: 'コレクションを見る',
 		studioHeading: '心の静かな場所に届く<br /><em>物語を。</em>',
 		studioLead:
-			'Petalwake Studiosは、キリスト教の信仰を土台に、漫画・アニメーション・映像・アート・文章をつくる米国の小さなクリエイティブスタジオです。',
+			'Petalwake Studiosは、物語・映画・アニメーション・漫画・アートをつくる米国の小さな独立系クリエイティブスタジオです。作品の根底には、キリスト教の信仰と希望があります。',
 		studioCopy:
 			'孤独、傷、赦し、祈り、そして希望など、言葉にしにくい心の奥にあるテーマを、静かな物語として描いています。信仰を持っている方だけの場所ではありません。まずは作品として、どうぞ自由にお楽しみください。作品をきっかけに、無理な勧誘をすることはありません。',
 		meetStudio: 'Petalwakeについて',
