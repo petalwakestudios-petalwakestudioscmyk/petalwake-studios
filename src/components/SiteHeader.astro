@@ -48,25 +48,11 @@ const japaneseHref = ishiRoute ? ishiLanguageHref('ja') : localizedPath(Astro.ur
 				<span data-menu-label>{labels.menu}</span>
 			</button>
 			<div id="site-navigation" class="site-nav__links">
-				<a class="site-nav__home" href={homeHref} aria-current={Astro.url.pathname === homeHref ? 'page' : undefined}>{labels.home}</a>
-				<div class="site-nav__group" role="group" aria-label={labels.navGroupCreative}>
-					<span class="site-nav__group-title">{labels.navGroupCreative}</span>
-					<a href={storiesHref} aria-current={Astro.url.pathname.startsWith(storiesHref) ? 'page' : undefined}>{labels.stories}</a>
-					<a href={workHref} aria-current={Astro.url.pathname.startsWith(workHref) ? 'page' : undefined}>{labels.films}</a>
-					<a href={mangaHref} aria-current={Astro.url.pathname === mangaHref ? 'page' : undefined}>{labels.manga}</a>
-					<a href={artworkHref} aria-current={Astro.url.pathname === artworkHref ? 'page' : undefined}>{labels.artwork}</a>
-				</div>
-				<div class="site-nav__group" role="group" aria-label={labels.navGroupStudio}>
-					<span class="site-nav__group-title">{labels.navGroupStudio}</span>
-					<a href={aboutHref} aria-current={Astro.url.pathname === aboutHref ? 'page' : undefined}>{labels.about}</a>
-					<a href={creativeProcessHref} aria-current={Astro.url.pathname === creativeProcessHref ? 'page' : undefined}>{labels.creativeProcess}</a>
-				</div>
-				<div class="site-nav__group" role="group" aria-label={labels.navGroupReflection}>
-					<span class="site-nav__group-title">{labels.navGroupReflection}</span>
-					<a href={forTonightHref} aria-current={Astro.url.pathname.startsWith(forTonightHref) ? 'page' : undefined}>{labels.forTonight}</a>
-					<a href={discoverHopeHref} aria-current={Astro.url.pathname === discoverHopeHref ? 'page' : undefined}>{labels.discoverHope}</a>
-					<a href={lettersHref} aria-current={Astro.url.pathname === lettersHref ? 'page' : undefined}>{labels.letters}</a>
-				</div>
+				<a href={storiesHref} aria-current={Astro.url.pathname.startsWith(storiesHref) ? 'page' : undefined}>{labels.stories}</a>
+				<a href={workHref} aria-current={Astro.url.pathname.startsWith(workHref) ? 'page' : undefined}>{labels.films}</a>
+				<a href={discoverHopeHref} aria-current={Astro.url.pathname === discoverHopeHref ? 'page' : undefined}>{labels.discoverHope}</a>
+				<a href={mangaHref} aria-current={Astro.url.pathname === mangaHref || Astro.url.pathname.startsWith('/featured-work/ishi') ? 'page' : undefined}>{labels.manga}</a>
+				<a class="site-nav__cta" href={lettersHref} aria-current={Astro.url.pathname.startsWith(lettersHref) ? 'page' : undefined}>{labels.writeALetter}</a>
 			</div>
 		</nav>
 		<nav class="language-switch" aria-label={labels.languageLabel}>
@@ -249,8 +235,22 @@ const japaneseHref = ishiRoute ? ishiLanguageHref('ja') : localizedPath(Astro.ur
 	});
 
 	document.addEventListener('keydown', (event) => {
-		if (event.key === 'Escape' && navigation?.dataset.open === 'true') {
+		if (navigation?.dataset.open !== 'true') return;
+		if (event.key === 'Escape') {
 			setNavigationOpen(false, true);
+			return;
+		}
+		if (event.key === 'Tab' && navigationLinks && menuButton) {
+			const focusables = [menuButton, ...Array.from(navigationLinks.querySelectorAll<HTMLAnchorElement>('a'))];
+			const first = focusables[0];
+			const last = focusables[focusables.length - 1];
+			if (event.shiftKey && document.activeElement === first) {
+				event.preventDefault();
+				last?.focus();
+			} else if (!event.shiftKey && document.activeElement === last) {
+				event.preventDefault();
+				first?.focus();
+			}
 		}
 	});
 </script>

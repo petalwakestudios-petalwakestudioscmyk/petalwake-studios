@@ -292,120 +292,28 @@ import { buildLettersHref } from '../../i18n/routing';
 				</div>
 			</section>
 
-			<section class="gospel-section gospel-section--light" aria-labelledby="hope-next-steps-title" data-reveal>
-				<p class="eyebrow">10 · 次のステップ</p>
-				<div>
-					<h2 id="hope-next-steps-title">あなたのペースで、次の一歩を。</h2>
-					<p>
-						アカウント登録や自動配信メールなどは一切ありません。今あなたの心にあることに合わせて、自由にお選びください。
-					</p>
-					<div class="discover-hope__pathways" role="list">
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={buildLettersHref('ja', { topic: 'jesus', from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="jesus_question_interest"
-							data-source-page="/ja/discover-hope/"
-							data-cta-placement="next-step-jesus"
-							data-topic-category="jesus"
-						>
-							<strong>イエスについてもっと知りたい</strong>
-							<span>イエスの生涯や言葉について</span>
-						</a>
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={buildLettersHref('ja', { topic: 'bible', from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="bible_interest"
-							data-source-page="/ja/discover-hope/"
-							data-cta-placement="next-step-bible"
-							data-topic-category="bible"
-						>
-							<strong>聖書を読んでみたい</strong>
-							<span>どこから読めばよいか知りたい方へ</span>
-						</a>
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={buildLettersHref('ja', { topic: 'prayer', from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="prayer_interest"
-							data-source-page="/ja/discover-hope/"
-							data-cta-placement="next-step-prayer"
-							data-topic-category="prayer"
-						>
-							<strong>祈ってほしい</strong>
-							<span>今抱えていることのために</span>
-						</a>
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={buildLettersHref('ja', { topic: 'faith', from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="discover_hope_next_step"
-							data-source-page="/ja/discover-hope/"
-							data-cta-placement="next-step-question"
-							data-topic-category="faith"
-						>
-							<strong>質問があります</strong>
-							<span>疑問や引っかかっていること</span>
-						</a>
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={buildLettersHref('ja', { topic: 'life', from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="discover_hope_next_step"
-							data-source-page="/ja/discover-hope/"
-							data-cta-placement="next-step-talk"
-							data-topic-category="life"
-						>
-							<strong>誰かと話したい</strong>
-							<span>一対一の静かな対話</span>
-						</a>
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={buildLettersHref('ja', { from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="discover_hope_next_step"
-							data-source-page="/ja/discover-hope/"
-							data-cta-placement="next-step-letter"
-						>
-							<strong>手紙を書く</strong>
-							<span>返信なし・ニックネームでも送れます</span>
-						</a>
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={LINE_URL}
-							target="_blank"
-							rel="noopener noreferrer"
-							data-analytics-event="line_link_clicked"
-							data-source-page="/ja/discover-hope/"
-							data-cta-placement="next-step-line"
-						>
-							<strong>LINEで「こんにちは」だけ送る <span aria-hidden="true">↗</span></strong>
-							<span>短いメッセージからでも大丈夫です</span>
-						</a>
-					</div>
-				</div>
-			</section>
 
-			<section class="for-tonight-stop" aria-labelledby="discover-hope-stop-title" data-reveal>
-				<p class="eyebrow">無理に結論を出さなくても大丈夫です</p>
-				<h2 id="discover-hope-stop-title">今日はここまででも大丈夫です。</h2>
-				<p>
-					今すぐ何かを決めたり、信じたりする必要はありません。問いを心にとどめたまま作品に戻ることも、このままページを閉じることも自由です。
-				</p>
-			</section>
 
 			<section class="gospel-callout discover-hope-ending" aria-labelledby="gospel-questions-title" data-reveal>
-				<p class="eyebrow">対話への招き</p>
+				<p class="eyebrow">次のステップ · ご自身のペースで</p>
 				<div>
 					<h2 id="gospel-questions-title">まだ何を信じているのかわからなくても、大丈夫です。</h2>
 					<p class="discover-hope__ending-sub">
-						質問があれば、話してみませんか？
+						今すぐ何かを決めたり、信じたりする必要はありません。質問がある場合や、心にあることを言葉にしてみたいときは、いつでもお手紙をお送りください。
 					</p>
 					<div class="gospel-callout__actions">
 						<a
 							class="button button--primary"
+							href={buildLettersHref('ja', { from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="discover_hope_next_step"
+							data-source-page="/ja/discover-hope/"
+							data-cta-placement="discover-hope-ending-letter"
+						>
+							<span>手紙を書く</span>
+							<span aria-hidden="true">→</span>
+						</a>
+						<a
+							class="text-link"
 							href={LINE_URL}
 							target="_blank"
 							rel="noopener noreferrer"
@@ -413,17 +321,7 @@ import { buildLettersHref } from '../../i18n/routing';
 							data-source-page="/ja/discover-hope/"
 							data-cta-placement="discover-hope-ending-line"
 						>
-							<span>LINEで「こんにちは」だけ送る</span>
-							<span aria-hidden="true">↗</span>
-						</a>
-						<a
-							class="button button--quiet"
-							href={buildLettersHref('ja', { from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="discover_hope_next_step"
-							data-source-page="/ja/discover-hope/"
-							data-cta-placement="discover-hope-ending-letter"
-						>
-							<span>手紙を書く</span>
+							<span>または LINE で「こんにちは」と送る</span>
 							<span aria-hidden="true">↗</span>
 						</a>
 					</div>
