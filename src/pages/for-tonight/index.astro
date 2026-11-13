@@ -8,6 +8,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import { FOR_TONIGHT_DESCRIPTION, LINE_URL, SITE_TITLE } from '../../consts';
 import { getPublishedForTonightEntries } from '../../data/for-tonight';
 import { FOR_TONIGHT_FEELINGS } from '../../data/for-tonight-feelings';
+import CreativeDisclosure from '../../components/CreativeDisclosure.astro';
 import { buildLettersHref, localizedPath } from '../../i18n/routing';
 
 const publishedEntries = getPublishedForTonightEntries();
@@ -67,6 +68,9 @@ const publishedEntries = getPublishedForTonightEntries();
 						<span>It is late. You do not have to solve everything tonight.</span>
 					</figcaption>
 				</figure>
+				<div class="section-wrap" style="max-width: 980px; margin: 16px auto 0;">
+					<CreativeDisclosure workId="for-tonight-artwork" locale="en" compact={true} />
+				</div>
 			</header>
 
 			<section class="for-tonight-feelings" aria-labelledby="for-tonight-feelings-title" data-reveal>
