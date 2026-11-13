@@ -1,0 +1,209 @@
+{
+  "version": "1.1.0",
+  "lastUpdated": "2026-11-13T14:34:06.410Z",
+  "totalEntries": 11,
+  "manifest": [
+    {
+      "id": "story-from-familiarity-to-grace",
+      "contentType": "story",
+      "slug": "from-familiarity-to-grace",
+      "status": "published",
+      "src": "/images/letters/topics/letters-meaning-hero.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt_en": "A young man with a backpack stands near an evening city crosswalk as pedestrians pass by.",
+      "alt_ja": "夜の交差点で行き交う人々のなか、リュックサックを背負って佇む若い男性の姿。",
+      "caption_en": "Standing amid the evening city crowd, searching for direction beyond self-reliance.",
+      "caption_ja": "街の雑踏の中に立ち、自力では埋まらない答えを探し求めていた頃の面影。",
+      "pages": [
+        "/stories/from-familiarity-to-grace/",
+        "/ja/stories/from-familiarity-to-grace/"
+      ],
+      "intentionalReuse": false
+    },
+    {
+      "id": "story-lights-along-the-sumida",
+      "contentType": "story",
+      "slug": "lights-along-the-sumida",
+      "status": "draft",
+      "src": "/images/letters/topics/letters-anxiety-hero.webp",
+      "width": 1672,
+      "height": 941,
+      "alt_en": "A passenger stands beneath the roof canopy of a wet train station at night.",
+      "alt_ja": "雨の夜の駅で、屋根の下に静かに佇む一人の乗客。",
+      "caption_en": "Waiting under the shelter of a wet station platform as night settles in.",
+      "caption_ja": "夜の静けさの中、雨宿りをしながら電車の灯りを待つひととき。",
+      "pages": [
+        "/stories/lights-along-the-sumida/",
+        "/ja/stories/lights-along-the-sumida/"
+      ],
+      "intentionalReuse": true,
+      "needsNewImage": true,
+      "reuseNote": "Temporarily shares cover image; flagged for dedicated artwork."
+    },
+    {
+      "id": "story-salt-and-winter-stars",
+      "contentType": "story",
+      "slug": "salt-and-winter-stars",
+      "status": "draft",
+      "src": "/images/letters/topics/letters-loneliness-hero.webp",
+      "width": 1672,
+      "height": 941,
+      "alt_en": "Warmly lit apartment windows dotting a quiet suburban Japanese neighborhood at night.",
+      "alt_ja": "夜の静かな住宅地に並ぶ、暖かな明かりが灯る集合住宅の窓。",
+      "caption_en": "Rows of illuminated apartment windows quietly glowing in the evening dusk.",
+      "caption_ja": "夜の帳が下りるなか、街並みに浮かび上がる無数の生活の灯り。",
+      "pages": [
+        "/stories/salt-and-winter-stars/",
+        "/ja/stories/salt-and-winter-stars/"
+      ],
+      "intentionalReuse": false
+    },
+    {
+      "id": "story-the-carpenter-by-the-sea",
+      "contentType": "story",
+      "slug": "the-carpenter-by-the-sea",
+      "status": "draft",
+      "src": "/images/letters/topics/letters-meaning-hero.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt_en": "A pedestrian standing near an evening scramble crosswalk in a busy city district.",
+      "alt_ja": "夜の繁華街の交差点で、行き交う群衆の中に佇む一人の人物。",
+      "caption_en": "A figure pausing beside the evening crowd at a bustling urban crossing.",
+      "caption_ja": "慌ただしく人が行き交う都会の交差点で、ふと歩みを止める瞬間。",
+      "pages": [
+        "/stories/the-carpenter-by-the-sea/",
+        "/ja/stories/the-carpenter-by-the-sea/"
+      ],
+      "intentionalReuse": true,
+      "needsNewImage": true,
+      "reuseNote": "Temporarily shares cover image; flagged for dedicated artwork."
+    },
+    {
+      "id": "story-the-constellation-of-empty-cups",
+      "contentType": "story",
+      "slug": "the-constellation-of-empty-cups",
+      "status": "published",
+      "src": "/images/letters/topics/letters-anxiety-hero.webp",
+      "width": 1672,
+      "height": 941,
+      "alt_en": "A lone passenger waiting beneath the canopy of a rain-swept train platform at night.",
+      "alt_ja": "雨に濡れた夜の駅のホームで、屋根の下に静かに佇む乗客。",
+      "caption_en": "A quiet shelter on a rainy night platform, watching the wet rails gleam in the dark.",
+      "caption_ja": "夜の雨に煙る駅のホーム、濡れた線路に光が反射する静かなひととき。",
+      "pages": [
+        "/stories/the-constellation-of-empty-cups/",
+        "/ja/stories/the-constellation-of-empty-cups/"
+      ],
+      "intentionalReuse": false
+    },
+    {
+      "id": "story-the-keeper-of-the-green-sprout",
+      "contentType": "story",
+      "slug": "the-keeper-of-the-green-sprout",
+      "status": "published",
+      "src": "/images/letters/topics/letters-belonging-hero.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt_en": "A warmly lit Japanese home entryway at dusk with several pairs of shoes resting on the wooden threshold.",
+      "alt_ja": "夕暮れの暖かな明かりが灯る玄関と、上がりかまちに並べられた靴。",
+      "caption_en": "A welcoming entryway at dusk, where quiet hospitality awaits inside.",
+      "caption_ja": "夕暮れ時に灯る玄関のぬくもりと、誰かを迎える静かな準備。",
+      "pages": [
+        "/stories/the-keeper-of-the-green-sprout/",
+        "/ja/stories/the-keeper-of-the-green-sprout/"
+      ],
+      "intentionalReuse": false
+    },
+    {
+      "id": "story-the-petal-and-the-current",
+      "contentType": "story",
+      "slug": "the-petal-and-the-current",
+      "status": "published",
+      "src": "/images/letters/topics/letters-home-hero.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt_en": "A quiet residential street at night after rain, illuminated by warm entryway lanterns beside parked bicycles.",
+      "alt_ja": "雨上がりの静かな夜の住宅街、並べられた自転車と暖かな玄関の灯り。",
+      "caption_en": "Rain-washed streets in the evening quiet, where steady domestic lamps meet the night air.",
+      "caption_ja": "雨上がりの静けさに包まれた路地と、夜気に滲むあたたかな灯り。",
+      "pages": [
+        "/stories/the-petal-and-the-current/",
+        "/ja/stories/the-petal-and-the-current/"
+      ],
+      "intentionalReuse": false
+    },
+    {
+      "id": "story-the-pilgrim-of-the-eighth-station",
+      "contentType": "story",
+      "slug": "the-pilgrim-of-the-eighth-station",
+      "status": "published",
+      "src": "/images/letters/topics/letters-forgiveness-hero.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt_en": "A mended ceramic cup resting between two place settings at a wooden table beside a window.",
+      "alt_ja": "窓辺の木製テーブルで、二つの席のあいだに置かれた修復の跡が残る器。",
+      "caption_en": "A mended ceramic cup between two seats, bearing the quiet marks of restoration.",
+      "caption_ja": "繕われた器が物語る、静かに時間をかけて結び直される絆。",
+      "pages": [
+        "/stories/the-pilgrim-of-the-eighth-station/",
+        "/ja/stories/the-pilgrim-of-the-eighth-station/"
+      ],
+      "intentionalReuse": false
+    },
+    {
+      "id": "story-the-shoot-beneath-the-frost",
+      "contentType": "story",
+      "slug": "the-shoot-beneath-the-frost",
+      "status": "published",
+      "src": "/images/letters/topics/letters-hope-hero.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt_en": "A solitary figure walking down a residential street as dawn light breaks over the rooftops.",
+      "alt_ja": "朝の清澄な光が屋根を照らし始めるなか、静かな町を歩く一人の姿。",
+      "caption_en": "Early dawn breaking quietly across the street, ushering in the first light of a new day.",
+      "caption_ja": "夜明けの柔らかな光が町を包み、新しい朝が静かに始まる情景。",
+      "pages": [
+        "/stories/the-shoot-beneath-the-frost/",
+        "/ja/stories/the-shoot-beneath-the-frost/"
+      ],
+      "intentionalReuse": false
+    },
+    {
+      "id": "story-the-sound-of-rain-clearing",
+      "contentType": "story",
+      "slug": "the-sound-of-rain-clearing",
+      "status": "draft",
+      "src": "/images/letters/topics/letters-loss-hero.webp",
+      "width": 1672,
+      "height": 941,
+      "alt_en": "Two ceramic tea cups on a low wooden table facing an empty cushion in a quiet tatami room.",
+      "alt_ja": "静かな和室の座卓に置かれた二つの湯呑みと、主を待つ座布団。",
+      "caption_en": "Tea cups left in the stillness of a quiet room, where an empty cushion keeps silent vigil.",
+      "caption_ja": "静寂が満ちる部屋に残された湯呑みと、不在を物語るひとつの座布団。",
+      "pages": [
+        "/stories/the-sound-of-rain-clearing/",
+        "/ja/stories/the-sound-of-rain-clearing/"
+      ],
+      "intentionalReuse": false
+    },
+    {
+      "id": "story-unwritten-letters",
+      "contentType": "story",
+      "slug": "unwritten-letters",
+      "status": "draft",
+      "src": "/images/letters/topics/letters-wounds-hero.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt_en": "A repaired ceramic pitcher with a visible mended crack resting on a sunlit wooden counter.",
+      "alt_ja": "朝の光を浴びて木製のカウンターに置かれた、ひびの修復跡が残る陶器のピッチャー。",
+      "caption_en": "A mended ceramic pitcher illuminated in the morning sun, carrying its history with grace.",
+      "caption_ja": "修復の跡を宿した陶器のピッチャーと、そこに注ぐ清らかな朝の光。",
+      "pages": [
+        "/stories/unwritten-letters/",
+        "/ja/stories/unwritten-letters/"
+      ],
+      "intentionalReuse": false
+    }
+  ]
+}

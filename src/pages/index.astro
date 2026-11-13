@@ -4,13 +4,12 @@ export const prerender = true;
 import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { FILMS } from '../data/films';
+import { getFeaturedFilm } from '../data/films';
 import { FEATURED_ARTWORK } from '../data/artwork';
 import IshiFeatureCard from '../components/IshiFeatureCard.astro';
 import InstagramSpotlight from '../components/InstagramSpotlight.astro';
 
-const featuredFilm = FILMS.find((film) => film.featured);
-if (!featuredFilm) throw new Error('The featured film is missing from src/data/films.ts.');
+const featuredFilm = getFeaturedFilm();
 ---
 
 <!doctype html>

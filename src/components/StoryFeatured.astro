@@ -32,7 +32,9 @@ const readCtaLabel = locale === 'ja' ? '物語を読む' : 'Read Story';
 				<div class="story-featured__image-wrap">
 					<img
 						src={story.coverImage.src}
-						alt={story.coverImage.alt[locale]}
+						alt={story.coverImage.alt_en ? (locale === 'ja' ? story.coverImage.alt_ja : story.coverImage.alt_en) : (story.coverImage.alt?.[locale] ?? '')}
+						width={story.coverImage.width}
+						height={story.coverImage.height}
 						class="story-featured__image"
 						loading="eager"
 						decoding="async"

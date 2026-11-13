@@ -2939,6 +2939,15 @@ a {
 	transform: translateY(0);
 }
 
+/* Progressive enhancement: Reading views and critical story containers must always remain visible */
+.has-reveal .story-reading[data-reveal],
+.has-reveal .story-reading,
+.has-reveal article[data-reveal].story-reading {
+	opacity: 1 !important;
+	transform: none !important;
+	transition: none !important;
+}
+
 @keyframes film-art-reveal {
 	from {
 		clip-path: inset(0 0 10% 0);
@@ -3344,6 +3353,7 @@ a {
 .about-page__intro {
 	position: relative;
 	isolation: isolate;
+	overflow-x: clip;
 }
 
 .about-page__intro::before {
@@ -7762,15 +7772,16 @@ html:lang(ja) .scripture-literary__text,
 /* Trust & Safety Disclosure */
 .trust-safety-disclosure {
 	margin: 28px 0 0;
-	padding: clamp(24px, 3.5vw, 36px);
+	padding: clamp(16px, 3.5vw, 36px);
 	border-radius: 20px;
 	border: 1px solid var(--color-border);
 	background: var(--color-surface-soft);
 	color: var(--color-text-primary);
+	box-sizing: border-box;
 }
 
 .trust-safety-disclosure--compact {
-	padding: clamp(20px, 3vw, 28px);
+	padding: clamp(16px, 3vw, 28px);
 }
 
 .about-page__section--closing .trust-safety-disclosure {
@@ -7805,7 +7816,7 @@ html:lang(ja) .scripture-literary__text,
 	margin: 0;
 	padding-left: 20px;
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
 	gap: 10px 24px;
 	font-size: 14px;
 	line-height: 1.75;
@@ -9478,7 +9489,7 @@ html:lang(ja) .letters-card__header h2,
 /* Stories Grid */
 .stories-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
 	gap: clamp(24px, 3.5vw, 40px);
 }
 
@@ -10159,6 +10170,256 @@ html:lang(ja) .home-discipline-card__desc {
 	}
 }
 
+
+/* ==========================================================================
+   Creative Disclosure Component
+   Authorship & Production Transparency
+   ========================================================================== */
+
+.creative-disclosure {
+	margin: 28px 0 0;
+	padding: clamp(20px, 3vw, 28px);
+	border-radius: 18px;
+	border: 1px solid var(--color-border);
+	background: var(--color-surface-soft);
+	color: var(--color-text-primary);
+}
+
+.creative-disclosure--compact {
+	margin: 24px auto;
+	max-width: 960px;
+}
+
+.creative-disclosure--artwork-only {
+	border-style: dashed;
+}
+
+.creative-disclosure__header {
+	display: grid;
+	gap: 10px;
+}
+
+.creative-disclosure__title-row {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+}
+
+.creative-disclosure__heading {
+	margin: 0;
+	font-family: var(--display-font);
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--color-text-primary);
+}
+
+.creative-disclosure__badges {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.creative-disclosure__badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	background: var(--color-surface-elevated);
+	border: 1px solid var(--color-border);
+	color: var(--color-text-secondary);
+}
+
+.creative-disclosure__badge--human-authored {
+	color: var(--color-text-primary);
+	border-color: var(--color-accent);
+}
+
+.creative-disclosure__badge--personal-testimony {
+	color: var(--color-text-accent);
+	background: var(--surface-lavender, rgba(99, 102, 241, 0.08));
+}
+
+.creative-disclosure__note {
+	margin: 0 !important;
+	font-size: 13.5px !important;
+	line-height: 1.7 !important;
+	color: var(--color-text-secondary) !important;
+}
+
+.creative-disclosure__details {
+	margin-top: 14px;
+	border-top: 1px solid var(--color-border);
+	padding-top: 12px;
+}
+
+.creative-disclosure__details > summary {
+	cursor: pointer;
+	font-size: 12.5px;
+	font-weight: 500;
+	letter-spacing: 0.03em;
+	color: var(--color-text-accent);
+	user-select: none;
+}
+
+.creative-disclosure__panel {
+	margin-top: 14px;
+	display: grid;
+	gap: 14px;
+}
+
+.creative-disclosure__lead {
+	margin: 0 !important;
+	font-size: 13.5px !important;
+	line-height: 1.75 !important;
+	color: var(--color-text-secondary) !important;
+}
+
+.creative-disclosure__dimensions {
+	margin: 8px 0 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 12px;
+	padding: 14px 16px;
+	border-radius: 12px;
+	background: var(--color-surface-elevated);
+	border: 1px solid var(--color-border);
+}
+
+.creative-disclosure__dimension {
+	display: grid;
+	gap: 4px;
+}
+
+.creative-disclosure__dimension dt {
+	font-size: 11.5px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--color-text-accent);
+}
+
+.creative-disclosure__dimension dd {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--color-text-secondary);
+}
+
+.creative-disclosure__columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 16px;
+	padding: 14px 16px;
+	border-radius: 14px;
+	background: var(--color-surface-elevated);
+	border: 1px solid var(--color-border);
+}
+
+.creative-disclosure__group {
+	display: grid;
+	gap: 8px;
+}
+
+.creative-disclosure__subheading {
+	margin: 0 0 4px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-text-accent);
+}
+
+.creative-disclosure__list {
+	margin: 0;
+	padding-left: 18px;
+	display: grid;
+	gap: 6px;
+	font-size: 13px;
+	line-height: 1.65;
+	color: var(--color-text-secondary);
+}
+
+.creative-disclosure__link-wrap {
+	margin: 4px 0 0 !important;
+}
+
+.creative-disclosure__link-wrap a {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--color-text-accent);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+/* Poetry specific styling */
+.story-reading--poetry {
+	max-width: 640px;
+}
+
+.story-reading--poetry .story-reading__verse {
+	margin: 0;
+	padding-left: 0;
+	border-left: none;
+}
+
+.story-reading--poetry .story-reading__verse + .story-reading--poetry .story-reading__verse {
+	margin-top: 0;
+}
+
+.story-reading--poetry .story-reading__stanza {
+	font-size: clamp(16.5px, 2vw, 18.5px);
+	line-height: 2.2;
+	color: var(--color-text-primary);
+	margin: 0 0 36px;
+	letter-spacing: 0.02em;
+}
+
+.story-reading--poetry .story-reading__title {
+	font-size: clamp(30px, 4.2vw, 38px);
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+.story-reading--poetry .story-reading__imprint {
+	text-align: center;
+	margin-bottom: 32px;
+}
+
+.story-reading--poetry .story-reading__lead-container {
+	border-left: none;
+	background: transparent;
+	padding: 0 0 28px;
+	margin: 0 0 44px;
+	border-bottom: 1px solid var(--surface-border);
+	text-align: center;
+}
+
+.story-reading--poetry .story-reading__lead {
+	font-style: italic;
+	font-size: 15px;
+	line-height: 1.8;
+	color: var(--color-text-secondary);
+	max-width: 540px;
+	margin: 0 auto;
+}
+
+.story-reading--poetry .story-reading__body {
+	margin: 40px auto 60px;
+	max-width: 520px;
+}
+
+:lang(ja) .story-reading--poetry .story-reading__stanza {
+	letter-spacing: 0.04em;
+	line-height: 2.3;
+}
 
 /* ==========================================================================
    Creative Disclosure Component

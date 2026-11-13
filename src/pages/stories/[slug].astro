@@ -60,9 +60,9 @@ const articleJsonLd = {
 			title={content.metaTitle}
 			description={content.metaDescription}
 			image={story.coverImage?.src}
-			imageAlt={story.coverImage?.alt.en}
-			imageWidth={1536}
-			imageHeight={1024}
+			imageAlt={story.coverImage?.alt_en ?? story.coverImage?.alt?.en}
+			imageWidth={story.coverImage?.width ?? 1536}
+			imageHeight={story.coverImage?.height ?? 1024}
 			jsonLd={articleJsonLd}
 		/>
 	</head>

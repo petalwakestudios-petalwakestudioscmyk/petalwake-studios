@@ -77,9 +77,23 @@ export interface StoryContent {
 	contemplationPrompt?: string;
 }
 
+export interface ContentImage {
+	src: string;
+	alt_en: string;
+	alt_ja: string;
+	caption_en?: string;
+	caption_ja?: string;
+	width: number;
+	height: number;
+	alt?: LocalizedText;
+	caption?: LocalizedText;
+}
+
 export interface StoryMeta {
 	slug: string;
 	format: StoryFormat;
+	status?: 'draft' | 'published';
+	order?: number;
 	featured?: boolean;
 	collectionId?: string;
 	publishedDate: string;
@@ -90,10 +104,7 @@ export interface StoryMeta {
 	topics: LettersTopicSlug[];
 	letterTopic: LettersTopicSlug;
 	discoverHopeId?: string;
-	coverImage?: {
-		src: string;
-		alt: LocalizedText;
-	};
+	coverImage?: ContentImage;
 }
 
 export interface Story extends StoryMeta {

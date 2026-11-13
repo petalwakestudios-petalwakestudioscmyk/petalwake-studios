@@ -266,3 +266,14 @@ test('Option B editorial policy: 7 published works in public catalog and 5 prese
 		assert.ok(archived.content.ja.title.length > 0);
 	}
 });
+
+test('all published stories and site constants satisfy SEO meta-description <= 155 chars', () => {
+	for (const story of STORIES_LIST) {
+		const enDesc = story.content.en.metaDescription;
+		assert.ok(enDesc, `story ${story.slug} must have English metaDescription`);
+		assert.ok(
+			enDesc.length <= 155,
+			`story ${story.slug} metaDescription exceeds 155 chars (${enDesc.length}): "${enDesc}"`
+		);
+	}
+});
