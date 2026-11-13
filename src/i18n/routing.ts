@@ -39,6 +39,7 @@ const englishRoutes = new Set([
 	'/stories/the-shoot-beneath-the-frost/',
 	'/stories/the-petal-and-the-current/',
 	'/stories/from-familiarity-to-grace/',
+	'/stories/abyss/',
 ]);
 
 export function localeFromPath(pathname: string): Locale {

@@ -121,6 +121,14 @@ const localizedRoutePairs = {
 		en: '/stories/from-familiarity-to-grace/',
 		ja: '/ja/stories/from-familiarity-to-grace/',
 	},
+	'stories/abyss/index.html': {
+		en: '/stories/abyss/',
+		ja: '/ja/stories/abyss/',
+	},
+	'ja/stories/abyss/index.html': {
+		en: '/stories/abyss/',
+		ja: '/ja/stories/abyss/',
+	},
 };
 
 async function listFiles(directory, prefix = '') {

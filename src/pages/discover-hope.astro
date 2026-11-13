@@ -6,6 +6,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import LineContactCTA from '../components/LineContactCTA.astro';
 import TrustSafetyDisclosure from '../components/TrustSafetyDisclosure.astro';
+import CreativeDisclosure from '../components/CreativeDisclosure.astro';
 import { DISCOVER_HOPE_DESCRIPTION, LINE_URL, SITE_TITLE } from '../consts';
 import { DISCOVER_HOPE_QUESTIONS } from '../data/discover-hope-questions';
 import { buildLettersHref } from '../i18n/routing';
@@ -509,6 +510,7 @@ import { buildLettersHref } from '../i18n/routing';
 							headingLevel="h3"
 						/>
 					</div>
+					<CreativeDisclosure workId="discover-hope-artwork" locale="en" compact={true} />
 					<TrustSafetyDisclosure locale="en" compact={true} />
 				</div>
 			</section>

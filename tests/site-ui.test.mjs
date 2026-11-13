@@ -448,3 +448,108 @@ test('The Last Winter (EN/JA) and ISHI implement the Story -> Reflection -> Chri
 	assert.match(ishiProject, /ダビデとゴリアテ/);
 	assert.match(ishiProject, /自己啓発のメッセージへと向かうのではありません/);
 });
+
+test('full-site dev sweep: zero broken internal links, exact single H1, and valid hreflang across dist', async () => {
+	const fs = await import('node:fs');
+	const path = await import('node:path');
+	const distDir = path.resolve(process.cwd(), 'dist');
+
+	if (!fs.existsSync(distDir)) {
+		return; // Build not yet run
+	}
+
+	function getHtmlFiles(dir) {
+		let results = [];
+		const list = fs.readdirSync(dir);
+		for (const file of list) {
+			const fullPath = path.join(dir, file);
+			const stat = fs.statSync(fullPath);
+			if (stat && stat.isDirectory()) {
+				results = results.concat(getHtmlFiles(fullPath));
+			} else if (file.endsWith('.html')) {
+				results.push(fullPath);
+			}
+		}
+		return results;
+	}
+
+	const htmlFiles = getHtmlFiles(distDir);
+	assert.ok(htmlFiles.length >= 60, 'Expected at least 60 prerendered HTML files');
+
+	const existingPaths = new Set();
+	for (const file of htmlFiles) {
+		let route = file.replace(distDir, '').replace(/index\.html$/, '');
+		if (!route.startsWith('/')) route = '/' + route;
+		existingPaths.add(route);
+		if (route.endsWith('/') && route.length > 1) {
+			existingPaths.add(route.slice(0, -1));
+		}
+	}
+
+	function addAssets(dir) {
+		const list = fs.readdirSync(dir);
+		for (const file of list) {
+			const fullPath = path.join(dir, file);
+			const stat = fs.statSync(fullPath);
+			if (stat && stat.isDirectory()) {
+				addAssets(fullPath);
+			} else {
+				let route = fullPath.replace(distDir, '');
+				if (!route.startsWith('/')) route = '/' + route;
+				existingPaths.add(route);
+			}
+		}
+	}
+	addAssets(distDir);
+
+	for (const file of htmlFiles) {
+		const content = fs.readFileSync(file, 'utf8');
+
+		// 1. Exactly one H1 per page
+		const h1Matches = content.match(/<h1[\s>]/g) || [];
+		assert.equal(h1Matches.length, 1, `Page ${file} must have exactly one <h1>, found ${h1Matches.length}`);
+
+		// 2. hreflang alternates (skip 404)
+		if (!file.includes('404.html')) {
+			const enAlternate = content.match(/<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*href="([^"]+)"/);
+			const jaAlternate = content.match(/<link[^>]*rel="alternate"[^>]*hreflang="ja"[^>]*href="([^"]+)"/);
+			assert.ok(enAlternate, `Page ${file} missing en hreflang`);
+			assert.ok(jaAlternate, `Page ${file} missing ja hreflang`);
+		}
+
+		// 3. Zero broken internal links
+		const hrefMatches = content.matchAll(/href="([^"#\s][^"]*)"/g);
+		for (const match of hrefMatches) {
+			let href = match[1];
+			if (/^(https?:|\/\/|mailto:|tel:|javascript:)/.test(href)) continue;
+			let cleanHref = href.split('?')[0].split('#')[0];
+			if (!cleanHref) continue;
+			assert.ok(
+				existingPaths.has(cleanHref),
+				`Page ${file} contains broken link: ${href} -> ${cleanHref}`
+			);
+		}
+
+		// 4. OG image present and points to existing local asset (skip 404)
+		if (!file.includes('404.html')) {
+			const ogImageMatch = content.match(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"/);
+			assert.ok(ogImageMatch, `Page ${file} missing og:image meta tag`);
+			const ogUrlPath = ogImageMatch[1].replace(/^https?:\/\/[^/]+/, '');
+			assert.ok(
+				existingPaths.has(ogUrlPath),
+				`Page ${file} og:image "${ogUrlPath}" does not exist in dist/`
+			);
+		}
+	}
+
+	// 5. YouTube embed facade & watch link verified on The Last Winter EN + JA
+	for (const lwPath of [
+		path.join(distDir, 'work', 'the-last-winter', 'index.html'),
+		path.join(distDir, 'ja', 'work', 'the-last-winter', 'index.html'),
+	]) {
+		const lwHtml = fs.readFileSync(lwPath, 'utf8');
+		assert.match(lwHtml, /jdS6HNKDxRI/, `Missing YouTube video ID jdS6HNKDxRI on ${lwPath}`);
+		assert.match(lwHtml, /data-youtube-player[^>]*data-video-id="jdS6HNKDxRI"|data-video-id="jdS6HNKDxRI"[^>]*data-youtube-player/, `Missing YouTube facade player for jdS6HNKDxRI on ${lwPath}`);
+		assert.match(lwHtml, /youtube-nocookie\.com\/embed\//, `Missing youtube-nocookie.com/embed/ player script on ${lwPath}`);
+	}
+});

@@ -7,6 +7,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import LineContactCTA from '../components/LineContactCTA.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import TrustSafetyDisclosure from '../components/TrustSafetyDisclosure.astro';
+import CreativeDisclosure from '../components/CreativeDisclosure.astro';
 import LettersTopicDirectory from '../components/LettersTopicDirectory.astro';
 import { LETTERS_DESCRIPTION, SITE_TITLE, TURNSTILE_SITE_KEY } from '../consts';
 import { CONTACT_TOPICS, PREFERRED_LANGUAGES } from '../lib/contact-contract';
@@ -319,6 +320,7 @@ const starterPrompts = [
 			<LettersTopicDirectory locale="en" />
 
 			<div class="section-wrap">
+				<CreativeDisclosure workId="letters-artwork" locale="en" compact={true} />
 				<TrustSafetyDisclosure locale="en" />
 			</div>
 

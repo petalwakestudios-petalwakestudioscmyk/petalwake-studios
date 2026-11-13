@@ -1,0 +1,62 @@
+# Japanese Text Review Log (`NEEDS NATIVE REVIEW`)
+
+This document lists **every new or modified Japanese string** introduced on branch `feature/pages-cms-integration` (compared to `main`). Existing `/ja/` page copy and existing story body paragraphs were preserved from `main`, while new Japanese strings were added for:
+1. Image accessibility alt text (`coverImage.alt_ja`) and reading captions (`coverImage.caption_ja`) across 11 stories.
+2. The new literary work **Abyss / 深淵** (`content/stories/abyss.json`).
+3. Pages CMS Japanese field labels and descriptions in `.pages.yml`.
+
+All items below are flagged **`NEEDS NATIVE REVIEW`**.
+
+---
+
+## 1. Story Cover Image Alt Text & Captions (`content/stories/*.json`)
+
+| Story Slug | Field | Japanese String | Status |
+| :--- | :--- | :--- | :--- |
+| `from-familiarity-to-grace` | `coverImage.alt_ja` | 夜の交差点で行き交う人々のなか、リュックサックを背負って佇む若い男性の姿。 | NEEDS NATIVE REVIEW |
+| `from-familiarity-to-grace` | `coverImage.caption_ja` | 街の雑踏の中に立ち、自力では埋まらない答えを探し求めていた頃の面影。 | NEEDS NATIVE REVIEW |
+| `lights-along-the-sumida` | `coverImage.alt_ja` | 雨の夜の駅で、屋根の下に静かに佇む一人の乗客。 | NEEDS NATIVE REVIEW |
+| `lights-along-the-sumida` | `coverImage.caption_ja` | 夜の静けさの中、雨宿りをしながら電車の灯りを待つひととき。 | NEEDS NATIVE REVIEW |
+| `salt-and-winter-stars` | `coverImage.alt_ja` | 夜の静かな住宅地に並ぶ、暖かな明かりが灯る集合住宅の窓。 | NEEDS NATIVE REVIEW |
+| `salt-and-winter-stars` | `coverImage.caption_ja` | 夜の帳が下りるなか、街並みに浮かび上がる無数の生活の灯り。 | NEEDS NATIVE REVIEW |
+| `the-carpenter-by-the-sea` | `coverImage.alt_ja` | 夜の繁華街の交差点で、行き交う群衆の中に佇む一人の人物。 | NEEDS NATIVE REVIEW |
+| `the-carpenter-by-the-sea` | `coverImage.caption_ja` | 慌ただしく人が行き交う都会の交差点で、ふと歩みを止める瞬間。 | NEEDS NATIVE REVIEW |
+| `the-constellation-of-empty-cups` | `coverImage.alt_ja` | 雨に濡れた夜の駅のホームで、屋根の下に静かに佇む乗客。 | NEEDS NATIVE REVIEW |
+| `the-constellation-of-empty-cups` | `coverImage.caption_ja` | 夜の雨に煙る駅のホーム、濡れた線路に光が反射する静かなひととき。 | NEEDS NATIVE REVIEW |
+| `the-keeper-of-the-green-sprout` | `coverImage.alt_ja` | 夕暮れの暖かな明かりが灯る玄関と、上がりかまちに並べられた靴。 | NEEDS NATIVE REVIEW |
+| `the-keeper-of-the-green-sprout` | `coverImage.caption_ja` | 夕暮れ時に灯る玄関のぬくもりと、誰かを迎える静かな準備。 | NEEDS NATIVE REVIEW |
+| `the-petal-and-the-current` | `coverImage.alt_ja` | 雨上がりの静かな夜の住宅街、並べられた自転車と暖かな玄関の灯り。 | NEEDS NATIVE REVIEW |
+| `the-petal-and-the-current` | `coverImage.caption_ja` | 雨上がりの静けさに包まれた路地と、夜気に滲むあたたかな灯り。 | NEEDS NATIVE REVIEW |
+| `the-pilgrim-of-the-eighth-station` | `coverImage.alt_ja` | 窓辺の木製テーブルで、二つの席のあいだに置かれた修復の跡が残る器。 | NEEDS NATIVE REVIEW |
+| `the-pilgrim-of-the-eighth-station` | `coverImage.caption_ja` | 繕われた器が物語る、静かに時間をかけて結び直される絆。 | NEEDS NATIVE REVIEW |
+| `the-shoot-beneath-the-frost` | `coverImage.alt_ja` | 朝の清澄な光が屋根を照らし始めるなか、静かな町を歩く一人の姿。 | NEEDS NATIVE REVIEW |
+| `the-shoot-beneath-the-frost` | `coverImage.caption_ja` | 夜明けの柔らかな光が町を包み、新しい朝が静かに始まる情景。 | NEEDS NATIVE REVIEW |
+| `the-sound-of-rain-clearing` | `coverImage.alt_ja` | 静かな和室の座卓に置かれた二つの湯呑みと、主を待つ座布団。 | NEEDS NATIVE REVIEW |
+| `the-sound-of-rain-clearing` | `coverImage.caption_ja` | 静寂が満ちる部屋に残された湯呑みと、不在を物語るひとつの座布団。 | NEEDS NATIVE REVIEW |
+| `unwritten-letters` | `coverImage.alt_ja` | 朝の光を浴びて木製のカウンターに置かれた、ひびの修復跡が残る陶器のピッチャー。 | NEEDS NATIVE REVIEW |
+| `unwritten-letters` | `coverImage.caption_ja` | 修復の跡を宿した陶器のピッチャーと、そこに注ぐ清らかな朝の光。 | NEEDS NATIVE REVIEW |
+
+---
+
+## 2. New Literary Work: Abyss / 深淵 (`content/stories/abyss.json`)
+
+| Field | Japanese String | Status |
+| :--- | :--- | :--- |
+| `content.ja.title` | 深淵 | NEEDS NATIVE REVIEW |
+| `content.ja.subtitle` | 悲しみ、無常、そして永遠へと続く希望についての瞑想 | NEEDS NATIVE REVIEW |
+| `content.ja.lead` | 愛する人との別れが近づくなか、ひとときの思索のうちに綴られた詩。悲しみと無常、そして、手の届くものを失ったその先にも、美しい何かが残されているという希望についての瞑想。 | NEEDS NATIVE REVIEW |
+| `content.ja.metaTitle` | 深淵 \| 詩 \| Petalwake Studios | NEEDS NATIVE REVIEW |
+| `content.ja.metaDescription` | 悲しみ、無常、恐れ、愛、そして永遠へと続く希望についての詩。 | NEEDS NATIVE REVIEW |
+| `content.ja.contemplationPrompt` | 手の届くものを失い、心の置き場を探すとき、あなたの魂はどこに揺るがない希望を求めますか。 | NEEDS NATIVE REVIEW |
+| `content.ja.blocks[0–2]` | *(Full Japanese poem translation in 3 stanza blocks)* | NEEDS NATIVE REVIEW |
+| `aiDisclosure.summary.ja` | 人間が執筆したオリジナルの詩であり、AI支援による推敲を経て制作されました。日本語訳はAIを用いて作成されており、日本語話者による独立した校閲はまだ行われていません。Petalwake Studiosが公開しています。 | NEEDS NATIVE REVIEW |
+
+---
+
+## 3. Pages CMS Schema Labels (`.pages.yml`)
+
+| Field Path | Japanese Label / Description | Status |
+| :--- | :--- | :--- |
+| `stories.fields.coverImage.alt_ja.description` | 視覚的な内容を説明する代替テキスト。必須。 | NEEDS NATIVE REVIEW |
+| `stories.fields.coverImage.caption_ja.description` | 読書ビューで画像下に表示されるキャプション。 | NEEDS NATIVE REVIEW |
+| `stories.fields.content.ja.*` | 日本語フィールドラベル（タイトル、サブタイトル、リード文・まえがき、SEOメタタイトル、SEOメタディスクリプション、問いかけ、本文ブロック・連、段落・詩の連、見出し、引用、出典、区切り線） | NEEDS NATIVE REVIEW |

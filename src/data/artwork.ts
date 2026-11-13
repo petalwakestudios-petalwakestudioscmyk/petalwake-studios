@@ -55,4 +55,23 @@ export const ARTWORK: ArtworkItem[] = artworkItems
 	})
 	.sort((a, b) => a.order - b.order);
 
-export const FEATURED_ARTWORK = ARTWORK.filter((item) => item.featured).slice(0, 3);
+import featuredConfig from './featured.json' with { type: 'json' };
+
+export function getFeaturedArtwork(): ArtworkItem[] {
+	const designatedIds = (featuredConfig as { featuredArtwork?: string[] }).featuredArtwork;
+	if (Array.isArray(designatedIds) && designatedIds.length > 0) {
+		const selected = designatedIds
+			.map((id) => ARTWORK.find((item) => item.id === id))
+			.filter((item): item is ArtworkItem => item !== undefined);
+		if (selected.length > 0) {
+			if (selected.length < 3) {
+				const fallback = ARTWORK.filter((item) => item.featured && !selected.some((s) => s.id === item.id));
+				selected.push(...fallback.slice(0, 3 - selected.length));
+			}
+			return selected.slice(0, 3);
+		}
+	}
+	return ARTWORK.filter((item) => item.featured).slice(0, 3);
+}
+
+export const FEATURED_ARTWORK = getFeaturedArtwork();

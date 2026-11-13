@@ -8,6 +8,7 @@ import SiteFooter from '../../../components/SiteFooter.astro';
 import { LINE_URL } from '../../../consts';
 import { getPublishedForTonightEntries } from '../../../data/for-tonight';
 import { FOR_TONIGHT_FEELINGS } from '../../../data/for-tonight-feelings';
+import CreativeDisclosure from '../../../components/CreativeDisclosure.astro';
 import { common } from '../../../i18n/common';
 import { ja } from '../../../i18n/ja';
 import { buildLettersHref, localizedPath } from '../../../i18n/routing';
@@ -66,6 +67,9 @@ const publishedEntries = getPublishedForTonightEntries();
 						<span>夜更けの静かな部屋で。今夜、すべてに答えを出さなくても大丈夫です。</span>
 					</figcaption>
 				</figure>
+				<div class="section-wrap" style="max-width: 980px; margin: 16px auto 0;">
+					<CreativeDisclosure workId="for-tonight-artwork" locale="ja" compact={true} />
+				</div>
 			</header>
 
 			<section class="for-tonight-feelings" aria-labelledby="for-tonight-feelings-title" data-reveal>

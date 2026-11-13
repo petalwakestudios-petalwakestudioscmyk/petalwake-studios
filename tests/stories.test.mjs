@@ -223,12 +223,13 @@ test('source archive preserves founder poems and concept seeds verbatim', () => 
 	assert.ok(FOUNDER_SOURCE_TESTIMONY.originalText.includes('The Church at Brook Hills'));
 });
 
-test('Option B editorial policy: 6 published works in public catalog and 5 preserved archived stories', () => {
-	// 1. Exactly 6 published works in STORIES_LIST and getAllStorySlugs
+test('Option B editorial policy: 7 published works in public catalog and 5 preserved archived stories', () => {
+	// 1. Exactly 7 published works in STORIES_LIST and getAllStorySlugs
 	const publishedSlugs = getAllStorySlugs();
-	assert.equal(publishedSlugs.length, 6, 'exactly 6 published stories');
-	assert.equal(STORIES_LIST.length, 6);
+	assert.equal(publishedSlugs.length, 7, 'exactly 7 published stories');
+	assert.equal(STORIES_LIST.length, 7);
 	assert.deepEqual(publishedSlugs.sort(), [
+		'abyss',
 		'from-familiarity-to-grace',
 		'the-constellation-of-empty-cups',
 		'the-keeper-of-the-green-sprout',
@@ -263,5 +264,16 @@ test('Option B editorial policy: 6 published works in public catalog and 5 prese
 		assert.ok(archived, `archived story ${slug} must be readable`);
 		assert.ok(archived.content.en.title.length > 0);
 		assert.ok(archived.content.ja.title.length > 0);
+	}
+});
+
+test('all published stories and site constants satisfy SEO meta-description <= 155 chars', () => {
+	for (const story of STORIES_LIST) {
+		const enDesc = story.content.en.metaDescription;
+		assert.ok(enDesc, `story ${story.slug} must have English metaDescription`);
+		assert.ok(
+			enDesc.length <= 155,
+			`story ${story.slug} metaDescription exceeds 155 chars (${enDesc.length}): "${enDesc}"`
+		);
 	}
 });

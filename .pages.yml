@@ -1,0 +1,577 @@
+# Pages CMS configuration for Petalwake Studios
+# Documentation: https://pagescms.org/docs/configuration/
+
+media:
+  input: public/images
+  output: /images
+  categories: [image]
+
+settings:
+  commit:
+    templates:
+      create: "cms: create {filename}"
+      update: "cms: update {filename}"
+      delete: "cms: remove {filename}"
+
+content:
+  - name: films
+    label: Films & Animation
+    type: collection
+    path: content/films
+    format: json
+    filename: "{slug}.json"
+    view:
+      primary: title
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Film Title
+        type: string
+        required: true
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        pattern: "^[a-z0-9-]+$"
+      - name: publicationStatus
+        label: Publication Status
+        type: select
+        required: true
+        options:
+          values:
+            - name: published
+              label: Published
+            - name: draft
+              label: Draft
+      - name: order
+        label: Display Order
+        type: number
+      - name: featured
+        label: Featured Film
+        type: boolean
+      - name: status
+        label: Production Status
+        type: select
+        options:
+          values:
+            - name: available
+              label: Available
+            - name: in-progress
+              label: In Progress
+      - name: type
+        label: Film Type / Format
+        type: string
+      - name: year
+        label: Release Year
+        type: string
+      - name: logline
+        label: Logline
+        type: text
+        required: true
+      - name: shortDescription
+        label: Short Description
+        type: text
+        required: true
+      - name: synopsis
+        label: Full Synopsis
+        type: text
+        required: true
+      - name: aboutStory
+        label: About the Story
+        type: text
+        required: true
+      - name: reflectionQuestion
+        label: Reflection Question
+        type: string
+      - name: youtubeVideoId
+        label: YouTube Video ID
+        type: string
+        required: true
+      - name: youtubeUrl
+        label: YouTube Watch URL
+        type: string
+        required: true
+      - name: heroImage
+        label: Hero Image
+        type: image
+        required: true
+      - name: heroImageAlt
+        label: Hero Image Alt Text
+        type: string
+        required: true
+      - name: thumbnail
+        label: Thumbnail Image
+        type: image
+        required: true
+      - name: thumbnailAlt
+        label: Thumbnail Alt Text
+        type: string
+        required: true
+      - name: imageWidth
+        label: Image Width (px)
+        type: number
+      - name: imageHeight
+        label: Image Height (px)
+        type: number
+      - name: visualLanguage
+        label: Visual Language Notes
+        type: text
+      - name: themes
+        label: Story Themes
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Theme Title
+            type: string
+          - name: description
+            label: Theme Description
+            type: text
+      - name: credits
+        label: Production Credits
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{role}: {name}"
+        fields:
+          - name: role
+            label: Role
+            type: string
+          - name: name
+            label: Name / Entity
+            type: string
+      - name: productionSteps
+        label: Production Steps (Behind the Scenes)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Step Title
+            type: string
+          - name: description
+            label: Step Description
+            type: text
+      - name: gallery
+        label: Image Gallery
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{alt}"
+        fields:
+          - name: src
+            label: Image
+            type: image
+          - name: alt
+            label: Alt Text
+            type: string
+
+  - name: stories
+    label: Literary Works & Stories
+    type: collection
+    path: content/stories
+    format: json
+    filename: "{slug}.json"
+    view:
+      primary: slug
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        pattern: "^[a-z0-9-]+$"
+      - name: status
+        label: Publishing Status
+        type: select
+        required: true
+        options:
+          values:
+            - name: published
+              label: Published
+            - name: draft
+              label: Draft
+      - name: order
+        label: Display Order
+        type: number
+      - name: format
+        label: Literary Format
+        type: select
+        required: true
+        options:
+          values:
+            - name: short-story
+              label: Short Story
+            - name: poetry
+              label: Poetry
+            - name: essay
+              label: Essay
+            - name: narrative
+              label: Narrative
+            - name: novella
+              label: Novella
+            - name: childrens-fantasy
+              label: Children's Fantasy
+            - name: reflection
+              label: Reflection
+      - name: featured
+        label: Featured Literary Work
+        type: boolean
+      - name: publishedDate
+        label: Publication Date (YYYY-MM-DD)
+        type: date
+        required: true
+      - name: readingTimeMinutes
+        label: Reading Time (Minutes)
+        type: number
+        required: true
+      - name: authorId
+        label: Author ID
+        type: string
+      - name: collectionId
+        label: Collection ID (Optional)
+        type: select
+        options:
+          values:
+            - name: the-wonder-of-grace
+              label: The Wonder of Grace
+      - name: letterTopic
+        label: Primary Letters Topic
+        type: select
+        required: true
+        options:
+          values:
+            - name: loneliness
+              label: Loneliness
+            - name: belonging
+              label: Belonging
+            - name: anxiety
+              label: Anxiety
+            - name: loss
+              label: Loss
+            - name: forgiveness
+              label: Forgiveness
+            - name: regret
+              label: Regret
+            - name: hope
+              label: Hope
+            - name: meaning
+              label: Meaning
+            - name: love
+              label: Love
+            - name: wounds
+              label: Wounds
+            - name: memory
+              label: Memory
+            - name: home
+              label: Home
+      - name: topics
+        label: Relevant Topics
+        type: select
+        options:
+          multiple: true
+          values:
+            - name: loneliness
+              label: Loneliness
+            - name: belonging
+              label: Belonging
+            - name: anxiety
+              label: Anxiety
+            - name: loss
+              label: Loss
+            - name: forgiveness
+              label: Forgiveness
+            - name: regret
+              label: Regret
+            - name: hope
+              label: Hope
+            - name: meaning
+              label: Meaning
+            - name: love
+              label: Love
+            - name: wounds
+              label: Wounds
+            - name: memory
+              label: Memory
+            - name: home
+              label: Home
+      - name: discoverHopeId
+        label: Discover Hope Guide ID
+        type: string
+      - name: coverImage
+        label: Cover Image & Caption
+        description: "Primary visual for story cards and reading header. Groups visual asset, accessible alt text, and editorial captions together."
+        type: object
+        fields:
+          - name: src
+            label: Image File
+            description: "Path to image relative to public/images"
+            type: image
+            required: true
+          - name: alt_en
+            label: English Alt Text
+            description: "Descriptive text for screen readers in English (what does the image visually depict?). Required."
+            type: string
+            required: true
+          - name: alt_ja
+            label: Japanese Alt Text
+            description: "視覚的な内容を説明する代替テキスト。必須。"
+            type: string
+            required: true
+          - name: caption_en
+            label: English Caption
+            description: "Editorial caption displayed beneath the image in reading view."
+            type: string
+          - name: caption_ja
+            label: Japanese Caption
+            description: "読書ビューで画像下に表示されるキャプション。"
+            type: string
+          - name: width
+            label: Image Width (px)
+            description: "Native pixel width of image"
+            type: number
+          - name: height
+            label: Image Height (px)
+            description: "Native pixel height of image"
+            type: number
+      - name: aiDisclosure
+        label: Authorship & AI Disclosure
+        type: object
+        fields:
+          - name: hasAiInvolvement
+            label: Has AI Involvement
+            type: boolean
+          - name: tier
+            label: Disclosure Tier
+            type: select
+            options:
+              values:
+                - name: reimagined-source
+                  label: Reimagined Source (Human Seed + Studio AI)
+                - name: human-testimony-edited
+                  label: Human Testimony (Edited)
+                - name: human-edited
+                  label: Human-Authored (AI-Edited)
+                - name: human-illustrated
+                  label: Human-Authored (AI-Illustrated)
+                - name: studio-ai
+                  label: Studio AI Original
+                - name: contributor
+                  label: Contributor
+          - name: textAssisted
+            label: Text AI-Assisted
+            type: boolean
+          - name: artAssisted
+            label: Art AI-Assisted
+            type: boolean
+          - name: summary
+            label: Disclosure Summary
+            type: object
+            fields:
+              - name: en
+                label: English Summary
+                type: text
+              - name: ja
+                label: Japanese Summary
+                type: text
+      - name: content
+        label: Bilingual Story Content
+        type: object
+        fields:
+          - name: en
+            label: English Content
+            type: object
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: subtitle
+                label: Subtitle (Optional)
+                type: string
+              - name: lead
+                label: Lead / Introductory Note
+                type: text
+                required: true
+              - name: metaTitle
+                label: SEO Meta Title
+                type: string
+                required: true
+              - name: metaDescription
+                label: SEO Meta Description
+                type: text
+                required: true
+              - name: contemplationPrompt
+                label: Contemplation Question
+                type: string
+              - name: blocks
+                label: Story Blocks / Stanzas
+                type: block
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{type}: {text}"
+                blockKey: type
+                blocks:
+                  - name: paragraph
+                    label: Paragraph / Stanza
+                    fields:
+                      - name: text
+                        label: Text
+                        type: text
+                  - name: heading
+                    label: Section Heading
+                    fields:
+                      - name: text
+                        label: Heading Text
+                        type: string
+                  - name: pullquote
+                    label: Pullquote / Callout
+                    fields:
+                      - name: text
+                        label: Quote Text
+                        type: text
+                      - name: attribution
+                        label: Attribution (Optional)
+                        type: string
+                  - name: divider
+                    label: Divider
+                    fields: []
+          - name: ja
+            label: Japanese Content (日本語)
+            type: object
+            fields:
+              - name: title
+                label: タイトル (Title)
+                type: string
+                required: true
+              - name: subtitle
+                label: サブタイトル (Subtitle)
+                type: string
+              - name: lead
+                label: リード文・まえがき (Lead)
+                type: text
+                required: true
+              - name: metaTitle
+                label: SEO メタタイトル (Meta Title)
+                type: string
+                required: true
+              - name: metaDescription
+                label: SEO メタディスクリプション (Meta Description)
+                type: text
+                required: true
+              - name: contemplationPrompt
+                label: 問いかけ (Contemplation Prompt)
+                type: string
+              - name: blocks
+                label: 本文ブロック・連 (Blocks)
+                type: block
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{type}: {text}"
+                blockKey: type
+                blocks:
+                  - name: paragraph
+                    label: 段落・詩の連 (Paragraph)
+                    fields:
+                      - name: text
+                        label: 本文 (Text)
+                        type: text
+                  - name: heading
+                    label: 見出し (Heading)
+                    fields:
+                      - name: text
+                        label: 見出し文 (Text)
+                        type: string
+                  - name: pullquote
+                    label: 引用 (Pullquote)
+                    fields:
+                      - name: text
+                        label: 引用文 (Text)
+                        type: text
+                      - name: attribution
+                        label: 出典 (Attribution)
+                        type: string
+                  - name: divider
+                    label: 区切り線 (Divider)
+                    fields: []
+
+  - name: featured
+    label: Homepage Featured Content
+    type: file
+    path: src/data/featured.json
+    format: json
+    fields:
+      - name: featuredFilm
+        label: Featured Film Slug
+        type: select
+        description: "Slug of the film featured on the homepage (must be published)."
+        options:
+          values:
+            - name: the-last-winter
+              label: The Last Winter
+      - name: featuredStory
+        label: Featured Literary Work Slug
+        type: select
+        description: "Slug of the literary work featured on the homepage (must be published)."
+        options:
+          values:
+            - name: the-pilgrim-of-the-eighth-station
+              label: The Pilgrim of the Eighth Station
+            - name: the-keeper-of-the-green-sprout
+              label: The Keeper of the Green Sprout
+            - name: the-constellation-of-empty-cups
+              label: The Constellation of Empty Cups
+            - name: the-shoot-beneath-the-frost
+              label: The Shoot Beneath the Frost
+            - name: the-petal-and-the-current
+              label: The Petal and the Current
+            - name: from-familiarity-to-grace
+              label: From Familiarity to Grace
+            - name: abyss
+              label: Abyss (深淵)
+      - name: featuredArtwork
+        label: Featured Artwork IDs
+        type: select
+        description: "Up to 3 artwork reflection cards to feature on the homepage."
+        options:
+          multiple: true
+          min: 1
+          max: 3
+          values:
+            - name: little-lights-01
+              label: Little Lights · 01 (Psalm 23:1)
+            - name: eternal-light-02
+              label: Eternal Light · 02 (John 1:5)
+            - name: little-lights-03
+              label: Little Lights · 03 (Matthew 11:28)
+            - name: little-lights-04
+              label: Little Lights · 04 (Lamentations 3:22–23)
+            - name: little-lights-05
+              label: Little Lights · 05 (Psalm 121:1–2)
+            - name: little-lights-06
+              label: Little Lights · 06 (Matthew 5:14)
+            - name: eternal-light-07
+              label: Eternal Light · 07 (Psalm 46:1)
+            - name: eternal-light-08
+              label: Eternal Light · 08 (Isaiah 40:31)
+            - name: eternal-light-09
+              label: Eternal Light · 09 (Proverbs 3:5)
+            - name: eternal-light-10
+              label: Eternal Light · 10 (John 8:12)
+            - name: eternal-light-11
+              label: Eternal Light · 11 (Romans 8:38–39)
+            - name: little-lights-12
+              label: Little Lights · 12 (Philippians 4:6)

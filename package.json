@@ -20,6 +20,7 @@
 		"typescript": "5.9.3"
 	},
 	"devDependencies": {
+		"playwright": "^1.65.0",
 		"wrangler": "4.136.1"
 	},
 	"engines": {
@@ -35,6 +36,7 @@
 		"check:production": "npm run check && npm run check:seo && node scripts/check-worker-contact-route.mjs",
 		"test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/*.test.mjs",
 		"test:api": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/contact.test.mjs",
+		"test:mobile": "node --disable-warning=ExperimentalWarning --experimental-strip-types tests/mobile-sweep.test.mjs",
 		"deploy": "wrangler deploy",
 		"dev": "astro dev",
 		"preview": "astro build && wrangler dev"

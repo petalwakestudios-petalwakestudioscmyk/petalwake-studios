@@ -8,10 +8,12 @@ import { common } from '../../i18n/common';
 import { ja } from '../../i18n/ja';
 import { localizedPath } from '../../i18n/routing';
 import { FEATURED_ARTWORK } from '../../data/artwork';
+import { getFeaturedFilm } from '../../data/films';
 import IshiFeatureCard from '../../components/IshiFeatureCard.astro';
 import InstagramSpotlight from '../../components/InstagramSpotlight.astro';
 
 const t = ja.home;
+const featuredFilm = getFeaturedFilm();
 ---
 
 <!doctype html>
@@ -108,16 +110,16 @@ const t = ja.home;
 				<article class="film-feature">
 					<a
 						class="film-feature__image"
-						href={localizedPath('/work/the-last-winter/', 'ja')}
+						href={localizedPath(`/work/${featuredFilm.slug}/`, 'ja')}
 						aria-label={t.featuredImageAria}
 					>
 						<img
-							src="/images/the-last-winter-thumbnail.webp"
+							src={featuredFilm.thumbnail}
 							srcset="/images/the-last-winter-thumbnail-640.webp 640w, /images/the-last-winter-thumbnail.webp 1280w"
 							sizes="(max-width: 760px) calc(100vw - 48px), 60vw"
-							alt={ja.film.heroAlt}
-							width="1280"
-							height="720"
+							alt={featuredFilm.slug === 'the-last-winter' ? ja.film.heroAlt : featuredFilm.thumbnailAlt}
+							width={featuredFilm.imageWidth}
+							height={featuredFilm.imageHeight}
 							loading="lazy"
 							decoding="async"
 						/>
@@ -125,13 +127,13 @@ const t = ja.home;
 					</a>
 					<div class="film-feature__info">
 						<p class="eyebrow">FILM · {t.filmType}</p>
-						<h3>The Last Winter</h3>
-						<p class="film-feature__logline">{ja.film.shortDescription}</p>
+						<h3>{featuredFilm.title}</h3>
+						<p class="film-feature__logline">{featuredFilm.slug === 'the-last-winter' ? ja.film.shortDescription : featuredFilm.shortDescription}</p>
 						<div class="film-feature__links">
-							<a href="https://www.youtube.com/watch?v=jdS6HNKDxRI" target="_blank" rel="noopener noreferrer">
+							<a href={featuredFilm.youtubeUrl} target="_blank" rel="noopener noreferrer">
 								{t.watchFilm} <span aria-hidden="true">↗</span>
 							</a>
-							<a href={localizedPath('/work/the-last-winter/', 'ja')}>作品の詳細 <span aria-hidden="true">↗</span></a>
+							<a href={localizedPath(`/work/${featuredFilm.slug}/`, 'ja')}>作品の詳細 <span aria-hidden="true">↗</span></a>
 						</div>
 					</div>
 				</article>

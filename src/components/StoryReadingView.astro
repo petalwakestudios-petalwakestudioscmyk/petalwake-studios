@@ -5,6 +5,7 @@ import { STORY_FORMAT_INFOS } from '../data/stories/collections';
 import { LETTERS_TOPIC_META_BY_SLUG } from '../data/letters-topics/meta';
 import { getRelatedStories, storyPath } from '../data/stories';
 import StoryCard from './StoryCard.astro';
+import CreativeDisclosure from './CreativeDisclosure.astro';
 import { buildLettersHref, localizedPath, type Locale } from '../i18n/routing';
 import { LINE_URL } from '../consts';
 
@@ -78,7 +79,7 @@ const pageUrl = `https://petalwakestudios.com${storyPath(story.slug, locale)}`;
 const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(pageUrl)}`;
 ---
 
-<article class="story-reading" data-reveal>
+<article class:list={['story-reading', story.format === 'poetry' && 'story-reading--poetry']}>
 	<nav class="story-reading__back" aria-label={labels.back}>
 		<a href={backHref}>
 			<span aria-hidden="true">← </span>
@@ -114,12 +115,18 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 			<div class="story-reading__hero-image-wrap">
 				<img
 					src={story.coverImage.src}
-					alt={story.coverImage.alt[locale]}
+					alt={story.coverImage.alt_en ? (locale === 'ja' ? story.coverImage.alt_ja : story.coverImage.alt_en) : story.coverImage.alt?.[locale] ?? ''}
+					width={story.coverImage.width}
+					height={story.coverImage.height}
 					class="story-reading__hero-image"
 					loading="eager"
 					decoding="async"
 				/>
-				<p class="story-reading__image-caption">{story.coverImage.alt[locale]}</p>
+				{((locale === 'ja' ? story.coverImage.caption_ja : story.coverImage.caption_en) || story.coverImage.caption?.[locale]) && (
+					<p class="story-reading__image-caption">
+						{(locale === 'ja' ? story.coverImage.caption_ja : story.coverImage.caption_en) || story.coverImage.caption?.[locale]}
+					</p>
+				)}
 			</div>
 		)}
 
@@ -177,17 +184,16 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 		})}
 	</div>
 
-	{publishing.aiDisclosure.hasAiInvolvement && (
-		<aside class="story-reading__disclosure" aria-label={locale === 'ja' ? '制作について' : 'Creative Process'}>
-			<p class="story-reading__disclosure-text">{publishing.aiDisclosure.disclosureText[locale]}</p>
-			<p class="story-reading__disclosure-link-wrap">
-				<a href={creativeProcessHref} class="story-reading__disclosure-link">
-					{locale === 'ja' ? '制作方針とAI利用の開示について詳しく見る' : 'Learn more about our creative process and AI disclosure'}
-					<span aria-hidden="true"> ↗</span>
-				</a>
-			</p>
-		</aside>
-	)}
+	<div class="story-reading__disclosure-container">
+		<CreativeDisclosure
+			workId={story.slug}
+			locale={locale}
+			compact={true}
+			sourceSlug={story.slug}
+			projectType="story"
+			compactNote={publishing.aiDisclosure.disclosureText[locale]}
+		/>
+	</div>
 
 	<!-- Contemplative Pause -->
 	<section class="story-reading__pause" aria-labelledby="story-pause-title">

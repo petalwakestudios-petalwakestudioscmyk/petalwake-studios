@@ -4,6 +4,7 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import LettersRelatedTopics from './LettersRelatedTopics.astro';
 import TrustSafetyDisclosure from './TrustSafetyDisclosure.astro';
+import CreativeDisclosure from './CreativeDisclosure.astro';
 import {
 	LETTERS_TOPIC_META_BY_SLUG,
 	getLettersTopicContent,
@@ -353,6 +354,7 @@ const topicPath = lettersTopicPath(slug, locale);
 
 			<!-- Studio trust and safety statement -->
 			<div class="section-wrap">
+				<CreativeDisclosure workId="letters-artwork" locale={locale} compact={true} />
 				<TrustSafetyDisclosure locale={locale} />
 			</div>
 		</main>
