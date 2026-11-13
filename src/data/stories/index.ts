@@ -1,3 +1,4 @@
+import { abyss } from './content/abyss.ts';
 import { fromFamiliarityToGrace } from './content/from-familiarity-to-grace.ts';
 import { lightsAlongTheSumida } from './content/lights-along-the-sumida.ts';
 import { saltAndWinterStars } from './content/salt-and-winter-stars.ts';
@@ -24,6 +25,7 @@ export const STORIES_DATA: Record<string, Story> = {
 	'the-shoot-beneath-the-frost': theShootBeneathTheFrost,
 	'the-petal-and-the-current': thePetalAndTheCurrent,
 	'from-familiarity-to-grace': fromFamiliarityToGrace,
+	abyss,
 };
 
 export const STORIES_LIST: Story[] = [
@@ -33,6 +35,7 @@ export const STORIES_LIST: Story[] = [
 	theShootBeneathTheFrost,
 	thePetalAndTheCurrent,
 	fromFamiliarityToGrace,
+	abyss,
 ];
 
 /**
