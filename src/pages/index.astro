@@ -8,6 +8,7 @@ import { getFeaturedFilm } from '../data/films';
 import { FEATURED_ARTWORK } from '../data/artwork';
 import IshiFeatureCard from '../components/IshiFeatureCard.astro';
 import InstagramSpotlight from '../components/InstagramSpotlight.astro';
+import { SITE_SETTINGS } from '../data/siteSettings';
 
 const featuredFilm = getFeaturedFilm();
 ---
@@ -131,91 +132,65 @@ const featuredFilm = getFeaturedFilm();
 				</div>
 			</section>
 
-			<section class="home-artwork section-wrap" aria-labelledby="home-artwork-title" data-reveal>
-				<div class="section-heading">
-					<div>
-						<p class="eyebrow">Featured artwork</p>
-						<h2 id="home-artwork-title">Small reflections in light.</h2>
+			{SITE_SETTINGS.showHomeArtworkStrip && (
+				<section class="home-artwork section-wrap" aria-labelledby="home-artwork-title" data-reveal>
+					<div class="section-heading">
+						<div>
+							<p class="eyebrow">Featured artwork</p>
+							<h2 id="home-artwork-title">Small reflections in light.</h2>
+						</div>
+						<a class="text-link" href="/artwork/">View the collection <span aria-hidden="true">↗</span></a>
 					</div>
-					<a class="text-link" href="/artwork/">View the collection <span aria-hidden="true">↗</span></a>
-				</div>
-				<div class="home-artwork__grid">
-					{FEATURED_ARTWORK.map((item) => (
-						<a class="home-artwork__card" href="/artwork/">
-							<img src={item.thumbnail} srcset={item.srcset} sizes="(min-width: 1000px) 28vw, (min-width: 601px) 42vw, calc(100vw - 48px)" alt={item.alt} width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async" />
-							<span>{item.collection}</span>
-							<strong>{item.title}</strong>
-						</a>
-					))}
-				</div>
-			</section>
+					<div class="home-artwork__grid">
+						{FEATURED_ARTWORK.map((item) => (
+							<a class="home-artwork__card" href="/artwork/">
+								<img src={item.thumbnail} srcset={item.srcset} sizes="(min-width: 1000px) 28vw, (min-width: 601px) 42vw, calc(100vw - 48px)" alt={item.alt} width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async" />
+								<span>{item.collection}</span>
+								<strong>{item.title}</strong>
+							</a>
+						))}
+					</div>
+				</section>
+			)}
 
 			<section class="studio-intro section-wrap" aria-labelledby="studio-intro-title" data-reveal>
-				<p class="eyebrow">The studio</p>
+				<p class="eyebrow">The studio · At your own pace</p>
 				<div class="studio-intro__content">
 					<h2 id="studio-intro-title">Stories for the<br /><em>quiet places in us.</em></h2>
 					<p class="studio-intro__lead">
-						Petalwake Studios is a small creative studio based in the United States, rooted in Christian faith, making manga, animation, film, art, and quiet reflections.
+						Petalwake Studios is a small creative studio based in the United States, rooted in Christian faith, making stories, film, animation, manga, and art.
 					</p>
 					<p>
-						We explore loneliness, grief, forgiveness, prayer, and hope through story and image. You do not need to be a Christian to be here—you are welcome to simply enjoy the work, and we do not use art as bait for an unexpected pitch.
+						Enjoying the work is enough—we do not use art as bait. If a story stays with you, or if you would like to share a thought or ask a question, you are always welcome to write.
 					</p>
-					<div class="studio-intro__links">
-						<a class="text-link" href="/about/">About Petalwake <span aria-hidden="true">↗</span></a>
+					<div class="studio-intro__actions">
 						<a
-							class="text-link"
-							href="/creative-process/"
-							data-analytics-event="creative_process_opened"
-							data-cta-placement="home-studio-intro"
-						>Creative Process &amp; AI Disclosure <span aria-hidden="true">↗</span></a>
-					</div>
-				</div>
-			</section>
-
-			<InstagramSpotlight language="en" />
-
-			<section class="home-purpose section-wrap" aria-labelledby="home-purpose-title" data-reveal>
-				<p class="eyebrow">Quiet doorways · At your own pace</p>
-				<div>
-					<h2 id="home-purpose-title">A foundation of<br /><em>lasting hope.</em></h2>
-					<p>
-						Enjoying the stories is enough. If tonight feels heavy, if you are curious about the Christian hope that shapes our work, or if you want to write a quiet letter, each doorway below is open at your own pace.
-					</p>
-					<div class="home-purpose__links">
-						<a
-							href="#featured-work"
-							data-analytics-event="homepage_primary_cta_clicked"
-							data-cta-placement="home-explore-work"
-						>Explore the Work <span aria-hidden="true">↑</span></a>
-						<a
-							href="/featured-work/ishi/?lang=en"
-							data-analytics-event="homepage_primary_cta_clicked"
-							data-cta-placement="home-read-ishi"
-						>Read ISHI <span aria-hidden="true">↗</span></a>
-						<a
-							href="/stories/"
-							data-analytics-event="homepage_primary_cta_clicked"
-							data-cta-placement="home-read-stories"
-						>Read Stories <span aria-hidden="true">↗</span></a>
-						<a
-							href="/for-tonight/"
-							data-analytics-event="homepage_primary_cta_clicked"
-							data-cta-placement="home-for-tonight"
-						>Read Something for Tonight <span aria-hidden="true">↗</span></a>
-						<a
-							href="/discover-hope/"
-							data-analytics-event="homepage_primary_cta_clicked"
-							data-cta-placement="home-discover-hope"
-						>Discover Hope <span aria-hidden="true">↗</span></a>
-						<a
+							class="button button--primary"
 							href="/letters/"
 							data-analytics-event="homepage_primary_cta_clicked"
 							data-cta-placement="home-write-letter"
-						>Write a Letter <span aria-hidden="true">↗</span></a>
+						>Write to us <span aria-hidden="true">→</span></a>
+						<div class="studio-intro__links">
+							<a
+								class="text-link"
+								href="/discover-hope/"
+								data-analytics-event="homepage_primary_cta_clicked"
+								data-cta-placement="home-discover-hope"
+							>Discover Hope <span aria-hidden="true">↗</span></a>
+							<a class="text-link" href="/about/">About Petalwake <span aria-hidden="true">↗</span></a>
+							<a
+								class="text-link"
+								href="/creative-process/"
+								data-analytics-event="creative_process_opened"
+								data-cta-placement="home-studio-intro"
+							>Creative Process <span aria-hidden="true">↗</span></a>
+						</div>
 					</div>
 				</div>
 			</section>
+
+			{SITE_SETTINGS.showInstagramSpotlight && <InstagramSpotlight language="en" />}
 		</main>
-		<SiteFooter showConversationCta={true} />
+		<SiteFooter showConversationCta={false} />
 	</body>
 </html>

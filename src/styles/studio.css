@@ -10670,3 +10670,84 @@ html:lang(ja) .home-discipline-card__desc {
 	letter-spacing: 0.04em;
 	line-height: 2.3;
 }
+
+/* Streamlined Navigation & Decluttered Hierarchy */
+.site-nav__links .site-nav__cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	margin-top: 6px;
+	padding: 10px 18px;
+	border-radius: 999px;
+	background: var(--accent);
+	color: var(--paper);
+	font-weight: 600;
+	text-align: center;
+}
+
+.site-nav__links .site-nav__cta:hover,
+.site-nav__links .site-nav__cta:focus-visible {
+	background: var(--accent-deep);
+	color: var(--paper);
+}
+
+.studio-intro__actions {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 18px;
+	margin-top: 28px;
+}
+
+.story-reading__byline {
+	margin: 14px 0 0;
+	font-size: 0.92rem;
+	color: var(--muted);
+	letter-spacing: 0.01em;
+}
+
+.story-reading__bridge-card--primary {
+	max-width: 680px;
+	margin: 48px auto 0;
+	text-align: center;
+}
+
+.story-reading__bridge-card--primary .story-reading__bridge-action {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+}
+
+.story-reading__hope-link {
+	font-size: 0.92rem;
+	opacity: 0.88;
+}
+
+.story-reading__related--subordinate {
+	margin-top: 40px;
+	padding-top: 28px;
+	border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+	opacity: 0.9;
+}
+
+.trust-safety-disclosure__crisis {
+	margin: 18px 0 20px;
+	padding: 16px 20px;
+	border-left: 3px solid var(--accent);
+	border-radius: 0 10px 10px 0;
+	background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.trust-safety-disclosure__crisis h3 {
+	margin: 0 0 6px;
+	font-size: 0.98rem;
+}
+
+.trust-safety-disclosure__crisis p {
+	margin: 0;
+	font-size: 0.92rem;
+	line-height: 1.65;
+}
+

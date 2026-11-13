@@ -105,7 +105,8 @@ test('the header keeps language and theme controls outside a compact, accessible
 	assert.match(styles, /\.site-nav\[data-open="true"\] \.site-nav__links\s*\{\s*display:\s*flex/);
 	assert.match(headerSource, /setNavigationOpen\(false\);/);
 	assert.doesNotMatch(headerSource, /navigationBreakpoint|matchMedia/);
-	assert.match(headerSource, /if \(event\.key === 'Escape' && navigation\?\.dataset\.open === 'true'\)/);
+	assert.match(headerSource, /if \(navigation\?\.dataset\.open !== 'true'\) return;/);
+	assert.match(headerSource, /if \(event\.key === 'Tab' && navigationLinks && menuButton\)/);
 	assert.doesNotMatch(headerSource, /menuButton\.hidden\s*=/);
 	assert.match(styles, /@media \(max-width: 360px\)/);
 	assert.match(styles, /html\[data-theme="dark"\] \.site-nav__links/);
@@ -553,3 +554,44 @@ test('full-site dev sweep: zero broken internal links, exact single H1, and vali
 		assert.match(lwHtml, /youtube-nocookie\.com\/embed\//, `Missing youtube-nocookie.com/embed/ player script on ${lwPath}`);
 	}
 });
+test('declutter overhaul: 5-item nav, visible crisis info, one-line story byline, and SITE_SETTINGS toggles', async () => {
+	const [footerSource, storyViewSource, trustDisclosureSource, settingsJson] = await Promise.all([
+		readFile(new URL('../src/components/SiteFooter.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/components/StoryReadingView.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/components/TrustSafetyDisclosure.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/data/site-settings.json', import.meta.url), 'utf8'),
+	]);
+
+	// 1. Primary header nav has exactly 5 items and Write a Letter button
+	const navBlock = headerSource.match(/<div id="site-navigation" class="site-nav__links">([\s\S]*?)<\/div>/)?.[1] ?? '';
+	const navLinks = navBlock.match(/<a\b/g) ?? [];
+	assert.equal(navLinks.length, 5, 'Primary header nav must have exactly 5 items');
+	assert.match(navBlock, /class="site-nav__cta"/);
+
+	// 2. Footer retains secondary nav links including For Tonight and Privacy
+	assert.match(footerSource, /\/for-tonight\//);
+	assert.match(footerSource, /\/privacy\//);
+	assert.match(footerSource, /\/creative-process\//);
+
+	// 3. Crisis/support info in TrustSafetyDisclosure is rendered outside <details>
+	const detailsIndex = trustDisclosureSource.indexOf('<details');
+	const crisisIndex = trustDisclosureSource.indexOf('trust-safety-disclosure__crisis');
+	assert.ok(crisisIndex > 0 && crisisIndex < detailsIndex, 'Crisis notice must appear outside and before <details>');
+
+	// 4. StoryReadingView uses one-line byline and single primary Write to us CTA
+	assert.match(storyViewSource, /story-reading__byline/);
+	assert.doesNotMatch(storyViewSource, /story-reading__imprint-kicker/);
+	assert.match(storyViewSource, /story-reading__bridge-card--primary/);
+	assert.match(storyViewSource, /story-reading__related--subordinate/);
+
+	// 5. SITE_SETTINGS defaults match approved toggles
+	const settings = JSON.parse(settingsJson);
+	assert.deepEqual(settings, {
+		showInstagramSpotlight: false,
+		showRelatedStories: true,
+		showStoryShareBar: true,
+		showNewsletter: true,
+		showHomeArtworkStrip: true,
+	});
+});
+

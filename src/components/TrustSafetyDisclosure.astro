@@ -79,6 +79,9 @@ const copy = {
 		processLabel: 'Read about our Creative Process',
 	},
 }[locale];
+
+const generalItems = copy.items.slice(0, 4);
+const crisisItem = copy.items[4];
 ---
 
 {/* TODO(Petalwake Studios): Confirm operational details for Japanese translation workflow and response cadence if additional responders join the studio. */}
@@ -98,12 +101,19 @@ const copy = {
 			<p class="trust-safety-disclosure__statement">{copy.statement}</p>
 		</div>
 
+		{crisisItem && (
+			<div class="trust-safety-disclosure__crisis" role="note">
+				<h3>{crisisItem.title}</h3>
+				<p>{crisisItem.body}</p>
+			</div>
+		)}
+
 		<details class="trust-safety-disclosure__accordion" open={!compact}>
 			<summary class="trust-safety-disclosure__summary">
 				<span>{copy.detailsLabel}</span>
 			</summary>
 			<div class="trust-safety-disclosure__grid">
-				{copy.items.map((item) => (
+				{generalItems.map((item) => (
 					<article class="trust-safety-disclosure__card">
 						<h3>{item.title}</h3>
 						<p>{item.body}</p>

@@ -358,125 +358,26 @@ import { buildLettersHref } from '../i18n/routing';
 				</div>
 			</section>
 
-			<section class="gospel-section gospel-section--light" aria-labelledby="hope-next-steps-title" data-reveal>
-				<p class="eyebrow">10 · Next steps</p>
-				<div>
-					<h2 id="hope-next-steps-title">Move at your own pace.</h2>
-					<p>
-						There is no pressure, no account creation, and no mailing list. Choose whatever would be
-						helpful for you today:
-					</p>
-					<div class="discover-hope__pathways" role="list">
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={buildLettersHref('en', { topic: 'jesus', from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="jesus_question_interest"
-							data-source-page="/discover-hope/"
-							data-cta-placement="next-step-jesus"
-							data-topic-category="jesus"
-						>
-							<strong>Learn more about Jesus</strong>
-							<span lang="ja">イエスについてもっと知りたい</span>
-						</a>
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={buildLettersHref('en', { topic: 'bible', from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="bible_interest"
-							data-source-page="/discover-hope/"
-							data-cta-placement="next-step-bible"
-							data-topic-category="bible"
-						>
-							<strong>Read the Bible</strong>
-							<span lang="ja">聖書を読んでみたい</span>
-						</a>
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={buildLettersHref('en', { topic: 'prayer', from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="prayer_interest"
-							data-source-page="/discover-hope/"
-							data-cta-placement="next-step-prayer"
-							data-topic-category="prayer"
-						>
-							<strong>Ask for prayer</strong>
-							<span lang="ja">祈ってほしい</span>
-						</a>
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={buildLettersHref('en', { topic: 'faith', from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="discover_hope_next_step"
-							data-source-page="/discover-hope/"
-							data-cta-placement="next-step-question"
-							data-topic-category="faith"
-						>
-							<strong>Ask a question</strong>
-							<span lang="ja">質問があります</span>
-						</a>
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={buildLettersHref('en', { topic: 'life', from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="discover_hope_next_step"
-							data-source-page="/discover-hope/"
-							data-cta-placement="next-step-talk"
-							data-topic-category="life"
-						>
-							<strong>Talk to someone</strong>
-							<span lang="ja">誰かと話したい</span>
-						</a>
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={buildLettersHref('en', { from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="discover_hope_next_step"
-							data-source-page="/discover-hope/"
-							data-cta-placement="next-step-letter"
-						>
-							<strong>Write a Letter</strong>
-							<span lang="ja">手紙を書く</span>
-						</a>
-						<a
-							role="listitem"
-							class="discover-hope__pathway"
-							href={LINE_URL}
-							target="_blank"
-							rel="noopener noreferrer"
-							data-analytics-event="line_link_clicked"
-							data-source-page="/discover-hope/"
-							data-cta-placement="next-step-line"
-						>
-							<strong>Say hello on LINE <span aria-hidden="true">↗</span></strong>
-							<span lang="ja">LINEで話す</span>
-						</a>
-					</div>
-				</div>
-			</section>
-
-			<section class="for-tonight-stop" aria-labelledby="discover-hope-stop-title" data-reveal>
-				<p class="eyebrow">A quiet stopping point · <span lang="ja">ここで休んでも大丈夫です</span></p>
-				<h2 id="discover-hope-stop-title">It is okay to stop here for tonight.</h2>
-				<p lang="ja" class="for-tonight-stop__jp">今日はここまででも大丈夫です。</p>
-				<p>
-					You do not need to come to a conclusion right now. You are free to sit with these questions, return to the creative work, or simply close this page.
-				</p>
-			</section>
-
 			<section class="gospel-callout discover-hope-ending" aria-labelledby="gospel-questions-title" data-reveal>
-				<p class="eyebrow">Conversation</p>
+				<p class="eyebrow">Next step · <span lang="ja">ご自身のペースで</span></p>
 				<div>
 					<h2 id="gospel-questions-title">It is okay if you are still unsure what you believe.</h2>
 					<p class="discover-hope__ending-sub">
-						If you have questions, you are welcome to talk with us.
-					</p>
-					<p class="discover-hope__jp-echo" lang="ja">
-						まだ何を信じているのかわからなくても、大丈夫です。質問があれば、話してみませんか？
+						There is no pressure and no rush. If you have questions, want prayer, or simply want to share what is on your mind, you are welcome to write.
 					</p>
 					<div class="gospel-callout__actions">
 						<a
 							class="button button--primary"
+							href={buildLettersHref('en', { from: 'discover-hope', type: 'discover-hope' })}
+							data-analytics-event="discover_hope_next_step"
+							data-source-page="/discover-hope/"
+							data-cta-placement="discover-hope-ending-letter"
+						>
+							<span>Write to us</span>
+							<span aria-hidden="true">→</span>
+						</a>
+						<a
+							class="text-link"
 							href={LINE_URL}
 							target="_blank"
 							rel="noopener noreferrer"
@@ -484,19 +385,7 @@ import { buildLettersHref } from '../i18n/routing';
 							data-source-page="/discover-hope/"
 							data-cta-placement="discover-hope-ending-line"
 						>
-							<span>Say hello on LINE</span>
-							<span lang="ja">LINEで話す</span>
-							<span aria-hidden="true">↗</span>
-						</a>
-						<a
-							class="button button--quiet"
-							href={buildLettersHref('en', { from: 'discover-hope', type: 'discover-hope' })}
-							data-analytics-event="discover_hope_next_step"
-							data-source-page="/discover-hope/"
-							data-cta-placement="discover-hope-ending-letter"
-						>
-							<span>Write a Letter</span>
-							<span lang="ja">手紙を書く</span>
+							<span>Or say hello on LINE</span>
 							<span aria-hidden="true">↗</span>
 						</a>
 					</div>

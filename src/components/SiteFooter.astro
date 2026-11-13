@@ -2,6 +2,8 @@
 import { SITE_TITLE } from '../consts';
 import SocialLinks from './SocialLinks.astro';
 import GlobalConversationCTA from './GlobalConversationCTA.astro';
+import NewsletterSubscription from './NewsletterSubscription.astro';
+import { SITE_SETTINGS } from '../data/siteSettings';
 import { common } from '../i18n/common';
 import { localeFromPath, localizedPath } from '../i18n/routing';
 
@@ -17,12 +19,16 @@ const locale = ishiRoute
 	: localeFromPath(pathname);
 const labels = common[locale];
 
-const defaultShowCta =
-	pathname === '/' ||
-	pathname === '/ja/' ||
-	pathname === '/about/' ||
-	pathname === '/ja/about/';
-const { showConversationCta = defaultShowCta } = Astro.props;
+const defaultShowCta = false;
+
+const isNotFoundPage = pathname.includes('/404');
+const isReaderPage = pathname.startsWith('/featured-work/ishi/read');
+const defaultShowNewsletter = SITE_SETTINGS.showNewsletter && !isNotFoundPage && !isReaderPage;
+
+const {
+	showConversationCta = defaultShowCta,
+	showNewsletter = defaultShowNewsletter,
+} = Astro.props;
 ---
 
 {showConversationCta && <GlobalConversationCTA locale={locale} sourcePath={pathname} />}

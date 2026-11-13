@@ -8,6 +8,7 @@ import StoryCard from './StoryCard.astro';
 import CreativeDisclosure from './CreativeDisclosure.astro';
 import { buildLettersHref, localizedPath, type Locale } from '../i18n/routing';
 import { LINE_URL } from '../consts';
+import { SITE_SETTINGS } from '../data/siteSettings';
 
 interface Props {
 	story: Story;
@@ -99,17 +100,16 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 		<h1 class="story-reading__title">{content.title}</h1>
 		{content.subtitle && <p class="story-reading__subtitle">{content.subtitle}</p>}
 
-		<div class="story-reading__imprint">
-			<p class="story-reading__imprint-kicker">{locale === 'ja' ? '制作・出版' : 'A STORY FROM'}</p>
-			<p class="story-reading__imprint-name">{publishing.publisherName}</p>
+		<p class="story-reading__byline">
+			{locale === 'ja' ? `${publishing.publisherName} 制作` : `By ${publishing.publisherName}`}
 			{publishing.hasHumanAuthor && publishing.author && (
-				<div class="story-reading__author-info">
-					<span class="story-reading__author-name">{publishing.author.name[locale]}</span>
-					{publishing.author.role && <span class="story-reading__author-role">（{publishing.author.role[locale]}）</span>}
-					{publishing.author.bio && <p class="story-reading__author-bio">{publishing.author.bio[locale]}</p>}
-				</div>
+				<span class="story-reading__byline-author">
+					{' · '}
+					{publishing.author.name[locale]}
+					{publishing.author.role && ` (${publishing.author.role[locale]})`}
+				</span>
 			)}
-		</div>
+		</p>
 
 		{story.coverImage && (
 			<div class="story-reading__hero-image-wrap">
@@ -207,74 +207,66 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 	</section>
 
 	<!-- Restrained Sharing Bar -->
-	<section class="story-reading__share" aria-label={labels.shareEyebrow}>
-		<p class="eyebrow">{labels.shareEyebrow}</p>
-		<div class="story-reading__share-buttons">
+	{SITE_SETTINGS.showStoryShareBar && (
+		<section class="story-reading__share" aria-label={labels.shareEyebrow}>
+			<p class="eyebrow">{labels.shareEyebrow}</p>
+			<div class="story-reading__share-buttons">
+				<a
+					href={lineShareUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="button button--quiet story-reading__share-btn"
+					data-analytics-event="story_shared"
+					data-share-target="line"
+				>
+					<span>{labels.shareLine}</span>
+					<span aria-hidden="true">↗</span>
+				</a>
+				<button
+					type="button"
+					class="button button--quiet story-reading__share-btn"
+					data-copy-link-btn
+					data-copied-text={labels.copiedMessage}
+					data-analytics-event="story_shared"
+					data-share-target="copy"
+				>
+					<span data-copy-label>{labels.copyLink}</span>
+				</button>
+			</div>
+		</section>
+	)}
+
+	<!-- Primary CTA: Write to us (with quiet secondary Discover Hope text link) -->
+	<section class="story-reading__bridge-card story-reading__bridge-card--primary" aria-labelledby="story-letter-bridge-title">
+		<p class="eyebrow">{labels.letterEyebrow}</p>
+		<h2 id="story-letter-bridge-title">{labels.letterTitle}</h2>
+		<p>{labels.letterBody}</p>
+		<div class="story-reading__bridge-action">
 			<a
-				href={lineShareUrl}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="button button--quiet story-reading__share-btn"
-				data-analytics-event="story_shared"
-				data-share-target="line"
+				href={letterHref}
+				class="button button--primary"
+				data-analytics-event="story_letter_bridge_clicked"
+				data-source-slug={story.slug}
+				data-topic={story.letterTopic}
 			>
-				<span>{labels.shareLine}</span>
+				<span>{locale === 'ja' ? '手紙を書く' : 'Write to us'}</span>
+				<span aria-hidden="true">→</span>
+			</a>
+			<a
+				href={hopeHref}
+				class="text-link story-reading__hope-link"
+				data-analytics-event="story_hope_bridge_clicked"
+				data-source-slug={story.slug}
+			>
+				<span>{labels.hopeCta}</span>
 				<span aria-hidden="true">↗</span>
 			</a>
-			<button
-				type="button"
-				class="button button--quiet story-reading__share-btn"
-				data-copy-link-btn
-				data-copied-text={labels.copiedMessage}
-				data-analytics-event="story_shared"
-				data-share-target="copy"
-			>
-				<span data-copy-label>{labels.copyLink}</span>
-			</button>
 		</div>
 	</section>
 
-	<!-- The Quiet Bridge: Letters & Discover Hope -->
-	<div class="story-reading__bridges">
-		<section class="story-reading__bridge-card" aria-labelledby="story-letter-bridge-title">
-			<p class="eyebrow">{labels.letterEyebrow}</p>
-			<h2 id="story-letter-bridge-title">{labels.letterTitle}</h2>
-			<p>{labels.letterBody}</p>
-			<div class="story-reading__bridge-action">
-				<a
-					href={letterHref}
-					class="button button--primary"
-					data-analytics-event="story_letter_bridge_clicked"
-					data-source-slug={story.slug}
-					data-topic={story.letterTopic}
-				>
-					<span>{labels.letterCta}</span>
-					<span aria-hidden="true">→</span>
-				</a>
-			</div>
-		</section>
-
-		<section class="story-reading__bridge-card" aria-labelledby="story-hope-bridge-title">
-			<p class="eyebrow">{labels.hopeEyebrow}</p>
-			<h2 id="story-hope-bridge-title">{labels.hopeTitle}</h2>
-			<p>{labels.hopeBody}</p>
-			<div class="story-reading__bridge-action">
-				<a
-					href={hopeHref}
-					class="button button--quiet"
-					data-analytics-event="story_hope_bridge_clicked"
-					data-source-slug={story.slug}
-				>
-					<span>{labels.hopeCta}</span>
-					<span aria-hidden="true">↗</span>
-				</a>
-			</div>
-		</section>
-	</div>
-
-	<!-- Related Stories -->
-	{relatedStories.length > 0 && (
-		<section class="story-reading__related" aria-labelledby="story-related-title">
+	<!-- Related Stories (visually subordinate to Write to us) -->
+	{SITE_SETTINGS.showRelatedStories && relatedStories.length > 0 && (
+		<section class="story-reading__related story-reading__related--subordinate" aria-labelledby="story-related-title">
 			<div class="section-heading">
 				<p class="eyebrow">{locale === 'ja' ? '次の物語' : 'Next Reading'}</p>
 				<h2 id="story-related-title">{labels.relatedTitle}</h2>
