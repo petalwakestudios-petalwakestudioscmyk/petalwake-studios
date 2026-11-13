@@ -56,7 +56,7 @@ export const common = {
 		backToStories: '物語一覧へ戻る',
 		creativeProcess: '制作について',
 		discoverHope: '希望を見つける',
-		letters: '手紙を書く',
+		letters: '手紙',
 		writeALetter: '手紙を書く',
 		forTonight: '今夜のために',
 		gospel: '希望を見つける',

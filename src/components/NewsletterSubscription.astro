@@ -1,0 +1,19 @@
+---
+import type { Locale } from '../i18n/routing';
+
+interface Props {
+	locale?: Locale;
+	class?: string;
+}
+
+const { locale = 'en', class: className } = Astro.props;
+const sectionLabel = locale === 'ja'
+	? 'Petalwake 便り · メールマガジン'
+	: 'Letters from Petalwake · Newsletter';
+---
+
+<aside class:list={['newsletter-subscription', className]} aria-label={sectionLabel}>
+	<div class="newsletter-subscription__inner">
+		<div class="ml-embedded" data-form="ljpsGB"></div>
+	</div>
+</aside>

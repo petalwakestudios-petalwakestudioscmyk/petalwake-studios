@@ -46,14 +46,14 @@ const collectionLabel = (collection: ArtworkCollection) =>
 					<button
 						class="artwork-card__open"
 						type="button"
-						aria-label={`${copy.viewArtwork}: ${collectionLabel(item.collection)} ${String(item.order).padStart(2, '0')}`}
+						aria-label={`${copy.viewArtwork}: ${locale === 'ja' ? item.titleJa : item.title}`}
 						data-artwork-open={item.id}
 					>
 						<img
 							src={item.thumbnail}
 							srcset={item.srcset}
 							sizes="(min-width: 1400px) 380px, (min-width: 1200px) 340px, (min-width: 901px) 28vw, (min-width: 601px) 42vw, calc(100vw - 48px)"
-							alt={item.alt}
+							alt={locale === 'ja' ? item.altJa : item.alt}
 							width={item.imageWidth}
 							height={item.imageHeight}
 							loading="lazy"
@@ -66,8 +66,8 @@ const collectionLabel = (collection: ArtworkCollection) =>
 						/>
 						<span class="artwork-card__caption">
 							<span>{collectionLabel(item.collection)}</span>
-							<strong>{item.title}</strong>
-							{item.scriptureReference && <small>{item.scriptureReference}</small>}
+							<strong>{locale === 'ja' ? item.titleJa : item.title}</strong>
+							{item.scriptureReference && <small>{locale === 'ja' ? (item.scriptureReferenceJa ?? item.scriptureReference) : item.scriptureReference}</small>}
 						</span>
 					</button>
 				</article>
@@ -80,6 +80,7 @@ const collectionLabel = (collection: ArtworkCollection) =>
 			projectType="artwork"
 			workId="artwork"
 			sourceSlug="artwork"
+			headingLevel="h2"
 			compact={true}
 			compactNote={
 				locale === 'ja'

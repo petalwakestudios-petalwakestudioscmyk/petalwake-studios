@@ -1,16 +1,3 @@
-import thePilgrimOfTheEighthStation from '../../../content/stories/the-pilgrim-of-the-eighth-station.json' with { type: 'json' };
-import theKeeperOfTheGreenSprout from '../../../content/stories/the-keeper-of-the-green-sprout.json' with { type: 'json' };
-import theConstellationOfEmptyCups from '../../../content/stories/the-constellation-of-empty-cups.json' with { type: 'json' };
-import theShootBeneathTheFrost from '../../../content/stories/the-shoot-beneath-the-frost.json' with { type: 'json' };
-import thePetalAndTheCurrent from '../../../content/stories/the-petal-and-the-current.json' with { type: 'json' };
-import fromFamiliarityToGrace from '../../../content/stories/from-familiarity-to-grace.json' with { type: 'json' };
-import abyss from '../../../content/stories/abyss.json' with { type: 'json' };
-
-import theSoundOfRainClearing from '../../../content/stories/the-sound-of-rain-clearing.json' with { type: 'json' };
-import saltAndWinterStars from '../../../content/stories/salt-and-winter-stars.json' with { type: 'json' };
-import unwrittenLetters from '../../../content/stories/unwritten-letters.json' with { type: 'json' };
-import lightsAlongTheSumida from '../../../content/stories/lights-along-the-sumida.json' with { type: 'json' };
-import theCarpenterByTheSea from '../../../content/stories/the-carpenter-by-the-sea.json' with { type: 'json' };
 import featuredConfig from '../featured.json' with { type: 'json' };
 import type { LettersTopicSlug, TopicLocale } from '../letters-topics/types.ts';
 import type { Story, StoryFormat } from './types.ts';
@@ -43,28 +30,39 @@ function normalizeStory(raw: any): Story {
 	return story as Story;
 }
 
-export const ALL_STORIES: Story[] = [
-	normalizeStory(thePilgrimOfTheEighthStation),
-	normalizeStory(theKeeperOfTheGreenSprout),
-	normalizeStory(theConstellationOfEmptyCups),
-	normalizeStory(theShootBeneathTheFrost),
-	normalizeStory(thePetalAndTheCurrent),
-	normalizeStory(fromFamiliarityToGrace),
-	normalizeStory(abyss),
-	normalizeStory(theSoundOfRainClearing),
-	normalizeStory(saltAndWinterStars),
-	normalizeStory(unwrittenLetters),
-	normalizeStory(lightsAlongTheSumida),
-	normalizeStory(theCarpenterByTheSea),
-];
+async function loadRawStories(): Promise<unknown[]> {
+	try {
+		const modules = import.meta.glob('../../../content/stories/*.json', {
+			eager: true,
+			import: 'default',
+		});
+		return Object.values(modules);
+	} catch {
+		const fsSpecifier = ['node', 'fs'].join(':');
+		const { readdirSync, readFileSync } = await import(/* @vite-ignore */ fsSpecifier);
+		const storiesDirUrl = new URL('../../../content/stories/', import.meta.url);
+		return readdirSync(storiesDirUrl)
+			.filter((file: string) => file.endsWith('.json'))
+			.sort()
+			.map((file: string) => JSON.parse(readFileSync(new URL(file, storiesDirUrl), 'utf8')));
+	}
+}
+
+function compareStories(a: Story, b: Story): number {
+	return (a.order ?? 0) - (b.order ?? 0) || a.slug.localeCompare(b.slug);
+}
+
+export const ALL_STORIES: Story[] = (await loadRawStories())
+	.map(normalizeStory)
+	.sort(compareStories);
 
 const publishedStories = ALL_STORIES
 	.filter((s) => s.status === 'published')
-	.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+	.sort(compareStories);
 
 const draftStories = ALL_STORIES
 	.filter((s) => s.status === 'draft')
-	.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+	.sort(compareStories);
 
 export const STORIES_DATA: Record<string, Story> = Object.fromEntries(
 	publishedStories.map((story) => [story.slug, story]),

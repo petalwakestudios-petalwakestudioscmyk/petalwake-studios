@@ -265,14 +265,16 @@ const description =
 		}
 
 		const iframe = document.createElement('iframe');
-		iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`;
+		iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
 		iframe.title = `${videoTitle} video player`;
 		iframe.width = '1280';
 		iframe.height = '720';
 		iframe.loading = 'lazy';
-		iframe.allow = 'encrypted-media; picture-in-picture; web-share';
+		iframe.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
 		iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 		iframe.allowFullscreen = true;
+		iframe.tabIndex = 0;
 		player.replaceChildren(iframe);
+		iframe.focus();
 	});
 </script>

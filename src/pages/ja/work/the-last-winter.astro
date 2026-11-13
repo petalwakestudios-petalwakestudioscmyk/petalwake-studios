@@ -50,7 +50,7 @@ const filmUrl = 'https://www.youtube.com/watch?v=jdS6HNKDxRI';
 				</div>
 				<div class="project-hero__copy">
 					<p class="eyebrow">{t.type}</p>
-					<h1 id="film-title">The Last Winter</h1>
+					<h1 id="film-title">The Last Winter <span class="film-feature__ja-sub">（最後の冬）</span></h1>
 					<p class="project-hero__logline">{t.logline}</p>
 					<div class="project-hero__links">
 						<a class="button button--primary" href="#watch-film">{t.watch} <span aria-hidden="true">↓</span></a>
@@ -219,14 +219,16 @@ const filmUrl = 'https://www.youtube.com/watch?v=jdS6HNKDxRI';
 		}
 
 		const iframe = document.createElement('iframe');
-		iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`;
+		iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
 		iframe.title = videoTitle;
 		iframe.width = '1280';
 		iframe.height = '720';
 		iframe.loading = 'lazy';
-		iframe.allow = 'encrypted-media; picture-in-picture; web-share';
+		iframe.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
 		iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 		iframe.allowFullscreen = true;
+		iframe.tabIndex = 0;
 		player.replaceChildren(iframe);
+		iframe.focus();
 	});
 </script>

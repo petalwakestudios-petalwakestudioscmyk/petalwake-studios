@@ -10,8 +10,25 @@ import TrustSafetyDisclosure from '../components/TrustSafetyDisclosure.astro';
 import CreativeDisclosure from '../components/CreativeDisclosure.astro';
 import LettersTopicDirectory from '../components/LettersTopicDirectory.astro';
 import { LETTERS_DESCRIPTION, SITE_TITLE, TURNSTILE_SITE_KEY } from '../consts';
+import { FILMS } from '../data/films';
+import { FOR_TONIGHT_ENTRIES } from '../data/for-tonight';
+import { LETTERS_TOPIC_META, LETTERS_TOPIC_META_BY_SLUG } from '../data/letters-topics/meta';
+import { STORIES_LIST } from '../data/stories';
 import { CONTACT_TOPICS, PREFERRED_LANGUAGES } from '../lib/contact-contract';
 import { contactTopicLabels, preferredLanguageLabels } from '../i18n/contact-topics';
+
+const sourceTitles: Record<string, { title: string; kind: 'topic' | 'work' }> = {
+	...Object.fromEntries(LETTERS_TOPIC_META.map((item) => [item.slug, { title: item.title.en, kind: 'topic' as const }])),
+	...Object.fromEntries(STORIES_LIST.map((story) => [story.slug, { title: story.content.en.title, kind: 'work' as const }])),
+	...Object.fromEntries(FILMS.map((film) => [film.slug, { title: film.title, kind: 'work' as const }])),
+	...Object.fromEntries(FOR_TONIGHT_ENTRIES.map((entry) => [entry.slug, { title: entry.titles.en, kind: 'work' as const }])),
+	ishi: { title: 'ISHI: Silence', kind: 'work' },
+	manga: { title: 'Original Manga', kind: 'work' },
+	artwork: { title: 'Featured Artwork', kind: 'work' },
+	films: { title: 'Films & Animation', kind: 'work' },
+	'discover-hope': { title: 'Discover Hope', kind: 'work' },
+	'for-tonight': { title: 'For Tonight', kind: 'work' },
+};
 
 const starterPrompts = [
 	{
@@ -53,6 +70,10 @@ const starterPrompts = [
 		<BaseHead
 			title={`Letters | ${SITE_TITLE}`}
 			description={LETTERS_DESCRIPTION}
+			image="/images/letters/topics/letters-loneliness-hero.webp"
+			imageAlt={LETTERS_TOPIC_META_BY_SLUG.loneliness.image.alt.en}
+			imageWidth={1672}
+			imageHeight={941}
 		/>
 	</head>
 	<body class="contact-page letters-page">
@@ -77,12 +98,12 @@ const starterPrompts = [
 					</p>
 				</div>
 				<nav class="letters-hero__jump" aria-label="Ways to connect">
-					<a class="button button--primary" href="#letters-topics-directory">
-						<span>Explore Twelve Questions · <span lang="ja">十二の問い</span></span>
+					<a class="button button--primary" href="#write-a-letter">
+						<span>Write a Letter</span>
 						<span aria-hidden="true">↓</span>
 					</a>
-					<a class="button button--quiet" href="#write-a-letter">
-						<span>Write a Letter</span>
+					<a class="button button--quiet" href="#letters-topics-directory">
+						<span>Explore Twelve Questions · <span lang="ja">十二の問い</span></span>
 						<span aria-hidden="true">↓</span>
 					</a>
 					<a class="button button--quiet" href="#line-conversation">
@@ -146,6 +167,7 @@ const starterPrompts = [
 						novalidate
 						data-turnstile-site-key={TURNSTILE_SITE_KEY}
 						data-locale="en"
+						data-source-titles={JSON.stringify(sourceTitles)}
 					>
 						<input type="hidden" name="sourceWork" value="" />
 						<input type="hidden" name="sourceType" value="" />
@@ -154,7 +176,12 @@ const starterPrompts = [
 						<div class="letters-topic-context" data-letters-topic-context hidden>
 							<div class="letters-topic-context__inner">
 								<p class="letters-topic-context__label">
-									Writing in response to: <strong data-letters-topic-title>Topic reflection</strong>
+									<span
+										data-letters-topic-prefix
+										data-prefix-topic="Writing in response to:"
+										data-prefix-work="Writing about:"
+									>Writing in response to:</span>{' '}
+									<strong data-letters-topic-title>Topic reflection</strong>
 								</p>
 								<button
 									type="button"
@@ -196,8 +223,10 @@ const starterPrompts = [
 									name="name"
 									autocomplete="name"
 									maxlength="120"
+									aria-describedby="contact-error-name"
 									placeholder="A nickname or first name, or leave blank"
 								/>
+								<span id="contact-error-name" class="contact-form__field-error" role="alert" hidden></span>
 							</label>
 							<label>
 								<span>Preferred language</span>
@@ -237,16 +266,19 @@ const starterPrompts = [
 								autocomplete="email"
 								required
 								maxlength="254"
+								aria-describedby="contact-error-email"
 								placeholder="you@domain.com"
 							/>
+							<span id="contact-error-email" class="contact-form__field-error" role="alert" hidden></span>
 						</label>
 
 						<label>
 							<span>What would you like to talk about?</span>
-							<select name="topic" required>
+							<select name="topic" required aria-describedby="contact-error-topic">
 								<option value="">Select a topic</option>
 								{CONTACT_TOPICS.map((topic) => <option value={topic}>{contactTopicLabels.en[topic]}</option>)}
 							</select>
+							<span id="contact-error-topic" class="contact-form__field-error" role="alert" hidden></span>
 						</label>
 
 						<label>
@@ -256,8 +288,10 @@ const starterPrompts = [
 								rows="7"
 								required
 								maxlength="2500"
+								aria-describedby="contact-error-message"
 								placeholder="Share whatever is on your heart—a thought from a story, a question about life or faith, a prayer request, or a creative inquiry."
 							></textarea>
+							<span id="contact-error-message" class="contact-form__field-error" role="alert" hidden></span>
 						</label>
 
 						<div class="contact-form__honeypot" aria-hidden="true">
@@ -320,7 +354,7 @@ const starterPrompts = [
 			<LettersTopicDirectory locale="en" />
 
 			<div class="section-wrap">
-				<CreativeDisclosure workId="letters-artwork" locale="en" compact={true} />
+				<CreativeDisclosure workId="letters-artwork" locale="en" compact={true} headingLevel="h2" />
 				<TrustSafetyDisclosure locale="en" />
 			</div>
 

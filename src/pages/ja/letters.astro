@@ -10,6 +10,10 @@ import TrustSafetyDisclosure from '../../components/TrustSafetyDisclosure.astro'
 import CreativeDisclosure from '../../components/CreativeDisclosure.astro';
 import LettersTopicDirectory from '../../components/LettersTopicDirectory.astro';
 import { TURNSTILE_SITE_KEY } from '../../consts';
+import { FILMS } from '../../data/films';
+import { FOR_TONIGHT_ENTRIES } from '../../data/for-tonight';
+import { LETTERS_TOPIC_META, LETTERS_TOPIC_META_BY_SLUG } from '../../data/letters-topics/meta';
+import { STORIES_LIST } from '../../data/stories';
 import { CONTACT_TOPICS, PREFERRED_LANGUAGES } from '../../lib/contact-contract';
 import { common } from '../../i18n/common';
 import { contactTopicLabels, preferredLanguageLabels } from '../../i18n/contact-topics';
@@ -17,6 +21,27 @@ import { ja } from '../../i18n/ja';
 import { localizedPath } from '../../i18n/routing';
 
 const t = ja.contact;
+
+const sourceTitles: Record<string, { title: string; kind: 'topic' | 'work' }> = {
+	...Object.fromEntries(LETTERS_TOPIC_META.map((item) => [item.slug, { title: item.title.ja, kind: 'topic' as const }])),
+	...Object.fromEntries(STORIES_LIST.map((story) => [story.slug, { title: story.content.ja.title, kind: 'work' as const }])),
+	...Object.fromEntries(
+		FILMS.map((film) => [
+			film.slug,
+			{
+				title: film.slug === 'the-last-winter' ? 'The Last Winter（最後の冬）' : film.title,
+				kind: 'work' as const,
+			},
+		]),
+	),
+	...Object.fromEntries(FOR_TONIGHT_ENTRIES.map((entry) => [entry.slug, { title: entry.titles.ja, kind: 'work' as const }])),
+	ishi: { title: 'ISHI 石 — 静寂', kind: 'work' },
+	manga: { title: 'オリジナル漫画', kind: 'work' },
+	artwork: { title: '注目のアートワーク', kind: 'work' },
+	films: { title: '映像作品', kind: 'work' },
+	'discover-hope': { title: '希望を見つける', kind: 'work' },
+	'for-tonight': { title: '今夜のために', kind: 'work' },
+};
 
 const starterPrompts = [
 	{
@@ -59,6 +84,10 @@ const starterPrompts = [
 			language="ja"
 			title={ja.metadata.lettersTitle}
 			description={ja.metadata.lettersDescription}
+			image="/images/letters/topics/letters-loneliness-hero.webp"
+			imageAlt={LETTERS_TOPIC_META_BY_SLUG.loneliness.image.alt.ja}
+			imageWidth={1672}
+			imageHeight={941}
 		/>
 	</head>
 	<body class="contact-page letters-page" lang="ja">
@@ -83,16 +112,16 @@ const starterPrompts = [
 					</p>
 				</div>
 				<nav class="letters-hero__jump" aria-label="対話の方法を選ぶ">
-					<a class="button button--primary" href="#letters-topics-directory">
+					<a class="button button--primary" href="#write-a-letter">
+						<span>手紙を書く</span>
+						<span aria-hidden="true">↓</span>
+					</a>
+					<a class="button button--quiet" href="#letters-topics-directory">
 						<span>十二の問いを見る · <span lang="en">Twelve Questions</span></span>
 						<span aria-hidden="true">↓</span>
 					</a>
 					<a class="button button--quiet" href="#line-conversation">
 						<span>LINEで「こんにちは」だけ送る</span>
-						<span aria-hidden="true">↓</span>
-					</a>
-					<a class="button button--quiet" href="#write-a-letter">
-						<span>手紙を書く</span>
 						<span aria-hidden="true">↓</span>
 					</a>
 				</nav>
@@ -149,6 +178,7 @@ const starterPrompts = [
 						novalidate
 						data-turnstile-site-key={TURNSTILE_SITE_KEY}
 						data-locale="ja"
+						data-source-titles={JSON.stringify(sourceTitles)}
 					>
 						<input type="hidden" name="sourceWork" value="" />
 						<input type="hidden" name="sourceType" value="" />
@@ -157,7 +187,12 @@ const starterPrompts = [
 						<div class="letters-topic-context" data-letters-topic-context hidden>
 							<div class="letters-topic-context__inner">
 								<p class="letters-topic-context__label">
-									この問いへの手紙として書いています：<strong data-letters-topic-title>問いの振り返り</strong>
+									<span
+										data-letters-topic-prefix
+										data-prefix-topic="この問いへの手紙として書いています："
+										data-prefix-work="この作品・ページについて書いています："
+									>この問いへの手紙として書いています：</span>
+									<strong data-letters-topic-title>問いの振り返り</strong>
 								</p>
 								<button
 									type="button"
@@ -199,8 +234,10 @@ const starterPrompts = [
 									name="name"
 									autocomplete="name"
 									maxlength="120"
+									aria-describedby="contact-error-name"
 									placeholder="ニックネームでも構いません（空欄可）"
 								/>
+								<span id="contact-error-name" class="contact-form__field-error" role="alert" hidden></span>
 							</label>
 							<label>
 								<span>希望する言語</span>
@@ -240,16 +277,19 @@ const starterPrompts = [
 								autocomplete="email"
 								required
 								maxlength="254"
+								aria-describedby="contact-error-email"
 								placeholder="you@domain.com"
 							/>
+							<span id="contact-error-email" class="contact-form__field-error" role="alert" hidden></span>
 						</label>
 
 						<label>
 							<span>何について話したいですか？</span>
-							<select name="topic" required>
+							<select name="topic" required aria-describedby="contact-error-topic">
 								<option value="">{t.selectTopic}</option>
 								{CONTACT_TOPICS.map((topic) => <option value={topic}>{contactTopicLabels.ja[topic]}</option>)}
 							</select>
+							<span id="contact-error-topic" class="contact-form__field-error" role="alert" hidden></span>
 						</label>
 
 						<label>
@@ -259,8 +299,10 @@ const starterPrompts = [
 								rows="7"
 								required
 								maxlength="2500"
+								aria-describedby="contact-error-message"
 								placeholder="作品の感想、日々のなかで抱えている思い、信仰や聖書についての疑問、祈ってほしいことなど、自由にお書きください。"
 							></textarea>
+							<span id="contact-error-message" class="contact-form__field-error" role="alert" hidden></span>
 						</label>
 
 						<div class="contact-form__honeypot" aria-hidden="true">
@@ -321,7 +363,7 @@ const starterPrompts = [
 			<LettersTopicDirectory locale="ja" />
 
 			<div class="section-wrap">
-				<CreativeDisclosure workId="letters-artwork" locale="ja" compact={true} />
+				<CreativeDisclosure workId="letters-artwork" locale="ja" compact={true} headingLevel="h2" />
 				<TrustSafetyDisclosure locale="ja" />
 			</div>
 

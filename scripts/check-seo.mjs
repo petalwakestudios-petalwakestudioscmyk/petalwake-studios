@@ -42,11 +42,8 @@ const localizedRoutePairs = {
 	'ja/artwork/index.html': { en: '/artwork/', ja: '/ja/artwork/' },
 	'creative-process/index.html': { en: '/creative-process/', ja: '/ja/creative-process/' },
 	'ja/creative-process/index.html': { en: '/creative-process/', ja: '/ja/creative-process/' },
-	'featured-work/ishi/index.html': {
-		en: '/featured-work/ishi/?lang=en',
-		ja: '/featured-work/ishi/?lang=ja',
-		queryLocalized: true,
-	},
+	'featured-work/ishi/index.html': { en: '/featured-work/ishi/', ja: '/ja/featured-work/ishi/' },
+	'ja/featured-work/ishi/index.html': { en: '/featured-work/ishi/', ja: '/ja/featured-work/ishi/' },
 	'letters/loneliness/index.html': { en: '/letters/loneliness/', ja: '/ja/letters/loneliness/' },
 	'ja/letters/loneliness/index.html': { en: '/letters/loneliness/', ja: '/ja/letters/loneliness/' },
 	'letters/belonging/index.html': { en: '/letters/belonging/', ja: '/ja/letters/belonging/' },
@@ -73,63 +70,20 @@ const localizedRoutePairs = {
 	'ja/letters/home/index.html': { en: '/letters/home/', ja: '/ja/letters/home/' },
 	'stories/index.html': { en: '/stories/', ja: '/ja/stories/' },
 	'ja/stories/index.html': { en: '/stories/', ja: '/ja/stories/' },
-	'stories/the-pilgrim-of-the-eighth-station/index.html': {
-		en: '/stories/the-pilgrim-of-the-eighth-station/',
-		ja: '/ja/stories/the-pilgrim-of-the-eighth-station/',
-	},
-	'ja/stories/the-pilgrim-of-the-eighth-station/index.html': {
-		en: '/stories/the-pilgrim-of-the-eighth-station/',
-		ja: '/ja/stories/the-pilgrim-of-the-eighth-station/',
-	},
-	'stories/the-keeper-of-the-green-sprout/index.html': {
-		en: '/stories/the-keeper-of-the-green-sprout/',
-		ja: '/ja/stories/the-keeper-of-the-green-sprout/',
-	},
-	'ja/stories/the-keeper-of-the-green-sprout/index.html': {
-		en: '/stories/the-keeper-of-the-green-sprout/',
-		ja: '/ja/stories/the-keeper-of-the-green-sprout/',
-	},
-	'stories/the-constellation-of-empty-cups/index.html': {
-		en: '/stories/the-constellation-of-empty-cups/',
-		ja: '/ja/stories/the-constellation-of-empty-cups/',
-	},
-	'ja/stories/the-constellation-of-empty-cups/index.html': {
-		en: '/stories/the-constellation-of-empty-cups/',
-		ja: '/ja/stories/the-constellation-of-empty-cups/',
-	},
-	'stories/the-shoot-beneath-the-frost/index.html': {
-		en: '/stories/the-shoot-beneath-the-frost/',
-		ja: '/ja/stories/the-shoot-beneath-the-frost/',
-	},
-	'ja/stories/the-shoot-beneath-the-frost/index.html': {
-		en: '/stories/the-shoot-beneath-the-frost/',
-		ja: '/ja/stories/the-shoot-beneath-the-frost/',
-	},
-	'stories/the-petal-and-the-current/index.html': {
-		en: '/stories/the-petal-and-the-current/',
-		ja: '/ja/stories/the-petal-and-the-current/',
-	},
-	'ja/stories/the-petal-and-the-current/index.html': {
-		en: '/stories/the-petal-and-the-current/',
-		ja: '/ja/stories/the-petal-and-the-current/',
-	},
-	'stories/from-familiarity-to-grace/index.html': {
-		en: '/stories/from-familiarity-to-grace/',
-		ja: '/ja/stories/from-familiarity-to-grace/',
-	},
-	'ja/stories/from-familiarity-to-grace/index.html': {
-		en: '/stories/from-familiarity-to-grace/',
-		ja: '/ja/stories/from-familiarity-to-grace/',
-	},
-	'stories/abyss/index.html': {
-		en: '/stories/abyss/',
-		ja: '/ja/stories/abyss/',
-	},
-	'ja/stories/abyss/index.html': {
-		en: '/stories/abyss/',
-		ja: '/ja/stories/abyss/',
-	},
 };
+
+const storiesDirectory = path.resolve('content', 'stories');
+const storyFiles = (await readdir(storiesDirectory)).filter((file) => file.endsWith('.json')).sort();
+for (const storyFile of storyFiles) {
+	const storyData = JSON.parse(await readFile(path.join(storiesDirectory, storyFile), 'utf8'));
+	if (storyData.status !== 'published' || !storyData.slug) continue;
+	const pair = {
+		en: `/stories/${storyData.slug}/`,
+		ja: `/ja/stories/${storyData.slug}/`,
+	};
+	localizedRoutePairs[`stories/${storyData.slug}/index.html`] = pair;
+	localizedRoutePairs[`ja/stories/${storyData.slug}/index.html`] = pair;
+}
 
 async function listFiles(directory, prefix = '') {
 	const entries = await readdir(directory, { withFileTypes: true });

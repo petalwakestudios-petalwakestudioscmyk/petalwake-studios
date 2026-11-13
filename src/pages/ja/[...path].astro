@@ -20,6 +20,7 @@ Astro.response.status = 404;
 			description={ja.notFound.description}
 			robots="noindex, follow"
 			includeHreflang={false}
+			includeNewsletterScript={false}
 		/>
 	</head>
 	<body class="not-found-page" lang="ja">
@@ -34,6 +35,6 @@ Astro.response.status = 404;
 				<a href={localizedPath('/work/', 'ja')}>{ja.notFound.films}</a>
 			</nav>
 		</main>
-		<SiteFooter />
+		<SiteFooter showNewsletter={false} />
 	</body>
 </html>

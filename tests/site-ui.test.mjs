@@ -450,7 +450,7 @@ test('The Last Winter (EN/JA) and ISHI implement the Story -> Reflection -> Chri
 	assert.match(ishiProject, /自己啓発のメッセージへと向かうのではありません/);
 });
 
-test('full-site dev sweep: zero broken internal links, exact single H1, and valid hreflang across dist', async () => {
+test('full-site dev sweep: zero broken internal links, exact single H1, valid hreflang, and safe 404 across dist', async () => {
 	const fs = await import('node:fs');
 	const path = await import('node:path');
 	const distDir = path.resolve(process.cwd(), 'dist');
@@ -503,6 +503,8 @@ test('full-site dev sweep: zero broken internal links, exact single H1, and vali
 	}
 	addAssets(distDir);
 
+	assert.ok(existingPaths.has('/ja/featured-work/ishi/'), 'Expected prerendered /ja/featured-work/ishi/ route in dist/');
+
 	for (const file of htmlFiles) {
 		const content = fs.readFileSync(file, 'utf8');
 
@@ -543,7 +545,12 @@ test('full-site dev sweep: zero broken internal links, exact single H1, and vali
 		}
 	}
 
-	// 5. YouTube embed facade & watch link verified on The Last Winter EN + JA
+	// 5. 404 must not load MailerLite newsletter script or trigger language-preference redirect
+	const notFoundHtml = fs.readFileSync(path.join(distDir, '404.html'), 'utf8');
+	assert.doesNotMatch(notFoundHtml, /assets\.mailerlite\.com\/js\/universal\.js/);
+	assert.match(notFoundHtml, /pathname === '\/404\.html'/);
+
+	// 6. YouTube embed facade & watch link verified on The Last Winter EN + JA
 	for (const lwPath of [
 		path.join(distDir, 'work', 'the-last-winter', 'index.html'),
 		path.join(distDir, 'ja', 'work', 'the-last-winter', 'index.html'),
@@ -554,7 +561,8 @@ test('full-site dev sweep: zero broken internal links, exact single H1, and vali
 		assert.match(lwHtml, /youtube-nocookie\.com\/embed\//, `Missing youtube-nocookie.com/embed/ player script on ${lwPath}`);
 	}
 });
-test('declutter overhaul: 5-item nav, visible crisis info, one-line story byline, and SITE_SETTINGS toggles', async () => {
+
+test('unified QA & declutter integration: grouped navigation, visible crisis info, one-line story byline, and SITE_SETTINGS toggles', async () => {
 	const [footerSource, storyViewSource, trustDisclosureSource, settingsJson] = await Promise.all([
 		readFile(new URL('../src/components/SiteFooter.astro', import.meta.url), 'utf8'),
 		readFile(new URL('../src/components/StoryReadingView.astro', import.meta.url), 'utf8'),
@@ -562,10 +570,14 @@ test('declutter overhaul: 5-item nav, visible crisis info, one-line story byline
 		readFile(new URL('../src/data/site-settings.json', import.meta.url), 'utf8'),
 	]);
 
-	// 1. Primary header nav has exactly 5 items and Write a Letter button
-	const navBlock = headerSource.match(/<div id="site-navigation" class="site-nav__links">([\s\S]*?)<\/div>/)?.[1] ?? '';
+	// 1. Primary header wordmark serves as Home; dropdown contains 3 groups (8 links) + Write a Letter CTA = 9 links
+	assert.match(headerSource, /class="site-header__wordmark" href=\{homeHref\}/);
+	const navBlock = headerSource.match(/<div id="site-navigation" class="site-nav__links">([\s\S]*?)<\/div>\s*<\/nav>/)?.[1] ?? '';
+	const groups = navBlock.match(/class="site-nav__group"/g) ?? [];
 	const navLinks = navBlock.match(/<a\b/g) ?? [];
-	assert.equal(navLinks.length, 5, 'Primary header nav must have exactly 5 items');
+	assert.equal(groups.length, 3, 'Header navigation must organize destinations into 3 groups');
+	assert.equal(navLinks.length, 9, 'Header navigation must expose 8 grouped links + 1 Write a Letter CTA (9 total)');
+	assert.doesNotMatch(navBlock, /href=\{homeHref\}/, 'Home must live on the wordmark rather than duplicating inside the dropdown');
 	assert.match(navBlock, /class="site-nav__cta"/);
 
 	// 2. Footer retains secondary nav links including For Tonight and Privacy
@@ -573,14 +585,19 @@ test('declutter overhaul: 5-item nav, visible crisis info, one-line story byline
 	assert.match(footerSource, /\/privacy\//);
 	assert.match(footerSource, /\/creative-process\//);
 
-	// 3. Crisis/support info in TrustSafetyDisclosure is rendered outside <details>
+	// 3. Crisis/support info in TrustSafetyDisclosure is rendered outside <details> and styled for dark closing sections
 	const detailsIndex = trustDisclosureSource.indexOf('<details');
 	const crisisIndex = trustDisclosureSource.indexOf('trust-safety-disclosure__crisis');
 	assert.ok(crisisIndex > 0 && crisisIndex < detailsIndex, 'Crisis notice must appear outside and before <details>');
+	assert.match(styles, /\.about-page__section--closing \.trust-safety-disclosure \.eyebrow/);
+	assert.match(styles, /\.about-page__section--closing \.trust-safety-disclosure__card/);
+	assert.match(styles, /\.about-page__section--closing \.trust-safety-disclosure__summary/);
 
-	// 4. StoryReadingView uses one-line byline and single primary Write to us CTA
+	// 4. StoryReadingView uses one-line byline, inline copy fallback, single primary Write to us CTA, and subordinate related stories
 	assert.match(storyViewSource, /story-reading__byline/);
 	assert.doesNotMatch(storyViewSource, /story-reading__imprint-kicker/);
+	assert.doesNotMatch(storyViewSource, /window\.prompt\(/);
+	assert.match(storyViewSource, /data-copy-fallback/);
 	assert.match(storyViewSource, /story-reading__bridge-card--primary/);
 	assert.match(storyViewSource, /story-reading__related--subordinate/);
 
@@ -595,3 +612,62 @@ test('declutter overhaul: 5-item nav, visible crisis info, one-line story byline
 	});
 });
 
+test('P0-P2 regressions: header contrast selectors, valid CSS tokens, Letters validation/context, YouTube autoplay, and dynamic story filters', async () => {
+	const [
+		enLastWinter,
+		jaLastWinter,
+		enDiscoverHope,
+		enStoriesIndex,
+		jaStoriesIndex,
+		topicPage,
+		artworkExp,
+		enForTonight,
+		jaForTonight,
+	] = await Promise.all([
+		readFile(new URL('../src/pages/work/the-last-winter.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/work/the-last-winter.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/discover-hope.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/stories/index.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/stories/index.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/components/LettersTopicPage.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/components/ArtworkExperience.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/for-tonight/index.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/for-tonight/index.astro', import.meta.url), 'utf8'),
+	]);
+
+	// Light header ink covers stories, story detail, and letters-topic pages
+	assert.match(styles, /\.stories-page \.site-header,\s*\.story-detail-page \.site-header,\s*\.letters-topic-page \.site-header/);
+
+	// Zero undefined CSS custom property references (--accent / --accent-deep)
+	assert.doesNotMatch(styles, /var\(--accent(?:-deep)?\)/);
+	assert.match(styles, /html\[data-theme="dark"\]\s+\.site-nav\s+\.site-nav__links\s+\.site-nav__cta/);
+
+	// Letters EN/JA share OG image, symmetrical hero CTA order, and inline error containers
+	for (const lettersPage of [englishLetters, japaneseLetters]) {
+		assert.match(lettersPage, /image="\/images\/letters\/topics\/letters-loneliness-hero\.webp"/);
+		assert.match(lettersPage, /data-source-titles=\{JSON\.stringify\(sourceTitles\)\}/);
+		assert.match(lettersPage, /id="contact-error-message"/);
+		assert.match(lettersPage, /aria-describedby="contact-error-message"/);
+		const writeIdx = lettersPage.indexOf('href="#write-a-letter"');
+		const topicsIdx = lettersPage.indexOf('href="#letters-topics-directory"');
+		const lineIdx = lettersPage.indexOf('href="#line-conversation"');
+		assert.ok(writeIdx > 0 && writeIdx < topicsIdx && topicsIdx < lineIdx, 'Letters hero jump buttons must follow Write -> Topics -> LINE order');
+	}
+	assert.match(contactClient, /Object\.hasOwn\(sourceTitles,\s*rawFrom\)/);
+	assert.match(contactClient, /let userChangedResponse = false/);
+
+	// EN & JA YouTube embeds use autoplay + focus handoff
+	for (const filmPage of [enLastWinter, jaLastWinter]) {
+		assert.match(filmPage, /autoplay=1&rel=0/);
+		assert.match(filmPage, /iframe\.focus\(\)/);
+	}
+
+	// Copy & accessibility fixes
+	assert.doesNotMatch(enDiscoverHope, /dejarising/i);
+	assert.match(topicPage, /<CreativeDisclosure[^>]*headingLevel="h2"/);
+	assert.match(artworkExp, /headingLevel="h2"/);
+	assert.match(enForTonight, /<CreativeDisclosure[^>]*headingLevel="h2"/);
+	assert.match(jaForTonight, /<CreativeDisclosure[^>]*headingLevel="h2"/);
+	assert.match(enStoriesIndex, /data-stories-reset/);
+	assert.match(jaStoriesIndex, /data-stories-reset/);
+});

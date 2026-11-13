@@ -26,6 +26,7 @@ export interface Props {
 	assistedAreas?: readonly string[];
 	assistedAreasByLocale?: Record<Locale, readonly string[]>;
 	creativeProcessHref?: string;
+	headingLevel?: 'h2' | 'h3';
 }
 
 const {
@@ -47,7 +48,11 @@ const {
 	assistedAreas,
 	assistedAreasByLocale,
 	creativeProcessHref,
+	headingLevel = 'h3',
 } = Astro.props;
+
+const HeadingTag = headingLevel;
+const SubheadingTag = headingLevel === 'h2' ? 'h3' : 'h4';
 
 const fallbackDisclosure = workId ? getWorkDisclosure(workId) : undefined;
 const activeDisclosure = explicitDisclosure ?? fallbackDisclosure;
@@ -201,7 +206,7 @@ const dynamicPayload = dynamicIshiLanguage
 	<div class="creative-disclosure__inner creative-process-disclosure__bar">
 		<div class="creative-disclosure__header">
 			<div class="creative-disclosure__title-row">
-				<h3 class="creative-disclosure__heading" data-disclosure-heading>{t.heading}</h3>
+				<HeadingTag class="creative-disclosure__heading" data-disclosure-heading>{t.heading}</HeadingTag>
 				{labels.length > 0 && (
 					<ul class="creative-disclosure__badges" aria-label={locale === 'ja' ? '制作分類' : 'Production labels'}>
 						{labels.map((labelKey) => {
@@ -288,7 +293,7 @@ const dynamicPayload = dynamicIshiLanguage
 					<div class="creative-disclosure__columns creative-process-disclosure__columns">
 						{resolvedHuman.length > 0 && (
 							<div class="creative-disclosure__group creative-process-disclosure__group">
-								<h4 class="creative-disclosure__subheading" data-disclosure-human-heading>{t.humanHeading}</h4>
+								<SubheadingTag class="creative-disclosure__subheading" data-disclosure-human-heading>{t.humanHeading}</SubheadingTag>
 								<ul class="creative-disclosure__list" data-disclosure-human-list>
 									{resolvedHuman.map((item) => <li>{item}</li>)}
 								</ul>
@@ -296,7 +301,7 @@ const dynamicPayload = dynamicIshiLanguage
 						)}
 						{resolvedAssisted.length > 0 && (
 							<div class="creative-disclosure__group creative-process-disclosure__group">
-								<h4 class="creative-disclosure__subheading" data-disclosure-assisted-heading>{t.assistedHeading}</h4>
+								<SubheadingTag class="creative-disclosure__subheading" data-disclosure-assisted-heading>{t.assistedHeading}</SubheadingTag>
 								<ul class="creative-disclosure__list" data-disclosure-assisted-list>
 									{resolvedAssisted.map((item) => <li>{item}</li>)}
 								</ul>

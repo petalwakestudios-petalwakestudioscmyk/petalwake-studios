@@ -14,7 +14,7 @@ interface Props {
 
 const { language, titles, descriptions } = Astro.props;
 const copy = ishiCopy[language];
-const languageHref = (value: IshiLanguage) => `${ISHI_PATH}?lang=${value}`;
+const languageHref = (value: IshiLanguage) => (value === 'ja' ? '/ja/featured-work/ishi/' : ISHI_PATH);
 const pageCount = ISHI_PAGE_COUNT;
 const project = MANGA_PROJECTS.find((item) => item.id === 'ishi');
 if (!project) throw new Error('The ISHI manga project is missing from src/data/manga.ts.');
@@ -159,6 +159,7 @@ const readerCopy = {
 		sourceSlug="ishi"
 		dynamicIshiLanguage={true}
 		compact={true}
+		headingLevel="h2"
 		compactNoteByLocale={{
 			en: 'Production note: ISHI began with an original allegorical concept by Petalwake Studios, using generative AI for dialogue exploration, setting development, and visual artwork under iterative human creative direction.',
 			ja: '制作について：『ISHI』はPetalwake Studiosが生み出したオリジナルの寓話的コンセプトから始まり、反復的なクリエイティブディレクションのもとで対話表現や世界観の発展、ビジュアル制作に生成AIツールを使用しています。',
@@ -204,7 +205,7 @@ const readerCopy = {
 		locale={language}
 		contentType="manga"
 		title={titles[language]}
-		sourcePath={ISHI_PATH}
+		sourcePath={language === 'ja' ? '/ja/featured-work/ishi/' : ISHI_PATH}
 		sourceSlug="ishi"
 		dynamicIshiLanguage={true}
 	/>

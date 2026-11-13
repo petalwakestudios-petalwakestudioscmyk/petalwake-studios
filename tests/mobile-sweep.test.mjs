@@ -72,7 +72,7 @@ test('Mobile Sweep: Progressive enhancement, visibility, tap targets, menu focus
 	const allRoutes = getAllDistRoutes();
 	const publishedSlugs = getPublishedStorySlugs();
 	assert.ok(allRoutes.length >= 60, `Expected >= 60 routes, got ${allRoutes.length}`);
-	assert.equal(publishedSlugs.length, 7, 'Expected 7 published stories');
+	assert.ok(publishedSlugs.length >= 7, `Expected >= 7 published stories, got ${publishedSlugs.length}`);
 
 	const server = createStaticServer();
 	await new Promise((resolve) => server.listen(0, resolve));

@@ -25,9 +25,9 @@ const lettersHref = localizedPath('/letters/', 'ja');
 			title={`物語 | ${SITE_TITLE}`}
 			description="Petalwake Studios が届ける物語、詩、随筆。喪失や孤独、赦し、そしてキリスト教の希望をめぐる静かな文学的思索。"
 			image="/images/letters/topics/letters-loss-hero.webp"
-			imageAlt="夕暮れの光のなか、石段の隅に寄り添うように積もった落ち葉。"
-			imageWidth={1536}
-			imageHeight={1024}
+			imageAlt="静かな部屋の低いテーブルに置かれた二つの湯のみと、空いた座布団。"
+			imageWidth={1672}
+			imageHeight={941}
 		/>
 	</head>
 	<body class="stories-page">
@@ -66,7 +66,7 @@ const lettersHref = localizedPath('/letters/', 'ja');
 					<h2 id="all-stories-heading">最近の作品と思索</h2>
 				</div>
 
-				<StoryTopicExplore locale="ja" />
+				<StoryTopicExplore locale="ja" stories={STORIES_LIST} />
 
 				<div class="stories-grid" id="stories-grid" aria-label="作品一覧">
 					{STORIES_LIST.map((story) => (
@@ -74,6 +74,11 @@ const lettersHref = localizedPath('/letters/', 'ja');
 							<StoryCard story={story} locale="ja" />
 						</div>
 					))}
+				</div>
+
+				<div id="stories-empty" class="stories-grid__empty" data-stories-empty hidden>
+					<p>現在、この形式に該当する作品はありません。</p>
+					<button type="button" class="button button--quiet" data-stories-reset>すべての作品を表示する</button>
 				</div>
 			</section>
 

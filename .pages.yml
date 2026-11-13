@@ -524,24 +524,9 @@ content:
               label: The Last Winter
       - name: featuredStory
         label: Featured Literary Work Slug
-        type: select
-        description: "Slug of the literary work featured on the homepage (must be published)."
-        options:
-          values:
-            - name: the-pilgrim-of-the-eighth-station
-              label: The Pilgrim of the Eighth Station
-            - name: the-keeper-of-the-green-sprout
-              label: The Keeper of the Green Sprout
-            - name: the-constellation-of-empty-cups
-              label: The Constellation of Empty Cups
-            - name: the-shoot-beneath-the-frost
-              label: The Shoot Beneath the Frost
-            - name: the-petal-and-the-current
-              label: The Petal and the Current
-            - name: from-familiarity-to-grace
-              label: From Familiarity to Grace
-            - name: abyss
-              label: Abyss (深淵)
+        type: string
+        description: "Slug of any published story from Stories (for example: abyss, the-pilgrim-of-the-eighth-station)."
+        pattern: "^[a-z0-9-]+$"
       - name: featuredArtwork
         label: Featured Artwork IDs
         type: select
@@ -575,3 +560,30 @@ content:
               label: Eternal Light · 11 (Romans 8:38–39)
             - name: little-lights-12
               label: Little Lights · 12 (Philippians 4:6)
+
+  - name: siteSettings
+    label: Site Presentation Settings
+    type: file
+    path: src/data/site-settings.json
+    format: json
+    fields:
+      - name: showInstagramSpotlight
+        label: Show Homepage Instagram Spotlight
+        type: boolean
+        default: false
+      - name: showRelatedStories
+        label: Show Related Stories Below Story Reading View
+        type: boolean
+        default: true
+      - name: showStoryShareBar
+        label: Show Story Share Bar
+        type: boolean
+        default: true
+      - name: showNewsletter
+        label: Show Newsletter Signup Section
+        type: boolean
+        default: true
+      - name: showHomeArtworkStrip
+        label: Show Homepage Artwork Strip
+        type: boolean
+        default: true
