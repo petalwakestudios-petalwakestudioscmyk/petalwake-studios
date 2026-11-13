@@ -73,8 +73,8 @@ test('film catalog is properly migrated to content/films JSON records', async ()
 });
 
 test('literary catalog is migrated into content/stories with exact bilingual content and publishing metadata', async () => {
-	const storyFiles = await readdir('content/stories');
-	assert.equal(storyFiles.length, 12, 'must have exactly 12 story records');
+	const storyFiles = (await readdir('content/stories')).filter((file) => file.endsWith('.json'));
+	assert.ok(storyFiles.length >= 12, 'must have at least 12 baseline story records');
 
 	// Verify Abyss specifically
 	assert.ok(storyFiles.includes('abyss.json'));
@@ -91,7 +91,7 @@ test('literary catalog is migrated into content/stories with exact bilingual con
 	assert.equal(abyssData.content.en.blocks.length, 3);
 	assert.equal(abyssData.content.ja.blocks.length, 3);
 
-	// Verify published vs draft count in files
+	// Verify published vs draft count in files matches loaded catalog
 	let publishedCount = 0;
 	let draftCount = 0;
 	for (const file of storyFiles) {
@@ -103,21 +103,29 @@ test('literary catalog is migrated into content/stories with exact bilingual con
 		if (story.status === 'draft') draftCount++;
 	}
 
-	assert.equal(publishedCount, 7, 'exactly 7 stories must have status: published');
-	assert.equal(draftCount, 5, 'exactly 5 stories must have status: draft');
+	assert.ok(publishedCount >= 7, 'at least 7 baseline stories must have status: published');
+	assert.ok(draftCount >= 5, 'at least 5 baseline stories must have status: draft');
+	assert.equal(STORIES_LIST.length, publishedCount, 'loaded published stories must match disk JSON files');
+	assert.equal(ARCHIVED_STORIES_LIST.length, draftCount, 'loaded draft stories must match disk JSON files');
 });
 
 test('publishing controls enforce draft exclusion from public lists, search, and navigation', () => {
+	const diskRecords = fs.readdirSync(path.join(PROJECT_ROOT, 'content', 'stories'))
+		.filter((file) => file.endsWith('.json'))
+		.map((file) => JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'content', 'stories', file), 'utf8')));
+	const expectedPublishedCount = diskRecords.filter((item) => item.status === 'published').length;
+	const expectedDraftCount = diskRecords.filter((item) => item.status === 'draft').length;
+
 	// 1. STORIES_LIST and STORIES_DATA only include published
-	assert.equal(STORIES_LIST.length, 7);
-	assert.equal(Object.keys(STORIES_DATA).length, 7);
+	assert.equal(STORIES_LIST.length, expectedPublishedCount);
+	assert.equal(Object.keys(STORIES_DATA).length, expectedPublishedCount);
 	for (const story of STORIES_LIST) {
 		assert.equal(story.status, 'published');
 	}
 
 	// 2. Drafts are in ARCHIVED collections
-	assert.equal(ARCHIVED_STORIES_LIST.length, 5);
-	assert.equal(Object.keys(ARCHIVED_STORIES_DATA).length, 5);
+	assert.equal(ARCHIVED_STORIES_LIST.length, expectedDraftCount);
+	assert.equal(Object.keys(ARCHIVED_STORIES_DATA).length, expectedDraftCount);
 	for (const story of ARCHIVED_STORIES_LIST) {
 		assert.equal(story.status, 'draft');
 	}

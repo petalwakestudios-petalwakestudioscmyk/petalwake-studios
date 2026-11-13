@@ -1,0 +1,42 @@
+---
+export const prerender = true;
+
+import BaseHead from '../../../../components/BaseHead.astro';
+import SiteHeader from '../../../../components/SiteHeader.astro';
+import SiteFooter from '../../../../components/SiteFooter.astro';
+import IshiProject from '../../../../components/IshiProject.astro';
+import { MANGA_PROJECTS } from '../../../../data/manga';
+
+const language = 'ja' as const;
+const titles = {
+	en: 'Ishi | Original Manga by Petalwake Studios',
+	ja: '『ISHI 石』オリジナルマンガ | Petalwake Studios',
+};
+const descriptions = {
+	en: 'Read Ishi, an original atmospheric manga from Petalwake Studios exploring memory, discovery, and what waits beneath the surface.',
+	ja: '記憶と発見、そして地表の下で待ち続けるものを描く、Petalwake Studiosのオリジナルマンガ『ISHI 石』を読む。',
+};
+const ishi = MANGA_PROJECTS.find((project) => project.id === 'ishi');
+if (!ishi?.coverImage) throw new Error('The ISHI cover image is missing from src/data/manga.ts.');
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead
+			language="ja"
+			title={titles.ja}
+			description={descriptions.ja}
+			image={ishi.coverImage}
+			imageAlt={ishi.coverAlt?.ja}
+			imageWidth={ishi.coverWidth ?? 1254}
+			imageHeight={ishi.coverHeight ?? 1254}
+		/>
+	</head>
+	<body class="ishi-project-page" lang="ja">
+		<a class="skip-link" href="#main-content">本文へ移動</a>
+		<SiteHeader />
+		<IshiProject language={language} titles={titles} descriptions={descriptions} />
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

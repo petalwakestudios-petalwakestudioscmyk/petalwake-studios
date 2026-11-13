@@ -35,6 +35,7 @@ export const ishiCopy = {
 		shareTitle: 'ISHI: Prologue 01, Silence',
 		shareText: 'Read ISHI, an original manga from Petalwake Studios.',
 		shareUnavailable: 'Sharing is unavailable. Choose a sharing option below.',
+		shareEmail: 'Email',
 	},
 	ja: {
 		subtitle: 'プロローグ01：静寂',
@@ -50,5 +51,6 @@ export const ishiCopy = {
 		shareTitle: '『ISHI 石』プロローグ01「静寂」',
 		shareText: 'Petalwake Studiosのオリジナルマンガ『ISHI 石』を読む。',
 		shareUnavailable: '共有機能を利用できません。以下の方法をお選びください。',
+		shareEmail: 'メール',
 	},
 } as const;

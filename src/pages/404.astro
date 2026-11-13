@@ -15,6 +15,7 @@ import { SITE_TITLE } from '../consts';
 			description="The page you are looking for could not be found. Return to Petalwake Studios to explore its films and stories."
 			robots="noindex, follow"
 			includeHreflang={false}
+			includeNewsletterScript={false}
 		/>
 	</head>
 	<body class="not-found-page">
@@ -29,6 +30,6 @@ import { SITE_TITLE } from '../consts';
 				<a href="/work/">Explore Petalwake Films</a>
 			</nav>
 		</main>
-		<SiteFooter />
+		<SiteFooter showNewsletter={false} />
 	</body>
 </html>

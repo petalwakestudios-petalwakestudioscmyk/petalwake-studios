@@ -21,6 +21,7 @@ interface Props {
 	sourceSlug?: string;
 	dynamicIshiLanguage?: boolean;
 	workId?: string;
+	headingLevel?: 'h2' | 'h3';
 }
 
 const {
@@ -41,6 +42,7 @@ const {
 	sourceSlug,
 	dynamicIshiLanguage = false,
 	workId = sourceSlug,
+	headingLevel = 'h3',
 } = Astro.props;
 ---
 
@@ -63,4 +65,5 @@ const {
 	expandedTwo={expandedTwo}
 	expandedTwoByLocale={expandedTwoByLocale}
 	creativeProcessHref={creativeProcessHref}
+	headingLevel={headingLevel}
 />

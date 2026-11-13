@@ -76,11 +76,14 @@ test('ISHI language and page query values resolve safely', () => {
 	}
 });
 
-test('the Ishi route initializes the shared reader from its lang query parameter', async () => {
-	const route = await readFile('src/pages/featured-work/ishi/index.astro', 'utf8');
+test('the Ishi routes provide static EN and JA pages plus legacy query fallback', async () => {
+	const enRoute = await readFile('src/pages/featured-work/ishi/index.astro', 'utf8');
+	const jaRoute = await readFile('src/pages/ja/featured-work/ishi/index.astro', 'utf8');
 	const project = await readFile('src/components/IshiProject.astro', 'utf8');
-	assert.match(route, /getIshiLanguage\(Astro\.url\.searchParams\.get\('lang'\)\)/);
-	assert.match(route, /<IshiProject language=\{language\}/);
+	assert.match(enRoute, /<IshiProject language=\{language\}/);
+	assert.match(enRoute, /lang=ja/);
+	assert.match(jaRoute, /const language = 'ja'/);
+	assert.match(jaRoute, /<IshiProject language=\{language\}/);
 	assert.match(project, /<MangaReader language=\{language\}/);
 	assert.match(project, /data-reader-title-en=\{titles\.en\}/);
 	assert.match(project, /data-reader-title-ja=\{titles\.ja\}/);

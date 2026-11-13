@@ -1,3 +1,5 @@
+import { getAllStorySlugs } from '../data/stories/index.ts';
+
 export type Locale = 'en' | 'ja';
 
 const legacyRouteAliases: Record<string, string> = {
@@ -11,6 +13,7 @@ const englishRoutes = new Set([
 	'/films/',
 	'/manga/',
 	'/artwork/',
+	'/featured-work/ishi/',
 	'/work/the-last-winter/',
 	'/about/',
 	'/creative-process/',
@@ -33,13 +36,7 @@ const englishRoutes = new Set([
 	'/letters/memory/',
 	'/letters/home/',
 	'/stories/',
-	'/stories/the-pilgrim-of-the-eighth-station/',
-	'/stories/the-keeper-of-the-green-sprout/',
-	'/stories/the-constellation-of-empty-cups/',
-	'/stories/the-shoot-beneath-the-frost/',
-	'/stories/the-petal-and-the-current/',
-	'/stories/from-familiarity-to-grace/',
-	'/stories/abyss/',
+	...getAllStorySlugs().map((slug) => `/stories/${slug}/`),
 ]);
 
 export function localeFromPath(pathname: string): Locale {

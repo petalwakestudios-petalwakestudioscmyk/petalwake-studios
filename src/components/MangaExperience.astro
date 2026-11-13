@@ -63,7 +63,13 @@ const projectLabel = (project: (typeof MANGA_PROJECTS)[number]) => locale === 'j
 						{project.description?.[locale] && <p class="manga-card__description">{project.description[locale]}</p>}
 						<span class="manga-card__read">{locale === 'ja' ? '読む' : 'Read ISHI'} <span aria-hidden="true">↗</span></span>
 					</div>
-					{project.href && <a class="manga-card__link" href={`${project.href}?lang=${locale}`} aria-label={`${projectLabel(project)} · ${copy.originalManga}`}></a>}
+					{project.href && (
+						<a
+							class="manga-card__link"
+							href={locale === 'ja' && project.href === '/featured-work/ishi/' ? '/ja/featured-work/ishi/' : project.href}
+							aria-label={`${projectLabel(project)} · ${copy.originalManga}`}
+						></a>
+					)}
 				</article>
 			))}
 		</div>
@@ -79,6 +85,7 @@ const projectLabel = (project: (typeof MANGA_PROJECTS)[number]) => locale === 'j
 			projectType="manga"
 			sourceSlug="manga"
 			compact={true}
+			headingLevel="h2"
 			expandedOne={
 				locale === 'ja'
 					? 'Petalwakeの漫画作品は、人が生み出した原案・コンセプトから始まり、人によるクリエイティブディレクションのもとで制作されています。『ISHI』では、対話表現の検討、SF世界観への発展、そしてビジュアルアートの生成に生成AIツールを使用し、Petalwakeが反復的な方向づけ、選定、却下、修正、そして最終判断を行っています。'

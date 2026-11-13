@@ -188,7 +188,7 @@ const topicPath = lettersTopicPath(slug, locale);
 				</section>
 
 				<!-- 7. Typographic Pause -->
-				<div class="letters-topic-pause" role="separator" aria-label={locale === 'ja' ? '静かな間' : 'Pause'}>
+				<div class="letters-topic-pause">
 					<hr class="letters-topic-pause__rule" aria-hidden="true" />
 					<blockquote class="letters-topic-pause__text">
 						<p>{content.pause}</p>
@@ -354,7 +354,7 @@ const topicPath = lettersTopicPath(slug, locale);
 
 			<!-- Studio trust and safety statement -->
 			<div class="section-wrap">
-				<CreativeDisclosure workId="letters-artwork" locale={locale} compact={true} />
+				<CreativeDisclosure workId="letters-artwork" locale={locale} compact={true} headingLevel="h2" />
 				<TrustSafetyDisclosure locale={locale} />
 			</div>
 		</main>

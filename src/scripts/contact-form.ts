@@ -58,6 +58,24 @@ const siteKey = form?.dataset.turnstileSiteKey ?? '';
 const locale: Locale = form?.dataset.locale === 'ja' ? 'ja' : 'en';
 const messages = contactMessages[locale];
 const pageOpenedAt = Date.now();
+const defaultMessagePlaceholder = messageInput?.getAttribute('placeholder') ?? '';
+
+type SourceTitleEntry = { title: string; kind: 'topic' | 'work' };
+const sourceTitles: Record<string, SourceTitleEntry> = (() => {
+	try {
+		const raw = form?.dataset.sourceTitles;
+		return raw ? (JSON.parse(raw) as Record<string, SourceTitleEntry>) : {};
+	} catch {
+		return {};
+	}
+})();
+
+const FIELD_ERROR_MESSAGE_KEYS: Record<string, keyof typeof messages> = {
+	name: 'invalid_name',
+	email: 'invalid_email',
+	topic: 'invalid_topic',
+	message: 'invalid_message',
+};
 
 let widgetId: string | null = null;
 let widgetScriptLoaded = false;
@@ -65,18 +83,36 @@ let widgetScriptLoading = false;
 let isSubmitting = false;
 let formStartedTracked = false;
 let lastSubmittedDigest = '';
+let userChangedResponse = false;
+
+function setFieldError(fieldName: string, messageText = '') {
+	const errorEl = form?.querySelector<HTMLElement>(`#contact-error-${fieldName}`);
+	if (!errorEl) return;
+	errorEl.textContent = messageText;
+	errorEl.hidden = !messageText;
+}
 
 function clearFieldInvalidStates() {
 	form?.querySelectorAll<HTMLElement>('[aria-invalid="true"]').forEach((field) => {
 		field.removeAttribute('aria-invalid');
 	});
+	form?.querySelectorAll<HTMLElement>('.contact-form__field-error').forEach((errorEl) => {
+		errorEl.textContent = '';
+		errorEl.hidden = true;
+	});
 }
 
 function markFieldInvalid(
-	field: { setAttribute(name: string, value: string): void; focus(): void } | null | undefined,
+	field: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null | undefined,
+	messageKey?: keyof typeof messages,
 ) {
 	if (!field) return;
 	field.setAttribute('aria-invalid', 'true');
+	const fieldName = field.getAttribute('name') ?? '';
+	const resolvedKey = messageKey ?? FIELD_ERROR_MESSAGE_KEYS[fieldName];
+	if (resolvedKey && fieldName) {
+		setFieldError(fieldName, messages[resolvedKey]);
+	}
 	field.focus();
 }
 
@@ -111,7 +147,10 @@ function updateEmailRequirementUi() {
 	const wantsReply = currentResponsePreference() === 'yes';
 	if (emailInput) {
 		emailInput.required = wantsReply;
-		if (!wantsReply) emailInput.removeAttribute('aria-invalid');
+		if (!wantsReply) {
+			emailInput.removeAttribute('aria-invalid');
+			setFieldError('email');
+		}
 	}
 	if (emailRequiredBadge) emailRequiredBadge.hidden = !wantsReply;
 	if (emailOptionalBadge) emailOptionalBadge.hidden = wantsReply;
@@ -138,6 +177,20 @@ const intentStarters: Record<Locale, Record<SafeIntent, string>> = {
 	},
 };
 
+const starterButtons = Array.from(
+	document.querySelectorAll<HTMLButtonElement>('[data-letter-starter]'),
+);
+const starterTexts = new Set(
+	starterButtons.map((btn) => (btn.dataset.starterText ?? '').trim()).filter(Boolean),
+);
+
+function clearStarterSelection() {
+	starterButtons.forEach((btn) => {
+		btn.setAttribute('aria-pressed', 'false');
+		delete btn.dataset.selected;
+	});
+}
+
 function applyIntent(intent: SafeIntent) {
 	trackPetalwakeEvent('letters_write_intent_selected', {
 		locale,
@@ -152,10 +205,18 @@ function applyIntent(intent: SafeIntent) {
 			noRadio.checked = true;
 			updateEmailRequirementUi();
 		}
-	} else if (intent === 'faith') {
-		if (topicSelect && !topicSelect.value) {
-			topicSelect.value = 'faith';
+	} else if ((intent === 'topic' || intent === 'faith') && !userChangedResponse) {
+		const yesRadio = form?.querySelector<HTMLInputElement>('input[name="wantsResponse"][value="yes"]');
+		if (yesRadio) {
+			yesRadio.checked = true;
+			updateEmailRequirementUi();
 		}
+	}
+
+	if (intent === 'faith' && topicSelect && !topicSelect.value) {
+		topicSelect.value = 'faith';
+		topicSelect.removeAttribute('aria-invalid');
+		setFieldError('topic');
 	}
 
 	const intentRadios = document.querySelectorAll<HTMLInputElement>('input[name="writingIntent"]');
@@ -163,12 +224,16 @@ function applyIntent(intent: SafeIntent) {
 		radio.checked = radio.value === intent;
 	});
 
+	clearStarterSelection();
+
 	const starter = intentStarters[locale][intent];
 	if (messageInput && starter) {
 		const current = messageInput.value.trim();
 		const allStarters = Object.values(intentStarters[locale]);
 		if (!current || allStarters.some((s) => s.trim() === current)) {
 			messageInput.value = starter;
+			messageInput.removeAttribute('aria-invalid');
+			setFieldError('message');
 			messageInput.focus();
 			messageInput.setSelectionRange(messageInput.value.length, messageInput.value.length);
 		}
@@ -206,33 +271,33 @@ function applySafeQueryContext() {
 		applyIntent(rawIntent as SafeIntent);
 	}
 
-	if (contextBanner && rawFrom) {
-		const topicTitles: Record<string, { en: string; ja: string }> = {
-			loneliness: { ja: '孤独', en: 'Loneliness' },
-			belonging: { ja: '居場所', en: 'Belonging' },
-			anxiety: { ja: '不安', en: 'Anxiety' },
-			loss: { ja: '喪失', en: 'Loss' },
-			forgiveness: { ja: '赦し', en: 'Forgiveness' },
-			regret: { ja: '後悔', en: 'Regret' },
-			hope: { ja: '希望', en: 'Hope' },
-			meaning: { ja: '生きる意味', en: 'Meaning' },
-			love: { ja: '愛', en: 'Love' },
-			wounds: { ja: '傷', en: 'Wounds' },
-			memory: { ja: '記憶', en: 'Memory' },
-			home: { ja: '帰る場所', en: 'A Place to Return' },
-		};
-		const matched = topicTitles[rawFrom];
-		const titleEl = contextBanner.querySelector<HTMLElement>('[data-letters-topic-title]');
-		if (titleEl && matched) {
-			titleEl.textContent = matched[locale];
+	if (contextBanner) {
+		const matched = rawFrom && Object.hasOwn(sourceTitles, rawFrom) ? sourceTitles[rawFrom] : undefined;
+		if (matched) {
+			const prefixEl = contextBanner.querySelector<HTMLElement>('[data-letters-topic-prefix]');
+			const titleEl = contextBanner.querySelector<HTMLElement>('[data-letters-topic-title]');
+			if (prefixEl) {
+				prefixEl.textContent = matched.kind === 'work'
+					? (prefixEl.dataset.prefixWork ?? prefixEl.textContent ?? '')
+					: (prefixEl.dataset.prefixTopic ?? prefixEl.textContent ?? '');
+			}
+			if (titleEl) {
+				titleEl.textContent = matched.title;
+			}
+			if (messageInput) {
+				const prompt = matched.kind === 'work'
+					? (locale === 'ja'
+						? `「${matched.title}」に触れて心に浮かんだことを書いてみてください。`
+						: `Share whatever stayed with you from ${matched.title}.`)
+					: (locale === 'ja'
+						? `「${matched.title}」の問いについて、今考えていることを書いてみてください。`
+						: `Write whatever has been on your mind about this question of ${matched.title}.`);
+				messageInput.setAttribute('placeholder', prompt);
+			}
+			contextBanner.hidden = false;
+		} else {
+			contextBanner.hidden = true;
 		}
-		if (messageInput && matched) {
-			const prompt = locale === 'ja'
-				? `「${matched.ja}」の問いについて、今考えていることを書いてみてください。`
-				: `Write whatever has been on your mind about this question of ${matched.en}.`;
-			messageInput.setAttribute('placeholder', prompt);
-		}
-		contextBanner.hidden = false;
 	}
 }
 
@@ -240,7 +305,16 @@ clearTopicButton?.addEventListener('click', () => {
 	if (sourceWorkInput) sourceWorkInput.value = '';
 	if (sourceTypeInput) sourceTypeInput.value = '';
 	if (contextBanner) contextBanner.hidden = true;
-	if (topicSelect) topicSelect.value = '';
+	if (topicSelect) {
+		topicSelect.value = '';
+		topicSelect.removeAttribute('aria-invalid');
+		setFieldError('topic');
+	}
+	if (messageInput) {
+		messageInput.setAttribute('placeholder', defaultMessagePlaceholder);
+	}
+	clearStarterSelection();
+	userChangedResponse = false;
 	const url = new URL(window.location.href);
 	url.searchParams.delete('from');
 	url.searchParams.delete('type');
@@ -322,15 +396,11 @@ applySafeQueryContext();
 updateEmailRequirementUi();
 
 form?.querySelectorAll<HTMLInputElement>('input[name="wantsResponse"]').forEach((radio) => {
-	radio.addEventListener('change', updateEmailRequirementUi);
+	radio.addEventListener('change', () => {
+		userChangedResponse = true;
+		updateEmailRequirementUi();
+	});
 });
-
-const starterButtons = Array.from(
-	document.querySelectorAll<HTMLButtonElement>('[data-letter-starter]'),
-);
-const starterTexts = new Set(
-	starterButtons.map((btn) => (btn.dataset.starterText ?? '').trim()).filter(Boolean),
-);
 
 starterButtons.forEach((button) => {
 	button.setAttribute('aria-pressed', 'false');
@@ -348,6 +418,7 @@ starterButtons.forEach((button) => {
 		if (topic && topicSelect && CONTACT_TOPICS.includes(topic as (typeof CONTACT_TOPICS)[number])) {
 			topicSelect.value = topic;
 			topicSelect.removeAttribute('aria-invalid');
+			setFieldError('topic');
 		}
 
 		if (text && messageInput) {
@@ -356,6 +427,7 @@ starterButtons.forEach((button) => {
 				messageInput.value = `${text}\n\n`;
 			}
 			messageInput.removeAttribute('aria-invalid');
+			setFieldError('message');
 			messageInput.focus();
 			messageInput.setSelectionRange(messageInput.value.length, messageInput.value.length);
 		}
@@ -414,7 +486,7 @@ form?.addEventListener('submit', async (event) => {
 	}
 	if (name.length > 120 || DANGEROUS_MARKUP_PATTERN.test(name)) {
 		setStatus('invalid_name');
-		markFieldInvalid(nameInput);
+		markFieldInvalid(nameInput, 'invalid_name');
 		return;
 	}
 	if (!PREFERRED_LANGUAGES.includes(preferredLanguage as PreferredLanguage)) {
@@ -427,22 +499,22 @@ form?.addEventListener('submit', async (event) => {
 	}
 	if (wantsResponse === 'yes' && !email) {
 		setStatus('invalid_email');
-		markFieldInvalid(emailInput);
+		markFieldInvalid(emailInput, 'invalid_email');
 		return;
 	}
 	if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
 		setStatus('invalid_email');
-		markFieldInvalid(emailInput);
+		markFieldInvalid(emailInput, 'invalid_email');
 		return;
 	}
 	if (!CONTACT_TOPICS.includes(topic as (typeof CONTACT_TOPICS)[number])) {
 		setStatus('invalid_topic');
-		markFieldInvalid(topicSelect);
+		markFieldInvalid(topicSelect, 'invalid_topic');
 		return;
 	}
 	if (message.length < 10 || message.length > 2500 || DANGEROUS_MARKUP_PATTERN.test(message)) {
 		setStatus('invalid_message');
-		markFieldInvalid(messageInput);
+		markFieldInvalid(messageInput, 'invalid_message');
 		return;
 	}
 
@@ -504,6 +576,11 @@ form?.addEventListener('submit', async (event) => {
 		trackPetalwakeEvent('letter_form_submit_success', successPayload);
 		trackPetalwakeEvent('letter_form_submitted', successPayload);
 		form.reset();
+		userChangedResponse = false;
+		clearStarterSelection();
+		if (messageInput) {
+			messageInput.setAttribute('placeholder', defaultMessagePlaceholder);
+		}
 		updateEmailRequirementUi();
 		if (successPanel) {
 			successPanel.hidden = false;
@@ -524,12 +601,17 @@ form?.addEventListener('submit', async (event) => {
 	}
 });
 
-form?.addEventListener('input', (event) => {
-	if (event.target instanceof HTMLElement) {
-		event.target.removeAttribute('aria-invalid');
+function clearSingleFieldError(target: EventTarget | null) {
+	if (target instanceof HTMLElement) {
+		target.removeAttribute('aria-invalid');
+		const fieldName = target.getAttribute('name');
+		if (fieldName) setFieldError(fieldName);
 	}
 	if (status?.dataset.state === 'error' || status?.dataset.state === 'info') {
 		status.textContent = '';
 		delete status.dataset.state;
 	}
-});
+}
+
+form?.addEventListener('input', (event) => clearSingleFieldError(event.target));
+form?.addEventListener('change', (event) => clearSingleFieldError(event.target));

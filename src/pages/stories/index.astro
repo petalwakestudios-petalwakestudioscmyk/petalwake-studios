@@ -25,9 +25,9 @@ const lettersHref = localizedPath('/letters/', 'en');
 			title={`Stories | ${SITE_TITLE}`}
 			description="Quiet stories, poems, and essays from Petalwake Studios. Literary reflections on memory, loneliness, forgiveness, and Christian hope."
 			image="/images/letters/topics/letters-loss-hero.webp"
-			imageAlt="Quiet autumn leaves gathered in evening light along stone steps."
-			imageWidth={1536}
-			imageHeight={1024}
+			imageAlt="Two tea cups and an empty floor cushion in a quiet room."
+			imageWidth={1672}
+			imageHeight={941}
 		/>
 	</head>
 	<body class="stories-page">
@@ -66,7 +66,7 @@ const lettersHref = localizedPath('/letters/', 'en');
 					<h2 id="all-stories-heading">Recent Works &amp; Reflections</h2>
 				</div>
 
-				<StoryTopicExplore locale="en" />
+				<StoryTopicExplore locale="en" stories={STORIES_LIST} />
 
 				<div class="stories-grid" id="stories-grid" aria-label="Stories catalog">
 					{STORIES_LIST.map((story) => (
@@ -74,6 +74,11 @@ const lettersHref = localizedPath('/letters/', 'en');
 							<StoryCard story={story} locale="en" />
 						</div>
 					))}
+				</div>
+
+				<div id="stories-empty" class="stories-grid__empty" data-stories-empty hidden>
+					<p>No stories match this format right now.</p>
+					<button type="button" class="button button--quiet" data-stories-reset>Show all stories</button>
 				</div>
 			</section>
 

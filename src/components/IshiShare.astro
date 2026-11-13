@@ -7,7 +7,7 @@ interface Props {
 
 const { language } = Astro.props;
 const copy = ishiCopy[language];
-const canonicalIshiUrl = new URL(`${ISHI_PATH}?lang=${language}`, Astro.site).href;
+const canonicalIshiUrl = new URL(language === 'ja' ? '/ja/featured-work/ishi/' : ISHI_PATH, Astro.site).href;
 const encodedInitialUrl = encodeURIComponent(canonicalIshiUrl);
 const encodedInitialText = encodeURIComponent(copy.shareText);
 const encodedInitialTitle = encodeURIComponent(copy.shareTitle);
@@ -32,6 +32,8 @@ const encodedInitialTitle = encodeURIComponent(copy.shareTitle);
 	data-copy-failure-ja={ishiCopy.ja.copyFailure}
 	data-unavailable-en={ishiCopy.en.shareUnavailable}
 	data-unavailable-ja={ishiCopy.ja.shareUnavailable}
+	data-email-label-en={ishiCopy.en.shareEmail}
+	data-email-label-ja={ishiCopy.ja.shareEmail}
 >
 	<button class="ishi-button ishi-button--secondary" type="button" data-share-trigger aria-expanded="false" aria-controls="ishi-share-options">
 		<span data-share-label>{copy.share}</span> <span aria-hidden="true">↗</span>
@@ -41,7 +43,7 @@ const encodedInitialTitle = encodeURIComponent(copy.shareTitle);
 		<a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedInitialUrl}`} data-share-facebook target="_blank" rel="noopener noreferrer">Facebook</a>
 		<a href={`https://twitter.com/intent/tweet?text=${encodedInitialText}&url=${encodedInitialUrl}`} data-share-x target="_blank" rel="noopener noreferrer">X</a>
 		<a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedInitialUrl}`} data-share-linkedin target="_blank" rel="noopener noreferrer">LinkedIn</a>
-		<a href={`mailto:?subject=${encodedInitialTitle}&body=${encodedInitialText}%0A%0A${encodedInitialUrl}`} data-share-email>Email</a>
+		<a href={`mailto:?subject=${encodedInitialTitle}&body=${encodedInitialText}%0A%0A${encodedInitialUrl}`} data-share-email>{copy.shareEmail}</a>
 	</div>
 	<p class="ishi-share__status" role="status" aria-live="polite" data-share-status></p>
 </div>
@@ -52,12 +54,12 @@ const encodedInitialTitle = encodeURIComponent(copy.shareTitle);
 		const menu = share.querySelector<HTMLElement>('[data-share-menu]');
 		const status = share.querySelector<HTMLElement>('[data-share-status]');
 		const copyButton = share.querySelector<HTMLButtonElement>('[data-copy-link]');
+		const emailLink = share.querySelector<HTMLAnchorElement>('[data-share-email]');
 		const language = () => document.documentElement.lang === 'ja' ? 'ja' : 'en';
-		const currentUrl = () => {
-			const url = new URL(window.location.href);
-			url.searchParams.set('lang', language());
-			return url.href;
-		};
+		const currentUrl = () => new URL(
+			language() === 'ja' ? '/ja/featured-work/ishi/' : '/featured-work/ishi/',
+			window.location.origin,
+		).href;
 		const shareText = () => share.dataset[`text${language() === 'ja' ? 'Ja' : 'En'}`] ?? '';
 		const shareTitle = () => share.dataset[`title${language() === 'ja' ? 'Ja' : 'En'}`] ?? '';
 		const updateInterface = () => {
@@ -66,6 +68,7 @@ const encodedInitialTitle = encodeURIComponent(copy.shareTitle);
 			if (shareLabel) shareLabel.textContent = share.dataset[`shareLabel${suffix}`] ?? '';
 			menu?.setAttribute('aria-label', share.dataset[`menuLabel${suffix}`] ?? '');
 			if (copyButton) copyButton.textContent = share.dataset[`copyLabel${suffix}`] ?? '';
+			if (emailLink) emailLink.textContent = share.dataset[`emailLabel${suffix}`] ?? 'Email';
 		};
 		const updateLinks = () => {
 			const url = currentUrl();

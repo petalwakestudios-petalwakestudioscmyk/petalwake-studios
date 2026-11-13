@@ -9,20 +9,18 @@ import { localeFromPath, localizedPath } from '../i18n/routing';
 
 interface Props {
 	showConversationCta?: boolean;
+	showNewsletter?: boolean;
 }
 
 const year = new Date().getFullYear();
 const pathname = Astro.url.pathname;
-const ishiRoute = pathname.startsWith('/featured-work/ishi');
-const locale = ishiRoute
-	? (Astro.url.searchParams.get('lang') === 'ja' ? 'ja' : 'en')
-	: localeFromPath(pathname);
+const locale = localeFromPath(pathname);
 const labels = common[locale];
 
 const defaultShowCta = false;
 
 const isNotFoundPage = pathname.includes('/404');
-const isReaderPage = pathname.startsWith('/featured-work/ishi/read');
+const isReaderPage = pathname.includes('/featured-work/ishi/read');
 const defaultShowNewsletter = SITE_SETTINGS.showNewsletter && !isNotFoundPage && !isReaderPage;
 
 const {
@@ -32,6 +30,7 @@ const {
 ---
 
 {showConversationCta && <GlobalConversationCTA locale={locale} sourcePath={pathname} />}
+{showNewsletter && <NewsletterSubscription locale={locale} />}
 
 <footer class="site-footer">
 	<a class="site-footer__name" href={localizedPath('/', locale)}>{SITE_TITLE}</a>

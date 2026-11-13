@@ -14,10 +14,11 @@ if (!project) throw new Error('The ISHI manga project is missing from src/data/m
 if (!project.coverImage) throw new Error('The ISHI cover image is missing from src/data/manga.ts.');
 if (project.status !== 'available') throw new Error('The ISHI Featured Work entry must remain marked as available.');
 const status = language === 'ja' ? '公開中' : 'Available Now';
+const ishiHref = language === 'ja' ? '/ja/featured-work/ishi/' : ISHI_PATH;
 ---
 
 <article class="work-medium work-medium--ishi">
-	<a class="work-medium__image ishi-feature__image" href={`${ISHI_PATH}?lang=${language}`} aria-label={accessibleName}>
+	<a class="work-medium__image ishi-feature__image" href={ishiHref} aria-label={accessibleName}>
 		<img
 			src={project.coverImage}
 			alt={project.coverAlt?.[language] ?? ''}
@@ -31,7 +32,7 @@ const status = language === 'ja' ? '公開中' : 'Available Now';
 		<p class="eyebrow">{language === 'ja' ? 'オリジナルマンガ' : 'Original Manga'} · {status}</p>
 		<h3>{language === 'ja' ? project.titleJa : project.title} {language === 'en' && <span lang="ja">石</span>}</h3>
 		<p class="ishi-feature__subtitle" lang={language}>{copy.subtitle}</p>
-		<a class="work-medium__link" href={`${ISHI_PATH}?lang=${language}`} aria-label={accessibleName}>
+		<a class="work-medium__link" href={ishiHref} aria-label={accessibleName}>
 			{language === 'ja' ? '作品を読む' : 'Read ISHI'} <span aria-hidden="true">↗</span>
 		</a>
 	</div>

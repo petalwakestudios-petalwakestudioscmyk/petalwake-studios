@@ -128,7 +128,7 @@ const featuredFilm = getFeaturedFilm();
 					</a>
 					<div class="film-feature__info">
 						<p class="eyebrow">FILM · {t.filmType}</p>
-						<h3>{featuredFilm.title}</h3>
+						<h3>{featuredFilm.title} <span class="film-feature__ja-sub">（最後の冬）</span></h3>
 						<p class="film-feature__logline">{featuredFilm.slug === 'the-last-winter' ? ja.film.shortDescription : featuredFilm.shortDescription}</p>
 						<div class="film-feature__links">
 							<a href={featuredFilm.youtubeUrl} target="_blank" rel="noopener noreferrer">
@@ -156,9 +156,9 @@ const featuredFilm = getFeaturedFilm();
 					<div class="home-artwork__grid">
 						{FEATURED_ARTWORK.map((item) => (
 							<a class="home-artwork__card" href={localizedPath('/artwork/', 'ja')}>
-								<img src={item.thumbnail} srcset={item.srcset} sizes="(min-width: 1000px) 28vw, (min-width: 601px) 42vw, calc(100vw - 48px)" alt={item.alt} width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async" />
-								<span>{item.collection}</span>
-								<strong>{item.title}</strong>
+								<img src={item.thumbnail} srcset={item.srcset} sizes="(min-width: 1000px) 28vw, (min-width: 601px) 42vw, calc(100vw - 48px)" alt={item.altJa} width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async" />
+								<span>{item.collectionJa}</span>
+								<strong>{item.titleJa}</strong>
 							</a>
 						))}
 					</div>

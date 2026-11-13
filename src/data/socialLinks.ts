@@ -1,11 +1,12 @@
-export type SocialPlatform = 'instagram' | 'youtube';
+export type SocialPlatform = 'instagram' | 'note' | 'line' | 'youtube';
 
 export interface SocialLink {
 	platform: SocialPlatform;
 	name: string;
 	url: string;
 	accessibleLabel: string;
-	icon: SocialPlatform;
+	accessibleLabelByLocale?: Record<'en' | 'ja', string>;
+	icon?: 'instagram' | 'youtube';
 	enabled: boolean;
 }
 
@@ -41,6 +42,28 @@ export const SOCIAL_LINKS: SocialLink[] = [
 		url: 'https://www.instagram.com/petalwakestudios/',
 		accessibleLabel: 'Petalwake Studios on Instagram',
 		icon: 'instagram',
+		enabled: true,
+	},
+	{
+		platform: 'note',
+		name: 'note',
+		url: 'https://note.com/petalwakestudios',
+		accessibleLabel: 'Petalwake Studios on note',
+		accessibleLabelByLocale: {
+			en: 'Petalwake Studios on note',
+			ja: 'Petalwake Studiosのnote',
+		},
+		enabled: true,
+	},
+	{
+		platform: 'line',
+		name: 'LINE',
+		url: 'https://line.me/ti/p/T5XCLqFt88',
+		accessibleLabel: 'Petalwake Studios on LINE',
+		accessibleLabelByLocale: {
+			en: 'Petalwake Studios on LINE',
+			ja: 'Petalwake StudiosのLINE',
+		},
 		enabled: true,
 	},
 	{

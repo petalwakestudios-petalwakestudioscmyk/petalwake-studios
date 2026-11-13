@@ -17,6 +17,10 @@ const featuredFilms = FILMS.filter((film) => film.featured);
 		<BaseHead
 			title={`Films & Animation | ${SITE_TITLE}`}
 			description={WORK_DESCRIPTION}
+			image={featuredFilms[0]?.thumbnail ?? '/images/the-last-winter-thumbnail.webp'}
+			imageAlt={featuredFilms[0]?.thumbnailAlt ?? 'A scene from The Last Winter, showing two characters in a winter-lit room.'}
+			imageWidth={featuredFilms[0]?.imageWidth ?? 1280}
+			imageHeight={featuredFilms[0]?.imageHeight ?? 720}
 		/>
 	</head>
 	<body class="work-page">

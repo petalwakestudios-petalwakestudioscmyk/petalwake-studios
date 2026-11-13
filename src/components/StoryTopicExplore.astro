@@ -1,4 +1,5 @@
 ---
+import type { Story } from '../data/stories/types';
 import { STORY_FORMATS, type StoryFormat } from '../data/stories/types';
 import { STORY_FORMAT_INFOS } from '../data/stories/collections';
 import { LETTERS_TOPIC_META } from '../data/letters-topics/meta';
@@ -8,9 +9,13 @@ import type { Locale } from '../i18n/routing';
 interface Props {
 	locale: Locale;
 	activeFormat?: StoryFormat | 'all';
+	stories?: Story[];
 }
 
-const { locale } = Astro.props;
+const { locale, stories } = Astro.props;
+const visibleFormats = STORY_FORMATS.filter(
+	(fmt) => !stories || stories.some((story) => story.format === fmt),
+);
 
 const labels = {
 	ja: {
@@ -29,25 +34,23 @@ const labels = {
 ---
 
 <div class="story-explore" data-reveal>
-	<div class="story-explore__formats" role="tablist" aria-label={labels.formatHeading}>
+	<div class="story-explore__formats" role="group" aria-label={labels.formatHeading}>
 		<button
 			type="button"
-			role="tab"
 			class="story-explore__tab is-active"
 			data-format-tab="all"
-			aria-selected="true"
+			aria-pressed="true"
 		>
 			{labels.all}
 		</button>
-		{STORY_FORMATS.map((fmt) => {
+		{visibleFormats.map((fmt) => {
 			const info = STORY_FORMAT_INFOS[fmt];
 			return (
 				<button
 					type="button"
-					role="tab"
 					class="story-explore__tab"
 					data-format-tab={fmt}
-					aria-selected="false"
+					aria-pressed="false"
 				>
 					{info.label[locale]}
 				</button>
@@ -77,25 +80,38 @@ const labels = {
 <script>
 	const formatTabs = document.querySelectorAll<HTMLButtonElement>('[data-format-tab]');
 	const storyCards = document.querySelectorAll<HTMLElement>('[data-story-format]');
+	const emptyNotice = document.querySelector<HTMLElement>('[data-stories-empty]');
+	const resetButton = document.querySelector<HTMLButtonElement>('[data-stories-reset]');
+	const allTab = document.querySelector<HTMLButtonElement>('[data-format-tab="all"]');
+
+	const applyFilter = (targetFormat: string) => {
+		formatTabs.forEach((tab) => {
+			const isMatch = tab.dataset.formatTab === targetFormat;
+			tab.classList.toggle('is-active', isMatch);
+			tab.setAttribute('aria-pressed', String(isMatch));
+		});
+
+		let visibleCount = 0;
+		storyCards.forEach((card) => {
+			const matches = targetFormat === 'all' || card.dataset.storyFormat === targetFormat;
+			card.hidden = !matches;
+			card.style.display = matches ? '' : 'none';
+			if (matches) visibleCount += 1;
+		});
+
+		if (emptyNotice) {
+			emptyNotice.hidden = visibleCount > 0;
+		}
+	};
 
 	formatTabs.forEach((tab) => {
 		tab.addEventListener('click', () => {
-			const targetFormat = tab.dataset.formatTab;
-			formatTabs.forEach((t) => {
-				t.classList.remove('is-active');
-				t.setAttribute('aria-selected', 'false');
-			});
-			tab.classList.add('is-active');
-			tab.setAttribute('aria-selected', 'true');
-
-			storyCards.forEach((card) => {
-				const cardFormat = card.dataset.storyFormat;
-				if (!targetFormat || targetFormat === 'all' || cardFormat === targetFormat) {
-					card.style.display = '';
-				} else {
-					card.style.display = 'none';
-				}
-			});
+			applyFilter(tab.dataset.formatTab ?? 'all');
 		});
+	});
+
+	resetButton?.addEventListener('click', () => {
+		applyFilter('all');
+		allTab?.focus();
 	});
 </script>

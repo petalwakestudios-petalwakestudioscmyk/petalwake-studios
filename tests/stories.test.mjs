@@ -223,12 +223,23 @@ test('source archive preserves founder poems and concept seeds verbatim', () => 
 	assert.ok(FOUNDER_SOURCE_TESTIMONY.originalText.includes('The Church at Brook Hills'));
 });
 
-test('Option B editorial policy: 7 published works in public catalog and 5 preserved archived stories', () => {
-	// 1. Exactly 7 published works in STORIES_LIST and getAllStorySlugs
-	const publishedSlugs = getAllStorySlugs();
-	assert.equal(publishedSlugs.length, 7, 'exactly 7 published stories');
-	assert.equal(STORIES_LIST.length, 7);
-	assert.deepEqual(publishedSlugs.sort(), [
+test('editorial catalog matches content/stories/*.json and preserves required published and draft baseline works', async () => {
+	const fs = await import('node:fs');
+	const path = await import('node:path');
+	const storiesDir = path.resolve(process.cwd(), 'content', 'stories');
+	const diskRecords = fs.readdirSync(storiesDir)
+		.filter((file) => file.endsWith('.json'))
+		.map((file) => JSON.parse(fs.readFileSync(path.join(storiesDir, file), 'utf8')));
+
+	const diskPublishedSlugs = diskRecords.filter((item) => item.status === 'published').map((item) => item.slug).sort();
+	const diskDraftSlugs = diskRecords.filter((item) => item.status === 'draft').map((item) => item.slug).sort();
+
+	// 1. Public catalog matches published JSON files on disk and includes baseline works
+	const publishedSlugs = getAllStorySlugs().sort();
+	assert.ok(publishedSlugs.length >= 7, 'at least 7 published baseline stories');
+	assert.equal(STORIES_LIST.length, publishedSlugs.length);
+	assert.deepEqual(publishedSlugs, diskPublishedSlugs);
+	for (const requiredSlug of [
 		'abyss',
 		'from-familiarity-to-grace',
 		'the-constellation-of-empty-cups',
@@ -236,25 +247,30 @@ test('Option B editorial policy: 7 published works in public catalog and 5 prese
 		'the-petal-and-the-current',
 		'the-pilgrim-of-the-eighth-station',
 		'the-shoot-beneath-the-frost',
-	].sort());
+	]) {
+		assert.ok(publishedSlugs.includes(requiredSlug), `missing required published story ${requiredSlug}`);
+	}
 
-	// 2. Exactly 5 earlier nocturnal stories preserved in repository
-	const archivedSlugs = getAllArchivedStorySlugs();
-	assert.equal(archivedSlugs.length, 5, 'exactly 5 archived stories preserved');
-	assert.equal(ARCHIVED_STORIES_LIST.length, 5);
-	assert.deepEqual(archivedSlugs.sort(), [
+	// 2. Archived drafts match draft JSON files on disk and preserve earlier nocturnal stories
+	const archivedSlugs = getAllArchivedStorySlugs().sort();
+	assert.ok(archivedSlugs.length >= 5, 'at least 5 draft stories preserved');
+	assert.equal(ARCHIVED_STORIES_LIST.length, archivedSlugs.length);
+	assert.deepEqual(archivedSlugs, diskDraftSlugs);
+	for (const requiredDraft of [
 		'lights-along-the-sumida',
 		'salt-and-winter-stars',
 		'the-carpenter-by-the-sea',
 		'the-sound-of-rain-clearing',
 		'unwritten-letters',
-	].sort());
+	]) {
+		assert.ok(archivedSlugs.includes(requiredDraft), `missing required draft story ${requiredDraft}`);
+	}
 
 	// 3. Beyond the Night collection is removed from public collections
 	assert.equal(STORY_COLLECTIONS['beyond-the-night'], undefined, 'beyond-the-night must not be in public collections');
 	assert.ok(STORY_COLLECTIONS['the-wonder-of-grace'], 'the-wonder-of-grace must be the active collection');
 
-	// 4. Archived stories are not in STORIES_LIST or getAllStorySlugs
+	// 4. Draft/archived stories are not in STORIES_LIST or getAllStorySlugs
 	for (const slug of archivedSlugs) {
 		assert.equal(STORIES_DATA[slug], undefined);
 		assert.ok(!publishedSlugs.includes(slug));

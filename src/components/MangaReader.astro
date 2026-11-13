@@ -126,15 +126,26 @@ const pageError = (page: number) => language === 'ja'
 	};
 
 	project?.querySelectorAll<HTMLAnchorElement>('[data-reader-language]').forEach((link) => {
-		link.addEventListener('click', (event) => {
+		link.addEventListener('click', () => {
 			const language = link.dataset.readerLanguage;
 			if (language !== 'en' && language !== 'ja') return;
-			event.preventDefault();
-			if (language !== reader?.dataset.language) updateLanguage(language, true);
+			try {
+				localStorage.setItem('petalwake-language', language);
+			} catch (error) {
+				console.warn('The language preference could not be saved in this browser.', error);
+			}
 		});
 	});
+	if (
+		reader?.dataset.language === 'en'
+		&& new URLSearchParams(window.location.search).get('lang') === 'ja'
+	) {
+		updateLanguage('ja', false);
+	}
 	window.addEventListener('popstate', () => {
-		updateLanguage(new URL(window.location.href).searchParams.get('lang') === 'ja' ? 'ja' : 'en');
+		const isStaticJa = window.location.pathname.startsWith('/ja/');
+		const hasQueryJa = new URL(window.location.href).searchParams.get('lang') === 'ja';
+		updateLanguage(isStaticJa || hasQueryJa ? 'ja' : 'en');
 	});
 
 	for (const page of pages) {
