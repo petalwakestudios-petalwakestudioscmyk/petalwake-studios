@@ -122,11 +122,6 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 					loading="eager"
 					decoding="async"
 				/>
-				{((locale === 'ja' ? story.coverImage.caption_ja : story.coverImage.caption_en) || story.coverImage.caption?.[locale]) && (
-					<p class="story-reading__image-caption">
-						{(locale === 'ja' ? story.coverImage.caption_ja : story.coverImage.caption_en) || story.coverImage.caption?.[locale]}
-					</p>
-				)}
 			</div>
 		)}
 
