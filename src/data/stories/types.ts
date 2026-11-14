@@ -85,7 +85,6 @@ export interface ContentImage {
 	caption_ja?: string;
 	width: number;
 	height: number;
-	objectPosition?: string;
 	alt?: LocalizedText;
 	caption?: LocalizedText;
 }

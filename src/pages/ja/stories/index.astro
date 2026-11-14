@@ -1,13 +1,9 @@
 ---
 export const prerender = true;
 
-import '../../../styles/pws-editorial.css';
 import BaseHead from '../../../components/BaseHead.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
-import EditorialHero from '../../../components/editorial/EditorialHero.astro';
-import EditorialSection from '../../../components/editorial/EditorialSection.astro';
-import SectionEyebrow from '../../../components/editorial/SectionEyebrow.astro';
 import StoryFeatured from '../../../components/StoryFeatured.astro';
 import StoryCollectionBanner from '../../../components/StoryCollectionBanner.astro';
 import StoryTopicExplore from '../../../components/StoryTopicExplore.astro';
@@ -28,13 +24,13 @@ const lettersHref = localizedPath('/letters/', 'ja');
 			language="ja"
 			title={`物語 | ${SITE_TITLE}`}
 			description="Petalwake Studios が届ける物語、詩、随筆。喪失や孤独、赦し、そしてキリスト教の希望をめぐる静かな文学的思索。"
-			image={featuredStory.coverImage?.src ?? '/images/stories/the-pilgrim-of-the-eighth-station-anime.png'}
-			imageAlt={featuredStory.coverImage?.alt_ja ?? '「八合目の巡礼」のアートワーク。'}
-			imageWidth={featuredStory.coverImage?.width ?? 1536}
-			imageHeight={featuredStory.coverImage?.height ?? 1024}
+			image="/images/letters/topics/letters-loss-hero.webp"
+			imageAlt="静かな部屋の低いテーブルに置かれた二つの湯のみと、空いた座布団。"
+			imageWidth={1672}
+			imageHeight={941}
 		/>
 	</head>
-	<body class="stories-page pws-editorial" lang="ja">
+	<body class="stories-page" lang="ja">
 		<a class="skip-link" href="#main-content">本文へ移動</a>
 		<SiteHeader />
 		<main
@@ -43,37 +39,36 @@ const lettersHref = localizedPath('/letters/', 'ja');
 			data-analytics-view="stories_view"
 			data-source-page="/ja/stories/"
 		>
-			<EditorialHero
-				eyebrow="物語"
-				eyebrowSecondary="Stories"
-				eyebrowSecondaryLang="en"
-				title="心に、小さな灯りをともす物語。"
-				subtitle="日常の片隅で、あるいは誰もが寝静まった夜のために。"
-				subtitleLang="ja"
-			>
-				<p>
-					短編小説、詩、随筆、そして個人的な語りの記録。喪失や孤独、言えなかった言葉、そして静かに訪れる赦しと希望の気配を、急ぐことなく丁寧に紡いでいます。
-				</p>
-				<p>
-					ご自身のペースでお読みください。今日すべてを読み終える必要はありません。いつでも、静けさが必要になったときにここへお戻りください。
-				</p>
-			</EditorialHero>
+			<header class="stories-hero" data-reveal>
+				<p class="eyebrow">物語 · STORIES</p>
+				<h1>心に、小さな灯りをともす物語。</h1>
+				<p class="stories-hero__ja-sub">日常の片隅で、あるいは誰もが寝静まった夜のために。</p>
+				<div class="stories-hero__welcome">
+					<p>
+						短編小説、詩、随筆、そして個人的な語りの記録。喪失や孤独、言えなかった言葉、そして静かに訪れる赦しと希望の気配を、急ぐことなく丁寧に紡いでいます。
+					</p>
+					<p>
+						ご自身のペースでお読みください。今日すべてを読み終える必要はありません。いつでも、静けさが必要になったときにここへお戻りください。
+					</p>
+				</div>
+			</header>
 
 			<!-- 注目作品 -->
 			<StoryFeatured story={featuredStory} locale="ja" />
 
+			<!-- 特集: 夜の向こう -->
+			{collection && <StoryCollectionBanner collection={collection} locale="ja" />}
+
 			<!-- 形式・テーマ別一覧 -->
-			<EditorialSection id="stories-directory" labelledBy="all-stories-heading" bordered={true}>
-				<div class="stories-catalog__header">
-					<div>
-						<SectionEyebrow label="物語の目録" secondaryLabel="Directory" secondaryLang="en" />
-						<h2 id="all-stories-heading" class="stories-catalog__heading">最近の作品と思索</h2>
-					</div>
+			<section class="stories-catalog section-wrap" aria-labelledby="all-stories-heading" data-reveal>
+				<div class="section-heading">
+					<p class="eyebrow">物語の目録</p>
+					<h2 id="all-stories-heading">最近の作品と思索</h2>
 				</div>
 
 				<StoryTopicExplore locale="ja" stories={STORIES_LIST} />
 
-				<div class="stories-grid" id="stories-grid" data-active-filter="all" aria-label="作品一覧">
+				<div class="stories-grid" id="stories-grid" aria-label="作品一覧">
 					{STORIES_LIST.map((story) => (
 						<div data-story-format={story.format} class="stories-grid__item">
 							<StoryCard story={story} locale="ja" />
@@ -85,15 +80,12 @@ const lettersHref = localizedPath('/letters/', 'ja');
 					<p>現在、この形式に該当する作品はありません。</p>
 					<button type="button" class="button button--quiet" data-stories-reset>すべての作品を表示する</button>
 				</div>
-			</EditorialSection>
-
-			<!-- 特集: 恵みの驚き -->
-			{collection && <StoryCollectionBanner collection={collection} locale="ja" />}
+			</section>
 
 			<!-- 手紙の部屋への扉 -->
-			<section class="stories-letters-doorway pws-section" aria-labelledby="stories-doorway-heading" data-reveal>
+			<section class="stories-letters-doorway section-wrap" aria-labelledby="stories-doorway-heading" data-reveal>
 				<div class="stories-letters-doorway__inner">
-					<SectionEyebrow label="静かな対話のために" secondaryLabel="Letters" secondaryLang="en" />
+					<p class="eyebrow">静かな対話のために</p>
 					<h2 id="stories-doorway-heading">物語を読んで、心に浮かんだ思いはありませんか。</h2>
 					<p>
 						物語は時に、自分一人では言葉にできなかった感情にそっと光を当てます。もし心の中に、誰にも言えなかった記憶や、抱えきれない迷いが残っているなら、「手紙」の部屋へお越しください。

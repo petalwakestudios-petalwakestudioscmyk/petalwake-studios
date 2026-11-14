@@ -2,7 +2,6 @@
 import type { StoryCollection } from '../data/stories/types';
 import { getStoryBySlug, storyPath } from '../data/stories';
 import type { Locale } from '../i18n/routing';
-import SectionEyebrow from './editorial/SectionEyebrow.astro';
 
 interface Props {
 	collection: StoryCollection;
@@ -13,40 +12,36 @@ const { collection, locale } = Astro.props;
 const stories = collection.storySlugs
 	.map((slug) => getStoryBySlug(slug))
 	.filter((s): s is NonNullable<typeof s> => Boolean(s));
+
+const headingEyebrow = locale === 'ja' ? '特集 · EDITORIAL COLLECTION' : 'Editorial Feature · 特集';
 ---
 
-<section class="pws-section pws-section--bordered" aria-labelledby="collection-title" data-reveal>
-	<div class="story-collection">
-		<div class="story-collection__header">
-			<SectionEyebrow
-				label={locale === 'ja' ? '特集' : 'Editorial Collection'}
-				secondaryLabel={locale === 'ja' ? 'Collection' : '特集'}
-				secondaryLang={locale === 'ja' ? 'en' : 'ja'}
-			/>
-			<h2 id="collection-title" class="story-collection__title">{collection.title[locale]}</h2>
-			<p class="story-collection__subtitle">{collection.subtitle[locale]}</p>
-			<p class="story-collection__description">{collection.description[locale]}</p>
-		</div>
+<section class="story-collection section-wrap" aria-labelledby="collection-title" data-reveal>
+	<div class="story-collection__header">
+		<p class="eyebrow">{headingEyebrow}</p>
+		<h2 id="collection-title" class="story-collection__title">{collection.title[locale]}</h2>
+		<p class="story-collection__subtitle">{collection.subtitle[locale]}</p>
+		<p class="story-collection__description">{collection.description[locale]}</p>
+	</div>
 
-		<div class="story-collection__grid">
-			{stories.map((story) => {
-				const content = story.content[locale];
-				const path = storyPath(story.slug, locale);
-				return (
-					<a href={path} class="story-collection__card">
-						<div class="story-collection__card-meta">
-							<span class="story-collection__time">
-								{locale === 'ja' ? `${story.readingTimeMinutes}分` : `${story.readingTimeMinutes} min`}
-							</span>
-						</div>
-						<h3 class="story-collection__card-title">{content.title}</h3>
-						<p class="story-collection__card-lead">{content.lead}</p>
-						<span class="story-collection__card-cta">
-							{locale === 'ja' ? '読む' : 'Read'} <span aria-hidden="true">→</span>
+	<div class="story-collection__grid">
+		{stories.map((story) => {
+			const content = story.content[locale];
+			const path = storyPath(story.slug, locale);
+			return (
+				<a href={path} class="story-collection__card">
+					<div class="story-collection__card-meta">
+						<span class="story-collection__time">
+							{locale === 'ja' ? `${story.readingTimeMinutes}分` : `${story.readingTimeMinutes}m`}
 						</span>
-					</a>
-				);
-			})}
-		</div>
+					</div>
+					<h3 class="story-collection__card-title">{content.title}</h3>
+					<p class="story-collection__card-lead">{content.lead}</p>
+					<span class="story-collection__card-cta">
+						{locale === 'ja' ? '読む' : 'Read'} <span aria-hidden="true">→</span>
+					</span>
+				</a>
+			);
+		})}
 	</div>
 </section>

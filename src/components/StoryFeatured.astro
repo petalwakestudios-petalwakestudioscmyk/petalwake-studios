@@ -5,7 +5,6 @@ import { STORY_FORMAT_INFOS } from '../data/stories/collections';
 import { LETTERS_TOPIC_META_BY_SLUG } from '../data/letters-topics/meta';
 import { storyPath } from '../data/stories';
 import type { Locale } from '../i18n/routing';
-import SectionEyebrow from './editorial/SectionEyebrow.astro';
 
 interface Props {
 	story: Story;
@@ -22,37 +21,30 @@ const readTimeLabel = locale === 'ja'
 	? `${story.readingTimeMinutes}分で読めます`
 	: `${story.readingTimeMinutes} min read`;
 
+const featuredEyebrow = locale === 'ja' ? '注目の作品 · FEATURED STORY' : 'Featured Story · 今月の作品';
 const readCtaLabel = locale === 'ja' ? '物語を読む' : 'Read Story';
-const objectPosition = story.coverImage?.objectPosition || 'center center';
 ---
 
-<section class="story-featured pws-section" aria-labelledby="featured-story-title" data-reveal>
+<section class="story-featured section-wrap" aria-labelledby="featured-story-title" data-reveal>
 	<div class="story-featured__inner">
 		{story.coverImage && (
 			<a href={path} class="story-featured__image-link" tabindex="-1" aria-hidden="true">
 				<div class="story-featured__image-wrap">
 					<img
 						src={story.coverImage.src}
-						alt=""
+						alt={story.coverImage.alt_en ? (locale === 'ja' ? story.coverImage.alt_ja : story.coverImage.alt_en) : (story.coverImage.alt?.[locale] ?? '')}
 						width={story.coverImage.width}
 						height={story.coverImage.height}
 						class="story-featured__image"
-						style={`object-position: ${objectPosition};`}
 						loading="eager"
-						fetchpriority="high"
 						decoding="async"
 					/>
-					<div class="pws-frame__scrim" aria-hidden="true"></div>
 				</div>
 			</a>
 		)}
 		<div class="story-featured__content">
 			<div class="story-featured__eyebrow-row">
-				<SectionEyebrow
-					label={locale === 'ja' ? '注目の作品' : 'Featured Story'}
-					secondaryLabel={locale === 'ja' ? 'Featured' : '今月の作品'}
-					secondaryLang={locale === 'ja' ? 'en' : 'ja'}
-				/>
+				<p class="eyebrow">{featuredEyebrow}</p>
 				<span class="story-featured__format-badge">{formatInfo.label[locale]}</span>
 			</div>
 			<h2 id="featured-story-title" class="story-featured__title">
@@ -60,7 +52,7 @@ const objectPosition = story.coverImage?.objectPosition || 'center center';
 			</h2>
 			{content.subtitle && <p class="story-featured__subtitle">{content.subtitle}</p>}
 			<p class="story-featured__lead">{content.lead}</p>
-
+			
 			<div class="story-featured__meta">
 				<div class="story-featured__byline">
 					<span class="story-featured__author-name">{publishing.byline[locale]}</span>
