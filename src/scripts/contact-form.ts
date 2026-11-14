@@ -8,6 +8,7 @@ import {
 	type ResponsePreference,
 } from '../lib/contact-contract';
 import { contactMessages } from '../i18n/contact-messages';
+import { isLettersTopicSlug, LETTERS_TOPIC_META_BY_SLUG } from '../data/letters-topics/meta';
 import { trackPetalwakeEvent } from '../lib/analytics';
 import type { Locale } from '../i18n/routing';
 
@@ -248,13 +249,17 @@ function applySafeQueryContext() {
 	const rawType = params.get('type')?.trim() ?? '';
 	const rawIntent = params.get('intent')?.trim() ?? '';
 
-	if (rawTopic && CONTACT_TOPICS.includes(rawTopic as (typeof CONTACT_TOPICS)[number]) && topicSelect) {
-		topicSelect.value = rawTopic;
+	if (rawTopic && topicSelect) {
+		if (CONTACT_TOPICS.includes(rawTopic as (typeof CONTACT_TOPICS)[number])) {
+			topicSelect.value = rawTopic;
+		} else if (isLettersTopicSlug(rawTopic)) {
+			topicSelect.value = LETTERS_TOPIC_META_BY_SLUG[rawTopic].contactCategory;
+		}
 	}
 
 	if (rawFrom && SAFE_SLUG_PATTERN.test(rawFrom)) {
 		if (sourceWorkInput) sourceWorkInput.value = rawFrom;
-		if (!rawTopic && topicSelect && !topicSelect.value) {
+		if (topicSelect && !topicSelect.value) {
 			topicSelect.value = 'work';
 		}
 	}

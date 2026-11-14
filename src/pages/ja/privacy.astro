@@ -42,7 +42,7 @@ import { localizedPath } from '../../i18n/routing';
 					<li>作品ページや「今夜のために」などのリンクから移動された場合、どの作品・ページから来られたかを示す安全な識別子（個人情報は含まれません）</li>
 				</ul>
 				<p>
-					また、自動化されたスパムを防ぐため、Cloudflare Turnstileによる一度限りの確認トークンと基本的な送信時間チェックを処理します。Cloudflare WorkerはCloudflareが提供する接続元IPアドレス（`CF-Connecting-IP`）を読み取り、Turnstileの検証と短時間の送信回数制限（レートリミット）のキーとして使用します。IPアドレスがメール本文に含まれることはありません。
+					また、自動化されたスパムを防ぐため、Cloudflare Turnstileによる一度限りの確認トークンと基本的な送信時間チェックを処理します。Cloudflare WorkerはCloudflareが提供する接続元IPアドレス（<code>CF-Connecting-IP</code>）を読み取り、Turnstileの検証と短時間の送信回数制限（レートリミット）のキーとして使用します。IPアドレスがメール本文に含まれることはありません。
 				</p>
 			</section>
 
@@ -59,7 +59,7 @@ import { localizedPath } from '../../i18n/routing';
 			<section>
 				<h2>3. メール配信とデータの保管</h2>
 				<p>
-					手紙フォームの送信先はCloudflare Workers上で動作しており、入力内容をメモリ上で検証したうえで、メール配信サービスである<strong>Resend</strong>を通じてPetalwake Studiosの受信ボックスへ転送します。メールアドレスを入力された場合は、返信先（`Reply-To`）として設定されます。
+					手紙フォームの送信先はCloudflare Workers上で動作しており、入力内容をメモリ上で検証したうえで、メール配信サービスである<strong>Resend</strong>を通じてPetalwake Studiosの受信ボックスへ転送します。メールアドレスを入力された場合は、返信先（<code>Reply-To</code>）として設定されます。
 				</p>
 				<p>
 					当ウェブサイト自体がデータベースに手紙の本文を保存したり、エラーログにメッセージ本文を記録したりすることはありません。届いたメールはスタジオの受信ボックスおよびResendのシステムにて、同社の規約とアカウント設定に基づき処理されます。一定の自動保存期間は定めておらず、保管運用の方針についてはスタジオ運営者の確認事項としています。
@@ -79,21 +79,21 @@ import { localizedPath } from '../../i18n/routing';
 			<section>
 				<h2>5. CAPTCHA・ボット対策・ホスティング環境</h2>
 				<p>
-					当サイトおよび `/api/contact` エンドポイントは<strong>Cloudflare Workers</strong>上でホスティングされています。「手紙」ページでは<strong>Cloudflare Turnstile</strong>を読み込み、正規のブラウザからの送信であることを確認しています。Cloudflareはホスティングおよびセキュリティ保護の一環として、同社のポリシーに基づき技術的な通信データを処理する場合があります。
+					当サイトおよび <code>/api/contact</code> エンドポイントは<strong>Cloudflare Workers</strong>上でホスティングされています。「手紙」ページでは<strong>Cloudflare Turnstile</strong>を読み込み、正規のブラウザからの送信であることを確認しています。Cloudflareはホスティングおよびセキュリティ保護の一環として、同社のポリシーに基づき技術的な通信データを処理する場合があります。
 				</p>
 			</section>
 
 			<section>
 				<h2>6. Cookieとローカルストレージ</h2>
 				<p>
-					当サイトは独自のトラッキングCookieや `sessionStorage` を使用していません。ブラウザの `localStorage` は、以下の2つの表示設定を記憶するためにのみ使用されます。
+					当サイトは独自のトラッキングCookieや <code>sessionStorage</code> を使用していません。ブラウザの <code>localStorage</code> は、以下の2つの表示設定を記憶するためにのみ使用されます。
 				</p>
 				<ul>
 					<li><code>petalwake-language</code> — 選択された言語（日本語または英語）</li>
 					<li><code>petalwake-appearance</code> — 明示的に選択されたライト／ダーク表示モード</li>
 				</ul>
 				<p>
-					「手紙」ページで読み込まれるCloudflare Turnstileや、映画ページで再生ボタンを押した後に読み込まれるYouTubeのプライバシー強化埋め込み（`youtube-nocookie.com`）は、それぞれの提供元のポリシーに従ってブラウザ情報を処理する場合があります。
+					「手紙」ページで読み込まれるCloudflare Turnstileや、映画ページで再生ボタンを押した後に読み込まれるYouTubeのプライバシー強化埋め込み（<code>youtube-nocookie.com</code>）は、それぞれの提供元のポリシーに従ってブラウザ情報を処理する場合があります。
 				</p>
 			</section>
 

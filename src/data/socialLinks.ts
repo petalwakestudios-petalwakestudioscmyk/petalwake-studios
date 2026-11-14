@@ -41,6 +41,10 @@ export const SOCIAL_LINKS: SocialLink[] = [
 		name: 'Instagram',
 		url: 'https://www.instagram.com/petalwakestudios/',
 		accessibleLabel: 'Petalwake Studios on Instagram',
+		accessibleLabelByLocale: {
+			en: 'Petalwake Studios on Instagram',
+			ja: 'Petalwake StudiosのInstagram',
+		},
 		icon: 'instagram',
 		enabled: true,
 	},
@@ -71,6 +75,10 @@ export const SOCIAL_LINKS: SocialLink[] = [
 		name: 'YouTube',
 		url: 'https://www.youtube.com/@PetalwakeStudios',
 		accessibleLabel: 'Petalwake Studios on YouTube',
+		accessibleLabelByLocale: {
+			en: 'Petalwake Studios on YouTube',
+			ja: 'Petalwake StudiosのYouTube',
+		},
 		icon: 'youtube',
 		enabled: true,
 	},
