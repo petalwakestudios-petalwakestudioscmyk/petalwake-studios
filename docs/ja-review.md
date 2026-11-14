@@ -80,3 +80,14 @@ All items below are flagged **`NEEDS NATIVE REVIEW`**.
 | `src/pages/ja/letters.astro` | `data-source-titles` work labels & banner prefixes (`data-prefix-topic` / `data-prefix-work`) | `The Last Winter（最後の冬）`, `ISHI 石 — 静寂`, `オリジナル漫画`, `注目のアートワーク`, `映像作品`, `希望を見つける`, `今夜のために`, `この問いへの手紙として書いています：`, `この作品・ページについて書いています：`, `問いの振り返り` | NEEDS NATIVE REVIEW |
 | `src/scripts/contact-form.ts` | Dynamic work-context textarea placeholder | `「${matched.title}」に触れて心に浮かんだことを書いてみてください。` | NEEDS NATIVE REVIEW |
 | `src/data/ishi.ts`, `IshiShare.astro` | `ishiCopy.ja.shareEmail` in ISHI share options | `メール` | NEEDS NATIVE REVIEW |
+
+---
+
+## 5. Bilingual Quality Audit Fixes (`feature/unified-qa-polish`)
+
+| Location | Field / Context | Japanese String | Status |
+| :--- | :--- | :--- | :--- |
+| `content/stories/from-familiarity-to-grace.json` | `content.ja.blocks` (baptism paragraph, date & church name removed) | `私は洗礼を受けました。自らの力で生きてきた古い自分がキリストとともに葬られ、新しい命に生きる者とされたことを、公に告白したのです。それは道徳的な完成者になったことの証明ではなく、飢え果てた乞食が、豊かな命のパンを見出したことの告白でした。` | NEEDS NATIVE REVIEW |
+| `src/pages/ja/creative-process.astro` | `物語（Stories）` collection & story title parity fix | `たとえば連作『特集: 恵みの驚き』全6編のうち5編は創設者の原案をもとにAI支援により物語として大幅に発展させた作品であり、『知識から恵みへ』は人間による信仰の手記です。` | NEEDS NATIVE REVIEW |
+| `src/data/socialLinks.ts` | `accessibleLabelByLocale.ja` for Instagram and YouTube | `Petalwake StudiosのInstagram` / `Petalwake StudiosのYouTube` | NEEDS NATIVE REVIEW |
+| `src/pages/ja/letters.astro` | `contact-page__note` social follow note | `Instagram、note、LINE、または YouTubeでご覧いただけます。` | NEEDS NATIVE REVIEW |

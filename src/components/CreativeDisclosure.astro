@@ -136,16 +136,29 @@ const dynamicPayload = dynamicIshiLanguage
 	? JSON.stringify({
 			en: {
 				...defaultHeadings.en,
+				badgesAriaLabel: 'Production labels',
+				badges: labels.map((labelKey) => DISCLOSURE_LABEL_TEXT[labelKey]?.en ?? labelKey),
+				dimensions: activeDisclosure
+					? [
+							activeDisclosure.creativeOrigin && { label: defaultHeadings.en.originLabel, value: activeDisclosure.creativeOrigin.en },
+							activeDisclosure.humanAuthorshipAndDirection && { label: defaultHeadings.en.authorshipLabel, value: activeDisclosure.humanAuthorshipAndDirection.en },
+							activeDisclosure.writingScriptProcess && { label: defaultHeadings.en.writingLabel, value: activeDisclosure.writingScriptProcess.en },
+							activeDisclosure.visualProduction && { label: defaultHeadings.en.visualLabel, value: activeDisclosure.visualProduction.en },
+							activeDisclosure.musicAudioProduction && { label: defaultHeadings.en.musicLabel, value: activeDisclosure.musicAudioProduction.en },
+							activeDisclosure.translationProcess && { label: defaultHeadings.en.translationLabel, value: activeDisclosure.translationProcess.en },
+							activeDisclosure.editingAndCuration && { label: defaultHeadings.en.editingLabel, value: activeDisclosure.editingAndCuration.en },
+					  ].filter(Boolean)
+					: [],
 				compactNote:
 					compactNoteByLocale?.en ??
 					compactNote ??
 					activeDisclosure?.summary.en ??
-					resolvedCompactNote,
+					'Production note: This work was developed under human creative direction by Petalwake Studios with generative AI tools used in production.',
 				expandedOne:
 					expandedOneByLocale?.en ??
 					expandedOne ??
 					activeDisclosure?.expandedDescription?.en ??
-					resolvedExpandedOne,
+					'This work began with a human-created concept and was developed under human creative direction by Petalwake Studios.',
 				expandedTwo: expandedTwoByLocale?.en ?? expandedTwo ?? '',
 				human:
 					humanContributionsByLocale?.en ??
@@ -161,16 +174,29 @@ const dynamicPayload = dynamicIshiLanguage
 			},
 			ja: {
 				...defaultHeadings.ja,
+				badgesAriaLabel: '制作分類',
+				badges: labels.map((labelKey) => DISCLOSURE_LABEL_TEXT[labelKey]?.ja ?? labelKey),
+				dimensions: activeDisclosure
+					? [
+							activeDisclosure.creativeOrigin && { label: defaultHeadings.ja.originLabel, value: activeDisclosure.creativeOrigin.ja },
+							activeDisclosure.humanAuthorshipAndDirection && { label: defaultHeadings.ja.authorshipLabel, value: activeDisclosure.humanAuthorshipAndDirection.ja },
+							activeDisclosure.writingScriptProcess && { label: defaultHeadings.ja.writingLabel, value: activeDisclosure.writingScriptProcess.ja },
+							activeDisclosure.visualProduction && { label: defaultHeadings.ja.visualLabel, value: activeDisclosure.visualProduction.ja },
+							activeDisclosure.musicAudioProduction && { label: defaultHeadings.ja.musicLabel, value: activeDisclosure.musicAudioProduction.ja },
+							activeDisclosure.translationProcess && { label: defaultHeadings.ja.translationLabel, value: activeDisclosure.translationProcess.ja },
+							activeDisclosure.editingAndCuration && { label: defaultHeadings.ja.editingLabel, value: activeDisclosure.editingAndCuration.ja },
+					  ].filter(Boolean)
+					: [],
 				compactNote:
 					compactNoteByLocale?.ja ??
 					compactNote ??
 					activeDisclosure?.summary.ja ??
-					resolvedCompactNote,
+					'制作について：本作品は、Petalwakeによるクリエイティブディレクションのもと、制作に生成AIツールを使用しています。',
 				expandedOne:
 					expandedOneByLocale?.ja ??
 					expandedOne ??
 					activeDisclosure?.expandedDescription?.ja ??
-					resolvedExpandedOne,
+					'本作品は、人が生み出した原案・コンセプトから始まり、人によるクリエイティブディレクションのもとで制作されました。',
 				expandedTwo: expandedTwoByLocale?.ja ?? expandedTwo ?? '',
 				human:
 					humanContributionsByLocale?.ja ??
@@ -344,6 +370,9 @@ const dynamicPayload = dynamicIshiLanguage
 						{
 							heading: string;
 							ariaLabel: string;
+							badgesAriaLabel: string;
+							badges: string[];
+							dimensions: Array<{ label: string; value: string }>;
 							compactNote: string;
 							summary: string;
 							expandedOne: string;
@@ -360,6 +389,8 @@ const dynamicPayload = dynamicIshiLanguage
 					if (!next) return;
 					aside.setAttribute('aria-label', next.ariaLabel);
 					const heading = aside.querySelector<HTMLElement>('[data-disclosure-heading]');
+					const badgesList = aside.querySelector<HTMLElement>('.creative-disclosure__badges');
+					const dimensionsList = aside.querySelector<HTMLElement>('.creative-disclosure__dimensions');
 					const compactNote = aside.querySelector<HTMLElement>('[data-disclosure-compact-note]');
 					const summary = aside.querySelector<HTMLElement>('[data-disclosure-summary]');
 					const expandedOne = aside.querySelector<HTMLElement>('[data-disclosure-expanded-one]');
@@ -371,6 +402,22 @@ const dynamicPayload = dynamicIshiLanguage
 					const link = aside.querySelector<HTMLAnchorElement>('[data-disclosure-link]');
 					const learnMore = aside.querySelector<HTMLElement>('[data-disclosure-learn-more]');
 					if (heading) heading.textContent = next.heading;
+					if (badgesList && Array.isArray(next.badges)) {
+						badgesList.setAttribute('aria-label', next.badgesAriaLabel);
+						badgesList.querySelectorAll<HTMLElement>('li').forEach((li, index) => {
+							if (next.badges[index]) li.textContent = next.badges[index];
+						});
+					}
+					if (dimensionsList && Array.isArray(next.dimensions)) {
+						dimensionsList.querySelectorAll<HTMLElement>('.creative-disclosure__dimension').forEach((row, index) => {
+							const item = next.dimensions[index];
+							if (!item) return;
+							const dt = row.querySelector('dt');
+							const dd = row.querySelector('dd');
+							if (dt) dt.textContent = item.label;
+							if (dd) dd.textContent = item.value;
+						});
+					}
 					if (compactNote) compactNote.textContent = next.compactNote;
 					if (summary) summary.textContent = next.summary;
 					if (expandedOne) expandedOne.textContent = next.expandedOne;

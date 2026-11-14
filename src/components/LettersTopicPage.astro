@@ -99,9 +99,9 @@ const topicPath = lettersTopicPath(slug, locale);
 			language={locale}
 		/>
 	</head>
-	<body class="letters-topic-page">
+	<body class="letters-topic-page" lang={locale}>
 		<a class="skip-link" href="#main-content">
-			{locale === 'ja' ? '本文へスキップ' : 'Skip to content'}
+			{locale === 'ja' ? '本文へ移動' : 'Skip to content'}
 		</a>
 		<SiteHeader />
 		<main
@@ -243,9 +243,9 @@ const topicPath = lettersTopicPath(slug, locale);
 				<section class="letters-topic-scripture" aria-labelledby="topic-scripture-ref">
 					<div class="letters-topic-scripture__frame">
 						<p class="eyebrow">{locale === 'ja' ? '聖書' : 'Scripture'}</p>
-						<h3 id="topic-scripture-ref" class="letters-topic-scripture__ref">
+						<h2 id="topic-scripture-ref" class="letters-topic-scripture__ref">
 							{content.scripture.reference}
-						</h3>
+						</h2>
 						<div class="letters-topic-scripture__paraphrase">
 							{content.scripture.paraphrase.map((p) => (
 								<p>{p}</p>
