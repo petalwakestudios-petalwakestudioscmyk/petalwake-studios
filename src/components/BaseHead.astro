@@ -54,8 +54,9 @@ const organization = {
 	'@type': 'Organization',
 	'@id': organizationId,
 	name: 'Petalwake Studios',
+	alternateName: ['ペタルウェイク・スタジオ'],
 	url: Astro.site.href,
-	logo: new URL('/favicon.svg', Astro.site).href,
+	logo: new URL('/apple-touch-icon.png', Astro.site).href,
 	description: language === 'ja'
 		? 'Petalwake Studiosは、映画、アニメーション、漫画、アートを通してオリジナルの物語をつくる独立系クリエイティブスタジオです。'
 		: 'Petalwake Studios is an independent creative studio making original stories across film, animation, manga, and art.',
@@ -65,6 +66,16 @@ const organization = {
 		'https://www.youtube.com/@PetalwakeStudios',
 	],
 };
+const websiteSchema = isHomepage
+	? {
+			'@context': 'https://schema.org',
+			'@type': 'WebSite',
+			name: 'Petalwake Studios',
+			...(language === 'ja' ? { alternateName: 'ペタルウェイク・スタジオ' } : {}),
+			url: canonicalURL.href,
+			inLanguage: language,
+	  }
+	: undefined;
 ---
 
 <meta charset="utf-8" />
@@ -193,6 +204,7 @@ const organization = {
 <meta name="twitter:image" content={imageURL.href} />
 <meta name="twitter:image:alt" content={imageAlt} />
 <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+{websiteSchema && <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />}
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
 <script>

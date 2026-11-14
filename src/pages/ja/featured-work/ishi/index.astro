@@ -6,18 +6,37 @@ import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooter from '../../../../components/SiteFooter.astro';
 import IshiProject from '../../../../components/IshiProject.astro';
 import { MANGA_PROJECTS } from '../../../../data/manga';
+import { ja } from '../../../../i18n/ja';
 
 const language = 'ja' as const;
 const titles = {
 	en: 'Ishi | Original Manga by Petalwake Studios',
-	ja: '『ISHI 石』オリジナルマンガ | Petalwake Studios',
+	ja: ja.metadata.ishiTitle,
 };
 const descriptions = {
 	en: 'Read Ishi, an original atmospheric manga from Petalwake Studios exploring memory, discovery, and what waits beneath the surface.',
-	ja: '記憶と発見、そして地表の下で待ち続けるものを描く、Petalwake Studiosのオリジナルマンガ『ISHI 石』を読む。',
+	ja: ja.metadata.ishiDescription,
 };
 const ishi = MANGA_PROJECTS.find((project) => project.id === 'ishi');
 if (!ishi?.coverImage) throw new Error('The ISHI cover image is missing from src/data/manga.ts.');
+
+const ishiJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CreativeWork',
+	name: ishi.titleJa,
+	description: ja.metadata.ishiDescription,
+	url: new URL('/ja/featured-work/ishi/', Astro.site).href,
+	image: new URL(ishi.coverImage, Astro.site).href,
+	inLanguage: 'ja',
+	genre: 'SFミステリー',
+	publisher: {
+		'@type': 'Organization',
+		'@id': new URL('/#organization', Astro.site).href,
+		name: 'Petalwake Studios',
+		url: Astro.site.href,
+		logo: new URL('/apple-touch-icon.png', Astro.site).href,
+	},
+};
 ---
 
 <!doctype html>
@@ -31,6 +50,7 @@ if (!ishi?.coverImage) throw new Error('The ISHI cover image is missing from src
 			imageAlt={ishi.coverAlt?.ja}
 			imageWidth={ishi.coverWidth ?? 1254}
 			imageHeight={ishi.coverHeight ?? 1254}
+			jsonLd={ishiJsonLd}
 		/>
 	</head>
 	<body class="ishi-project-page" lang="ja">

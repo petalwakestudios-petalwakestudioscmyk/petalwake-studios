@@ -1,39 +1,47 @@
 export const ja = {
 	metadata: {
-		homeTitle: 'Petalwake Studios | 物語・映画・アニメーション・漫画・アート',
-		homeDescription: '物語、映画、アニメーション、漫画、アートを通してオリジナルの作品をつくる独立系クリエイティブスタジオ、Petalwake Studios。物語が、心に驚きを呼び覚ます。',
+		homeTitle: 'Petalwake Studios（ペタルウェイク・スタジオ）｜オリジナル漫画・短編アニメ・物語',
+		homeDescription:
+			'Petalwake Studios（ペタルウェイク・スタジオ）は、オリジナル漫画、短編アニメ、物語、アートを通して希望や心の奥に残る問いを描く独立系クリエイティブスタジオです。',
 		aboutTitle: 'スタジオについて | Petalwake Studios',
 		aboutDescription:
 			'映画、アニメーション、漫画、ビジュアルアートを通したPetalwake Studiosの創作姿勢と、作品の根底にあるキリスト教信仰をご紹介します。',
-		mangaTitle: 'オリジナル漫画 | Petalwake Studios',
-		mangaDescription: 'Petalwake Studiosのオリジナル漫画『ISHI 石』。プロローグ01「静寂」を英語版・日本語版で公開中。',
-		workTitle: '映像作品 | Petalwake Studios',
+		storiesTitle: '短編小説・詩・エッセイ｜Petalwake Studios',
+		storiesDescription:
+			'Petalwake Studiosがお届けする短編小説・詩・エッセイ・手記の一覧。喪失や孤独、言えなかった言葉、赦しとキリスト教の希望をめぐる静かな物語を掲載しています。',
+		mangaTitle: 'オリジナルSF漫画『ISHI 石』｜無料Web漫画',
+		mangaDescription:
+			'Petalwake StudiosのオリジナルSF漫画『ISHI 石』公式ページ。孤独や記憶、忘れられた石をめぐるプロローグ01「静寂」を、日本語版・英語版で無料公開しています。',
+		ishiTitle: '『ISHI 石』を読む｜オリジナルSF・Web漫画',
+		ishiDescription:
+			'孤独や記憶、ただ一人に反応する忘れられた石を描く、Petalwake StudiosのオリジナルSF・Web漫画『ISHI 石』プロローグ01「静寂」（全13ページ）をブラウザでそのままお読みいただけます。',
+		workTitle: 'オリジナル短編アニメ・映像作品｜Petalwake Studios',
 		workDescription:
-			'Petalwake Studiosの映像作品をご覧ください。記憶、責任、赦しを描くアニメーション短編映画「The Last Winter」を公開しています。',
-		discoverHopeTitle: '希望を見つける | Petalwake Studios',
+			'Petalwake Studios（ペタルウェイク・スタジオ）が制作するオリジナル短編アニメ・映像作品一覧。記憶と責任、赦しを描く短編映画『The Last Winter（最後の冬）』を公開しています。',
+		discoverHopeTitle: 'キリスト教が語る希望とは｜Petalwake Studios',
 		discoverHopeDescription:
-			'あなたの存在の意味、聖書が語る罪と恵み、そしてイエス・キリストの十字架の死と復活による赦しと新しい歩み——Petalwake Studiosが信じるキリスト教の希望をご紹介します。',
-		gospelTitle: '希望を見つける | Petalwake Studios',
+			'なぜ人の命に価値があるのか、聖書が語る罪と恵み、イエス・キリストの十字架と復活による赦しと新しい歩みまで。Petalwake Studiosが信じるキリスト教の希望を、よくある疑問とともに丁寧にご紹介します。',
+		gospelTitle: 'キリスト教が語る希望とは｜Petalwake Studios',
 		gospelDescription:
-			'あなたの存在の意味、聖書が語る罪と恵み、そしてイエス・キリストの十字架の死と復活による赦しと新しい歩み——Petalwake Studiosが信じるキリスト教の希望をご紹介します。',
+			'なぜ人の命に価値があるのか、聖書が語る罪と恵み、イエス・キリストの十字架と復活による赦しと新しい歩みまで。Petalwake Studiosが信じるキリスト教の希望を、よくある疑問とともに丁寧にご紹介します。',
 		lettersTitle: '手紙 | Petalwake Studios',
 		lettersDescription:
 			'作品の感想、人生や孤独、信仰についての問い、祈りのリクエスト、制作のご相談まで。LINEまたはフォームからPetalwake Studiosへ手紙を送ることができます。',
 		contactTitle: '手紙 | Petalwake Studios',
 		contactDescription:
 			'作品の感想、人生や孤独、信仰についての問い、祈りのリクエスト、制作のご相談まで。LINEまたはフォームからPetalwake Studiosへ手紙を送ることができます。',
-		forTonightTitle: '今夜のために | Petalwake Studios',
+		forTonightTitle: '孤独や不安を感じる夜に｜今夜のための静かな言葉',
 		forTonightDescription:
-			'今夜が少し重く感じるなら、ここで少し休んでください。孤独や不安を抱える夜のための静かな言葉、聖書の箇所、そして短い祈り。',
+			'孤独や不安で眠れない夜、心が少し重く感じる方のための静かな居場所。今の気持ちに寄り添う短い言葉、聖書の箇所、穏やかな祈りと読むページをお届けします。',
 		privacyTitle: 'プライバシーポリシー | Petalwake Studios',
 		privacyDescription:
 			'手紙フォーム（ニックネーム・返信不要での送信を含む）、メール配信、LINEでの対話、CAPTCHA、ローカルストレージ、外部コンテンツに関するPetalwake Studiosのプライバシーポリシーです。',
 		creativeProcessTitle: '制作について | Petalwake Studios',
 		creativeProcessDescription:
 			'Petalwake Studiosの人を中心とした制作方針、生成AIツールの利用、クリエイターへの敬意、そしてこれから目指す協働についてご紹介します。',
-		filmTitle: 'The Last Winter（短編映画） | Petalwake Studios',
+		filmTitle: 'The Last Winter（最後の冬）｜オリジナル短編アニメ',
 		filmDescription:
-			'長い年月を経て、かつて裏切られた女性は、死を迎えようとする元夫を訪ねます。「The Last Winter」は記憶、責任、赦しを描くアニメーション短編映画です。',
+			'幾十年もの別離を経て、人生の終わりに近づいた元夫を訪ねる女性。記憶や後悔、取り戻せない過去と赦しを描く、Petalwake Studiosのオリジナル短編アニメ『The Last Winter（最後の冬）』作品ページ。',
 		filmImageAlt: '冬の光に包まれた「The Last Winter」の一場面。',
 	},
 	notFound: {
@@ -47,7 +55,7 @@ export const ja = {
 	},
 	home: {
 		heroOverline: '物語 · 映画 · アニメーション · 漫画 · アート',
-		tagline: '物語が、心に驚きを呼び覚ます。',
+		tagline: '心に残る物語を、ひとつずつ。',
 		subtagline: '心の静かな場所に届く物語を。',
 		heroImageAlt: '花びらが舞う、夕暮れの山あいの湖。',
 		featuredImageAria: '「The Last Winter」の物語を見る',
@@ -61,7 +69,7 @@ export const ja = {
 			'Petalwake Studiosは、物語・映画・アニメーション・漫画・アートをつくる米国の小さな独立系クリエイティブスタジオです。作品の根底には、キリスト教の信仰と希望があります。',
 		studioCopy:
 			'孤独、傷、赦し、祈り、そして希望など、言葉にしにくい心の奥にあるテーマを、静かな物語として描いています。信仰を持っている方だけの場所ではありません。まずは作品として、どうぞ自由にお楽しみください。作品をきっかけに、無理な勧誘をすることはありません。',
-		meetStudio: 'Petalwakeについて',
+		meetStudio: 'スタジオについて',
 		creativeProcessLink: '制作について（AI利用の開示）',
 		faithEyebrow: '静かな入り口 · あなたのペースで',
 		faithHeading: '作品のその先に、<br /><em>静かな対話を。</em>',
@@ -74,8 +82,9 @@ export const ja = {
 		getInTouch: '手紙を書く',
 	},
 	artwork: {
-		metadataTitle: '注目のアートワーク | Petalwake Studios',
-		metadataDescription: '光、安らぎ、希望をめぐる、聖書のことばとビジュアルアートのコレクション。',
+		metadataTitle: 'ビジュアルアート・聖書アート｜Petalwake Studios',
+		metadataDescription:
+			'光や安らぎ、希望へと心を向ける聖書のことばに着想を得たビジュアルアート・聖書アートのギャラリー。Petalwake Studiosの制作した2つのコレクション作品を公開しています。',
 		eyebrow: 'ビジュアルアート · 聖書のことば',
 		title: '注目のアートワーク',
 		intro: '光、安らぎ、希望、そして驚きへと心を向ける静かなひとときを描く、聖書に着想を得たビジュアルアートのコレクションです。Petalwakeのクリエイティブディレクションのもと、AIツールを使用して生成された作品をキュレーションしています。',
@@ -99,7 +108,7 @@ export const ja = {
 		inDevelopment: '新しい漫画は、公開の準備が整い次第ご紹介します。',
 	},
 	about: {
-		eyebrow: 'Petalwakeについて',
+		eyebrow: 'スタジオについて',
 		title: '物語が大切なのは、<br /><em>人が大切だから。</em>',
 		lead:
 			'Petalwake Studiosは、映画、アニメーション、漫画、アートを通してオリジナルの物語をつくる、米国拠点の独立系クリエイティブスタジオです。',

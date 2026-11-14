@@ -49,7 +49,7 @@ export const common = {
 		films: '映像作品',
 		manga: '漫画',
 		artwork: 'アートワーク',
-		about: 'Petalwakeについて',
+		about: 'スタジオについて',
 		stories: '物語',
 		readStory: '物語を読む',
 		readStories: '物語を読む',
