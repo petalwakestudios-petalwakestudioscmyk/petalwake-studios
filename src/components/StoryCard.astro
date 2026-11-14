@@ -21,6 +21,11 @@ const path = storyPath(story.slug, locale);
 const readTimeLabel = locale === 'ja'
 	? `${story.readingTimeMinutes}分で読めます`
 	: `${story.readingTimeMinutes} min read`;
+
+const altText = story.coverImage?.alt_en
+	? (locale === 'ja' ? story.coverImage.alt_ja : story.coverImage.alt_en)
+	: (story.coverImage?.alt?.[locale] ?? '');
+const objectPosition = story.coverImage?.objectPosition || 'center center';
 ---
 
 <article class={`story-card ${compact ? 'story-card--compact' : ''}`} data-reveal>
@@ -29,32 +34,29 @@ const readTimeLabel = locale === 'ja'
 			<div class="story-card__image-wrap">
 				<img
 					src={story.coverImage.src}
-					alt={story.coverImage.alt_en ? (locale === 'ja' ? story.coverImage.alt_ja : story.coverImage.alt_en) : (story.coverImage.alt?.[locale] ?? '')}
+					alt={altText}
 					width={story.coverImage.width}
 					height={story.coverImage.height}
 					class="story-card__image"
+					style={`object-position: ${objectPosition};`}
 					loading="lazy"
 					decoding="async"
 				/>
+				<div class="story-card__image-scrim" aria-hidden="true"></div>
 				<span class="story-card__format-tag">{formatInfo.label[locale]}</span>
 			</div>
 		)}
 		<div class="story-card__body">
-			{!story.coverImage && (
-				<div class="story-card__meta-top">
+			<div class="story-card__meta-top">
+				{!story.coverImage && (
 					<span class="story-card__format-tag story-card__format-tag--inline">{formatInfo.label[locale]}</span>
-					<span class="story-card__time">{readTimeLabel}</span>
-				</div>
-			)}
-			{story.coverImage && (
-				<div class="story-card__meta-top">
-					<span class="story-card__time">{readTimeLabel}</span>
-				</div>
-			)}
+				)}
+				<span class="story-card__time">{readTimeLabel}</span>
+			</div>
 			<h3 class="story-card__title">{content.title}</h3>
 			{content.subtitle && <p class="story-card__subtitle">{content.subtitle}</p>}
 			<p class="story-card__lead">{content.lead}</p>
-			
+
 			<div class="story-card__footer">
 				<span class="story-card__author">{publishing.byline[locale]}</span>
 				<div class="story-card__topics" aria-label={locale === 'ja' ? '関連テーマ' : 'Related themes'}>

@@ -67,5 +67,14 @@
     }
   },
   "status": "published",
-  "order": 7
+  "order": 7,
+  "coverImage": {
+    "src": "/images/stories/abyss-anime.png",
+    "alt_en": "A solitary figure standing at the edge of a dark, mist-veiled shore where a faint ember of light rises over quiet water.",
+    "alt_ja": "霧に包まれた暗い岸辺にひとり立ち、静かな水面のかなたに微かな希望の灯りを見つめる人物の情景。",
+    "caption_en": "At the edge of grief and silence, a faint light rising beyond the shore.",
+    "caption_ja": "深い悲しみと静寂の岸辺で、なお消えることなく立ちのぼる微かな光。",
+    "width": 1536,
+    "height": 1024
+  }
 }

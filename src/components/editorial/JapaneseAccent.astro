@@ -1,0 +1,14 @@
+---
+interface Props {
+	text: string;
+	as?: 'p' | 'span' | 'div';
+	class?: string;
+}
+
+const { text, as = 'p', class: className } = Astro.props;
+const Tag = as;
+---
+
+<Tag class:list={['pws-ja-accent', className]} lang="ja">
+	{text}
+</Tag>
