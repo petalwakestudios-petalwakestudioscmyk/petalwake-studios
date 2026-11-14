@@ -5,6 +5,7 @@ import { STORY_FORMAT_INFOS } from '../data/stories/collections';
 import { LETTERS_TOPIC_META } from '../data/letters-topics/meta';
 import { lettersTopicPath } from '../data/letters-topics';
 import type { Locale } from '../i18n/routing';
+import SectionEyebrow from './editorial/SectionEyebrow.astro';
 
 interface Props {
 	locale: Locale;
@@ -22,12 +23,14 @@ const labels = {
 		formatHeading: '形式から探す',
 		all: 'すべて',
 		topicsHeading: '心の問いから探す',
+		topicsSecondary: 'Themes',
 		topicsSub: '物語の背景にあるテーマは、手紙の部屋や希望の思索へと続いています。',
 	},
 	en: {
 		formatHeading: 'Explore by Format',
 		all: 'All',
 		topicsHeading: 'Explore by Heart’s Questions',
+		topicsSecondary: '心の問い',
 		topicsSub: 'The themes weaving through our stories connect with Letters topic rooms and reflections on hope.',
 	},
 }[locale];
@@ -60,7 +63,11 @@ const labels = {
 
 	<div class="story-explore__topics-section">
 		<div class="story-explore__topics-header">
-			<p class="eyebrow">{labels.topicsHeading}</p>
+			<SectionEyebrow
+				label={labels.topicsHeading}
+				secondaryLabel={labels.topicsSecondary}
+				secondaryLang={locale === 'ja' ? 'en' : 'ja'}
+			/>
 			<p class="story-explore__topics-sub">{labels.topicsSub}</p>
 		</div>
 		<div class="story-explore__topics-pills">
@@ -80,11 +87,16 @@ const labels = {
 <script>
 	const formatTabs = document.querySelectorAll<HTMLButtonElement>('[data-format-tab]');
 	const storyCards = document.querySelectorAll<HTMLElement>('[data-story-format]');
+	const storiesGrid = document.getElementById('stories-grid');
 	const emptyNotice = document.querySelector<HTMLElement>('[data-stories-empty]');
 	const resetButton = document.querySelector<HTMLButtonElement>('[data-stories-reset]');
 	const allTab = document.querySelector<HTMLButtonElement>('[data-format-tab="all"]');
 
 	const applyFilter = (targetFormat: string) => {
+		if (storiesGrid) {
+			storiesGrid.dataset.activeFilter = targetFormat;
+		}
+
 		formatTabs.forEach((tab) => {
 			const isMatch = tab.dataset.formatTab === targetFormat;
 			tab.classList.toggle('is-active', isMatch);

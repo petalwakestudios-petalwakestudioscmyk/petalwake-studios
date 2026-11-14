@@ -1,9 +1,13 @@
 ---
 export const prerender = true;
 
+import '../../styles/pws-editorial.css';
 import BaseHead from '../../components/BaseHead.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import EditorialHero from '../../components/editorial/EditorialHero.astro';
+import EditorialSection from '../../components/editorial/EditorialSection.astro';
+import SectionEyebrow from '../../components/editorial/SectionEyebrow.astro';
 import StoryFeatured from '../../components/StoryFeatured.astro';
 import StoryCollectionBanner from '../../components/StoryCollectionBanner.astro';
 import StoryTopicExplore from '../../components/StoryTopicExplore.astro';
@@ -13,7 +17,6 @@ import { SITE_TITLE } from '../../consts';
 import { localizedPath } from '../../i18n/routing';
 
 const featuredStory = getFeaturedStory();
-const remainingStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slug);
 const collection = STORY_COLLECTIONS['the-wonder-of-grace'];
 const lettersHref = localizedPath('/letters/', 'en');
 ---
@@ -24,13 +27,13 @@ const lettersHref = localizedPath('/letters/', 'en');
 		<BaseHead
 			title={`Stories | ${SITE_TITLE}`}
 			description="Quiet stories, poems, and essays from Petalwake Studios. Literary reflections on memory, loneliness, forgiveness, and Christian hope."
-			image="/images/letters/topics/letters-loss-hero.webp"
-			imageAlt="Two tea cups and an empty floor cushion in a quiet room."
-			imageWidth={1672}
-			imageHeight={941}
+			image={featuredStory.coverImage?.src ?? '/images/stories/the-pilgrim-of-the-eighth-station-anime.png'}
+			imageAlt={featuredStory.coverImage?.alt_en ?? 'Artwork for The Pilgrim of the Eighth Station.'}
+			imageWidth={featuredStory.coverImage?.width ?? 1536}
+			imageHeight={featuredStory.coverImage?.height ?? 1024}
 		/>
 	</head>
-	<body class="stories-page">
+	<body class="stories-page pws-editorial">
 		<a class="skip-link" href="#main-content">Skip to content</a>
 		<SiteHeader />
 		<main
@@ -39,36 +42,37 @@ const lettersHref = localizedPath('/letters/', 'en');
 			data-analytics-view="stories_view"
 			data-source-page="/stories/"
 		>
-			<header class="stories-hero" data-reveal>
-				<p class="eyebrow">Stories · <span lang="ja">物語</span></p>
-				<h1>Stories for the quiet places in us.</h1>
-				<p class="stories-hero__ja-sub" lang="ja">心に小さな灯りをともす物語、詩、随筆の記録。</p>
-				<div class="stories-hero__welcome">
-					<p>
-						Written for ordinary days and solitary nights. Here you will find short stories, poetry, personal narratives, and reflections that linger on memory, grief, forgiveness, and the quiet arrival of grace.
-					</p>
-					<p>
-						Read at your own pace. You do not have to finish everything today, and you are welcome to pause whenever you need.
-					</p>
-				</div>
-			</header>
+			<EditorialHero
+				eyebrow="Stories"
+				eyebrowSecondary="物語"
+				eyebrowSecondaryLang="ja"
+				title="Stories for the quiet places in us."
+				subtitle="心に小さな灯りをともす物語、詩、随筆の記録。"
+				subtitleLang="ja"
+			>
+				<p>
+					Written for ordinary days and solitary nights. Here you will find short stories, poetry, personal narratives, and reflections that linger on memory, grief, forgiveness, and the quiet arrival of grace.
+				</p>
+				<p>
+					Read at your own pace. You do not have to finish everything today, and you are welcome to pause whenever you need.
+				</p>
+			</EditorialHero>
 
 			<!-- Featured Story -->
 			<StoryFeatured story={featuredStory} locale="en" />
 
-			<!-- Editorial Feature: Beyond the Night -->
-			{collection && <StoryCollectionBanner collection={collection} locale="en" />}
-
-			<!-- Explore by Format and Theme -->
-			<section class="stories-catalog section-wrap" aria-labelledby="all-stories-heading" data-reveal>
-				<div class="section-heading">
-					<p class="eyebrow">Stories Directory</p>
-					<h2 id="all-stories-heading">Recent Works &amp; Reflections</h2>
+			<!-- Explore by Format, Theme, and Asymmetric Editorial Grid -->
+			<EditorialSection id="stories-directory" labelledBy="all-stories-heading" bordered={true}>
+				<div class="stories-catalog__header">
+					<div>
+						<SectionEyebrow label="Stories Directory" secondaryLabel="物語の目録" secondaryLang="ja" />
+						<h2 id="all-stories-heading" class="stories-catalog__heading">Recent Works &amp; Reflections</h2>
+					</div>
 				</div>
 
 				<StoryTopicExplore locale="en" stories={STORIES_LIST} />
 
-				<div class="stories-grid" id="stories-grid" aria-label="Stories catalog">
+				<div class="stories-grid" id="stories-grid" data-active-filter="all" aria-label="Stories catalog">
 					{STORIES_LIST.map((story) => (
 						<div data-story-format={story.format} class="stories-grid__item">
 							<StoryCard story={story} locale="en" />
@@ -80,12 +84,15 @@ const lettersHref = localizedPath('/letters/', 'en');
 					<p>No stories match this format right now.</p>
 					<button type="button" class="button button--quiet" data-stories-reset>Show all stories</button>
 				</div>
-			</section>
+			</EditorialSection>
+
+			<!-- Editorial Collection: The Wonder of Grace -->
+			{collection && <StoryCollectionBanner collection={collection} locale="en" />}
 
 			<!-- Quiet Bridge to Letters -->
-			<section class="stories-letters-doorway section-wrap" aria-labelledby="stories-doorway-heading" data-reveal>
+			<section class="stories-letters-doorway pws-section" aria-labelledby="stories-doorway-heading" data-reveal>
 				<div class="stories-letters-doorway__inner">
-					<p class="eyebrow">A Quiet Conversation</p>
+					<SectionEyebrow label="A Quiet Conversation" secondaryLabel="静かな対話" secondaryLang="ja" />
 					<h2 id="stories-doorway-heading">If a story stirred something you carry alone.</h2>
 					<p>
 						Stories often touch the places we could not put into words on our own. If something you read here reminded you of a memory, an unresolved question, or an ache you have carried in silence, our Letters room is open.
