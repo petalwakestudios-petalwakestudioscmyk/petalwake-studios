@@ -16,32 +16,34 @@ const stories = collection.storySlugs
 const headingEyebrow = locale === 'ja' ? '特集 · EDITORIAL COLLECTION' : 'Editorial Feature · 特集';
 ---
 
-<section class="story-collection section-wrap" aria-labelledby="collection-title" data-reveal>
-	<div class="story-collection__header">
-		<p class="eyebrow">{headingEyebrow}</p>
-		<h2 id="collection-title" class="story-collection__title">{collection.title[locale]}</h2>
-		<p class="story-collection__subtitle">{collection.subtitle[locale]}</p>
-		<p class="story-collection__description">{collection.description[locale]}</p>
-	</div>
+<section class="story-collection" aria-labelledby="collection-title" data-reveal>
+	<div class="section-wrap">
+		<div class="story-collection__header">
+			<p class="eyebrow">{headingEyebrow}</p>
+			<h2 id="collection-title" class="story-collection__title">{collection.title[locale]}</h2>
+			<p class="story-collection__subtitle">{collection.subtitle[locale]}</p>
+			<p class="story-collection__description">{collection.description[locale]}</p>
+		</div>
 
-	<div class="story-collection__grid">
-		{stories.map((story) => {
-			const content = story.content[locale];
-			const path = storyPath(story.slug, locale);
-			return (
-				<a href={path} class="story-collection__card">
-					<div class="story-collection__card-meta">
-						<span class="story-collection__time">
-							{locale === 'ja' ? `${story.readingTimeMinutes}分` : `${story.readingTimeMinutes}m`}
+		<div class="story-collection__grid">
+			{stories.map((story) => {
+				const content = story.content[locale];
+				const path = storyPath(story.slug, locale);
+				return (
+					<a href={path} class="story-collection__card">
+						<div class="story-collection__card-meta">
+							<span class="story-collection__time">
+								{locale === 'ja' ? `${story.readingTimeMinutes}分` : `${story.readingTimeMinutes}m`}
+							</span>
+						</div>
+						<h3 class="story-collection__card-title">{content.title}</h3>
+						<p class="story-collection__card-lead">{content.lead}</p>
+						<span class="story-collection__card-cta">
+							{locale === 'ja' ? '読む' : 'Read'} <span aria-hidden="true">→</span>
 						</span>
-					</div>
-					<h3 class="story-collection__card-title">{content.title}</h3>
-					<p class="story-collection__card-lead">{content.lead}</p>
-					<span class="story-collection__card-cta">
-						{locale === 'ja' ? '読む' : 'Read'} <span aria-hidden="true">→</span>
-					</span>
-				</a>
-			);
-		})}
+					</a>
+				);
+			})}
+		</div>
 	</div>
 </section>

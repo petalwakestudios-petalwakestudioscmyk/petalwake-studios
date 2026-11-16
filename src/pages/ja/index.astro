@@ -4,17 +4,23 @@ export const prerender = true;
 import BaseHead from '../../components/BaseHead.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import { common } from '../../i18n/common';
+import InstagramSpotlight from '../../components/InstagramSpotlight.astro';
 import { ja } from '../../i18n/ja';
+import { common } from '../../i18n/common';
 import { localizedPath } from '../../i18n/routing';
 import { FEATURED_ARTWORK } from '../../data/artwork';
 import { getFeaturedFilm } from '../../data/films';
-import IshiFeatureCard from '../../components/IshiFeatureCard.astro';
-import InstagramSpotlight from '../../components/InstagramSpotlight.astro';
+import { ishiCopy } from '../../data/ishi';
+import { MANGA_PROJECTS } from '../../data/manga';
+import { getFeaturedStory, STORIES_LIST, STORY_FORMAT_INFOS, storyPath } from '../../data/stories';
 import { SITE_SETTINGS } from '../../data/siteSettings';
 
 const t = ja.home;
 const featuredFilm = getFeaturedFilm();
+const ishiProject = MANGA_PROJECTS.find((item) => item.id === 'ishi');
+const ishiText = ishiCopy.ja;
+const featuredStory = getFeaturedStory();
+const catalogueStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slug).slice(0, 4);
 ---
 
 <!doctype html>
@@ -34,8 +40,8 @@ const featuredFilm = getFeaturedFilm();
 		<a class="skip-link" href="#main-content">{common.ja.skipToContent}</a>
 		<SiteHeader />
 		<main id="main-content" tabindex="-1" data-analytics-view="japanese_homepage_viewed">
-			<section class="hero" aria-labelledby="hero-title">
-				<div class="hero__art">
+			<section class="home-stage on-dark" aria-labelledby="hero-title">
+				<div class="home-stage__backdrop">
 					<img
 						src="/images/petalwake-hero-1536.webp"
 						srcset="/images/petalwake-hero-640.webp 640w, /images/petalwake-hero-960.webp 960w, /images/petalwake-hero-1536.webp 1536w"
@@ -47,150 +53,51 @@ const featuredFilm = getFeaturedFilm();
 						decoding="async"
 					/>
 				</div>
-				<div class="hero__atmosphere" aria-hidden="true"></div>
-				<div class="hero__content">
-					<p class="eyebrow hero__overline" data-hero-enter>{t.heroOverline}</p>
-					<h1 class="hero__title" id="hero-title" data-hero-enter>
-						<span>Petalwake</span>
-						<span>Studios</span>
-					</h1>
-					<p class="hero__localized-name" lang="ja" data-hero-enter>ペタルウェイク・スタジオ</p>
-					<p class="hero__descriptor" data-hero-enter>{t.tagline}</p>
-					<a
-						class="hero__explore hero__explore--ja"
-						href="#featured-work"
-						aria-label="作品を見る"
-						data-hero-enter
-						data-analytics-event="homepage_primary_cta_clicked"
-						data-cta-placement="hero-explore"
-					>
-						<span class="hero__explore-label">作品を見る</span>
-						<span class="hero__explore-arrow" aria-hidden="true">↓</span>
-					</a>
-				</div>
-			</section>
-
-			<section class="home-disciplines section-wrap" aria-label="創作領域" data-reveal>
-				<div class="home-disciplines__grid">
-					<a class="home-discipline-card" href={localizedPath('/stories/', 'ja')}>
-						<div class="home-discipline-card__header">
-							<span class="home-discipline-card__title">物語</span>
-						</div>
-						<p class="home-discipline-card__desc">言葉と祈りが静かに紡ぐ、オリジナルの文学・読切作品。</p>
-						<span class="home-discipline-card__link">物語を読む <span aria-hidden="true">→</span></span>
-					</a>
-					<a class="home-discipline-card" href={localizedPath('/work/', 'ja')}>
-						<div class="home-discipline-card__header">
-							<span class="home-discipline-card__title">映画</span>
-						</div>
-						<p class="home-discipline-card__desc">記憶、責任、そして赦しを描くアニメーション短編映画。</p>
-						<span class="home-discipline-card__link">映像作品を見る <span aria-hidden="true">→</span></span>
-					</a>
-					<a class="home-discipline-card" href={localizedPath('/manga/', 'ja')}>
-						<div class="home-discipline-card__header">
-							<span class="home-discipline-card__title">漫画</span>
-						</div>
-						<p class="home-discipline-card__desc">静寂と問いから始まる、日米バイリンガルの寓話漫画『ISHI』。</p>
-						<span class="home-discipline-card__link">漫画を読む <span aria-hidden="true">→</span></span>
-					</a>
-					<a class="home-discipline-card" href={localizedPath('/artwork/', 'ja')}>
-						<div class="home-discipline-card__header">
-							<span class="home-discipline-card__title">アート</span>
-						</div>
-						<p class="home-discipline-card__desc">光と安らぎ、聖書のことばに心を向ける静かなビジュアルアート。</p>
-						<span class="home-discipline-card__link">コレクションを見る <span aria-hidden="true">→</span></span>
-					</a>
-				</div>
-			</section>
-
-			<section class="work section-wrap" id="featured-work" aria-labelledby="work-title" data-reveal>
-				<div class="section-heading">
-					<p class="eyebrow">Petalwake Studios</p>
-					<h2 id="work-title">注目作品</h2>
-				</div>
-				<article class="film-feature">
-					<a
-						class="film-feature__image"
-						href={localizedPath(`/work/${featuredFilm.slug}/`, 'ja')}
-						aria-label={t.featuredImageAria}
-					>
-						<img
-							src={featuredFilm.thumbnail}
-							srcset="/images/the-last-winter-thumbnail-640.webp 640w, /images/the-last-winter-thumbnail.webp 1280w"
-							sizes="(max-width: 760px) calc(100vw - 48px), 60vw"
-							alt={featuredFilm.slug === 'the-last-winter' ? ja.film.heroAlt : featuredFilm.thumbnailAlt}
-							width={featuredFilm.imageWidth}
-							height={featuredFilm.imageHeight}
-							loading="lazy"
-							decoding="async"
-						/>
-						<span class="film-feature__play" aria-hidden="true">↗</span>
-					</a>
-					<div class="film-feature__info">
-						<p class="eyebrow">FILM · {t.filmType}</p>
-						<h3>{featuredFilm.title} <span class="film-feature__ja-sub">（最後の冬）</span></h3>
-						<p class="film-feature__logline">{featuredFilm.slug === 'the-last-winter' ? ja.film.shortDescription : featuredFilm.shortDescription}</p>
-						<div class="film-feature__links">
-							<a href={featuredFilm.youtubeUrl} target="_blank" rel="noopener noreferrer">
-								{t.watchFilm} <span aria-hidden="true">↗</span>
-							</a>
-							<a href={localizedPath(`/work/${featuredFilm.slug}/`, 'ja')}>作品の詳細 <span aria-hidden="true">↗</span></a>
-						</div>
-					</div>
-				</article>
-				<div class="work__medium-grid work__medium-grid--single" aria-label="注目作品">
-					<IshiFeatureCard language="ja" />
-				</div>
-			</section>
-
-			{SITE_SETTINGS.showHomeArtworkStrip && (
-				<section class="home-artwork section-wrap" aria-labelledby="home-artwork-title" data-reveal>
-					<div class="section-heading">
-						<div>
-							<p class="eyebrow">注目のアートワーク</p>
-							<h2 id="home-artwork-title">{t.artworkHeading}</h2>
-						</div>
-						<a class="text-link" href={localizedPath('/artwork/', 'ja')}>{t.artworkLink} <span aria-hidden="true">↗</span></a>
-					</div>
-					<p class="home-artwork__intro">{t.artworkCopy}</p>
-					<div class="home-artwork__grid">
-						{FEATURED_ARTWORK.map((item) => (
-							<a class="home-artwork__card" href={localizedPath('/artwork/', 'ja')}>
-								<img src={item.thumbnail} srcset={item.srcset} sizes="(min-width: 1000px) 28vw, (min-width: 601px) 42vw, calc(100vw - 48px)" alt={item.altJa} width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async" />
-								<span>{item.collectionJa}</span>
-								<strong>{item.titleJa}</strong>
-							</a>
-						))}
-					</div>
-				</section>
-			)}
-
-			<section class="studio-intro section-wrap" aria-labelledby="studio-intro-title" data-reveal>
-				<p class="eyebrow">スタジオについて · ご自身のペースで</p>
-				<div class="studio-intro__content">
-					<h2 id="studio-intro-title" set:html={t.studioHeading} />
-					<p class="studio-intro__lead">{t.studioLead}</p>
-					<p>{t.studioCopy}</p>
-					<div class="studio-intro__actions">
-						<a
-							class="button button--primary"
-							href={localizedPath('/letters/', 'ja')}
-							data-analytics-event="homepage_primary_cta_clicked"
-							data-cta-placement="home-write-letter"
-						>手紙を書く <span aria-hidden="true">→</span></a>
-						<div class="studio-intro__links">
+				<div class="home-stage__content">
+					<div>
+						<p class="eyebrow home-stage__eyebrow" data-hero-enter>
+							{t.heroOverline}
+						</p>
+						<h1 class="home-stage__title" id="hero-title" data-hero-enter>
+							心の静かな場所に届く<br /><em>物語を。</em>
+						</h1>
+						<p class="home-stage__lead" data-hero-enter>
+							{t.tagline} 物語・映画・漫画・アートを通して、記憶、孤独、そして静かな希望を描く独立系クリエイティブスタジオです。
+						</p>
+						<div class="home-stage__actions" data-hero-enter>
 							<a
-								class="text-link"
-								href={localizedPath('/for-tonight/', 'ja')}
+								class="home-stage__explore"
+								href="#featured-work"
 								data-analytics-event="homepage_primary_cta_clicked"
-								data-cta-placement="home-for-tonight"
-							>今夜、少し心が重く感じる方へ <span aria-hidden="true">↗</span></a>
-							<a
-								class="text-link"
-								href={localizedPath('/discover-hope/', 'ja')}
-								data-analytics-event="homepage_primary_cta_clicked"
-								data-cta-placement="home-discover-hope"
-							>{t.readGospel} <span aria-hidden="true">↗</span></a>
+								data-cta-placement="hero-explore"
+							>
+								{t.exploreWork} <span class="home-stage__explore-arrow" aria-hidden="true">↓</span>
+							</a>
+						</div>
+					</div>
+					<aside class="home-stage__aside" aria-label="今夜のための静かな入り口" data-hero-enter>
+						<p class="home-stage__aside-label">深夜の余白 · 今夜のこと</p>
+						<p>
+							眠れない夜や、言葉にできない疲れを感じるときは、アドバイスではなく静かなことばが置かれた場所へどうぞ。
+						</p>
+						<a href={localizedPath('/for-tonight/', 'ja')}>今夜のための部屋へ <span aria-hidden="true">→</span></a>
+					</aside>
+				</div>
+			</section>
+
+			<section class="home-manifesto" aria-labelledby="studio-intro-title" data-reveal>
+				<div class="section-wrap home-manifesto__grid">
+					<div class="home-manifesto__index">
+						<p class="eyebrow">スタジオについて · ご自身のペースで</p>
+						<span class="home-manifesto__ja-stamp">余白と、微かな灯り</span>
+					</div>
+					<div class="home-manifesto__body">
+						<h2 id="studio-intro-title" set:html={t.studioHeading} />
+						<div class="home-manifesto__prose">
+							<p>{t.studioLead}</p>
+							<p>{t.studioCopy}</p>
+						</div>
+						<div class="home-manifesto__links">
 							<a class="text-link" href={localizedPath('/about/', 'ja')}>{t.meetStudio} <span aria-hidden="true">↗</span></a>
 							<a
 								class="text-link"
@@ -198,13 +105,227 @@ const featuredFilm = getFeaturedFilm();
 								data-analytics-event="creative_process_opened"
 								data-cta-placement="home-studio-intro"
 							>{t.creativeProcessLink} <span aria-hidden="true">↗</span></a>
+							<a
+								class="text-link"
+								href={localizedPath('/letters/', 'ja')}
+								data-analytics-event="homepage_primary_cta_clicked"
+								data-cta-placement="home-write-letter"
+							>{t.getInTouch} <span aria-hidden="true">→</span></a>
 						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="home-exhibition" id="featured-work" aria-labelledby="work-title" data-reveal>
+				<div class="section-wrap">
+					<div class="section-heading">
+						<div>
+							<p class="eyebrow">Petalwake Studios · 展示作品</p>
+							<h2 id="work-title">注目作品</h2>
+						</div>
+						<a class="text-link" href={localizedPath('/work/', 'ja')}>映像作品一覧を見る <span aria-hidden="true">↗</span></a>
+					</div>
+
+					<article class="exhibition-plate">
+						<a
+							class="exhibition-plate__media"
+							href={localizedPath(`/work/${featuredFilm.slug}/`, 'ja')}
+							aria-label={t.featuredImageAria}
+						>
+							<img
+								src={featuredFilm.thumbnail}
+								srcset="/images/the-last-winter-thumbnail-640.webp 640w, /images/the-last-winter-thumbnail.webp 1280w"
+								sizes="(max-width: 860px) calc(100vw - 48px), 58vw"
+								alt={featuredFilm.slug === 'the-last-winter' ? ja.film.heroAlt : featuredFilm.thumbnailAlt}
+								width={featuredFilm.imageWidth}
+								height={featuredFilm.imageHeight}
+								loading="lazy"
+								decoding="async"
+							/>
+							<span class="exhibition-plate__badge">映像作品 · {t.filmType}</span>
+						</a>
+						<div class="exhibition-plate__meta">
+							<span class="exhibition-plate__num">01 / {t.filmType}</span>
+							<h3>
+								{featuredFilm.title}
+								<span class="exhibition-plate__subtitle">最後の冬</span>
+							</h3>
+							<p>{featuredFilm.slug === 'the-last-winter' ? ja.film.shortDescription : featuredFilm.shortDescription}</p>
+							<div class="exhibition-plate__actions">
+								<a class="button button--primary" href={localizedPath(`/work/${featuredFilm.slug}/`, 'ja')}>
+									上映室で観る <span aria-hidden="true">→</span>
+								</a>
+								<a class="text-link" href={featuredFilm.youtubeUrl} target="_blank" rel="noopener noreferrer">
+									YouTubeで観る <span aria-hidden="true">↗</span>
+								</a>
+							</div>
+						</div>
+					</article>
+
+					{ishiProject && ishiProject.coverImage && (
+						<article class="exhibition-plate exhibition-plate--reverse">
+							<a class="exhibition-plate__media exhibition-plate__media--portrait" href="/ja/featured-work/ishi/" aria-label={ishiText.readAccessible}>
+								<img
+									src={ishiProject.coverImage}
+									alt={ishiProject.coverAlt?.ja ?? ''}
+									width="1254"
+									height="1254"
+									loading="lazy"
+									decoding="async"
+								/>
+								<span class="exhibition-plate__badge">オリジナル漫画 · 公開中</span>
+							</a>
+							<div class="exhibition-plate__meta">
+								<span class="exhibition-plate__num">02 / オリジナル漫画 · バイリンガル</span>
+								<h3>
+									『ISHI 石』
+									<span class="exhibition-plate__subtitle">{ishiText.subtitle}</span>
+								</h3>
+								<p>{ishiText.homeDescription}</p>
+								<div class="exhibition-plate__actions">
+									<a class="button button--primary" href="/ja/featured-work/ishi/">
+										{t.readIshi} <span aria-hidden="true">→</span>
+									</a>
+									<a class="text-link" href={localizedPath('/manga/', 'ja')}>漫画一覧を見る <span aria-hidden="true">↗</span></a>
+								</div>
+							</div>
+						</article>
+					)}
+				</div>
+			</section>
+
+			<section class="home-stories-showcase" aria-labelledby="home-stories-title" data-reveal>
+				<div class="section-wrap">
+					<div class="section-heading">
+						<div>
+							<p class="eyebrow">文学作品選集 · 全{STORIES_LIST.length}作品</p>
+							<h2 id="home-stories-title">物語・詩・エッセイ</h2>
+						</div>
+						<a class="text-link" href={localizedPath('/stories/', 'ja')}>すべての物語を読む <span aria-hidden="true">↗</span></a>
+					</div>
+					<div class="home-stories-split">
+						<a class="home-story-featured-card" href={storyPath(featuredStory.slug, 'ja')}>
+							{featuredStory.coverImage && (
+								<div class="home-story-featured-card__img">
+									<img
+										src={featuredStory.coverImage.src}
+										alt={featuredStory.coverImage.alt_ja}
+										width={featuredStory.coverImage.width}
+										height={featuredStory.coverImage.height}
+										loading="lazy"
+										decoding="async"
+									/>
+								</div>
+							)}
+							<div>
+								<p class="eyebrow">
+									注目作品 · {STORY_FORMAT_INFOS[featuredStory.format].label.ja} · 約{featuredStory.readingTimeMinutes}分
+								</p>
+								<h3>{featuredStory.content.ja.title}</h3>
+								<p>{featuredStory.content.ja.lead}</p>
+							</div>
+						</a>
+						<div class="home-stories-list" aria-label="公開中の文学作品">
+							{catalogueStories.map((story) => (
+								<a class="home-stories-list__item" href={storyPath(story.slug, 'ja')}>
+									<span class="home-stories-list__item-meta">
+										{STORY_FORMAT_INFOS[story.format].label.ja} · 約{story.readingTimeMinutes}分
+									</span>
+									<strong>{story.content.ja.title}</strong>
+									<span>{story.content.ja.subtitle || story.content.ja.lead}</span>
+								</a>
+							))}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			{SITE_SETTINGS.showHomeArtworkStrip && (
+				<section class="home-artwork-strip" aria-labelledby="home-artwork-title" data-reveal>
+					<div class="section-wrap">
+						<div class="section-heading">
+							<div>
+								<p class="eyebrow">注目のアートワーク · 12点</p>
+								<h2 id="home-artwork-title">{t.artworkHeading}</h2>
+							</div>
+							<a class="text-link" href={localizedPath('/artwork/', 'ja')}>{t.artworkLink} <span aria-hidden="true">↗</span></a>
+						</div>
+						<div class="home-artwork-strip__grid">
+							{FEATURED_ARTWORK.map((item) => (
+								<figure class="home-artwork-plate">
+									<a class="home-artwork-plate__frame" href={localizedPath('/artwork/', 'ja')}>
+										<img
+											src={item.thumbnail}
+											srcset={item.srcset}
+											sizes="(min-width: 1000px) 28vw, (min-width: 821px) 30vw, calc(100vw - 48px)"
+											alt={item.altJa}
+											width={item.imageWidth}
+											height={item.imageHeight}
+											loading="lazy"
+											decoding="async"
+										/>
+									</a>
+									<figcaption>
+										<strong>{item.titleJa}</strong>
+										<span>{item.collectionJa}{item.scriptureReferenceJa ? ` · ${item.scriptureReferenceJa}` : ''}</span>
+									</figcaption>
+								</figure>
+							))}
+						</div>
+					</div>
+				</section>
+			)}
+
+			<section class="home-sanctuary on-dark" aria-labelledby="home-sanctuary-title" data-reveal>
+				<div class="section-wrap">
+					<div class="section-heading">
+						<div>
+							<p class="eyebrow">{t.faithEyebrow}</p>
+							<h2 id="home-sanctuary-title" set:html={t.faithHeading} />
+						</div>
+						<p>{t.faithCopy}</p>
+					</div>
+					<div class="home-sanctuary__grid">
+						<a
+							class="home-sanctuary__card"
+							href={localizedPath('/for-tonight/', 'ja')}
+							data-analytics-event="homepage_primary_cta_clicked"
+							data-cta-placement="home-for-tonight"
+						>
+							<div>
+								<span class="home-sanctuary__card-num">01 · 眠れない夜に</span>
+								<h3>今夜、少し心が重く感じる方へ</h3>
+								<p>気持ちを整理しなくて大丈夫です。今の状態に合わせて選べる短い言葉と聖書の静かな箇所を置いています。</p>
+							</div>
+							<span class="home-sanctuary__card-cta">{t.readForTonight} <span aria-hidden="true">→</span></span>
+						</a>
+						<a class="home-sanctuary__card" href="/ja/letters/#letters-topics-directory">
+							<div>
+								<span class="home-sanctuary__card-num">02 · 12の問いと対話</span>
+								<h3>手紙の部屋・LINEで話す</h3>
+								<p>孤独、後悔、赦し、記憶など12の問いのエッセイ。お名前なし・返信不要でも送れる手紙とLINEをご用意しています。</p>
+							</div>
+							<span class="home-sanctuary__card-cta">手紙・LINEの部屋へ <span aria-hidden="true">→</span></span>
+						</a>
+						<a
+							class="home-sanctuary__card"
+							href={localizedPath('/discover-hope/', 'ja')}
+							data-analytics-event="homepage_primary_cta_clicked"
+							data-cta-placement="home-discover-hope"
+						>
+							<div>
+								<span class="home-sanctuary__card-num">03 · キリスト教の希望</span>
+								<h3>希望を見つける</h3>
+								<p>すべての作品の土台にあるイエス・キリストの福音を、よくある疑問とともに嘘のない言葉で綴っています。</p>
+							</div>
+							<span class="home-sanctuary__card-cta">{t.readGospel} <span aria-hidden="true">↗</span></span>
+						</a>
 					</div>
 				</div>
 			</section>
 
 			{SITE_SETTINGS.showInstagramSpotlight && <InstagramSpotlight language="ja" />}
 		</main>
-		<SiteFooter showConversationCta={false} />
+		<SiteFooter showConversationCta={false} showNewsletter={false} />
 	</body>
 </html>

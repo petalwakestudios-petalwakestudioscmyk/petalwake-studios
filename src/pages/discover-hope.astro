@@ -5,7 +5,6 @@ import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import LineContactCTA from '../components/LineContactCTA.astro';
-import TrustSafetyDisclosure from '../components/TrustSafetyDisclosure.astro';
 import CreativeDisclosure from '../components/CreativeDisclosure.astro';
 import { DISCOVER_HOPE_DESCRIPTION, LINE_URL, SITE_TITLE } from '../consts';
 import { DISCOVER_HOPE_QUESTIONS } from '../data/discover-hope-questions';
@@ -34,7 +33,8 @@ import { buildLettersHref } from '../i18n/routing';
 			data-source-page="/discover-hope/"
 		>
 			<!-- Pastoral & theological content marked for pastoral and native Japanese Christian review -->
-			<header class="gospel-intro discover-hope-hero" data-reveal>
+			<div class="discover-hope-night on-dark">
+			<header class="gospel-intro discover-hope-stage discover-hope-hero" data-reveal>
 				<p class="eyebrow">Discover Hope · <span lang="ja">希望を見つける</span></p>
 				<h1>A hope that does not depend on pretending everything is fine.</h1>
 				<p class="gospel-intro__lead">
@@ -158,7 +158,9 @@ import { buildLettersHref } from '../i18n/routing';
 					</p>
 				</div>
 			</section>
+			</div>
 
+			<div class="discover-hope-blue on-dark">
 			<figure class="discover-hope-visual discover-hope-visual--blue-hour" data-reveal>
 				<div class="discover-hope-visual__frame">
 					<img
@@ -231,7 +233,9 @@ import { buildLettersHref } from '../i18n/routing';
 					</p>
 				</div>
 			</section>
+			</div>
 
+			<div class="discover-hope-dawn">
 			<figure class="discover-hope-visual discover-hope-visual--dawn" data-reveal>
 				<div class="discover-hope-visual__frame">
 					<img
@@ -400,9 +404,9 @@ import { buildLettersHref } from '../i18n/routing';
 						/>
 					</div>
 					<CreativeDisclosure workId="discover-hope-artwork" locale="en" compact={true} />
-					<TrustSafetyDisclosure locale="en" compact={true} />
 				</div>
 			</section>
+			</div>
 		</main>
 		<SiteFooter showConversationCta={false} />
 	</body>

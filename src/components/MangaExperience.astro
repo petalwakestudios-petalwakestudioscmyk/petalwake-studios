@@ -22,63 +22,58 @@ const projectLabel = (project: (typeof MANGA_PROJECTS)[number]) => locale === 'j
 ---
 
 <main id="main-content" class="manga-page" tabindex="-1">
-	<section class="manga-page__intro" aria-labelledby="manga-title">
-		<p class="eyebrow">{copy.eyebrow}</p>
-		<h1 id="manga-title">{copy.title}</h1>
-		<p>{copy.intro}</p>
+	<section class="work-hero" aria-labelledby="manga-title">
+		<div class="work-hero__inner">
+			<p class="eyebrow">{copy.eyebrow}</p>
+			<h1 id="manga-title">{copy.title}</h1>
+			<p class="work-hero__lead">{copy.intro}</p>
+		</div>
 	</section>
-	<section class="manga-gallery" aria-label={copy.galleryLabel}>
-		<div class="manga-gallery__grid manga-gallery__grid--available">
-			{availableProjects.map((project) => (
-				<article class="manga-card manga-card--available" data-manga-id={project.id}>
-					<div class="manga-card__cover" data-cover-style={project.coverStyle}>
-						{project.coverImage ? (
+
+	<section class="manga-showcase" aria-label={copy.galleryLabel}>
+		{availableProjects.map((project) => {
+			const href = locale === 'ja' && project.href === '/featured-work/ishi/' ? '/ja/featured-work/ishi/' : project.href;
+			return (
+				<article class="manga-showcase__grid" data-manga-id={project.id}>
+					<div class="manga-showcase__cover">
+						{project.coverImage && (
 							<img
 								src={project.coverImage}
 								alt={project.coverAlt?.[locale] ?? `${project.title} manga cover`}
 								width={project.coverWidth ?? 720}
 								height={project.coverHeight ?? 1080}
-								loading="lazy"
+								loading="eager"
 								decoding="async"
 							/>
-						) : (
-							<div class="manga-cover__scene" aria-hidden="true">
-								<span class="manga-cover__shape manga-cover__shape--one"></span>
-								<span class="manga-cover__shape manga-cover__shape--two"></span>
-								<span class="manga-cover__shape manga-cover__shape--three"></span>
-							</div>
 						)}
-						{!project.coverImage && <>
-							<p class="manga-cover__brand">Petalwake Studios <span>MANGA ・ 漫画</span></p>
-							<span class="manga-cover__number">{project.number}</span>
-							<p class="manga-cover__status">{copy.availableNow}</p>
-						</>}
 					</div>
-					<div class="manga-card__details">
-						<p class="manga-card__category">{copy.originalManga}<span aria-hidden="true"> · </span>{copy.availableNow}</p>
-						<h2 lang={locale === 'ja' ? 'ja' : 'en'}>{locale === 'ja' ? project.titleJa : project.title}</h2>
-						<p class="manga-card__alternate" lang={locale === 'ja' ? 'en' : 'ja'}>
+					<div class="manga-showcase__body">
+						<p class="eyebrow">{copy.originalManga} · {copy.availableNow}</p>
+						<h2 lang={locale === 'ja' ? 'ja' : 'en'}>
+							{locale === 'ja' ? project.titleJa : project.title}
+						</h2>
+						<p class="eyebrow" style="color: var(--color-text-muted);" lang={locale === 'ja' ? 'en' : 'ja'}>
 							{locale === 'ja' ? project.title : project.titleJa}
 						</p>
-						{project.description?.[locale] && <p class="manga-card__description">{project.description[locale]}</p>}
-						<span class="manga-card__read">{locale === 'ja' ? '読む' : 'Read ISHI'} <span aria-hidden="true">↗</span></span>
+						{project.description?.[locale] && <p>{project.description[locale]}</p>}
+						{href && (
+							<a
+								class="button button--primary"
+								style="margin-top: 16px;"
+								href={href}
+								aria-label={`${projectLabel(project)} · ${copy.originalManga}`}
+							>
+								<span>{locale === 'ja' ? '読む' : 'Read ISHI'}</span>
+								<span aria-hidden="true">↗</span>
+							</a>
+						)}
 					</div>
-					{project.href && (
-						<a
-							class="manga-card__link"
-							href={locale === 'ja' && project.href === '/featured-work/ishi/' ? '/ja/featured-work/ishi/' : project.href}
-							aria-label={`${projectLabel(project)} · ${copy.originalManga}`}
-						></a>
-					)}
 				</article>
-			))}
-		</div>
-	</section>
-	<section class="manga-page__closing" aria-label={copy.inDevelopment}>
-		<p>{copy.inDevelopment}</p>
-	</section>
-	<div class="section-wrap">
-		{/* TODO(Petalwake Studios): verify exact production roles before publishing a more specific disclosure for future manga releases beyond ISHI. */}
+			);
+		})}
+
+		<p style="margin: 28px 0 0; color: var(--color-text-secondary); font-size: 14px;">{copy.inDevelopment}</p>
+
 		<CreativeProcessDisclosure
 			locale={locale}
 			workId="ishi"
@@ -123,7 +118,8 @@ const projectLabel = (project: (typeof MANGA_PROJECTS)[number]) => locale === 'j
 					  ]
 			}
 		/>
-	</div>
+	</section>
+
 	<ReflectionCTA
 		locale={locale}
 		contentType="manga"

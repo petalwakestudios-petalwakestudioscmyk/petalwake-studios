@@ -5,6 +5,7 @@ import BaseHead from '../../../components/BaseHead.astro';
 import ReflectionCTA from '../../../components/ReflectionCTA.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
+import { FILMS } from '../../../data/films';
 import { common } from '../../../i18n/common';
 import { ja } from '../../../i18n/ja';
 import { localizedPath } from '../../../i18n/routing';
@@ -27,47 +28,58 @@ import { localizedPath } from '../../../i18n/routing';
 		<a class="skip-link" href="#main-content">{common.ja.skipToContent}</a>
 		<SiteHeader />
 		<main id="main-content" tabindex="-1">
-			<header class="work-page__intro" data-reveal>
-				<p class="eyebrow">{ja.work.eyebrow}</p>
-				<h1>{ja.work.title}</h1>
-				<p>{ja.work.intro}</p>
+			<header class="work-hero" data-reveal>
+				<div class="work-hero__inner">
+					<p class="eyebrow">{ja.work.eyebrow}</p>
+					<h1>{ja.work.title}</h1>
+					<p class="work-hero__lead">{ja.work.intro}</p>
+				</div>
 			</header>
 
-			<section class="work-page__films" aria-labelledby="work-films-title" data-reveal>
+			<section class="work-film-list" aria-labelledby="work-films-title" data-reveal>
 				<div class="section-heading">
-					<p class="eyebrow">{ja.work.featuredEyebrow}</p>
-					<h2 id="work-films-title">{ja.work.featuredHeading}</h2>
-				</div>
-				<article class="film-feature">
-					<a
-						class="film-feature__image"
-						href={localizedPath('/work/the-last-winter/', 'ja')}
-						aria-label={ja.work.featuredAria}
-					>
-						<img
-							src="/images/the-last-winter-thumbnail.webp"
-							srcset="/images/the-last-winter-thumbnail-640.webp 640w, /images/the-last-winter-thumbnail.webp 1280w"
-							sizes="(max-width: 760px) calc(100vw - 48px), 60vw"
-							alt={ja.film.heroAlt}
-							width="1280"
-							height="720"
-							fetchpriority="high"
-							decoding="async"
-						/>
-						<span class="film-feature__play" aria-hidden="true">↗</span>
-					</a>
-					<div class="film-feature__info">
-						<p class="eyebrow">{ja.film.type}</p>
-						<h3>The Last Winter <span class="film-feature__ja-sub">（最後の冬）</span></h3>
-						<p>{ja.film.shortDescription}</p>
-						<div class="film-feature__links">
-							<a href="https://www.youtube.com/watch?v=jdS6HNKDxRI" target="_blank" rel="noopener noreferrer">
-								{ja.work.watch} <span aria-hidden="true">↗</span>
-							</a>
-							<a href={localizedPath('/work/the-last-winter/', 'ja')}>{ja.work.explore} <span aria-hidden="true">↗</span></a>
-						</div>
+					<div>
+						<p class="eyebrow">{ja.work.featuredEyebrow}</p>
+						<h2 id="work-films-title">{ja.work.featuredHeading}</h2>
 					</div>
-				</article>
+				</div>
+				{FILMS.map((film, index) => (
+					<article class:list={['exhibition-plate', index % 2 === 1 && 'exhibition-plate--reverse']}>
+						<a
+							class="exhibition-plate__media"
+							href={localizedPath(`/work/${film.slug}/`, 'ja')}
+							aria-label={ja.work.featuredAria}
+						>
+							<img
+								src={film.thumbnail}
+								srcset="/images/the-last-winter-thumbnail-640.webp 640w, /images/the-last-winter-thumbnail.webp 1280w"
+								sizes="(max-width: 860px) calc(100vw - 48px), 58vw"
+								alt={film.slug === 'the-last-winter' ? ja.film.heroAlt : film.thumbnailAlt}
+								width={film.imageWidth}
+								height={film.imageHeight}
+								fetchpriority={index === 0 ? 'high' : 'auto'}
+								decoding="async"
+							/>
+							<span class="exhibition-plate__badge">{ja.film.type}</span>
+						</a>
+						<div class="exhibition-plate__meta">
+							<span class="exhibition-plate__num">0{index + 1} / 上映作品</span>
+							<h3>
+								{film.title}
+								{film.slug === 'the-last-winter' && <span class="exhibition-plate__subtitle">最後の冬</span>}
+							</h3>
+							<p>{film.slug === 'the-last-winter' ? ja.film.shortDescription : film.shortDescription}</p>
+							<div class="exhibition-plate__actions">
+								<a class="button button--primary" href={localizedPath(`/work/${film.slug}/`, 'ja')}>
+									{ja.work.explore} <span aria-hidden="true">→</span>
+								</a>
+								<a class="text-link" href={film.youtubeUrl} target="_blank" rel="noopener noreferrer">
+									{ja.work.watch} <span aria-hidden="true">↗</span>
+								</a>
+							</div>
+						</div>
+					</article>
+				))}
 			</section>
 
 			<ReflectionCTA

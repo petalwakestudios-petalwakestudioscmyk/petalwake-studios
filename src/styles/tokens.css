@@ -1,0 +1,279 @@
+@font-face {
+	font-family: "Atkinson";
+	src: url("/fonts/atkinson-regular.woff") format("woff");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Atkinson";
+	src: url("/fonts/atkinson-bold.woff") format("woff");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	/* Daylight Monograph — Unbleached Kozo Washi & Sumi Ink */
+	--color-page: #f6f2ea;
+	--color-surface: #fdfbf6;
+	--color-surface-elevated: #ffffff;
+	--color-surface-soft: #ede7dc;
+	--color-surface-tint: #e6dfd2;
+	--color-surface-input: #fffdf9;
+
+	--color-text-primary: #18171b;
+	--color-text-secondary: #524e58;
+	--color-text-muted: #5a555e;
+	--color-text-accent: #2f4a59;
+	--color-text-on-dark: #f0ebe1;
+	--color-text-on-dark-muted: #b8b3be;
+	--color-text-on-accent: #fdfbf6;
+
+	/* Studio Mineral & Lacquer Accents */
+	--color-accent: #7d3b46;
+	--color-accent-on-dark: #e8b3be;
+	--color-accent-warm: #a45e2b;
+	--color-accent-amber: #e3a869;
+
+	/* Hairlines, Borders & Accessibility Focus */
+	--color-border: #787169;
+	--color-border-subtle: rgb(24 23 27 / 13%);
+	--color-border-strong: #524c46;
+	--color-focus: #7d3b46;
+	--color-overlay: rgb(13 14 19 / 84%);
+
+	/* Atmospheric Stages (Cinema / Nocturnal Sanctuary / ISHI) */
+	--color-deep-surface: #0d0e13;
+	--color-deep-elevated: #161822;
+	--color-night-sanctuary: #0d1119;
+	--color-night-amber: #e4ad6e;
+	--color-accent-foreground: #18171b;
+
+	--color-status-error: #9a2b2b;
+	--color-status-success: #1e5b45;
+
+	/* Semantic Legacy Aliases (preserved for component clarity) */
+	--ink: var(--color-text-primary);
+	--deep: var(--color-deep-surface);
+	--lake: var(--color-text-accent);
+	--peach: var(--color-accent-warm);
+	--blush: var(--color-accent);
+	--blush-light: var(--color-accent-on-dark);
+	--cream: var(--color-page);
+	--paper: var(--color-text-on-dark);
+	--muted: var(--color-text-secondary);
+	--accent-foreground: var(--color-accent-foreground);
+	--surface-paper: var(--color-surface);
+	--surface-soft: var(--color-surface-soft);
+	--surface-lavender: var(--color-surface-tint);
+	--surface-input: var(--color-surface-input);
+	--surface-border: var(--color-border);
+	--footer-background: var(--color-deep-surface);
+	--status-error: var(--color-status-error);
+	--status-success: var(--color-status-success);
+
+	/* Typography Stacks — Zero External Font Trackers */
+	--display-font: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Baskerville", Georgia, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+	--body-font: "Atkinson", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Noto Sans CJK JP", sans-serif;
+	--mono-font: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+	/* Spacing, Measure & Motion */
+	--container-max: 1440px;
+	--measure-reading: 64ch;
+	--gutter: clamp(20px, 5vw, 88px);
+	--radius-plate: 2px;
+	--ease-petal: cubic-bezier(0.22, 0.65, 0.3, 1);
+
+	color-scheme: light;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+}
+
+html[lang="ja"] {
+	--display-font: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif CJK JP", "MS PMincho", "Iowan Old Style", Georgia, serif;
+	--body-font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", "Atkinson", sans-serif;
+}
+
+html[data-theme="dark"] {
+	color-scheme: dark;
+	--color-page: #0d0e13;
+	--color-surface: #15171f;
+	--color-surface-elevated: #1d202b;
+	--color-surface-soft: #1a1c26;
+	--color-surface-tint: #232634;
+	--color-surface-input: #11131a;
+
+	--color-text-primary: #f0ebe1;
+	--color-text-secondary: #b6b1bc;
+	--color-text-muted: #9f9aa6;
+	--color-text-accent: #8eb8cd;
+	--color-text-on-dark: #f0ebe1;
+	--color-text-on-dark-muted: #b6b1bc;
+	--color-text-on-accent: #18171b;
+
+	--color-accent: #dc99a7;
+	--color-accent-on-dark: #eec2cc;
+	--color-accent-warm: #e3a869;
+	--color-accent-amber: #e3a869;
+
+	--color-border: #6d6878;
+	--color-border-subtle: rgb(240 235 225 / 13%);
+	--color-border-strong: #928c9d;
+	--color-focus: #e3a869;
+	--color-overlay: rgb(8 9 13 / 88%);
+
+	--color-deep-surface: #090a0e;
+	--color-deep-elevated: #14161e;
+	--color-accent-foreground: #f0ebe1;
+
+	--color-status-error: #ffaba7;
+	--color-status-success: #92dcb8;
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme]) {
+		color-scheme: dark;
+		--color-page: #0d0e13;
+		--color-surface: #15171f;
+		--color-surface-elevated: #1d202b;
+		--color-surface-soft: #1a1c26;
+		--color-surface-tint: #232634;
+		--color-surface-input: #11131a;
+
+		--color-text-primary: #f0ebe1;
+		--color-text-secondary: #b6b1bc;
+		--color-text-muted: #9f9aa6;
+		--color-text-accent: #8eb8cd;
+		--color-text-on-dark: #f0ebe1;
+		--color-text-on-dark-muted: #b6b1bc;
+		--color-text-on-accent: #18171b;
+
+		--color-accent: #dc99a7;
+		--color-accent-on-dark: #eec2cc;
+		--color-accent-warm: #e3a869;
+		--color-accent-amber: #e3a869;
+
+		--color-border: #6d6878;
+		--color-border-subtle: rgb(240 235 225 / 13%);
+		--color-border-strong: #928c9d;
+		--color-focus: #e3a869;
+		--color-overlay: rgb(8 9 13 / 88%);
+
+		--color-deep-surface: #090a0e;
+		--color-deep-elevated: #14161e;
+		--color-accent-foreground: #f0ebe1;
+
+		--color-status-error: #ffaba7;
+		--color-status-success: #92dcb8;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--color-page);
+	scroll-behavior: smooth;
+	scroll-padding-top: 84px;
+}
+
+body {
+	margin: 0;
+	min-height: 100svh;
+	display: flex;
+	flex-direction: column;
+	background: var(--color-page);
+	color: var(--color-text-primary);
+	font-family: var(--body-font);
+	font-size: 16px;
+	line-height: 1.75;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	transition: background-color 220ms var(--ease-petal), color 220ms var(--ease-petal);
+}
+
+main {
+	flex: 1 0 auto;
+}
+
+html[lang="ja"] body {
+	font-size: 16px;
+	line-height: 1.9;
+	letter-spacing: 0.02em;
+	font-feature-settings: "palt";
+}
+
+img,
+picture,
+svg,
+video {
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: inherit;
+	text-underline-offset: 0.24em;
+	text-decoration-thickness: 1px;
+}
+
+:where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+	outline: 2px solid var(--color-focus);
+	outline-offset: 3px;
+}
+
+.skip-link {
+	position: fixed;
+	z-index: 200;
+	top: 12px;
+	left: 16px;
+	padding: 10px 18px;
+	transform: translateY(-200%);
+	border: 1px solid var(--color-border-strong);
+	background: var(--color-surface);
+	color: var(--color-text-primary);
+	font-size: 13px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.skip-link:focus {
+	transform: translateY(0);
+}
+
+/* Progressive Reveal — never traps content invisible when JS fails or reduced motion */
+html.has-reveal [data-reveal] {
+	opacity: 0;
+	transform: translateY(14px);
+	transition: opacity 560ms var(--ease-petal), transform 560ms var(--ease-petal);
+}
+
+html.has-reveal [data-reveal].is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+
+	html.has-reveal [data-reveal] {
+		opacity: 1;
+		transform: none;
+	}
+}

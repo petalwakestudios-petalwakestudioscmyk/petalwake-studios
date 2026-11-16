@@ -128,7 +128,7 @@ const starterPrompts = [
 			</header>
 
 			<div class="letters-grid" data-reveal>
-				<div id="line-conversation" class="letters-grid__line">
+				<div id="line-conversation" class="letters-grid__line letters-sidebar">
 					<LineContactCTA
 						locale="ja"
 						showQrCode={true}
@@ -137,7 +137,7 @@ const starterPrompts = [
 					/>
 				</div>
 
-				<section id="write-a-letter" class="contact-card letters-card" aria-labelledby="letter-form-heading">
+				<section id="write-a-letter" class="contact-card letters-card letters-desk-form" aria-labelledby="letter-form-heading">
 					<div class="letters-card__header">
 						<p class="eyebrow">フォームから送る</p>
 						<h2 id="letter-form-heading">手紙を書く</h2>
@@ -350,11 +350,9 @@ const starterPrompts = [
 					<div class="letters-after-send" aria-labelledby="letters-after-send-heading">
 						<h3 id="letters-after-send-heading">手紙を送ったあとはどうなりますか？</h3>
 						<ul>
-							<li>送られた手紙はPetalwake Studiosの非公開メールボックスに届き、人の目で大切に読まれます。</li>
+							<li>送られた手紙はPetalwakeの非公開メールボックスに届き、人の目で大切に読まれます。</li>
 							<li>「いいえ、読んでもらえれば十分です」を選ばれた場合は、お送りいただいた言葉を静かに読ませていただき、こちらから連絡することはありません。</li>
-							<li>言語の違いを越えてメッセージを理解したり、お返事を準備したりするために、翻訳ツールやAIによる言語支援を使用する場合があります。Petalwakeから個別にお返事する際は、人が内容を確認してからお送りします。</li>
-							<li>できるだけ早くお返事できるよう心がけています。Petalwakeは米国を拠点としているため、日本からのメッセージがこちらの夜間に届くこともあり、お返事まで少しお時間をいただく場合があります。</li>
-							<li>メールマガジンへの登録、金銭の要求、教会や団体への無理な勧誘は一切ありません。</li>
+							<li>必要に応じて翻訳ツールを用いつつ、個別のお返事は人が確認したうえで丁寧にお送りします。メールマガジンへの登録や勧誘等は一切ありません（詳細は下の「<a href="#before-you-write">手紙を書く前に</a>」をご覧ください）。</li>
 						</ul>
 					</div>
 				</section>
@@ -362,7 +360,7 @@ const starterPrompts = [
 
 			<LettersTopicDirectory locale="ja" />
 
-			<div class="section-wrap">
+			<div class="letters-disclosures">
 				<CreativeDisclosure workId="letters-artwork" locale="ja" compact={true} headingLevel="h2" />
 				<TrustSafetyDisclosure locale="ja" />
 			</div>

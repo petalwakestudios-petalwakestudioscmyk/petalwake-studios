@@ -80,7 +80,14 @@ const pageUrl = `https://petalwakestudios.com${storyPath(story.slug, locale)}`;
 const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(pageUrl)}`;
 ---
 
-<article class:list={['story-reading', story.format === 'poetry' && 'story-reading--poetry']}>
+<div class="story-progress" aria-hidden="true">
+	<div class="story-progress__bar" data-story-progress></div>
+</div>
+
+<article class:list={[
+	'story-reading',
+	story.format === 'poetry' ? 'story-reading--poetry' : 'story-reading--prose',
+]}>
 	<nav class="story-reading__back" aria-label={labels.back}>
 		<a href={backHref}>
 			<span aria-hidden="true">← </span>
@@ -285,6 +292,21 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 </article>
 
 <script>
+	const progressBar = document.querySelector<HTMLElement>('[data-story-progress]');
+	const readingArticle = document.querySelector<HTMLElement>('.story-reading');
+	if (progressBar && readingArticle) {
+		const updateReadingProgress = () => {
+			const rect = readingArticle.getBoundingClientRect();
+			const total = Math.max(readingArticle.offsetHeight - window.innerHeight * 0.65, 1);
+			const scrolled = Math.min(Math.max(-rect.top, 0), total);
+			const percent = Math.round((scrolled / total) * 100);
+			progressBar.style.width = `${percent}%`;
+		};
+		updateReadingProgress();
+		window.addEventListener('scroll', updateReadingProgress, { passive: true });
+		window.addEventListener('resize', updateReadingProgress, { passive: true });
+	}
+
 	const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-link-btn]');
 	copyButtons.forEach((button) => {
 		button.addEventListener('click', async () => {

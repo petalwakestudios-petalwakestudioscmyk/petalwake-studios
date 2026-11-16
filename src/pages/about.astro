@@ -4,7 +4,6 @@ export const prerender = true;
 import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import TrustSafetyDisclosure from '../components/TrustSafetyDisclosure.astro';
 import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
 ---
 
@@ -24,11 +23,11 @@ import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
 				<p class="eyebrow">About Petalwake</p>
 				<h1>Stories matter<br /><em>because people do.</em></h1>
 				<p class="about-page__lead">
-					Petalwake Studios is a small, US-based independent creative studio making original stories across film,
+					Petalwake Studios is an independent creative studio making original stories across film,
 					animation, manga, and art.
 				</p>
 				<p>
-					Christian faith is the root of our perspective, yet Petalwake is not only for Christians. Whether you are here simply to experience the stories or carrying quiet questions of your own, you are welcome to explore freely without pressure.
+					Whether you are here simply to watch a film, read a story or manga, or explore deeper questions, you are welcome to move at your own pace.
 				</p>
 			</header>
 
@@ -63,7 +62,7 @@ import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
 					</p>
 					<p>
 						This conviction informs the way we approach grief, love, injustice, responsibility,
-						and forgiveness. We never use art as bait for a surprise sales pitch; our stories explore human realities honestly while reflecting the Christian hope that grounds the studio.
+						and forgiveness. Each story is crafted to stand honestly on its own while reflecting the Christian hope that grounds the studio.
 					</p>
 				</div>
 			</section>
@@ -86,14 +85,14 @@ import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
 			</section>
 
 			<section class="about-page__section about-page__section--light" aria-labelledby="japan-audience-title" data-reveal>
-				<p class="eyebrow">Cross-cultural care · Japan &amp; beyond</p>
+				<p class="eyebrow">Bilingual care · Japan &amp; beyond</p>
 				<div>
 					<h2 id="japan-audience-title">Why we share our work in English and Japanese.</h2>
 					<p>
-						Petalwake Studios is based in the United States and does not pretend to be a Japanese organization. Our bilingual work grows out of a deep respect for Japanese manga, animation, cinema, and visual storytelling—and for the way quiet restraint and meaningful pauses (the Japanese concept of <em>ma</em>, or negative space) can hold grief, endurance, and unspoken emotion.
+						Our bilingual work grows out of a deep respect for Japanese manga, animation, cinema, and visual storytelling—and for the way quiet restraint and meaningful pauses (the Japanese concept of <em>ma</em>, or negative space) can hold grief, endurance, and unspoken emotion.
 					</p>
 					<p>
-						We know that speaking across languages and cultures requires humility. We hope these stories and reflections can be a quiet companion for anyone reading late at night, and we welcome Japanese readers with respect for their conscience, pace, and lived experience.
+						Speaking across languages and cultures requires humility and attentiveness. We hope these stories and reflections can be a quiet companion for anyone reading late at night, and we welcome Japanese readers with deep respect for their conscience, pace, and lived experience.
 					</p>
 				</div>
 			</section>
@@ -137,11 +136,12 @@ import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
 						Our stories begin with people: their histories, choices, hurts, and hope. Each work is
 						shared when it is ready to meet the world.
 					</p>
-					<p><a href="/stories/">Read Stories <span aria-hidden="true">↗</span></a></p>
-					<p><a href="/work/">View the films <span aria-hidden="true">↗</span></a></p>
-					<p><a href="/featured-work/ishi/">Read ISHI <span aria-hidden="true">↗</span></a></p>
-					<p><a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer">Visit YouTube <span aria-hidden="true">↗</span></a></p>
-					<TrustSafetyDisclosure locale="en" compact={true} />
+					<div class="about-page__closing-links">
+						<p><a href="/stories/">Read Stories <span aria-hidden="true">↗</span></a></p>
+						<p><a href="/work/">View the films <span aria-hidden="true">↗</span></a></p>
+						<p><a href="/featured-work/ishi/">Read ISHI <span aria-hidden="true">↗</span></a></p>
+						<p><a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer">Visit YouTube <span aria-hidden="true">↗</span></a></p>
+					</div>
 				</div>
 			</section>
 		</main>

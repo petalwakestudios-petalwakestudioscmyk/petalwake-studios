@@ -114,7 +114,7 @@ const starterPrompts = [
 			</header>
 
 			<div class="letters-grid" data-reveal>
-				<div id="line-conversation" class="letters-grid__line">
+				<div id="line-conversation" class="letters-grid__line letters-sidebar">
 					<LineContactCTA
 						locale="en"
 						showQrCode={true}
@@ -123,7 +123,7 @@ const starterPrompts = [
 					/>
 				</div>
 
-				<section id="write-a-letter" class="contact-card letters-card" aria-labelledby="letter-form-heading">
+				<section id="write-a-letter" class="contact-card letters-card letters-desk-form" aria-labelledby="letter-form-heading">
 					<div class="letters-card__header">
 						<p class="eyebrow">Quiet correspondence · <span lang="ja">手紙を書く</span></p>
 						<h2 id="letter-form-heading">Write a Letter</h2>
@@ -341,11 +341,9 @@ const starterPrompts = [
 					<div class="letters-after-send" aria-labelledby="letters-after-send-heading">
 						<h3 id="letters-after-send-heading">What happens after you send a Letter</h3>
 						<ul>
-							<li>Your letter is delivered privately to a Petalwake Studios inbox and read by a person.</li>
-							<li>If you selected <em>“No, I only wanted someone to read this”</em>, we will read your words quietly and never attempt to contact you.</li>
-							<li>Translation and AI-assisted language tools may help us understand messages across languages or prepare a response. Personal replies are reviewed by a person before they are sent.</li>
-							<li>We currently try to reply as soon as we reasonably can. Because Petalwake is based in the United States, messages from Japan may arrive overnight in our time zone, and replies may occasionally take a little longer.</li>
-							<li>You will never be added to a mailing list, asked for money, or pressured to join a church or group.</li>
+							<li>Your letter arrives privately in a Petalwake inbox and is read carefully by a person.</li>
+							<li>If you selected <em>“No, I only wanted someone to read this”</em>, we read your words quietly and will not contact you.</li>
+							<li>Replies are prepared personally (with language or translation tools when helpful, always reviewed by a person before sending), with no mailing list or follow-up pressure. See <a href="#before-you-write">before you write</a> below for full details.</li>
 						</ul>
 					</div>
 				</section>
@@ -353,7 +351,7 @@ const starterPrompts = [
 
 			<LettersTopicDirectory locale="en" />
 
-			<div class="section-wrap">
+			<div class="letters-disclosures">
 				<CreativeDisclosure workId="letters-artwork" locale="en" compact={true} headingLevel="h2" />
 				<TrustSafetyDisclosure locale="en" />
 			</div>

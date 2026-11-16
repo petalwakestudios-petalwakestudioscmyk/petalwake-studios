@@ -1,11 +1,6 @@
 ---
 import { localizedPath, type Locale } from '../i18n/routing';
-import {
-	DISCLOSURE_LABEL_TEXT,
-	getWorkDisclosure,
-	type DisclosureLabel,
-	type WorkDisclosure,
-} from '../data/disclosures';
+import { getWorkDisclosure, type WorkDisclosure } from '../data/disclosures';
 
 export interface Props {
 	locale: Locale;
@@ -39,175 +34,70 @@ const {
 	dynamicIshiLanguage = false,
 	compactNote,
 	compactNoteByLocale,
-	expandedOne,
-	expandedOneByLocale,
-	expandedTwo,
-	expandedTwoByLocale,
-	humanContributions,
-	humanContributionsByLocale,
-	assistedAreas,
-	assistedAreasByLocale,
 	creativeProcessHref,
-	headingLevel = 'h3',
 } = Astro.props;
 
-const HeadingTag = headingLevel;
-const SubheadingTag = headingLevel === 'h2' ? 'h3' : 'h4';
+const activeDisclosure = explicitDisclosure ?? (workId ? getWorkDisclosure(workId) : undefined);
+const isArtworkOnly = activeDisclosure?.scope === 'artwork-only';
 
-const fallbackDisclosure = workId ? getWorkDisclosure(workId) : undefined;
-const activeDisclosure = explicitDisclosure ?? fallbackDisclosure;
-
-const labels: DisclosureLabel[] = activeDisclosure?.labels ?? [];
-
-const defaultHeadings = {
-	en: {
-		heading: 'Authorship & Production',
-		summary: 'Creative process & production details',
-		ariaLabel: 'Authorship and production disclosure',
-		learnMore: 'Read more about our creative process',
-		originLabel: 'Creative Origin',
-		authorshipLabel: 'Human Authorship & Direction',
-		writingLabel: 'Writing & Script Process',
-		visualLabel: 'Visual Production',
-		musicLabel: 'Music & Audio',
-		translationLabel: 'Translation Process',
-		editingLabel: 'Editing & Curation',
-		humanHeading: 'Human creative direction & decisions',
-		assistedHeading: 'AI-assisted or AI-generated areas',
-		scopeArtworkOnly: 'Applies to page artwork only',
+const conciseMaterialNotes: Record<string, { en: string; ja: string }> = {
+	artwork: {
+		en: "AI-assisted visual production under Petalwake's creative direction",
+		ja: 'PetalwakeのクリエイティブディレクションによるAIビジュアル制作',
 	},
-	ja: {
-		heading: '創作・制作について',
-		summary: '制作工程と詳細を見る',
-		ariaLabel: '創作・制作について（制作背景とAIツールの利用開示）',
-		learnMore: '制作方針とプロセスについて詳しく読む',
-		originLabel: '原案・着想の起点',
-		authorshipLabel: '人間による創作・クリエイティブディレクション',
-		writingLabel: '執筆・脚本制作',
-		visualLabel: 'ビジュアル制作',
-		musicLabel: '音楽・音響制作',
-		translationLabel: '翻訳プロセス',
-		editingLabel: '編集・監修',
-		humanHeading: '人によるクリエイティブディレクション・最終判断',
-		assistedHeading: 'AIによる生成・支援領域',
-		scopeArtworkOnly: '背景・情景アートのみに適用されます',
+	ishi: {
+		en: 'Original concept by Petalwake; AI-assisted dialogue and visual production under human direction',
+		ja: 'Petalwake原案・ディレクション／対話表現の検討と作画にAIツールを使用',
+	},
+	'the-last-winter': {
+		en: 'Human-directed story and editing; AI-generated visual scenes and musical score',
+		ja: '人の発案・構成・編集／映像シーンと音楽の生成にAIツールを使用',
 	},
 };
 
-const t = defaultHeadings[locale];
+const resolvedConciseNoteByLocale = {
+	en: isArtworkOnly
+		? ''
+		: (compactNoteByLocale?.en ??
+			(locale === 'en' ? compactNote : undefined) ??
+			(workId ? conciseMaterialNotes[workId]?.en : undefined) ??
+			activeDisclosure?.summary.en ??
+			''),
+	ja: isArtworkOnly
+		? ''
+		: (compactNoteByLocale?.ja ??
+			(locale === 'ja' ? compactNote : undefined) ??
+			(workId ? conciseMaterialNotes[workId]?.ja : undefined) ??
+			activeDisclosure?.summary.ja ??
+			''),
+};
 
-// Resolve texts with prop overrides support
-const resolvedCompactNote =
-	compactNoteByLocale?.[locale] ??
-	compactNote ??
-	activeDisclosure?.summary[locale] ??
-	(locale === 'ja'
-		? '制作について：本作品は、Petalwakeによるクリエイティブディレクションのもと、制作に生成AIツールを使用しています。'
-		: 'Production note: This work was developed under human creative direction by Petalwake Studios with generative AI tools used in production.');
+const linkLabelByLocale = {
+	en: isArtworkOnly ? 'About the creative process' : 'Creative Process',
+	ja: '制作について',
+};
 
-const resolvedExpandedOne =
-	expandedOneByLocale?.[locale] ??
-	expandedOne ??
-	activeDisclosure?.expandedDescription?.[locale] ??
-	(locale === 'ja'
-		? '本作品は、人が生み出した原案・コンセプトから始まり、人によるクリエイティブディレクションのもとで制作されました。'
-		: 'This work began with a human-created concept and was developed under human creative direction by Petalwake Studios.');
-
-const resolvedExpandedTwo = expandedTwoByLocale?.[locale] ?? expandedTwo ?? '';
-
-const resolvedHuman =
-	humanContributionsByLocale?.[locale] ??
-	humanContributions ??
-	activeDisclosure?.humanContributions?.[locale] ??
-	[];
-
-const resolvedAssisted =
-	assistedAreasByLocale?.[locale] ??
-	assistedAreas ??
-	activeDisclosure?.assistedAreas?.[locale] ??
-	[];
-
+const resolvedNote = resolvedConciseNoteByLocale[locale];
+const resolvedLinkLabel = linkLabelByLocale[locale];
 const resolvedHref =
 	creativeProcessHref ??
 	activeDisclosure?.creativeProcessHref?.[locale] ??
 	localizedPath('/creative-process/', locale);
 
+const ariaLabel = locale === 'ja' ? '制作について' : 'Creative process';
+
 const dynamicPayload = dynamicIshiLanguage
 	? JSON.stringify({
 			en: {
-				...defaultHeadings.en,
-				badgesAriaLabel: 'Production labels',
-				badges: labels.map((labelKey) => DISCLOSURE_LABEL_TEXT[labelKey]?.en ?? labelKey),
-				dimensions: activeDisclosure
-					? [
-							activeDisclosure.creativeOrigin && { label: defaultHeadings.en.originLabel, value: activeDisclosure.creativeOrigin.en },
-							activeDisclosure.humanAuthorshipAndDirection && { label: defaultHeadings.en.authorshipLabel, value: activeDisclosure.humanAuthorshipAndDirection.en },
-							activeDisclosure.writingScriptProcess && { label: defaultHeadings.en.writingLabel, value: activeDisclosure.writingScriptProcess.en },
-							activeDisclosure.visualProduction && { label: defaultHeadings.en.visualLabel, value: activeDisclosure.visualProduction.en },
-							activeDisclosure.musicAudioProduction && { label: defaultHeadings.en.musicLabel, value: activeDisclosure.musicAudioProduction.en },
-							activeDisclosure.translationProcess && { label: defaultHeadings.en.translationLabel, value: activeDisclosure.translationProcess.en },
-							activeDisclosure.editingAndCuration && { label: defaultHeadings.en.editingLabel, value: activeDisclosure.editingAndCuration.en },
-					  ].filter(Boolean)
-					: [],
-				compactNote:
-					compactNoteByLocale?.en ??
-					compactNote ??
-					activeDisclosure?.summary.en ??
-					'Production note: This work was developed under human creative direction by Petalwake Studios with generative AI tools used in production.',
-				expandedOne:
-					expandedOneByLocale?.en ??
-					expandedOne ??
-					activeDisclosure?.expandedDescription?.en ??
-					'This work began with a human-created concept and was developed under human creative direction by Petalwake Studios.',
-				expandedTwo: expandedTwoByLocale?.en ?? expandedTwo ?? '',
-				human:
-					humanContributionsByLocale?.en ??
-					humanContributions ??
-					activeDisclosure?.humanContributions?.en ??
-					[],
-				assisted:
-					assistedAreasByLocale?.en ??
-					assistedAreas ??
-					activeDisclosure?.assistedAreas?.en ??
-					[],
+				ariaLabel: 'Creative process',
+				compactNote: resolvedConciseNoteByLocale.en,
+				linkLabel: linkLabelByLocale.en,
 				href: localizedPath('/creative-process/', 'en'),
 			},
 			ja: {
-				...defaultHeadings.ja,
-				badgesAriaLabel: '制作分類',
-				badges: labels.map((labelKey) => DISCLOSURE_LABEL_TEXT[labelKey]?.ja ?? labelKey),
-				dimensions: activeDisclosure
-					? [
-							activeDisclosure.creativeOrigin && { label: defaultHeadings.ja.originLabel, value: activeDisclosure.creativeOrigin.ja },
-							activeDisclosure.humanAuthorshipAndDirection && { label: defaultHeadings.ja.authorshipLabel, value: activeDisclosure.humanAuthorshipAndDirection.ja },
-							activeDisclosure.writingScriptProcess && { label: defaultHeadings.ja.writingLabel, value: activeDisclosure.writingScriptProcess.ja },
-							activeDisclosure.visualProduction && { label: defaultHeadings.ja.visualLabel, value: activeDisclosure.visualProduction.ja },
-							activeDisclosure.musicAudioProduction && { label: defaultHeadings.ja.musicLabel, value: activeDisclosure.musicAudioProduction.ja },
-							activeDisclosure.translationProcess && { label: defaultHeadings.ja.translationLabel, value: activeDisclosure.translationProcess.ja },
-							activeDisclosure.editingAndCuration && { label: defaultHeadings.ja.editingLabel, value: activeDisclosure.editingAndCuration.ja },
-					  ].filter(Boolean)
-					: [],
-				compactNote:
-					compactNoteByLocale?.ja ??
-					compactNote ??
-					activeDisclosure?.summary.ja ??
-					'制作について：本作品は、Petalwakeによるクリエイティブディレクションのもと、制作に生成AIツールを使用しています。',
-				expandedOne:
-					expandedOneByLocale?.ja ??
-					expandedOne ??
-					activeDisclosure?.expandedDescription?.ja ??
-					'本作品は、人が生み出した原案・コンセプトから始まり、人によるクリエイティブディレクションのもとで制作されました。',
-				expandedTwo: expandedTwoByLocale?.ja ?? expandedTwo ?? '',
-				human:
-					humanContributionsByLocale?.ja ??
-					humanContributions ??
-					activeDisclosure?.humanContributions?.ja ??
-					[],
-				assisted:
-					assistedAreasByLocale?.ja ??
-					assistedAreas ??
-					activeDisclosure?.assistedAreas?.ja ??
-					[],
+				ariaLabel: '制作について',
+				compactNote: resolvedConciseNoteByLocale.ja,
+				linkLabel: linkLabelByLocale.ja,
 				href: localizedPath('/creative-process/', 'ja'),
 			},
 		})
@@ -217,142 +107,39 @@ const dynamicPayload = dynamicIshiLanguage
 <aside
 	class:list={[
 		'creative-disclosure',
+		'creative-disclosure--colophon',
 		'creative-process-disclosure',
 		compact && 'creative-disclosure--compact',
 		compact && 'creative-process-disclosure--compact',
-		activeDisclosure?.scope === 'artwork-only' && 'creative-disclosure--artwork-only',
+		isArtworkOnly && 'creative-disclosure--artwork-only',
 	]}
-	aria-label={t.ariaLabel}
+	aria-label={ariaLabel}
 	data-creative-disclosure
 	data-creative-process-disclosure
 	data-project-type={projectType}
 	data-source-slug={sourceSlug}
 	data-disclosure-i18n={dynamicPayload}
 >
-	<div class="creative-disclosure__inner creative-process-disclosure__bar">
-		<div class="creative-disclosure__header">
-			<div class="creative-disclosure__title-row">
-				<HeadingTag class="creative-disclosure__heading" data-disclosure-heading>{t.heading}</HeadingTag>
-				{labels.length > 0 && (
-					<ul class="creative-disclosure__badges" aria-label={locale === 'ja' ? '制作分類' : 'Production labels'}>
-						{labels.map((labelKey) => {
-							const text = DISCLOSURE_LABEL_TEXT[labelKey]?.[locale] ?? labelKey;
-							return (
-								<li class:list={['creative-disclosure__badge', `creative-disclosure__badge--${labelKey}`]}>
-									{text}
-								</li>
-							);
-						})}
-					</ul>
-				)}
-			</div>
-			<p class="creative-disclosure__note creative-process-disclosure__note" data-disclosure-compact-note>
-				{resolvedCompactNote}
-			</p>
-		</div>
-
-		<details
-			class="creative-disclosure__details creative-process-disclosure__details"
-			data-ai-disclosure
-			data-analytics-toggle="ai_disclosure_expanded"
+	<p class="creative-disclosure__colophon">
+		{resolvedNote && (
+			<>
+				<span data-disclosure-compact-note>{resolvedNote}</span>
+				<span aria-hidden="true">·</span>
+			</>
+		)}
+		<a
+			class="creative-disclosure__colophon-link"
+			href={resolvedHref}
+			data-disclosure-link
+			data-analytics-event="creative_process_opened"
 			data-source-type={projectType}
 			data-source-slug={sourceSlug}
+			data-cta-placement={`disclosure-${projectType}`}
 		>
-			<summary class="creative-disclosure__summary creative-process-disclosure__summary">
-				<span data-disclosure-summary>{t.summary}</span>
-			</summary>
-
-			<div class="creative-disclosure__panel creative-process-disclosure__panel">
-				<p class="creative-disclosure__lead" data-disclosure-expanded-one>{resolvedExpandedOne}</p>
-				{resolvedExpandedTwo && <p data-disclosure-expanded-two>{resolvedExpandedTwo}</p>}
-
-				<!-- Dimension-by-dimension breakdown -->
-				{activeDisclosure && (
-					<dl class="creative-disclosure__dimensions">
-						{activeDisclosure.creativeOrigin && (
-							<div class="creative-disclosure__dimension">
-								<dt>{t.originLabel}</dt>
-								<dd>{activeDisclosure.creativeOrigin[locale]}</dd>
-							</div>
-						)}
-						{activeDisclosure.humanAuthorshipAndDirection && (
-							<div class="creative-disclosure__dimension">
-								<dt>{t.authorshipLabel}</dt>
-								<dd>{activeDisclosure.humanAuthorshipAndDirection[locale]}</dd>
-							</div>
-						)}
-						{activeDisclosure.writingScriptProcess && (
-							<div class="creative-disclosure__dimension">
-								<dt>{t.writingLabel}</dt>
-								<dd>{activeDisclosure.writingScriptProcess[locale]}</dd>
-							</div>
-						)}
-						{activeDisclosure.visualProduction && (
-							<div class="creative-disclosure__dimension">
-								<dt>{t.visualLabel}</dt>
-								<dd>{activeDisclosure.visualProduction[locale]}</dd>
-							</div>
-						)}
-						{activeDisclosure.musicAudioProduction && (
-							<div class="creative-disclosure__dimension">
-								<dt>{t.musicLabel}</dt>
-								<dd>{activeDisclosure.musicAudioProduction[locale]}</dd>
-							</div>
-						)}
-						{activeDisclosure.translationProcess && (
-							<div class="creative-disclosure__dimension">
-								<dt>{t.translationLabel}</dt>
-								<dd>{activeDisclosure.translationProcess[locale]}</dd>
-							</div>
-						)}
-						{activeDisclosure.editingAndCuration && (
-							<div class="creative-disclosure__dimension">
-								<dt>{t.editingLabel}</dt>
-								<dd>{activeDisclosure.editingAndCuration[locale]}</dd>
-							</div>
-						)}
-					</dl>
-				)}
-
-				<!-- Explicit contribution lists if present -->
-				{(resolvedHuman.length > 0 || resolvedAssisted.length > 0) && (
-					<div class="creative-disclosure__columns creative-process-disclosure__columns">
-						{resolvedHuman.length > 0 && (
-							<div class="creative-disclosure__group creative-process-disclosure__group">
-								<SubheadingTag class="creative-disclosure__subheading" data-disclosure-human-heading>{t.humanHeading}</SubheadingTag>
-								<ul class="creative-disclosure__list" data-disclosure-human-list>
-									{resolvedHuman.map((item) => <li>{item}</li>)}
-								</ul>
-							</div>
-						)}
-						{resolvedAssisted.length > 0 && (
-							<div class="creative-disclosure__group creative-process-disclosure__group">
-								<SubheadingTag class="creative-disclosure__subheading" data-disclosure-assisted-heading>{t.assistedHeading}</SubheadingTag>
-								<ul class="creative-disclosure__list" data-disclosure-assisted-list>
-									{resolvedAssisted.map((item) => <li>{item}</li>)}
-								</ul>
-							</div>
-						)}
-					</div>
-				)}
-
-				<p class="creative-disclosure__link-wrap creative-process-disclosure__link-wrap">
-					<a
-						class="text-link"
-						href={resolvedHref}
-						data-disclosure-link
-						data-analytics-event="creative_process_opened"
-						data-source-type={projectType}
-						data-source-slug={sourceSlug}
-						data-cta-placement={`disclosure-${projectType}`}
-					>
-						<span data-disclosure-learn-more>{t.learnMore}</span>
-						<span aria-hidden="true">↗</span>
-					</a>
-				</p>
-			</div>
-		</details>
-	</div>
+			<span data-disclosure-learn-more>{resolvedLinkLabel}</span>
+			<span aria-hidden="true">→</span>
+		</a>
+	</p>
 </aside>
 
 {dynamicIshiLanguage && (
@@ -368,82 +155,21 @@ const dynamicPayload = dynamicIshiLanguage
 					const parsed = JSON.parse(raw) as Record<
 						'en' | 'ja',
 						{
-							heading: string;
 							ariaLabel: string;
-							badgesAriaLabel: string;
-							badges: string[];
-							dimensions: Array<{ label: string; value: string }>;
 							compactNote: string;
-							summary: string;
-							expandedOne: string;
-							expandedTwo: string;
-							humanHeading: string;
-							assistedHeading: string;
-							learnMore: string;
+							linkLabel: string;
 							href: string;
-							assisted: string[];
-							human: string[];
 						}
 					>;
 					const next = parsed[language];
 					if (!next) return;
 					aside.setAttribute('aria-label', next.ariaLabel);
-					const heading = aside.querySelector<HTMLElement>('[data-disclosure-heading]');
-					const badgesList = aside.querySelector<HTMLElement>('.creative-disclosure__badges');
-					const dimensionsList = aside.querySelector<HTMLElement>('.creative-disclosure__dimensions');
 					const compactNote = aside.querySelector<HTMLElement>('[data-disclosure-compact-note]');
-					const summary = aside.querySelector<HTMLElement>('[data-disclosure-summary]');
-					const expandedOne = aside.querySelector<HTMLElement>('[data-disclosure-expanded-one]');
-					const expandedTwo = aside.querySelector<HTMLElement>('[data-disclosure-expanded-two]');
-					const humanHeading = aside.querySelector<HTMLElement>('[data-disclosure-human-heading]');
-					const assistedHeading = aside.querySelector<HTMLElement>('[data-disclosure-assisted-heading]');
-					const humanList = aside.querySelector<HTMLElement>('[data-disclosure-human-list]');
-					const assistedList = aside.querySelector<HTMLElement>('[data-disclosure-assisted-list]');
 					const link = aside.querySelector<HTMLAnchorElement>('[data-disclosure-link]');
 					const learnMore = aside.querySelector<HTMLElement>('[data-disclosure-learn-more]');
-					if (heading) heading.textContent = next.heading;
-					if (badgesList && Array.isArray(next.badges)) {
-						badgesList.setAttribute('aria-label', next.badgesAriaLabel);
-						badgesList.querySelectorAll<HTMLElement>('li').forEach((li, index) => {
-							if (next.badges[index]) li.textContent = next.badges[index];
-						});
-					}
-					if (dimensionsList && Array.isArray(next.dimensions)) {
-						dimensionsList.querySelectorAll<HTMLElement>('.creative-disclosure__dimension').forEach((row, index) => {
-							const item = next.dimensions[index];
-							if (!item) return;
-							const dt = row.querySelector('dt');
-							const dd = row.querySelector('dd');
-							if (dt) dt.textContent = item.label;
-							if (dd) dd.textContent = item.value;
-						});
-					}
 					if (compactNote) compactNote.textContent = next.compactNote;
-					if (summary) summary.textContent = next.summary;
-					if (expandedOne) expandedOne.textContent = next.expandedOne;
-					if (expandedTwo) expandedTwo.textContent = next.expandedTwo;
-					if (humanHeading) humanHeading.textContent = next.humanHeading;
-					if (assistedHeading) assistedHeading.textContent = next.assistedHeading;
-					if (humanList) {
-						humanList.replaceChildren(
-							...next.human.map((text) => {
-								const li = document.createElement('li');
-								li.textContent = text;
-								return li;
-							}),
-						);
-					}
-					if (assistedList) {
-						assistedList.replaceChildren(
-							...next.assisted.map((text) => {
-								const li = document.createElement('li');
-								li.textContent = text;
-								return li;
-							}),
-						);
-					}
 					if (link) link.href = next.href;
-					if (learnMore) learnMore.textContent = next.learnMore;
+					if (learnMore) learnMore.textContent = next.linkLabel;
 				});
 		});
 	</script>

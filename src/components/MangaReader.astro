@@ -7,31 +7,63 @@ interface Props {
 
 const { language } = Astro.props;
 const pages = ishiPages[language];
-const progressLabel = language === 'ja' ? '読書位置' : 'Reading progress';
+const labels = {
+	en: {
+		progressLabel: 'Reading progress',
+		readerLabel: 'ISHI manga',
+		scrollMode: 'Continuous Scroll',
+		singleMode: 'Single Plate',
+		prevPlate: 'Previous Plate',
+		nextPlate: 'Next Plate',
+		modeGroup: 'Reading layout',
+	},
+	ja: {
+		progressLabel: '読書位置',
+		readerLabel: 'ISHI 漫画',
+		scrollMode: '縦スクロールで読む',
+		singleMode: '1枚ずつ集中して読む',
+		prevPlate: '前のページ',
+		nextPlate: '次のページ',
+		modeGroup: '表示形式',
+	},
+}[language];
+
 const pageError = (page: number) => language === 'ja'
 	? `${page}ページ目を読み込めませんでした。`
 	: `Page ${page} could not be loaded.`;
 ---
 
 <section
-	class="manga-reader"
+	class="manga-reader ishi-reader"
 	id="manga-pages"
-	aria-label={language === 'ja' ? 'ISHI 漫画' : 'ISHI manga'}
+	aria-label={labels.readerLabel}
 	data-manga-reader
+	data-view-mode="scroll"
 	data-language={language}
 	data-pages={JSON.stringify(ishiPages)}
 >
-	<output class="manga-reader__progress" data-manga-progress aria-live="polite" aria-label={progressLabel} hidden>
-		<span data-manga-progress-current>01</span><span aria-hidden="true"> / </span><span>{String(ISHI_PAGE_COUNT).padStart(2, '0')}</span>
-	</output>
-	<ol class="manga-reader__pages">
+	<div class="ishi-reader__toolbar">
+		<output class="manga-reader__progress" data-manga-progress aria-live="polite" aria-label={labels.progressLabel}>
+			<span data-manga-progress-current>01</span><span aria-hidden="true"> / </span><span>{String(ISHI_PAGE_COUNT).padStart(2, '0')}</span>
+		</output>
+		<div class="ishi-reader__mode-switch" role="group" aria-label={labels.modeGroup}>
+			<button type="button" data-reader-mode="scroll" aria-pressed="true" data-reader-copy-key="scrollMode">{labels.scrollMode}</button>
+			<button type="button" data-reader-mode="single" aria-pressed="false" data-reader-copy-key="singleMode">{labels.singleMode}</button>
+		</div>
+	</div>
+
+	<ol class="manga-reader__pages ishi-reader__pages">
 		{pages.map((src, index) => {
 			const page = index + 1;
 			const alt = language === 'ja'
 				? `『ISHI 石』プロローグ01「静寂」日本語版 ${page}ページ目`
 				: `ISHI: Prologue 01, Silence, English manga page ${page}`;
 			return (
-				<li class="manga-reader__page" id={`page-${page}`} data-manga-page={page}>
+				<li
+					class:list={['manga-reader__page ishi-reader__page', page === 1 && 'is-active-plate']}
+					id={`page-${page}`}
+					data-manga-page={page}
+				>
 					<img
 						src={src}
 						alt={alt}
@@ -41,27 +73,88 @@ const pageError = (page: number) => language === 'ja'
 						fetchpriority={page === 1 ? 'high' : 'auto'}
 						decoding="async"
 					/>
+					<div class="ishi-reader__page-caption">
+						<span>ISHI · PROLOGUE 01</span>
+						<span>{String(page).padStart(2, '0')} / {String(ISHI_PAGE_COUNT).padStart(2, '0')}</span>
+					</div>
 					<p class="manga-reader__error" data-manga-error role="status" aria-live="polite" hidden>{pageError(page)}</p>
 				</li>
 			);
 		})}
 	</ol>
+
+	<div class="ishi-reader__single-nav" aria-label={labels.modeGroup}>
+		<button type="button" class="ishi-button" data-single-prev data-reader-copy-key="prevPlate">
+			← {labels.prevPlate}
+		</button>
+		<span data-single-counter>01 / {String(ISHI_PAGE_COUNT).padStart(2, '0')}</span>
+		<button type="button" class="ishi-button" data-single-next data-reader-copy-key="nextPlate">
+			{labels.nextPlate} →
+		</button>
+	</div>
 </section>
 
 <script>
 	const reader = document.querySelector<HTMLElement>('[data-manga-reader]');
 	const progress = reader?.querySelector<HTMLOutputElement>('[data-manga-progress]');
 	const current = progress?.querySelector<HTMLElement>('[data-manga-progress-current]');
+	const singleCounter = reader?.querySelector<HTMLElement>('[data-single-counter]');
 	const pages = [...(reader?.querySelectorAll<HTMLElement>('[data-manga-page]') ?? [])];
+	const modeButtons = [...(reader?.querySelectorAll<HTMLButtonElement>('[data-reader-mode]') ?? [])];
+	const prevBtn = reader?.querySelector<HTMLButtonElement>('[data-single-prev]');
+	const nextBtn = reader?.querySelector<HTMLButtonElement>('[data-single-next]');
 	const project = document.querySelector<HTMLElement>('.ishi-project');
 	const copy = project?.dataset.readerCopy ? JSON.parse(project.dataset.readerCopy) as Record<'en' | 'ja', Record<string, string>> : undefined;
 	const manifests = reader?.dataset.pages ? JSON.parse(reader.dataset.pages) as Record<'en' | 'ja', string[]> : undefined;
+	let activePlate = 1;
+
 	const updateProgress = (page: number) => {
-		if (current) current.textContent = String(page).padStart(2, '0');
+		activePlate = Math.min(Math.max(page, 1), pages.length);
+		const formatted = String(activePlate).padStart(2, '0');
+		if (current) current.textContent = formatted;
+		if (singleCounter) singleCounter.textContent = `${formatted} / ${String(pages.length).padStart(2, '0')}`;
+		pages.forEach((p, idx) => {
+			p.classList.toggle('is-active-plate', idx + 1 === activePlate);
+		});
+		if (prevBtn) prevBtn.disabled = activePlate <= 1;
+		if (nextBtn) nextBtn.disabled = activePlate >= pages.length;
 	};
+
+	const setViewMode = (mode: 'scroll' | 'single') => {
+		if (!reader) return;
+		reader.dataset.viewMode = mode;
+		modeButtons.forEach((btn) => {
+			btn.setAttribute('aria-pressed', String(btn.dataset.readerMode === mode));
+		});
+		updateProgress(activePlate);
+	};
+
+	modeButtons.forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const mode = btn.dataset.readerMode === 'single' ? 'single' : 'scroll';
+			setViewMode(mode);
+		});
+	});
+
+	prevBtn?.addEventListener('click', () => {
+		updateProgress(activePlate - 1);
+		reader?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	});
+	nextBtn?.addEventListener('click', () => {
+		updateProgress(activePlate + 1);
+		reader?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (reader?.dataset.viewMode !== 'single') return;
+		if (event.key === 'ArrowLeft') updateProgress(activePlate - 1);
+		if (event.key === 'ArrowRight') updateProgress(activePlate + 1);
+	});
+
 	const altText = (language: 'en' | 'ja', page: number) => language === 'ja'
 		? `『ISHI 石』プロローグ01「静寂」日本語版 ${page}ページ目`
 		: `ISHI: Prologue 01, Silence, English manga page ${page}`;
+
 	const updateLanguage = (language: 'en' | 'ja', updateUrl = false) => {
 		if (!reader || !project || !copy || !manifests) return;
 		const labels = copy[language];
@@ -114,7 +207,7 @@ const pageError = (page: number) => language === 'ja'
 			document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]')?.setAttribute('content', title);
 		}
 		if (coverAlt) {
-			const cover = project.querySelector<HTMLImageElement>('.ishi-project__cover img');
+			const cover = project.querySelector<HTMLImageElement>('.ishi-hero__cover img');
 			if (cover) cover.alt = coverAlt;
 			document.querySelector<HTMLMetaElement>('meta[property="og:image:alt"]')?.setAttribute('content', coverAlt);
 			document.querySelector<HTMLMetaElement>('meta[name="twitter:image:alt"]')?.setAttribute('content', coverAlt);
@@ -160,8 +253,8 @@ const pageError = (page: number) => language === 'ja'
 	}
 
 	if (progress && current && 'IntersectionObserver' in window) {
-		progress.hidden = false;
 		const observer = new IntersectionObserver((entries) => {
+			if (reader?.dataset.viewMode === 'single') return;
 			const visible = entries
 				.filter((entry) => entry.isIntersecting)
 				.sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];

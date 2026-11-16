@@ -30,7 +30,11 @@ const readerCopy = {
 		status: 'Available Now',
 		edition: 'English Edition',
 		pageCount: `${pageCount} pages`,
-		read: 'Scroll to read ↓',
+		read: 'Begin Reading ↓',
+		scrollMode: 'Continuous Scroll',
+		singleMode: 'Single Plate',
+		prevPlate: 'Previous Plate',
+		nextPlate: 'Next Plate',
 		languageLabel: 'Language',
 		readerLabel: 'ISHI manga',
 		progressLabel: 'Reading progress',
@@ -55,7 +59,11 @@ const readerCopy = {
 		status: '公開中',
 		edition: '日本語版',
 		pageCount: `全${pageCount}ページ`,
-		read: 'スクロールして読む ↓',
+		read: '読みはじめる ↓',
+		scrollMode: '縦スクロールで読む',
+		singleMode: '1枚ずつ集中して読む',
+		prevPlate: '前のページ',
+		nextPlate: '次のページ',
 		languageLabel: '言語',
 		readerLabel: 'ISHI 漫画',
 		progressLabel: '読書位置',
@@ -77,7 +85,7 @@ const readerCopy = {
 
 <main
 	id="main-content"
-	class="ishi-project"
+	class="ishi-project ishi-project-page"
 	tabindex="-1"
 	lang={language}
 	data-reader-copy={JSON.stringify(readerCopy)}
@@ -88,17 +96,51 @@ const readerCopy = {
 	data-reader-cover-alt-en={project.coverAlt?.en ?? ''}
 	data-reader-cover-alt-ja={project.coverAlt?.ja ?? ''}
 >
-	<div class="ishi-project__topline">
-		<a class="ishi-project__back" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'}><span aria-hidden="true">← </span><span data-reader-copy-key="back">{copy.backToFeatured}</span></a>
-		<nav class="ishi-language" aria-label={copy.language} data-reader-language-label>
-			<a href={languageHref('en')} lang="en" data-reader-language="en" aria-current={language === 'en' ? 'page' : undefined}>EN</a>
-			<span aria-hidden="true">|</span>
-			<a href={languageHref('ja')} lang="ja" data-reader-language="ja" aria-current={language === 'ja' ? 'page' : undefined}>日本語</a>
-		</nav>
-	</div>
+	<header class="ishi-hero" aria-labelledby="ishi-title">
+		<div class="ishi-hero__copy">
+			<a class="text-link" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'}>
+				<span aria-hidden="true">← </span>
+				<span data-reader-copy-key="back">{copy.backToFeatured}</span>
+			</a>
+			<p class="eyebrow ishi-hero__eyebrow" style="margin-top: 18px;" data-reader-copy-key="studio">
+				{readerCopy[language].studio}
+			</p>
+			<h1 id="ishi-title">ISHI <span lang="ja">石</span></h1>
+			<p class="ishi-hero__subtitle" data-reader-copy-key="subtitle">{copy.subtitle}</p>
+			<p class="ishi-hero__premise" data-reader-copy-key="lead">{copy.homeDescription}</p>
 
-	<header class="ishi-project__hero" aria-labelledby="ishi-title">
-		<div class="ishi-project__cover">
+			<nav class="ishi-language-switch" aria-label={copy.language} data-reader-language-label>
+				<a
+					class="button button--quiet"
+					style={language === 'en' ? 'background:#f0ebe1;color:#141218;border-color:#f0ebe1;' : 'border:0;'}
+					href={languageHref('en')}
+					lang="en"
+					data-reader-language="en"
+					aria-current={language === 'en' ? 'page' : undefined}
+				>English Edition</a>
+				<a
+					class="button button--quiet"
+					style={language === 'ja' ? 'background:#f0ebe1;color:#141218;border-color:#f0ebe1;' : 'border:0;'}
+					href={languageHref('ja')}
+					lang="ja"
+					data-reader-language="ja"
+					aria-current={language === 'ja' ? 'page' : undefined}
+				>日本語版</a>
+			</nav>
+
+			<div class="ishi-hero__actions">
+				<a class="button button--primary" href="#manga-pages" data-reader-copy-key="read">{readerCopy[language].read}</a>
+				<span class="eyebrow" style="color: var(--color-text-on-dark-muted);">
+					<span data-reader-copy-key="status">{releaseStatus}</span> · <span data-reader-copy-key="pageCount">{readerCopy[language].pageCount}</span>
+				</span>
+			</div>
+
+			<div style="margin-top: 18px;">
+				<IshiShare language={language} />
+			</div>
+		</div>
+
+		<div class="ishi-hero__cover">
 			<img
 				src={project.coverImage}
 				alt={project.coverAlt?.[language] ?? ''}
@@ -108,107 +150,103 @@ const readerCopy = {
 				decoding="async"
 			/>
 		</div>
-		<div class="ishi-project__identity">
-			<p class="eyebrow" data-reader-copy-key="studio">{readerCopy[language].studio}</p>
-			<h1 id="ishi-title">ISHI <span lang="ja">石</span></h1>
-			<p class="ishi-project__subtitle" data-reader-copy-key="subtitle">{copy.subtitle}</p>
-			<p class="ishi-project__lead" data-reader-copy-key="lead">{copy.homeDescription}</p>
-			<p class="eyebrow ishi-project__now-available" data-reader-copy-key="status">{releaseStatus}</p>
-			<div class="ishi-project__reading-info">
-				<span data-reader-copy-key="edition">{readerCopy[language].edition}</span>
-				<span aria-hidden="true">·</span>
-				<span data-reader-copy-key="pageCount">{readerCopy[language].pageCount}</span>
-				<span aria-hidden="true">·</span>
-				<a href="#manga-pages" data-reader-copy-key="read">{readerCopy[language].read}</a>
-			</div>
-			<IshiShare language={language} />
-		</div>
 	</header>
 
 	<MangaReader language={language} />
 
-	<section class="ishi-project__end" aria-label={readerCopy[language].endLabel} data-reader-end>
-		<p lang="en">END</p>
-		<p lang="ja">終</p>
-		<a class="ishi-project__back" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'}><span data-reader-copy-key="back">{copy.backToFeatured}</span> <span aria-hidden="true">↗</span></a>
-	</section>
-
-	<section class="ishi-project__bridge" aria-labelledby="ishi-bridge-title" data-reveal>
-		<p class="eyebrow" data-reader-copy-key="bridgeEyebrow">{readerCopy[language].bridgeEyebrow}</p>
-		<div class="ishi-project__bridge-content">
-			<h2 id="ishi-bridge-title" data-reader-copy-key="bridgeHeading">{readerCopy[language].bridgeHeading}</h2>
-			<p data-reader-copy-key="bridgeBody1">{readerCopy[language].bridgeBody1}</p>
-			<p data-reader-copy-key="bridgeBody2">{readerCopy[language].bridgeBody2}</p>
-			<p data-reader-copy-key="bridgeBody3">{readerCopy[language].bridgeBody3}</p>
-			<p data-reader-copy-key="bridgeBody4">{readerCopy[language].bridgeBody4}</p>
-			<a
-				class="ishi-project__bridge-link"
-				href={language === 'ja' ? '/ja/discover-hope/' : '/discover-hope/'}
-				data-ishi-discover-hope-link
-			>
-				<span data-reader-copy-key="bridgeCta">{readerCopy[language].bridgeCta}</span> <span aria-hidden="true">↗</span>
+	<div class="ishi-post-story">
+		<section
+			class="ishi-project__end"
+			aria-label={readerCopy[language].endLabel}
+			data-reader-end
+			style="text-align:center;padding:36px 0;border-top:1px solid rgb(240 235 225 / 14%);border-bottom:1px solid rgb(240 235 225 / 14%);"
+		>
+			<p lang="en" style="margin:0;letter-spacing:0.25em;font-size:12px;color:var(--color-accent-amber);">END OF PROLOGUE 01</p>
+			<p lang="ja" style="margin:6px 0 18px;font-family:var(--display-font);font-size:28px;">終</p>
+			<a class="text-link" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'}>
+				<span data-reader-copy-key="back">{copy.backToFeatured}</span> <span aria-hidden="true">↗</span>
 			</a>
-		</div>
-	</section>
+		</section>
 
-	{/* TODO(Petalwake Studios): Refine exact ISHI production tool names if additional tool specifics are desired */}
-	<CreativeProcessDisclosure
-		locale={language}
-		workId="ishi"
-		projectType="manga"
-		sourceSlug="ishi"
-		dynamicIshiLanguage={true}
-		compact={true}
-		headingLevel="h2"
-		compactNoteByLocale={{
-			en: 'Production note: ISHI began with an original allegorical concept by Petalwake Studios, using generative AI for dialogue exploration, setting development, and visual artwork under iterative human creative direction.',
-			ja: '制作について：『ISHI』はPetalwake Studiosが生み出したオリジナルの寓話的コンセプトから始まり、反復的なクリエイティブディレクションのもとで対話表現や世界観の発展、ビジュアル制作に生成AIツールを使用しています。',
-		}}
-		expandedOneByLocale={{
-			en: 'ISHI began with an original allegorical concept created by Petalwake Studios. During development, generative AI tools were used to help explore dialogue, develop the concept into its science-fiction setting, and generate visual artwork.',
-			ja: 'ISHIは、Petalwake Studiosが生み出したオリジナルの寓話的なコンセプトから始まりました。制作の過程では、対話表現の検討、物語をSFの世界観へ発展させる過程、そしてビジュアル制作に生成AIツールを使用しています。',
-		}}
-		expandedTwoByLocale={{
-			en: 'The process was iterative rather than autonomous: Petalwake repeatedly directed the story, themes, characters, tone, continuity, and visual development through feedback, selection, rejection, and revision. AI contributed substantially to dialogue development and generated the visual artwork, while Petalwake maintained creative direction and made the final decisions about the story and its presentation.',
-			ja: '制作はAIに任せた自動的なものではなく、物語、テーマ、登場人物、トーン、世界観の整合性、ビジュアル表現について、Petalwakeが繰り返し方向性を示し、生成された内容を選び、却下し、修正しながら進めています。AIは対話表現の発展に大きく関わり、ビジュアルアートはAIによって生成されていますが、作品全体のクリエイティブディレクションと最終的な判断はPetalwakeが行っています。',
-		}}
-		humanContributionsByLocale={{
-			en: [
-				'Human-created original allegorical concept and core themes',
-				'Iterative human creative direction across story, characters, tone, and continuity',
-				'Human selection, rejection, and revision throughout development',
-				'Final decisions made by Petalwake on story, chapter direction, and presentation',
-			],
-			ja: [
-				'人が生み出したオリジナルの寓話的コンセプトと中心テーマ',
-				'物語・登場人物・トーン・世界観の整合性に対する反復的な人によるクリエイティブディレクション',
-				'制作過程における人による選定・却下・修正',
-				'物語・章構成・最終的な見せ方に関するPetalwakeによる最終判断',
-			],
-		}}
-		assistedAreasByLocale={{
-			en: [
-				'AI-assisted story and science-fiction setting development',
-				'Substantial AI contribution to dialogue exploration and development',
-				'AI-generated visual artwork and panel imagery',
-			],
-			ja: [
-				'寓話的コンセプトをSFの世界観へ発展させる過程でのAI支援',
-				'対話表現（セリフ）の検討・発展への大きなAIの関与',
-				'AIによって生成されたビジュアルアート・作画',
-			],
-		}}
-		assistedAreas={[]}
-	/>
+		<section class="ishi-project__bridge ishi-beneath" aria-labelledby="ishi-bridge-title" data-reveal>
+			<p class="eyebrow" style="color: var(--color-accent-amber);" data-reader-copy-key="bridgeEyebrow">
+				{readerCopy[language].bridgeEyebrow}
+			</p>
+			<div class="ishi-project__bridge-content">
+				<h2 id="ishi-bridge-title" data-reader-copy-key="bridgeHeading">{readerCopy[language].bridgeHeading}</h2>
+				<p data-reader-copy-key="bridgeBody1">{readerCopy[language].bridgeBody1}</p>
+				<p data-reader-copy-key="bridgeBody2">{readerCopy[language].bridgeBody2}</p>
+				<p data-reader-copy-key="bridgeBody3">{readerCopy[language].bridgeBody3}</p>
+				<p data-reader-copy-key="bridgeBody4">{readerCopy[language].bridgeBody4}</p>
+				<a
+					class="button button--primary"
+					style="margin-top: 16px;"
+					href={language === 'ja' ? '/ja/discover-hope/' : '/discover-hope/'}
+					data-ishi-discover-hope-link
+				>
+					<span data-reader-copy-key="bridgeCta">{readerCopy[language].bridgeCta}</span> <span aria-hidden="true">↗</span>
+				</a>
+			</div>
+		</section>
 
-	<ReflectionCTA
-		locale={language}
-		contentType="manga"
-		title={titles[language]}
-		sourcePath={language === 'ja' ? '/ja/featured-work/ishi/' : ISHI_PATH}
-		sourceSlug="ishi"
-		dynamicIshiLanguage={true}
-	/>
+		<CreativeProcessDisclosure
+			locale={language}
+			workId="ishi"
+			projectType="manga"
+			sourceSlug="ishi"
+			dynamicIshiLanguage={true}
+			compact={true}
+			headingLevel="h2"
+			compactNoteByLocale={{
+				en: 'Production note: ISHI began with an original allegorical concept by Petalwake Studios, using generative AI for dialogue exploration, setting development, and visual artwork under iterative human creative direction.',
+				ja: '制作について：『ISHI』はPetalwake Studiosが生み出したオリジナルの寓話的コンセプトから始まり、反復的なクリエイティブディレクションのもとで対話表現や世界観の発展、ビジュアル制作に生成AIツールを使用しています。',
+			}}
+			expandedOneByLocale={{
+				en: 'ISHI began with an original allegorical concept created by Petalwake Studios. During development, generative AI tools were used to help explore dialogue, develop the concept into its science-fiction setting, and generate visual artwork.',
+				ja: 'ISHIは、Petalwake Studiosが生み出したオリジナルの寓話的なコンセプトから始まりました。制作の過程では、対話表現の検討、物語をSFの世界観へ発展させる過程、そしてビジュアル制作に生成AIツールを使用しています。',
+			}}
+			expandedTwoByLocale={{
+				en: 'The process was iterative rather than autonomous: Petalwake repeatedly directed the story, themes, characters, tone, continuity, and visual development through feedback, selection, rejection, and revision. AI contributed substantially to dialogue development and generated the visual artwork, while Petalwake maintained creative direction and made the final decisions about the story and its presentation.',
+				ja: '制作はAIに任せた自動的なものではなく、物語、テーマ、登場人物、トーン、世界観の整合性、ビジュアル表現について、Petalwakeが繰り返し方向性を示し、生成された内容を選び、却下し、修正しながら進めています。AIは対話表現の発展に大きく関わり、ビジュアルアートはAIによって生成されていますが、作品全体のクリエイティブディレクションと最終的な判断はPetalwakeが行っています。',
+			}}
+			humanContributionsByLocale={{
+				en: [
+					'Human-created original allegorical concept and core themes',
+					'Iterative human creative direction across story, characters, tone, and continuity',
+					'Human selection, rejection, and revision throughout development',
+					'Final decisions made by Petalwake on story, chapter direction, and presentation',
+				],
+				ja: [
+					'人が生み出したオリジナルの寓話的コンセプトと中心テーマ',
+					'物語・登場人物・トーン・世界観の整合性に対する反復的な人によるクリエイティブディレクション',
+					'制作過程における人による選定・却下・修正',
+					'物語・章構成・最終的な見せ方に関するPetalwakeによる最終判断',
+				],
+			}}
+			assistedAreasByLocale={{
+				en: [
+					'AI-assisted story and science-fiction setting development',
+					'Substantial AI contribution to dialogue exploration and development',
+					'AI-generated visual artwork and panel imagery',
+				],
+				ja: [
+					'寓話的コンセプトをSFの世界観へ発展させる過程でのAI支援',
+					'対話表現（セリフ）の検討・発展への大きなAIの関与',
+					'AIによって生成されたビジュアルアート・作画',
+				],
+			}}
+			assistedAreas={[]}
+		/>
+
+		<ReflectionCTA
+			locale={language}
+			contentType="manga"
+			title={titles[language]}
+			sourcePath={language === 'ja' ? '/ja/featured-work/ishi/' : ISHI_PATH}
+			sourceSlug="ishi"
+			dynamicIshiLanguage={true}
+		/>
+	</div>
 </main>
 
 <script>

@@ -35,26 +35,26 @@ const publishedEntries = getPublishedForTonightEntries();
 			data-analytics-view="for_tonight_view"
 			data-source-page="/for-tonight/"
 		>
-			<header class="for-tonight-stage">
-				<div class="for-tonight-hero" data-reveal>
-					<p class="eyebrow">For Tonight · <span lang="ja">今夜のために</span></p>
-					<h1>If tonight feels heavy,<br />stay here for a moment.</h1>
-					<p class="for-tonight-hero__jp" lang="ja">
-						今夜が少し重く感じるなら、ここで少し休んでください。
-					</p>
-					<p class="for-tonight-hero__lead">
-						A quiet place for late evenings when the day has taken a lot out of you—with brief
-						reflections, words from Scripture, and a simple prayer.
-					</p>
-					<AmbientNightAudio locale="en" />
-				</div>
+			<header class="for-tonight-hero">
+				<div class="for-tonight-hero__inner" data-reveal>
+					<div class="for-tonight-hero__copy">
+						<p class="eyebrow">For Tonight · <span lang="ja">今夜のために</span></p>
+						<h1>If tonight feels heavy,<br />stay here for a moment.</h1>
+						<p class="for-tonight-hero__jp" lang="ja">
+							今夜が少し重く感じるなら、ここで少し休んでください。
+						</p>
+						<p class="for-tonight-hero__lead">
+							A quiet place for late evenings when the day has taken a lot out of you—with brief
+							reflections, words from Scripture, and a simple prayer.
+						</p>
+						<AmbientNightAudio locale="en" />
+					</div>
 
-				<figure class="for-tonight-visual">
-					<div class="for-tonight-visual__frame">
+					<figure class="for-tonight-hero__media">
 						<img
 							src="/images/for-tonight/quiet-apartment-night-1440.webp"
 							srcset="/images/for-tonight/quiet-apartment-night-640.webp 640w, /images/for-tonight/quiet-apartment-night-960.webp 960w, /images/for-tonight/quiet-apartment-night-1440.webp 1440w"
-							sizes="(max-width: 768px) 92vw, (max-width: 1200px) 84vw, 980px"
+							sizes="(max-width: 820px) 92vw, 48vw"
 							width="1440"
 							height="810"
 							alt="A quiet Japanese room late at night with rain on the window, distant city lights, and a warm table lamp beside a cup of tea."
@@ -62,13 +62,13 @@ const publishedEntries = getPublishedForTonightEntries();
 							fetchpriority="high"
 							decoding="async"
 						/>
-					</div>
-					<figcaption class="for-tonight-visual__caption">
-						<span lang="ja">夜更けの静かな部屋で。今夜すべてを解決しなくても大丈夫です。</span>
-						<span>It is late. You do not have to solve everything tonight.</span>
-					</figcaption>
-				</figure>
-				<div class="section-wrap" style="max-width: 980px; margin: 16px auto 0;">
+						<figcaption class="for-tonight-visual__caption">
+							<span lang="ja">夜更けの静かな部屋で。今夜すべてを解決しなくても大丈夫です。</span>
+							<span>It is late. You do not have to solve everything tonight.</span>
+						</figcaption>
+					</figure>
+				</div>
+				<div class="for-tonight-disclosure-wrap">
 					<CreativeDisclosure workId="for-tonight-artwork" locale="en" compact={true} headingLevel="h2" />
 				</div>
 			</header>
