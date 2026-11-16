@@ -75,6 +75,17 @@ const starterPrompts = [
 		text: '次のことについて手紙を書いています。',
 	},
 ];
+const organizationId = new URL('/#organization', Astro.site).href;
+const lettersJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ContactPage',
+	name: ja.metadata.lettersTitle,
+	description: ja.metadata.lettersDescription,
+	url: new URL('/ja/letters/', Astro.site).href,
+	inLanguage: 'ja',
+	mainEntity: { '@id': organizationId },
+	publisher: { '@id': organizationId },
+};
 ---
 
 <!doctype html>
@@ -88,6 +99,7 @@ const starterPrompts = [
 			imageAlt={LETTERS_TOPIC_META_BY_SLUG.loneliness.image.alt.ja}
 			imageWidth={1672}
 			imageHeight={941}
+			jsonLd={lettersJsonLd}
 		/>
 	</head>
 	<body class="contact-page letters-page" lang="ja">

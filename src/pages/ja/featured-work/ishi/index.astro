@@ -20,6 +20,7 @@ const descriptions = {
 const ishi = MANGA_PROJECTS.find((project) => project.id === 'ishi');
 if (!ishi?.coverImage) throw new Error('The ISHI cover image is missing from src/data/manga.ts.');
 
+const organizationId = new URL('/#organization', Astro.site).href;
 const ishiJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'CreativeWork',
@@ -29,13 +30,8 @@ const ishiJsonLd = {
 	image: new URL(ishi.coverImage, Astro.site).href,
 	inLanguage: 'ja',
 	genre: 'SFミステリー',
-	publisher: {
-		'@type': 'Organization',
-		'@id': new URL('/#organization', Astro.site).href,
-		name: 'Petalwake Studios',
-		url: Astro.site.href,
-		logo: new URL('/apple-touch-icon.png', Astro.site).href,
-	},
+	creator: { '@id': organizationId },
+	publisher: { '@id': organizationId },
 };
 ---
 

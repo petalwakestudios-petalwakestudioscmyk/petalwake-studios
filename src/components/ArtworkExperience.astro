@@ -157,7 +157,7 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 	>
 		<div class="artwork-lightbox__inner">
 			<div class="artwork-lightbox__media">
-				<img src="" alt="" width="1024" height="1536" data-artwork-dialog-image />
+				<img alt="" width="1024" height="1536" data-artwork-dialog-image />
 			</div>
 			<div class="artwork-lightbox__meta">
 				<p class="eyebrow" data-artwork-counter aria-live="polite"></p>
@@ -201,7 +201,7 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 	const visibleCards = () => cards.filter((card) => !card.hidden);
 	let activeCard: HTMLElement | null = null;
 	let activeOpener: HTMLButtonElement | null = null;
-	let bodyOverflowBeforeDialog = '';
+	let rootOverflowBeforeDialog = '';
 
 	filters?.removeAttribute('hidden');
 	filters?.querySelectorAll<HTMLButtonElement>('[data-artwork-filter]').forEach((button) => {
@@ -247,8 +247,8 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 			if (!dialog || !card) return;
 			activeOpener = opener;
 			showCard(card);
-			bodyOverflowBeforeDialog = document.body.style.overflow;
-			document.body.style.overflow = 'hidden';
+			rootOverflowBeforeDialog = document.documentElement.style.overflow;
+			document.documentElement.style.overflow = 'hidden';
 			dialog.showModal();
 			closeButton?.focus();
 		});
@@ -271,7 +271,7 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 		if (event.key === 'ArrowRight') moveCard(1);
 	});
 	dialog?.addEventListener('close', () => {
-		document.body.style.overflow = bodyOverflowBeforeDialog;
+		document.documentElement.style.overflow = rootOverflowBeforeDialog;
 		activeOpener?.focus();
 	});
 </script>

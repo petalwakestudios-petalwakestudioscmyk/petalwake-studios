@@ -7,6 +7,17 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import { common } from '../../i18n/common';
 import { ja } from '../../i18n/ja';
 import { localizedPath } from '../../i18n/routing';
+
+const organizationId = new URL('/#organization', Astro.site).href;
+const privacyJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	name: ja.metadata.privacyTitle,
+	description: ja.metadata.privacyDescription,
+	url: new URL('/ja/privacy/', Astro.site).href,
+	inLanguage: 'ja',
+	publisher: { '@id': organizationId },
+};
 ---
 
 <!doctype html>
@@ -16,6 +27,7 @@ import { localizedPath } from '../../i18n/routing';
 			language="ja"
 			title={ja.metadata.privacyTitle}
 			description={ja.metadata.privacyDescription}
+			jsonLd={privacyJsonLd}
 		/>
 	</head>
 	<body class="privacy-page" lang="ja">

@@ -66,6 +66,17 @@ function createStaticServer() {
 	});
 }
 
+async function launchChromium() {
+	try {
+		return await chromium.launch();
+	} catch {
+		return await chromium.launch({
+			executablePath: '/usr/bin/chromium',
+			args: ['--no-sandbox'],
+		});
+	}
+}
+
 test('Mobile Sweep: Progressive enhancement, visibility, tap targets, menu focus, and full EN+JA route coverage', async (t) => {
 	assert.ok(fs.existsSync(distDir), 'dist/ directory must exist. Run astro build first.');
 
@@ -81,7 +92,7 @@ test('Mobile Sweep: Progressive enhancement, visibility, tap targets, menu focus
 
 	let browser;
 	try {
-		browser = await chromium.launch();
+		browser = await launchChromium();
 
 		await t.test('all published EN+JA story pages render with full opacity and text on iPhone 14', async () => {
 			const context = await browser.newContext({ ...devices['iPhone 14'] });
@@ -211,6 +222,142 @@ test('Mobile Sweep: Progressive enhancement, visibility, tap targets, menu focus
 			assert.equal(await toggle.getAttribute('aria-expanded'), 'false', 'Menu must close on outside click');
 
 			await context.close();
+		});
+
+		await t.test('mobile navigation drawer opens unclipped below header, stays pinned when scrolled, scrolls to bottom CTA, and navigates cleanly', async () => {
+			const cases = [
+				{ route: '/', width: 390, height: 844, scrollY: 0, colorScheme: 'light' },
+				{ route: '/work/the-last-winter/', width: 390, height: 844, scrollY: 600, colorScheme: 'light' },
+				{ route: '/ja/', width: 320, height: 568, scrollY: 0, colorScheme: 'light' },
+				{ route: '/ja/discover-hope/', width: 390, height: 844, scrollY: 800, colorScheme: 'dark' },
+			];
+
+			for (const testCase of cases) {
+				const context = await browser.newContext({
+					viewport: { width: testCase.width, height: testCase.height },
+					colorScheme: testCase.colorScheme,
+					hasTouch: true,
+					isMobile: true,
+				});
+				const page = await context.newPage();
+				await page.goto(`${baseUrl}${testCase.route}`, { waitUntil: 'networkidle' });
+
+				if (testCase.scrollY > 0) {
+					await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), testCase.scrollY);
+					await page.waitForTimeout(80);
+				}
+				const initialScrollY = await page.evaluate(() => window.scrollY);
+
+				const toggle = page.locator('[data-menu-toggle]');
+				const toggleBox = await toggle.boundingBox();
+				assert.ok(toggleBox, `Missing toggle boundingBox on ${testCase.route}`);
+				await page.touchscreen.tap(toggleBox.x + toggleBox.width / 2, toggleBox.y + toggleBox.height / 2);
+				await page.waitForTimeout(100);
+
+				const openMetrics = await page.evaluate(() => {
+					const header = document.querySelector('.site-header');
+					const nav = document.getElementById('site-navigation');
+					const mainEl = document.querySelector('main');
+					const cta = nav?.querySelector('.site-nav__cta');
+					if (!header || !nav || !cta) return null;
+
+					const headerRect = header.getBoundingClientRect();
+					const navRect = nav.getBoundingClientRect();
+					const midY = Math.round((headerRect.bottom + window.innerHeight) / 2);
+					const midHit = document.elementFromPoint(Math.round(window.innerWidth / 2), midY);
+
+					const visibleLinks = Array.from(nav.querySelectorAll('a')).filter(
+						(a) => a.getClientRects().length > 0,
+					);
+
+					nav.scrollTop = nav.scrollHeight;
+					const ctaRectAfterScroll = cta.getBoundingClientRect();
+					const ctaHit = document.elementFromPoint(
+						Math.round(ctaRectAfterScroll.left + ctaRectAfterScroll.width / 2),
+						Math.round(ctaRectAfterScroll.top + ctaRectAfterScroll.height / 2),
+					);
+
+					return {
+						htmlMenuOpen: document.documentElement.classList.contains('menu-open'),
+						bodyMenuOpen: document.body.classList.contains('menu-open'),
+						mainInert: mainEl?.inert ?? false,
+						viewportHeight: window.innerHeight,
+						headerTop: headerRect.top,
+						headerBottom: headerRect.bottom,
+						navTop: navRect.top,
+						navBottom: navRect.bottom,
+						navHeight: navRect.height,
+						midHitInsideNav: nav.contains(midHit),
+						visibleLinkCount: visibleLinks.length,
+						minVisibleLinkHeight: Math.min(...visibleLinks.map((a) => a.getBoundingClientRect().height)),
+						ctaTop: ctaRectAfterScroll.top,
+						ctaBottom: ctaRectAfterScroll.bottom,
+						ctaHitTargetOk: ctaHit === cta || cta.contains(ctaHit),
+					};
+				});
+
+				assert.ok(openMetrics, `Missing drawer elements on ${testCase.route}`);
+				assert.equal(openMetrics.htmlMenuOpen, true, `html.menu-open missing on ${testCase.route}`);
+				assert.equal(openMetrics.bodyMenuOpen, true, `body.menu-open missing on ${testCase.route}`);
+				assert.equal(openMetrics.mainInert, true, `main should be inert while menu open on ${testCase.route}`);
+				assert.ok(
+					openMetrics.headerTop >= -1 && openMetrics.headerTop <= 2,
+					`Header unpinned at top=${openMetrics.headerTop} on ${testCase.route}`,
+				);
+				assert.ok(
+					Math.abs(openMetrics.navTop - openMetrics.headerBottom) <= 2,
+					`Drawer top (${openMetrics.navTop}) misaligned from headerBottom (${openMetrics.headerBottom}) on ${testCase.route}`,
+				);
+				assert.ok(
+					openMetrics.navHeight >= openMetrics.viewportHeight - openMetrics.headerBottom - 2,
+					`Drawer clipped on ${testCase.route}: height=${openMetrics.navHeight}, available=${openMetrics.viewportHeight - openMetrics.headerBottom}`,
+				);
+				assert.ok(
+					openMetrics.navBottom >= openMetrics.viewportHeight - 2,
+					`Drawer bottom (${openMetrics.navBottom}) short of viewport (${openMetrics.viewportHeight}) on ${testCase.route}`,
+				);
+				assert.equal(openMetrics.midHitInsideNav, true, `Midpoint hit test missed #site-navigation on ${testCase.route}`);
+				assert.ok(openMetrics.visibleLinkCount >= 10, `Expected >= 10 visible links in drawer on ${testCase.route}, got ${openMetrics.visibleLinkCount}`);
+				assert.ok(openMetrics.minVisibleLinkHeight >= 44, `Drawer link height ${openMetrics.minVisibleLinkHeight} < 44px on ${testCase.route}`);
+				assert.ok(
+					openMetrics.ctaTop >= openMetrics.headerBottom - 1 && openMetrics.ctaBottom <= openMetrics.viewportHeight + 1,
+					`CTA not inside visible viewport after drawer scroll on ${testCase.route}: [${openMetrics.ctaTop}, ${openMetrics.ctaBottom}]`,
+				);
+				assert.equal(openMetrics.ctaHitTargetOk, true, `CTA hit target obstructed on ${testCase.route}`);
+
+				await page.keyboard.press('Escape');
+				await page.waitForTimeout(80);
+				const closedMetrics = await page.evaluate(() => ({
+					expanded: document.querySelector('[data-menu-toggle]')?.getAttribute('aria-expanded'),
+					htmlMenuOpen: document.documentElement.classList.contains('menu-open'),
+					bodyMenuOpen: document.body.classList.contains('menu-open'),
+					mainInert: document.querySelector('main')?.inert ?? false,
+					scrollY: window.scrollY,
+				}));
+
+				assert.equal(closedMetrics.expanded, 'false', `Menu remained open after Escape on ${testCase.route}`);
+				assert.equal(closedMetrics.htmlMenuOpen, false, `html.menu-open not cleared on ${testCase.route}`);
+				assert.equal(closedMetrics.bodyMenuOpen, false, `body.menu-open not cleared on ${testCase.route}`);
+				assert.equal(closedMetrics.mainInert, false, `main.inert not cleared on ${testCase.route}`);
+				assert.ok(
+					Math.abs(closedMetrics.scrollY - initialScrollY) <= 2,
+					`Scroll jumped on ${testCase.route}: before=${initialScrollY}, after=${closedMetrics.scrollY}`,
+				);
+
+				if (testCase.route === '/work/the-last-winter/') {
+					await toggle.click();
+					await page.waitForTimeout(60);
+					const cta = page.locator('#site-navigation .site-nav__cta');
+					await cta.scrollIntoViewIfNeeded();
+					await Promise.all([
+						page.waitForURL('**/letters/'),
+						cta.click(),
+					]);
+					assert.ok(page.url().endsWith('/letters/'), `Expected navigation to /letters/, got ${page.url()}`);
+				}
+
+				await context.close();
+			}
 		});
 
 		await t.test('WebKit (Safari engine) execution across all published EN+JA stories when supported', async () => {

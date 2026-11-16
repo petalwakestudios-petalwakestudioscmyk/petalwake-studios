@@ -9,6 +9,34 @@ import CreativeDisclosure from '../components/CreativeDisclosure.astro';
 import { DISCOVER_HOPE_DESCRIPTION, LINE_URL, SITE_TITLE } from '../consts';
 import { DISCOVER_HOPE_QUESTIONS } from '../data/discover-hope-questions';
 import { buildLettersHref } from '../i18n/routing';
+
+const organizationId = new URL('/#organization', Astro.site).href;
+const pageUrl = new URL('/discover-hope/', Astro.site).href;
+const webPageJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	name: `Discover Hope | ${SITE_TITLE}`,
+	description: DISCOVER_HOPE_DESCRIPTION,
+	url: pageUrl,
+	inLanguage: 'en',
+	publisher: { '@id': organizationId },
+};
+const faqPageJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	inLanguage: 'en',
+	url: pageUrl,
+	mainEntity: DISCOVER_HOPE_QUESTIONS.map((item) => ({
+		'@type': 'Question',
+		name: item.en.question,
+		acceptedAnswer: {
+			'@type': 'Answer',
+			text: item.en.scripture
+				? `${item.en.shortAnswer} ${item.en.detail} (${item.en.scripture})`
+				: `${item.en.shortAnswer} ${item.en.detail}`,
+		},
+	})),
+};
 ---
 
 <!doctype html>
@@ -21,6 +49,7 @@ import { buildLettersHref } from '../i18n/routing';
 			imageAlt="Gentle morning sunlight over a quiet Japanese coastal shoreline at dawn."
 			imageWidth={1440}
 			imageHeight={810}
+			jsonLd={[webPageJsonLd, faqPageJsonLd]}
 		/>
 	</head>
 	<body class="gospel-page discover-hope-page">

@@ -12,6 +12,21 @@ const entry = getForTonightEntry('when-you-feel-alone');
 if (!entry?.content?.ja) {
 	throw new Error('Published For Tonight article "when-you-feel-alone" is missing.');
 }
+
+const organizationId = new URL('/#organization', Astro.site).href;
+const articleJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	inLanguage: 'ja',
+	headline: entry.titles.ja,
+	description: entry.content.ja.metaDescription,
+	mainEntityOfPage: {
+		'@type': 'WebPage',
+		'@id': new URL('/ja/for-tonight/when-you-feel-alone/', Astro.site).href,
+	},
+	author: { '@id': organizationId },
+	publisher: { '@id': organizationId },
+};
 ---
 
 <!doctype html>
@@ -21,6 +36,7 @@ if (!entry?.content?.ja) {
 			language="ja"
 			title={entry.content.ja.metaTitle}
 			description={entry.content.ja.metaDescription}
+			jsonLd={articleJsonLd}
 		/>
 	</head>
 	<body class="for-tonight-page for-tonight-article-page" lang="ja">

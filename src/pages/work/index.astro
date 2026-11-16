@@ -9,6 +9,21 @@ import { SITE_TITLE, WORK_DESCRIPTION } from '../../consts';
 import { FILMS } from '../../data/films';
 
 const featuredFilms = FILMS.filter((film) => film.featured);
+const organizationId = new URL('/#organization', Astro.site).href;
+const workJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: `Films & Animation | ${SITE_TITLE}`,
+	description: WORK_DESCRIPTION,
+	url: new URL('/work/', Astro.site).href,
+	inLanguage: 'en',
+	publisher: { '@id': organizationId },
+	hasPart: FILMS.map((film) => ({
+		'@type': 'Movie',
+		name: film.title,
+		url: new URL(`/work/${film.slug}/`, Astro.site).href,
+	})),
+};
 ---
 
 <!doctype html>
@@ -21,6 +36,7 @@ const featuredFilms = FILMS.filter((film) => film.featured);
 			imageAlt={featuredFilms[0]?.thumbnailAlt ?? 'A scene from The Last Winter, showing two characters in a winter-lit room.'}
 			imageWidth={featuredFilms[0]?.imageWidth ?? 1280}
 			imageHeight={featuredFilms[0]?.imageHeight ?? 720}
+			jsonLd={workJsonLd}
 		/>
 	</head>
 	<body class="work-page">

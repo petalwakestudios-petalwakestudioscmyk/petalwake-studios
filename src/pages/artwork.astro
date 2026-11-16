@@ -10,6 +10,17 @@ import { SITE_TITLE } from '../consts';
 
 const description = 'Visual Scripture reflections from Petalwake Studios, created with AI tools under human direction to explore light, rest, hope, and wonder.';
 const socialImage = ARTWORK.find((item) => item.featured) ?? ARTWORK[0];
+const organizationId = new URL('/#organization', Astro.site).href;
+const galleryJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ImageGallery',
+	name: `Featured Artwork | ${SITE_TITLE}`,
+	description,
+	url: new URL('/artwork/', Astro.site).href,
+	inLanguage: 'en',
+	creator: { '@id': organizationId },
+	publisher: { '@id': organizationId },
+};
 ---
 
 <!doctype html>
@@ -22,6 +33,7 @@ const socialImage = ARTWORK.find((item) => item.featured) ?? ARTWORK[0];
 			imageAlt={socialImage.alt}
 			imageWidth={socialImage.imageWidth}
 			imageHeight={socialImage.imageHeight}
+			jsonLd={galleryJsonLd}
 		/>
 	</head>
 	<body class="artwork-page-body">
