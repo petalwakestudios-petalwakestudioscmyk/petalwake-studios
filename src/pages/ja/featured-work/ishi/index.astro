@@ -7,7 +7,6 @@ import SiteFooter from '../../../../components/SiteFooter.astro';
 import IshiProject from '../../../../components/IshiProject.astro';
 import { MANGA_PROJECTS } from '../../../../data/manga';
 import { ja } from '../../../../i18n/ja';
-import { buildBreadcrumbSchema, organizationRef } from '../../../../lib/seo';
 
 const language = 'ja' as const;
 const titles = {
@@ -21,25 +20,23 @@ const descriptions = {
 const ishi = MANGA_PROJECTS.find((project) => project.id === 'ishi');
 if (!ishi?.coverImage) throw new Error('The ISHI cover image is missing from src/data/manga.ts.');
 
-const ishiJsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'CreativeWork',
-		name: ishi.titleJa,
-		description: ja.metadata.ishiDescription,
-		url: new URL('/ja/featured-work/ishi/', Astro.site).href,
-		image: new URL(ishi.coverImage, Astro.site).href,
-		inLanguage: 'ja',
-		genre: 'SFミステリー',
-		creator: organizationRef(Astro.site),
-		publisher: organizationRef(Astro.site),
+const ishiJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CreativeWork',
+	name: ishi.titleJa,
+	description: ja.metadata.ishiDescription,
+	url: new URL('/ja/featured-work/ishi/', Astro.site).href,
+	image: new URL(ishi.coverImage, Astro.site).href,
+	inLanguage: 'ja',
+	genre: 'SFミステリー',
+	publisher: {
+		'@type': 'Organization',
+		'@id': new URL('/#organization', Astro.site).href,
+		name: 'Petalwake Studios',
+		url: Astro.site.href,
+		logo: new URL('/apple-touch-icon.png', Astro.site).href,
 	},
-	buildBreadcrumbSchema(Astro.site, [
-		{ name: 'ホーム', path: '/ja/' },
-		{ name: '漫画', path: '/ja/manga/' },
-		{ name: 'ISHI 石', path: '/ja/featured-work/ishi/' },
-	]),
-];
+};
 ---
 
 <!doctype html>

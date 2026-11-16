@@ -8,7 +8,6 @@ export const SAFE_ANALYTICS_EVENTS = [
 	'discover_hope_view',
 	'discover_hope_next_step',
 	'letters_view',
-	'letter_starter_selected',
 	'letter_form_start',
 	'letter_form_started',
 	'letter_form_submit_success',

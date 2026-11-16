@@ -17,7 +17,7 @@ interface Props {
 	includeHreflang?: boolean;
 	includeNewsletterScript?: boolean;
 	canonical?: string;
-	jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+	jsonLd?: Record<string, unknown>;
 }
 
 const {
@@ -49,7 +49,6 @@ const hasLanguagePair = includeHreflang && pairedEnglishRoutes.includes(englishP
 const englishURL = new URL(englishPath, Astro.site);
 const japaneseURL = new URL(japanesePath, Astro.site);
 const organizationId = new URL('/#organization', Astro.site).href;
-const extraSchemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 const organization = {
 	'@context': 'https://schema.org',
 	'@type': 'Organization',
@@ -206,7 +205,7 @@ const websiteSchema = isHomepage
 <meta name="twitter:image:alt" content={imageAlt} />
 <script type="application/ld+json" set:html={JSON.stringify(organization)} />
 {websiteSchema && <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />}
-{extraSchemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
 <script>
 	import { trackPetalwakeEvent, type SafeAnalyticsEvent } from '../lib/analytics';

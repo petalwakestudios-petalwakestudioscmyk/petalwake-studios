@@ -49,7 +49,6 @@ const retryButton = form?.querySelector<HTMLButtonElement>('[data-turnstile-retr
 const emailInput = form?.querySelector<HTMLInputElement>('input[name="email"]');
 const nameInput = form?.querySelector<HTMLInputElement>('input[name="name"]');
 const topicSelect = form?.querySelector('select[name="topic"]') as HTMLSelectElement | null | undefined;
-const preferredLanguageSelect = form?.querySelector('select[name="preferredLanguage"]') as HTMLSelectElement | null | undefined;
 const messageInput = form?.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
 const emailRequiredBadge = form?.querySelector<HTMLElement>('[data-email-required-badge]');
 const emailOptionalBadge = form?.querySelector<HTMLElement>('[data-email-optional-badge]');
@@ -412,7 +411,6 @@ starterButtons.forEach((button) => {
 	button.setAttribute('aria-pressed', 'false');
 	button.addEventListener('click', () => {
 		const topic = (button.dataset.starterTopic ?? '').trim();
-		const starterLanguage = (button.dataset.starterLanguage ?? '').trim();
 		const text = (button.dataset.starterText ?? '').trim();
 
 		starterButtons.forEach((item) => {
@@ -428,14 +426,6 @@ starterButtons.forEach((button) => {
 			setFieldError('topic');
 		}
 
-		if (
-			starterLanguage &&
-			preferredLanguageSelect &&
-			PREFERRED_LANGUAGES.includes(starterLanguage as PreferredLanguage)
-		) {
-			preferredLanguageSelect.value = starterLanguage;
-		}
-
 		if (text && messageInput) {
 			const current = messageInput.value.trim();
 			if (!current || starterTexts.has(current)) {
@@ -446,13 +436,6 @@ starterButtons.forEach((button) => {
 			messageInput.focus();
 			messageInput.setSelectionRange(messageInput.value.length, messageInput.value.length);
 		}
-
-		trackPetalwakeEvent('letter_starter_selected', {
-			locale,
-			sourcePage: window.location.pathname,
-			topicCategory: topic || undefined,
-			ctaPlacement: starterLanguage || topic || undefined,
-		});
 	});
 });
 

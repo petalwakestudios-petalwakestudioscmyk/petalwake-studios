@@ -5,29 +5,13 @@ import BaseHead from '../../components/BaseHead.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import LineContactCTA from '../../components/LineContactCTA.astro';
+import TrustSafetyDisclosure from '../../components/TrustSafetyDisclosure.astro';
 import CreativeDisclosure from '../../components/CreativeDisclosure.astro';
 import { LINE_URL } from '../../consts';
 import { DISCOVER_HOPE_QUESTIONS } from '../../data/discover-hope-questions';
 import { common } from '../../i18n/common';
 import { ja } from '../../i18n/ja';
 import { buildLettersHref } from '../../i18n/routing';
-import { buildBreadcrumbSchema, organizationRef } from '../../lib/seo';
-
-const discoverHopeJsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'WebPage',
-		name: ja.metadata.discoverHopeTitle,
-		description: ja.metadata.discoverHopeDescription,
-		url: new URL('/ja/discover-hope/', Astro.site).href,
-		inLanguage: 'ja',
-		publisher: organizationRef(Astro.site),
-	},
-	buildBreadcrumbSchema(Astro.site, [
-		{ name: 'ホーム', path: '/ja/' },
-		{ name: '希望を見つける', path: '/ja/discover-hope/' },
-	]),
-];
 ---
 
 <!doctype html>
@@ -41,7 +25,6 @@ const discoverHopeJsonLd = [
 			imageAlt="夜明けの穏やかな日本の海岸に差し込むやわらかな朝の光"
 			imageWidth={1440}
 			imageHeight={810}
-			jsonLd={discoverHopeJsonLd}
 		/>
 	</head>
 	<body class="gospel-page discover-hope-page" lang="ja">
@@ -353,6 +336,7 @@ const discoverHopeJsonLd = [
 						/>
 					</div>
 					<CreativeDisclosure workId="discover-hope-artwork" locale="ja" compact={true} />
+					<TrustSafetyDisclosure locale="ja" compact={true} />
 				</div>
 			</section>
 		</main>

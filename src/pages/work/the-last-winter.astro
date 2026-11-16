@@ -9,8 +9,6 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { SITE_TITLE, YOUTUBE_CHANNEL } from '../../consts';
 import { FILMS } from '../../data/films';
-import { ENGLISH_SCRIPTURE } from '../../data/scripture';
-import { buildBreadcrumbSchema, organizationRef } from '../../lib/seo';
 
 const film = FILMS.find(({ slug }) => slug === 'the-last-winter');
 if (!film) throw new Error('The Last Winter film entry is missing from src/data/films.ts.');
@@ -18,26 +16,6 @@ if (!film.productionSteps) throw new Error('The Last Winter production steps are
 
 const description =
 	'An elderly woman visits the dying former husband who betrayed her decades ago. The Last Winter explores memory, responsibility, and forgiveness.';
-
-const filmJsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'Movie',
-		name: film.title,
-		description,
-		url: new URL('/work/the-last-winter/', Astro.site).href,
-		image: new URL(film.thumbnail, Astro.site).href,
-		sameAs: film.youtubeUrl,
-		inLanguage: 'en',
-		creator: organizationRef(Astro.site),
-		publisher: organizationRef(Astro.site),
-	},
-	buildBreadcrumbSchema(Astro.site, [
-		{ name: 'Home', path: '/' },
-		{ name: 'Films', path: '/work/' },
-		{ name: film.title, path: '/work/the-last-winter/' },
-	]),
-];
 ---
 
 <!doctype html>
@@ -51,7 +29,6 @@ const filmJsonLd = [
 			imageWidth={film.imageWidth}
 			imageHeight={film.imageHeight}
 			ogType="video.other"
-			jsonLd={filmJsonLd}
 		/>
 	</head>
 	<body class="film-page">
@@ -165,8 +142,8 @@ const filmJsonLd = [
 						(Ephesians 4:32; Colossians 3:13), and pointing toward a deeper grace.
 					</p>
 					<blockquote>
-						<p>“{ENGLISH_SCRIPTURE.romans5_8.text}”</p>
-						<cite>{ENGLISH_SCRIPTURE.romans5_8.citation}</cite>
+						<p>“God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.”</p>
+						<cite>Romans 5:8 (King James Version)</cite>
 					</blockquote>
 					<p>
 						At the cross, Jesus Christ bore the cost of sin so that real forgiveness and reconciliation

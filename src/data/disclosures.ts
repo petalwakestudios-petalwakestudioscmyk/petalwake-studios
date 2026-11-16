@@ -167,16 +167,16 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 		},
 		labels: ['human-directed-ai-produced', 'ai-assisted'],
 		summary: {
-			en: 'An original human-conceived science-fiction work developed through substantial AI-assisted script exploration and AI-generated visual production, with ongoing human modification and creative direction.',
-			ja: '人間が考案したオリジナルの構想とSFの世界観に基づき、AI支援による対話表現の検討とビジュアル制作を経て、人間による選定・修正とクリエイティブディレクションを加えて制作された作品。',
+			en: 'An original human-conceived biblical science-fiction work developed through substantial AI-assisted script creation and AI-assisted visual production, with subsequent human modification and creative direction.',
+			ja: '人間が考案した聖書のモチーフとSFの世界観に基づき、実質的なAI支援による脚本作成とビジュアル制作を経て、その後に人間による修正とクリエイティブディレクションを加えて制作された作品。',
 		},
 		expandedDescription: {
-			en: 'ISHI began with an original concept created by Petalwake Studios. During development, generative AI tools were used to help explore dialogue, develop the concept into its science-fiction setting, and generate visual artwork. The process was iterative rather than autonomous: Petalwake repeatedly directed the story, themes, characters, tone, continuity, and visual development through feedback, selection, rejection, and revision. AI contributed substantially to dialogue development and generated the visual artwork, while Petalwake maintained creative direction and made the final decisions about the story and its presentation.',
-			ja: 'ISHIは、Petalwake Studiosが生み出したオリジナルのコンセプトから始まりました。制作の過程では、対話表現の検討、物語をSFの世界観へ発展させる過程、そしてビジュアル制作に生成AIツールを使用しています。制作はAIに任せた自動的なものではなく、物語、テーマ、登場人物、トーン、世界観の整合性、ビジュアル表現について、Petalwakeが繰り返し方向性を示し、生成された内容を選び、却下し、修正しながら進めています。AIは対話表現の発展に大きく関わり、ビジュアルアートはAIによって生成されていますが、作品全体のクリエイティブディレクションと最終的な判断はPetalwakeが行っています。',
+			en: 'ISHI began with an original allegorical concept created by Petalwake Studios. During development, generative AI tools were used to help explore dialogue, develop the concept into its science-fiction setting, and generate visual artwork. The process was iterative rather than autonomous: Petalwake repeatedly directed the story, themes, characters, tone, continuity, and visual development through feedback, selection, rejection, and revision. AI contributed substantially to dialogue development and generated the visual artwork, while Petalwake maintained creative direction and made the final decisions about the story and its presentation.',
+			ja: 'ISHIは、Petalwake Studiosが生み出したオリジナルの寓話的なコンセプトから始まりました。制作の過程では、対話表現の検討、物語をSFの世界観へ発展させる過程、そしてビジュアル制作に生成AIツールを使用しています。制作はAIに任せた自動的なものではなく、物語、テーマ、登場人物、トーン、世界観の整合性、ビジュアル表現について、Petalwakeが繰り返し方向性を示し、生成された内容を選び、却下し、修正しながら進めています。AIは対話表現の発展に大きく関わり、ビジュアルアートはAIによって生成されていますが、作品全体のクリエイティブディレクションと最終的な判断はPetalwakeが行っています。',
 		},
 		creativeOrigin: {
-			en: 'Human-originated: The original science-fiction concept and thematic questions originated with the human creator.',
-			ja: '人間による発案：SFの世界観と物語の問いとなる原案は人間の制作者が生み出しました。',
+			en: 'Human-originated: The biblical motif (David and Goliath) and science-fiction concept originated with the human creator.',
+			ja: '人間による発案：聖書のモチーフ（ダビデとゴリアテ）とSFコンセプトは人間の制作者が生み出しました。',
 		},
 		writingScriptProcess: {
 			en: 'Substantially AI-assisted script creation, subsequently modified by the creator.',
@@ -192,13 +192,13 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 		},
 		humanContributions: {
 			en: [
-				'Human-created original concept and core themes',
+				'Human-created original allegorical concept and core themes',
 				'Iterative human creative direction across story, characters, tone, and continuity',
 				'Human selection, rejection, and revision throughout development',
 				'Final decisions made by Petalwake on story, chapter direction, and presentation',
 			],
 			ja: [
-				'人が生み出したオリジナルのコンセプトと中心テーマ',
+				'人が生み出したオリジナルの寓話的コンセプトと中心テーマ',
 				'物語・登場人物・トーン・世界観の整合性に対する反復的な人によるクリエイティブディレクション',
 				'制作過程における人による選定・却下・修正',
 				'物語・章構成・最終的な見せ方に関するPetalwakeによる最終判断',
@@ -211,7 +211,7 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 				'AI-generated visual artwork and panel imagery',
 			],
 			ja: [
-				'初期構想をSFの世界観へ発展させる過程でのAI支援',
+				'寓話的コンセプトをSFの世界観へ発展させる過程でのAI支援',
 				'対話表現（セリフ）の検討・発展への大きなAIの関与',
 				'AIによって生成されたビジュアルアート・作画',
 			],

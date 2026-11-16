@@ -8,23 +8,6 @@ import SiteFooter from '../../../components/SiteFooter.astro';
 import { common } from '../../../i18n/common';
 import { ja } from '../../../i18n/ja';
 import { localizedPath } from '../../../i18n/routing';
-import { buildBreadcrumbSchema, organizationRef } from '../../../lib/seo';
-
-const workJsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'CollectionPage',
-		name: ja.metadata.workTitle,
-		description: ja.metadata.workDescription,
-		url: new URL('/ja/work/', Astro.site).href,
-		inLanguage: 'ja',
-		publisher: organizationRef(Astro.site),
-	},
-	buildBreadcrumbSchema(Astro.site, [
-		{ name: 'ホーム', path: '/ja/' },
-		{ name: '映像作品', path: '/ja/work/' },
-	]),
-];
 ---
 
 <!doctype html>
@@ -38,7 +21,6 @@ const workJsonLd = [
 			imageAlt={ja.metadata.filmImageAlt}
 			imageWidth={1280}
 			imageHeight={720}
-			jsonLd={workJsonLd}
 		/>
 	</head>
 	<body class="work-page" lang="ja">
@@ -94,10 +76,6 @@ const workJsonLd = [
 				sourcePath="/ja/work/"
 				sourceSlug="films"
 				compact={true}
-				heading="映像の余韻のなかに、残るものはありましたか。"
-				body={[
-					'記憶や後悔、赦しについての問いは、急いで答えを出す必要はありません。話したいと思われたときは、いつでも手紙をお送りください。',
-				]}
 			/>
 		</main>
 		<SiteFooter showConversationCta={false} />

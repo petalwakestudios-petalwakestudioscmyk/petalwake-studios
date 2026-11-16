@@ -6,7 +6,6 @@ import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import IshiProject from '../../../components/IshiProject.astro';
 import { MANGA_PROJECTS } from '../../../data/manga';
-import { buildBreadcrumbSchema, organizationRef } from '../../../lib/seo';
 
 const language = 'en' as const;
 const titles = {
@@ -19,25 +18,6 @@ const descriptions = {
 };
 const ishi = MANGA_PROJECTS.find((project) => project.id === 'ishi');
 if (!ishi?.coverImage) throw new Error('The ISHI cover image is missing from src/data/manga.ts.');
-
-const ishiJsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'CreativeWork',
-		name: ishi.title,
-		description: descriptions.en,
-		url: new URL('/featured-work/ishi/', Astro.site).href,
-		image: new URL(ishi.coverImage, Astro.site).href,
-		inLanguage: 'en',
-		creator: organizationRef(Astro.site),
-		publisher: organizationRef(Astro.site),
-	},
-	buildBreadcrumbSchema(Astro.site, [
-		{ name: 'Home', path: '/' },
-		{ name: 'Manga', path: '/manga/' },
-		{ name: 'ISHI: Silence', path: '/featured-work/ishi/' },
-	]),
-];
 ---
 
 <!doctype html>
@@ -51,7 +31,6 @@ const ishiJsonLd = [
 			imageAlt={ishi.coverAlt?.en}
 			imageWidth={ishi.coverWidth ?? 1254}
 			imageHeight={ishi.coverHeight ?? 1254}
-			jsonLd={ishiJsonLd}
 		/>
 		<script is:inline>
 			// Legacy ?lang=ja bookmarks redirect to the static Japanese route cleanly.

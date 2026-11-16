@@ -11,28 +11,11 @@ import StoryCard from '../../components/StoryCard.astro';
 import { getFeaturedStory, STORIES_LIST, STORY_COLLECTIONS } from '../../data/stories';
 import { SITE_TITLE } from '../../consts';
 import { localizedPath } from '../../i18n/routing';
-import { buildBreadcrumbSchema, organizationRef } from '../../lib/seo';
 
 const featuredStory = getFeaturedStory();
 const remainingStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slug);
 const collection = STORY_COLLECTIONS['the-wonder-of-grace'];
 const lettersHref = localizedPath('/letters/', 'en');
-const storiesJsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'CollectionPage',
-		name: `Stories | ${SITE_TITLE}`,
-		description:
-			'Quiet stories, poems, and essays from Petalwake Studios. Literary reflections on memory, loneliness, forgiveness, and Christian hope.',
-		url: new URL('/stories/', Astro.site).href,
-		inLanguage: 'en',
-		publisher: organizationRef(Astro.site),
-	},
-	buildBreadcrumbSchema(Astro.site, [
-		{ name: 'Home', path: '/' },
-		{ name: 'Stories', path: '/stories/' },
-	]),
-];
 ---
 
 <!doctype html>
@@ -45,7 +28,6 @@ const storiesJsonLd = [
 			imageAlt="Two tea cups and an empty floor cushion in a quiet room."
 			imageWidth={1672}
 			imageHeight={941}
-			jsonLd={storiesJsonLd}
 		/>
 	</head>
 	<body class="stories-page">

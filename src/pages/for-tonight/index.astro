@@ -10,24 +10,8 @@ import { getPublishedForTonightEntries } from '../../data/for-tonight';
 import { FOR_TONIGHT_FEELINGS } from '../../data/for-tonight-feelings';
 import CreativeDisclosure from '../../components/CreativeDisclosure.astro';
 import { buildLettersHref, localizedPath } from '../../i18n/routing';
-import { buildBreadcrumbSchema, organizationRef } from '../../lib/seo';
 
 const publishedEntries = getPublishedForTonightEntries();
-const forTonightJsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'WebPage',
-		name: `For Tonight | ${SITE_TITLE}`,
-		description: FOR_TONIGHT_DESCRIPTION,
-		url: new URL('/for-tonight/', Astro.site).href,
-		inLanguage: 'en',
-		publisher: organizationRef(Astro.site),
-	},
-	buildBreadcrumbSchema(Astro.site, [
-		{ name: 'Home', path: '/' },
-		{ name: 'For Tonight', path: '/for-tonight/' },
-	]),
-];
 ---
 
 <!doctype html>
@@ -40,7 +24,6 @@ const forTonightJsonLd = [
 			imageAlt="A quiet Japanese apartment at night with soft rain on the balcony window and a warm table lamp beside a cup of tea."
 			imageWidth={1440}
 			imageHeight={810}
-			jsonLd={forTonightJsonLd}
 		/>
 	</head>
 	<body class="for-tonight-page">
@@ -85,6 +68,9 @@ const forTonightJsonLd = [
 						<span>It is late. You do not have to solve everything tonight.</span>
 					</figcaption>
 				</figure>
+				<div class="section-wrap" style="max-width: 980px; margin: 16px auto 0;">
+					<CreativeDisclosure workId="for-tonight-artwork" locale="en" compact={true} headingLevel="h2" />
+				</div>
 			</header>
 
 			<section class="for-tonight-feelings" aria-labelledby="for-tonight-feelings-title" data-reveal>
@@ -209,10 +195,6 @@ const forTonightJsonLd = [
 					</a>
 				</div>
 			</section>
-
-			<div class="section-wrap" style="max-width: 980px; margin: 32px auto 0;">
-				<CreativeDisclosure workId="for-tonight-artwork" locale="en" compact={true} headingLevel="h2" />
-			</div>
 		</main>
 		<SiteFooter showConversationCta={false} />
 	</body>

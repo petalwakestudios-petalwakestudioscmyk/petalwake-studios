@@ -1,5 +1,4 @@
-import type { ContactTopic } from '../lib/contact-contract.ts';
-import { ENGLISH_SCRIPTURE } from './scripture.ts';
+import type { ContactTopic } from '../lib/contact-contract';
 
 export interface ForTonightFeelingState {
 	id: string;
@@ -39,8 +38,8 @@ export const FOR_TONIGHT_FEELINGS: readonly ForTonightFeelingState[] = [
 			label: 'I cannot sleep',
 			reflection:
 				'The deeper the night becomes, the louder daytime worries can feel. You do not have to force your mind to go blank right now. Even in a sleepless hour, you are allowed to simply rest here.',
-			scriptureQuote: `“${ENGLISH_SCRIPTURE.psalm4_8.text}”`,
-			scriptureReference: ENGLISH_SCRIPTURE.psalm4_8.citation,
+			scriptureQuote: '“I will both lay me down in peace, and sleep: for thou, Lord, only makest me dwell in safety.”',
+			scriptureReference: 'Psalm 4:8',
 			scriptureNote: 'An ancient nighttime psalm spoken when safety and rest felt out of reach.',
 			prayer: '“God, my mind will not quiet down tonight. Help me set down what I cannot solve before morning, and give my heart a quiet place to rest.”',
 		},
@@ -61,8 +60,8 @@ export const FOR_TONIGHT_FEELINGS: readonly ForTonightFeelingState[] = [
 			label: 'I am exhausted',
 			reflection:
 				'Meeting everyone’s expectations and holding yourself together all day takes an invisible toll. Tonight, you do not have to try harder. Let yourself stop and breathe.',
-			scriptureQuote: `“${ENGLISH_SCRIPTURE.matthew11_28.text}”`,
-			scriptureReference: ENGLISH_SCRIPTURE.matthew11_28.citation,
+			scriptureQuote: '“Come unto me, all ye that labour and are heavy laden, and I will give you rest.”',
+			scriptureReference: 'Matthew 11:28',
 			scriptureNote: 'Jesus did not ask weary people to become stronger first; He invited them to come while still tired.',
 			prayer: '“God, I have very little strength left tonight. Meet me in this exhaustion without asking me to pretend I am strong.”',
 		},
@@ -83,8 +82,8 @@ export const FOR_TONIGHT_FEELINGS: readonly ForTonightFeelingState[] = [
 			label: 'I want someone to listen',
 			reflection:
 				'Sometimes we do not need advice or a quick fix—only someone to quietly hear what has been sitting in our chest. Even unfinished thoughts matter.',
-			scriptureQuote: `“${ENGLISH_SCRIPTURE.psalm34_18.text}”`,
-			scriptureReference: ENGLISH_SCRIPTURE.psalm34_18.citation,
+			scriptureQuote: '“The Lord is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.”',
+			scriptureReference: 'Psalm 34:18',
 			scriptureNote: 'Scripture describes God not as a distant judge keeping score from afar, but as One who draws near to the hurting.',
 			prayer: '“God, please hear what I have not been able to say out loud. Even the parts I cannot explain, You already know.”',
 		},
@@ -105,9 +104,9 @@ export const FOR_TONIGHT_FEELINGS: readonly ForTonightFeelingState[] = [
 			label: 'I do not want to see anyone',
 			reflection:
 				'There are nights when even kind interaction feels overwhelming and you want to step away from every expectation and gaze. You do not have to talk to anyone here tonight.',
-			scriptureQuote: `“${ENGLISH_SCRIPTURE.psalm62_1.text}”`,
-			scriptureReference: ENGLISH_SCRIPTURE.psalm62_1.citation,
-			scriptureNote: 'In the Hebrew text, “rests” carries the sense of waiting in silence—no forced words required.',
+			scriptureQuote: '“Truly my soul waiteth upon God: from him cometh my salvation.”',
+			scriptureReference: 'Psalm 62:1',
+			scriptureNote: 'In the Hebrew text, “waiteth” carries the sense of resting in silence—no forced words required.',
 			prayer: '“God, I do not have the energy for people tonight. Let this silence be a safe place to rest without hiding.”',
 		},
 	},
@@ -127,8 +126,8 @@ export const FOR_TONIGHT_FEELINGS: readonly ForTonightFeelingState[] = [
 			label: 'I keep blaming myself',
 			reflection:
 				'Late at night, self-accusation can replay every mistake on a loop. Honest regret over what went wrong is different from condemning your entire existence.',
-			scriptureQuote: `“${ENGLISH_SCRIPTURE.psalm103_8.text}”`,
-			scriptureReference: ENGLISH_SCRIPTURE.psalm103_8.citation,
+			scriptureQuote: '“The Lord is merciful and gracious, slow to anger, and plenteous in mercy.”',
+			scriptureReference: 'Psalm 103:8',
 			scriptureNote: 'Christian hope is not grounded in punishing ourselves enough to deserve peace, but in receiving God’s mercy.',
 			prayer: '“God, quiet the voice that keeps condemning me tonight. Help me bring my regrets to Your mercy instead of carrying them alone.”',
 		},
@@ -149,8 +148,8 @@ export const FOR_TONIGHT_FEELINGS: readonly ForTonightFeelingState[] = [
 			label: 'I cannot forgive someone',
 			reflection:
 				'When you have been deeply wronged, forcing yourself to pretend it did not hurt is not healing. Acknowledging real harm is honest, and forgiveness never means excusing abuse or returning to danger.',
-			scriptureQuote: `“${ENGLISH_SCRIPTURE.psalm10_17.text}”`,
-			scriptureReference: ENGLISH_SCRIPTURE.psalm10_17.citation,
+			scriptureQuote: '“Lord, thou hast heard the desire of the humble: thou wilt prepare their heart, thou wilt cause thine ear to hear.”',
+			scriptureReference: 'Psalm 10:17',
 			scriptureNote: 'God does not treat injustice lightly; you can bring raw, unresolved hurt honestly before Him.',
 			prayer: '“God, this wound still hurts, and I cannot pretend otherwise. Hold both my pain and what was done to me in Your hands tonight.”',
 		},
@@ -171,8 +170,8 @@ export const FOR_TONIGHT_FEELINGS: readonly ForTonightFeelingState[] = [
 			label: 'I do not know if God is there',
 			reflection:
 				'Wondering whether God is real—or feeling both curiosity and doubt at the same time—is honest. You do not need certainty before you are allowed to pause here.',
-			scriptureQuote: `“${ENGLISH_SCRIPTURE.mark9_24.text}”`,
-			scriptureReference: ENGLISH_SCRIPTURE.mark9_24.citation,
+			scriptureQuote: '“Lord, I believe; help thou mine unbelief.”',
+			scriptureReference: 'Mark 9:24',
 			scriptureNote: 'Even in the Gospels, Jesus welcomed a father who admitted his doubt in the very middle of his prayer.',
 			prayer: '“God, if You are truly there and if You know me, help me see what is true in a quiet, honest way.”',
 		},

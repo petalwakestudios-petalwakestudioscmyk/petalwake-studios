@@ -1,6 +1,5 @@
 import type { Locale } from '../i18n/routing.ts';
 import type { LetterTopic } from '../lib/contact-contract.ts';
-import { ENGLISH_SCRIPTURE } from './scripture.ts';
 
 export interface ForTonightArticleContent {
 	title: string;
@@ -97,8 +96,9 @@ export const FOR_TONIGHT_ENTRIES: ForTonightEntry[] = [
 					'When Jesus Christ walked on this earth, He also knew what it was to be misunderstood, forsaken by His closest friends, and left alone in His deepest sorrow. Because of that, Jesus does not stand at a distance from human loneliness. You are seen, and your life matters to God.',
 				],
 				scriptureHeading: 'Scripture for tonight',
-				scriptureQuote: `“${ENGLISH_SCRIPTURE.psalm34_18.text}”`,
-				scriptureReference: ENGLISH_SCRIPTURE.psalm34_18.citation,
+				scriptureQuote:
+					'“The Lord is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.”',
+				scriptureReference: 'Psalm 34:18',
 				scriptureNote:
 					'The Psalms are filled with the honest cries of people who felt forgotten or overwhelmed in the night. God draws near not to those who pretend to have everything together, but to the brokenhearted.',
 				prayerHeading: 'A brief prayer for tonight',

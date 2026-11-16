@@ -6,24 +6,8 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import MangaExperience from '../components/MangaExperience.astro';
 import { MANGA_DESCRIPTION, SITE_TITLE } from '../consts';
-import { buildBreadcrumbSchema, organizationRef } from '../lib/seo';
 
 const description = MANGA_DESCRIPTION;
-const mangaJsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'CollectionPage',
-		name: `Original Manga | ${SITE_TITLE}`,
-		description,
-		url: new URL('/manga/', Astro.site).href,
-		inLanguage: 'en',
-		publisher: organizationRef(Astro.site),
-	},
-	buildBreadcrumbSchema(Astro.site, [
-		{ name: 'Home', path: '/' },
-		{ name: 'Original Manga', path: '/manga/' },
-	]),
-];
 ---
 
 <!doctype html>
@@ -36,7 +20,6 @@ const mangaJsonLd = [
 			imageAlt="Cover artwork for ISHI: Prologue 01, Silence, an original bilingual science-fiction manga by Petalwake Studios."
 			imageWidth={1254}
 			imageHeight={1254}
-			jsonLd={mangaJsonLd}
 		/>
 	</head>
 	<body class="manga-page-body">

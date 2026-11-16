@@ -7,24 +7,8 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { SITE_TITLE, WORK_DESCRIPTION } from '../../consts';
 import { FILMS } from '../../data/films';
-import { buildBreadcrumbSchema, organizationRef } from '../../lib/seo';
 
 const featuredFilms = FILMS.filter((film) => film.featured);
-const workJsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'CollectionPage',
-		name: `Films & Animation | ${SITE_TITLE}`,
-		description: WORK_DESCRIPTION,
-		url: new URL('/work/', Astro.site).href,
-		inLanguage: 'en',
-		publisher: organizationRef(Astro.site),
-	},
-	buildBreadcrumbSchema(Astro.site, [
-		{ name: 'Home', path: '/' },
-		{ name: 'Films & Animation', path: '/work/' },
-	]),
-];
 ---
 
 <!doctype html>
@@ -37,7 +21,6 @@ const workJsonLd = [
 			imageAlt={featuredFilms[0]?.thumbnailAlt ?? 'A scene from The Last Winter, showing two characters in a winter-lit room.'}
 			imageWidth={featuredFilms[0]?.imageWidth ?? 1280}
 			imageHeight={featuredFilms[0]?.imageHeight ?? 720}
-			jsonLd={workJsonLd}
 		/>
 	</head>
 	<body class="work-page">
@@ -92,10 +75,6 @@ const workJsonLd = [
 				sourcePath="/work/"
 				sourceSlug="films"
 				compact={true}
-				heading="Did something in these films stir a question?"
-				body={[
-					'Memory, conscience, and forgiveness take time to sit with. Whenever you feel ready, you are welcome to write.',
-				]}
 			/>
 		</main>
 		<SiteFooter showConversationCta={false} />

@@ -4,26 +4,8 @@ export const prerender = true;
 import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import TrustSafetyDisclosure from '../components/TrustSafetyDisclosure.astro';
 import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
-import { ENGLISH_SCRIPTURE } from '../data/scripture';
-import { buildBreadcrumbSchema, organizationRef } from '../lib/seo';
-
-const canonicalUrl = new URL('/about/', Astro.site).href;
-const aboutJsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'AboutPage',
-		name: `About | ${SITE_TITLE}`,
-		description: ABOUT_DESCRIPTION,
-		url: canonicalUrl,
-		inLanguage: 'en',
-		about: organizationRef(Astro.site),
-	},
-	buildBreadcrumbSchema(Astro.site, [
-		{ name: 'Home', path: '/' },
-		{ name: 'About', path: '/about/' },
-	]),
-];
 ---
 
 <!doctype html>
@@ -32,7 +14,6 @@ const aboutJsonLd = [
 		<BaseHead
 			title={`About | ${SITE_TITLE}`}
 			description={ABOUT_DESCRIPTION}
-			jsonLd={aboutJsonLd}
 		/>
 	</head>
 	<body class="about-page">
@@ -43,26 +24,63 @@ const aboutJsonLd = [
 				<p class="eyebrow">About Petalwake</p>
 				<h1>Stories matter<br /><em>because people do.</em></h1>
 				<p class="about-page__lead">
-					Petalwake Studios is a small, US-based independent creative studio making original work across film,
-					animation, manga, visual art, and reflective prose.
+					Petalwake Studios is a small, US-based independent creative studio making original stories across film,
+					animation, manga, and art.
 				</p>
 				<p>
-					Christian faith is the root of our perspective, yet Petalwake is not only for Christians. Whether you are here simply to experience a film, story, or manga, or carrying quiet questions of your own, you are welcome to explore freely at your own pace.
+					Christian faith is the root of our perspective, yet Petalwake is not only for Christians. Whether you are here simply to experience the stories or carrying quiet questions of your own, you are welcome to explore freely without pressure.
 				</p>
 			</header>
+
+			<section class="about-page__section about-page__section--light" aria-labelledby="foundation-title" data-reveal>
+				<p class="eyebrow">What we believe</p>
+				<div>
+					<h2 id="foundation-title">The Creator is the source of every good thing.</h2>
+					<p>
+						God is the holy Creator and the source of all beauty, truth, and goodness. The heavens
+						declare His glory (Psalm 19:1), and the beauty of creation can turn our attention toward
+						the One who made it. Creativity is a gift: we seek to exercise it with care, to honor
+						God and serve others.
+					</p>
+					<p>
+						Every human being is made in God's image and possesses inherent dignity (Genesis
+						1:26-27). People are worthy of compassion and also responsible for their choices.
+						Human life holds the goodness of creation alongside the reality of sin, suffering,
+						and brokenness; honest storytelling must make room for both.
+					</p>
+				</div>
+			</section>
+
+			<section class="about-page__section" aria-labelledby="grace-title" data-reveal>
+				<p class="eyebrow">Grace and hope</p>
+				<div>
+					<h2 id="grace-title">The gospel gives shape to our hope.</h2>
+					<p>
+						Sin fractures our relationship with God and with one another. We believe forgiveness,
+						redemption, and lasting hope are found in Jesus Christ, who gave Himself for sinners
+						and rose from the dead. God's grace is not a reward for moral achievement; it is His
+						gift, received through repentance and faith in Christ (Ephesians 2:8-9).
+					</p>
+					<p>
+						This conviction informs the way we approach grief, love, injustice, responsibility,
+						and forgiveness. We never use art as bait for a surprise sales pitch; our stories explore human realities honestly while reflecting the Christian hope that grounds the studio.
+					</p>
+				</div>
+			</section>
 
 			<section class="about-page__section about-page__section--inspiration" aria-labelledby="approach-title" data-reveal>
 				<p class="eyebrow">Our creative approach</p>
 				<div>
-					<h2 id="approach-title">Cinema, manga, silence, and meaning.</h2>
+					<h2 id="approach-title">Image, sound, and meaning.</h2>
 					<p>
-						A winter landscape, a lingering pause, a musical phrase, or the silence between two people
-						can carry meaning beyond dialogue. Across film, illustrated stories, manga, and artwork,
-						we let atmosphere, restraint, and visual storytelling do their quiet work without explaining every image in advance.
+						A landscape, a musical phrase, a lingering glance, or the silence between two people
+						can carry meaning beyond dialogue. We bring image, sound, and atmosphere together in
+						service of each story and the people within it.
 					</p>
 					<p>
-						We are drawn to memory, suffering, endurance, unresolved questions, and the complexity of imperfect lives
-						beyond a first impression. We want our work to attend to what hurts honestly, while still leaving room for grace and hope.
+						We are drawn to stories of imperfect people facing choices and consequences, and to
+						the complexity of lives beyond a first impression. We want our work to attend to
+						suffering without losing sight of beauty, and to portray hope without denying what hurts.
 					</p>
 				</div>
 			</section>
@@ -75,7 +93,7 @@ const aboutJsonLd = [
 						Petalwake Studios is based in the United States and does not pretend to be a Japanese organization. Our bilingual work grows out of a deep respect for Japanese manga, animation, cinema, and visual storytelling—and for the way quiet restraint and meaningful pauses (the Japanese concept of <em>ma</em>, or negative space) can hold grief, endurance, and unspoken emotion.
 					</p>
 					<p>
-						Speaking across languages and cultures requires humility. Our English and Japanese pages are written to fit each audience rather than merely mirror each other, welcoming Japanese readers with respect for their conscience, pace, and lived experience.
+						We know that speaking across languages and cultures requires humility. We hope these stories and reflections can be a quiet companion for anyone reading late at night, and we welcome Japanese readers with respect for their conscience, pace, and lived experience.
 					</p>
 				</div>
 			</section>
@@ -83,79 +101,47 @@ const aboutJsonLd = [
 			<section class="about-page__section" aria-labelledby="creative-transparency-title" data-reveal>
 				<p class="eyebrow">Creative transparency · Human direction &amp; AI tools</p>
 				<div>
-					<h2 id="creative-transparency-title">Human creative direction and transparent production.</h2>
+					<h2 id="creative-transparency-title">Human creative direction and our hope for future collaboration.</h2>
 					<p>
-						AI plays different roles across Petalwake projects—from assisting with visual or musical production to helping with drafting or language—while concepts, creative direction, writing and editing decisions, selection, and final judgment remain human-directed.
+						AI plays different roles across Petalwake projects—from assisting with visual or musical production to helping explore dialogue, setting, or language—while every work is guided by a human-created concept, human creative direction, human selection and revision, and final decisions made by Petalwake.
 					</p>
 					<p>
-						We hope future Petalwake projects will increasingly include the perspectives and craft of other artists and creators, particularly people who understand Japanese language and culture. When opportunities for creative collaboration open, we will share them clearly.
+						We hope future Petalwake projects will increasingly include the perspectives and craft of other artists and creators, particularly people who understand Japanese language and culture. As Petalwake grows, future opportunities for creative collaboration will be shared clearly when they become available.
 					</p>
 					<p>
 						<a
 							href="/creative-process/"
 							data-analytics-event="creative_process_opened"
 							data-cta-placement="about-page"
-						>Read about our Creative Process &amp; Transparency <span aria-hidden="true">↗</span></a>
+						>Read about our Creative Process &amp; AI Disclosure <span aria-hidden="true">↗</span></a>
 					</p>
 				</div>
 			</section>
 
-			<section class="about-page__section about-page__section--light" aria-labelledby="foundation-title" data-reveal>
-				<p class="eyebrow">Christian foundation · What we believe</p>
-				<div>
-					<h2 id="foundation-title">The Creator is the source of every good thing.</h2>
-					<p>
-						God is the holy Creator and the source of all beauty, truth, and goodness. Creativity is a gift: we seek to exercise it with care, to honor God and serve others.
-					</p>
-					<p>
-						Every human being is made in God's image and possesses inherent dignity (Genesis 1:26–27). Human life holds the goodness of creation alongside the reality of sin, suffering, and brokenness; honest storytelling makes room for both.
-					</p>
-					<h3 id="grace-title" style="margin-top: 28px;">The gospel gives shape to our hope.</h3>
-					<p>
-						Sin fractures our relationship with God and with one another. We believe forgiveness,
-						redemption, and lasting hope are found in Jesus Christ, who gave Himself for sinners
-						and rose from the dead. God's grace is a gift received through repentance and faith in Christ (Ephesians 2:8–9), not a reward for moral achievement.
-					</p>
-					<p>
-						This conviction informs how we look at grief, love, injustice, responsibility, and forgiveness—allowing our creative work to stand on its own while reflecting the Christian hope that grounds the studio.
-					</p>
-					<p>
-						<a href="/discover-hope/">Explore Discover Hope <span aria-hidden="true">↗</span></a>
-					</p>
-				</div>
-			</section>
-
-			<section class="about-page__section" aria-labelledby="scripture-title" data-reveal>
+			<section class="about-page__section about-page__section--light" aria-labelledby="scripture-title" data-reveal>
 				<p class="eyebrow">A word from Scripture</p>
 				<div>
 					<h2 id="scripture-title">The heavens declare His glory.</h2>
 					<blockquote>
-						<p>“{ENGLISH_SCRIPTURE.psalm19_1.text}”</p>
-						<cite>{ENGLISH_SCRIPTURE.psalm19_1.citation}</cite>
+						<p>“The heavens declare the glory of God; and the firmament sheweth his handywork.”</p>
+						<cite>Psalm 19:1 (King James Version)</cite>
 					</blockquote>
 				</div>
 			</section>
 
 			<section class="about-page__section about-page__section--closing" aria-labelledby="looking-forward-title" data-reveal>
-				<p class="eyebrow">The work ahead · Start here</p>
+				<p class="eyebrow">The work ahead</p>
 				<div>
 					<h2 id="looking-forward-title">One story at a time.</h2>
 					<p>
-						Our work begins with people: their histories, choices, hurts, and hope. Each project is
-						shared when it is ready.
+						Our stories begin with people: their histories, choices, hurts, and hope. Each work is
+						shared when it is ready to meet the world.
 					</p>
-					<nav class="start-here" aria-label="Start here">
-						<p class="start-here__label">Ways to enter the studio</p>
-						<div class="start-here__links">
-							<a href="/work/the-last-winter/">Watch The Last Winter <span aria-hidden="true">↗</span></a>
-							<a href="/featured-work/ishi/">Read ISHI: Silence <span aria-hidden="true">↗</span></a>
-							<a href="/stories/">Read Stories <span aria-hidden="true">↗</span></a>
-							<a href="/artwork/">View Artwork <span aria-hidden="true">↗</span></a>
-							<a href="/for-tonight/">Rest in For Tonight <span aria-hidden="true">↗</span></a>
-							<a href="/letters/">Write a Letter <span aria-hidden="true">↗</span></a>
-							<a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer">Visit YouTube <span aria-hidden="true">↗</span></a>
-						</div>
-					</nav>
+					<p><a href="/stories/">Read Stories <span aria-hidden="true">↗</span></a></p>
+					<p><a href="/work/">View the films <span aria-hidden="true">↗</span></a></p>
+					<p><a href="/featured-work/ishi/">Read ISHI <span aria-hidden="true">↗</span></a></p>
+					<p><a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer">Visit YouTube <span aria-hidden="true">↗</span></a></p>
+					<TrustSafetyDisclosure locale="en" compact={true} />
 				</div>
 			</section>
 		</main>

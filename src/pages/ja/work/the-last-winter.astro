@@ -11,29 +11,9 @@ import { YOUTUBE_CHANNEL } from '../../../consts';
 import { common } from '../../../i18n/common';
 import { ja } from '../../../i18n/ja';
 import { localizedPath } from '../../../i18n/routing';
-import { buildBreadcrumbSchema, organizationRef } from '../../../lib/seo';
 
 const t = ja.film;
 const filmUrl = 'https://www.youtube.com/watch?v=jdS6HNKDxRI';
-const filmJsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'Movie',
-		name: 'The Last Winter（最後の冬）',
-		description: ja.metadata.filmDescription,
-		url: new URL('/ja/work/the-last-winter/', Astro.site).href,
-		image: new URL('/images/the-last-winter-thumbnail.webp', Astro.site).href,
-		sameAs: filmUrl,
-		inLanguage: 'ja',
-		creator: organizationRef(Astro.site),
-		publisher: organizationRef(Astro.site),
-	},
-	buildBreadcrumbSchema(Astro.site, [
-		{ name: 'ホーム', path: '/ja/' },
-		{ name: '映像作品', path: '/ja/work/' },
-		{ name: 'The Last Winter（最後の冬）', path: '/ja/work/the-last-winter/' },
-	]),
-];
 ---
 
 <!doctype html>
@@ -48,7 +28,6 @@ const filmJsonLd = [
 			imageWidth={1280}
 			imageHeight={720}
 			ogType="video.other"
-			jsonLd={filmJsonLd}
 		/>
 	</head>
 	<body class="film-page" lang="ja">

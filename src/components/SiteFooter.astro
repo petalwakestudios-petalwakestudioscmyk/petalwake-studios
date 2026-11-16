@@ -4,7 +4,6 @@ import SocialLinks from './SocialLinks.astro';
 import GlobalConversationCTA from './GlobalConversationCTA.astro';
 import NewsletterSubscription from './NewsletterSubscription.astro';
 import { SITE_SETTINGS } from '../data/siteSettings';
-import { SCRIPTURE_FOOTER_NOTE } from '../data/scripture';
 import { common } from '../i18n/common';
 import { localeFromPath, localizedPath } from '../i18n/routing';
 
@@ -56,5 +55,4 @@ const {
 	</nav>
 	<SocialLinks class="site-footer__social" label={labels.socialLabel} />
 	<small>© {year} {SITE_TITLE}</small>
-	<p class="site-footer__scripture">{SCRIPTURE_FOOTER_NOTE[locale]}</p>
 </footer>

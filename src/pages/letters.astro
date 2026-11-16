@@ -16,23 +16,6 @@ import { LETTERS_TOPIC_META, LETTERS_TOPIC_META_BY_SLUG } from '../data/letters-
 import { STORIES_LIST } from '../data/stories';
 import { CONTACT_TOPICS, PREFERRED_LANGUAGES } from '../lib/contact-contract';
 import { contactTopicLabels, preferredLanguageLabels } from '../i18n/contact-topics';
-import { buildBreadcrumbSchema, organizationRef } from '../lib/seo';
-
-const lettersJsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'ContactPage',
-		name: `Letters | ${SITE_TITLE}`,
-		description: LETTERS_DESCRIPTION,
-		url: new URL('/letters/', Astro.site).href,
-		inLanguage: 'en',
-		publisher: organizationRef(Astro.site),
-	},
-	buildBreadcrumbSchema(Astro.site, [
-		{ name: 'Home', path: '/' },
-		{ name: 'Letters', path: '/letters/' },
-	]),
-];
 
 const sourceTitles: Record<string, { title: string; kind: 'topic' | 'work' }> = {
 	...Object.fromEntries(LETTERS_TOPIC_META.map((item) => [item.slug, { title: item.title.en, kind: 'topic' as const }])),
@@ -47,32 +30,31 @@ const sourceTitles: Record<string, { title: string; kind: 'topic' | 'work' }> = 
 	'for-tonight': { title: 'For Tonight', kind: 'work' },
 };
 
-const starterPrompts: Array<{ label: string; topic: string; language?: 'en' | 'ja' | 'either'; text: string }> = [
+const starterPrompts = [
 	{
-		label: 'A thought on a film, manga, or story',
-		topic: 'work',
-		text: 'After experiencing one of your works, this stayed with me:',
+		label: 'I cannot quite put it into words',
+		topic: 'anxiety_loneliness',
+		text: 'I am not sure how to put what I am feeling into words right now, but I wanted to write.',
 	},
 	{
-		label: 'I am not religious, just curious',
-		topic: 'faith',
-		text: 'I am not religious, but something in your work or site made me want to ask:',
+		label: 'I just want someone to listen',
+		topic: 'life',
+		text: 'Something has been weighing on my mind lately, and I wanted someone to quietly read it.',
 	},
 	{
-		label: 'A question about Christianity',
+		label: 'I have a question about Christianity',
 		topic: 'faith',
 		text: 'I have an honest question about Christian faith and what Petalwake believes:',
 	},
 	{
-		label: 'A heavy night / someone to listen',
-		topic: 'anxiety_loneliness',
-		text: 'I do not have everything figured out tonight, and I wanted someone to quietly read this:',
+		label: 'I would like prayer',
+		topic: 'prayer',
+		text: 'If you are willing to pray for me, here is what I am carrying right now:',
 	},
 	{
-		label: 'I prefer a Japanese reply',
-		topic: 'other',
-		language: 'ja',
-		text: 'I would appreciate a reply in Japanese if possible:',
+		label: 'A thought about a Petalwake story',
+		topic: 'work',
+		text: 'After experiencing one of your works, this stayed with me:',
 	},
 	{
 		label: 'Something else',
@@ -92,7 +74,6 @@ const starterPrompts: Array<{ label: string; topic: string; language?: 'en' | 'j
 			imageAlt={LETTERS_TOPIC_META_BY_SLUG.loneliness.image.alt.en}
 			imageWidth={1672}
 			imageHeight={941}
-			jsonLd={lettersJsonLd}
 		/>
 	</head>
 	<body class="contact-page letters-page">
@@ -113,7 +94,7 @@ const starterPrompts: Array<{ label: string; topic: string; language?: 'en' | 'j
 						Even a few lines are enough. You can write about an impression from a story, something heavy in everyday life, a question about faith, or something you have not been able to say to anyone else.
 					</p>
 					<p>
-						You do not need to be Christian, and you do not need to know exactly what you believe. Use <strong>LINE</strong> below for a lighter, conversational back-and-forth, or use the <strong>Letter form</strong> for an unhurried private message—with a nickname and no email required if you do not need a reply.
+						You do not need to be Christian, and you do not need to know exactly what you believe. You may use a nickname, and if you do not need a reply, you can simply leave your email blank.
 					</p>
 				</div>
 				<nav class="letters-hero__jump" aria-label="Ways to connect">
@@ -163,7 +144,6 @@ const starterPrompts: Array<{ label: string; topic: string; language?: 'en' | 'j
 									aria-pressed="false"
 									data-letter-starter
 									data-starter-topic={prompt.topic}
-									data-starter-language={prompt.language}
 									data-starter-text={prompt.text}
 								>
 									{prompt.label}
@@ -208,10 +188,7 @@ const starterPrompts: Array<{ label: string; topic: string; language?: 'en' | 'j
 									class="letters-topic-context__clear"
 									data-clear-topic-context
 								>
-									<span>Clear topic context</span>
-									<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-										<path d="M4 4l8 8M12 4l-8 8" />
-									</svg>
+									Clear topic context ✕
 								</button>
 							</div>
 						</div>

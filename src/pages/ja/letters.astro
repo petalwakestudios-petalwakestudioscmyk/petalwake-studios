@@ -19,24 +19,8 @@ import { common } from '../../i18n/common';
 import { contactTopicLabels, preferredLanguageLabels } from '../../i18n/contact-topics';
 import { ja } from '../../i18n/ja';
 import { localizedPath } from '../../i18n/routing';
-import { buildBreadcrumbSchema, organizationRef } from '../../lib/seo';
 
 const t = ja.contact;
-const lettersJsonLd = [
-	{
-		'@context': 'https://schema.org',
-		'@type': 'ContactPage',
-		name: ja.metadata.lettersTitle,
-		description: ja.metadata.lettersDescription,
-		url: new URL('/ja/letters/', Astro.site).href,
-		inLanguage: 'ja',
-		publisher: organizationRef(Astro.site),
-	},
-	buildBreadcrumbSchema(Astro.site, [
-		{ name: 'ホーム', path: '/ja/' },
-		{ name: '手紙', path: '/ja/letters/' },
-	]),
-];
 
 const sourceTitles: Record<string, { title: string; kind: 'topic' | 'work' }> = {
 	...Object.fromEntries(LETTERS_TOPIC_META.map((item) => [item.slug, { title: item.title.ja, kind: 'topic' as const }])),
@@ -59,16 +43,16 @@ const sourceTitles: Record<string, { title: string; kind: 'topic' | 'work' }> = 
 	'for-tonight': { title: '今夜のために', kind: 'work' },
 };
 
-const starterPrompts: Array<{ label: string; topic: string; language?: 'en' | 'ja' | 'either'; text: string }> = [
+const starterPrompts = [
 	{
-		label: '作品の感想を伝えたい',
-		topic: 'work',
-		text: 'Petalwake Studiosの作品に触れて、心に残ったことがあります。',
+		label: '言葉にならない',
+		topic: 'anxiety_loneliness',
+		text: 'うまく言葉にできないのですが、今夜少しだけ気持ちを書いてみたいと思いました。',
 	},
 	{
-		label: '宗教はないけれど少し気になる',
-		topic: 'faith',
-		text: '特定の信仰はありませんが、作品や言葉に触れてひとつ聞いてみたいと思いました。',
+		label: 'ただ聞いてほしい',
+		topic: 'life',
+		text: '返信はなくても大丈夫ですが、誰かに静かに読んでほしくて書いています。',
 	},
 	{
 		label: 'キリスト教について質問がある',
@@ -76,15 +60,14 @@ const starterPrompts: Array<{ label: string; topic: string; language?: 'en' | 'j
 		text: 'キリスト教や聖書、イエス・キリストについて、ひとつ聞いてみたいことがあります。',
 	},
 	{
-		label: 'ただ聞いてほしい',
-		topic: 'anxiety_loneliness',
-		text: 'うまく言葉にできないのですが、今夜少しだけ気持ちを書いてみたいと思いました。',
+		label: '祈ってほしい',
+		topic: 'prayer',
+		text: 'もしよければ、今抱えている次のことのために祈っていただけたら嬉しいです。',
 	},
 	{
-		label: '英語での返信を希望',
-		topic: 'other',
-		language: 'en',
-		text: 'できれば英語でのお返事を希望します：',
+		label: '作品の感想を伝えたい',
+		topic: 'work',
+		text: 'Petalwake Studiosの作品に触れて、心に残ったことがあります。',
 	},
 	{
 		label: 'その他',
@@ -105,7 +88,6 @@ const starterPrompts: Array<{ label: string; topic: string; language?: 'en' | 'j
 			imageAlt={LETTERS_TOPIC_META_BY_SLUG.loneliness.image.alt.ja}
 			imageWidth={1672}
 			imageHeight={941}
-			jsonLd={lettersJsonLd}
 		/>
 	</head>
 	<body class="contact-page letters-page" lang="ja">
@@ -126,7 +108,7 @@ const starterPrompts: Array<{ label: string; topic: string; language?: 'en' | 'j
 						短い言葉でも構いません。作品の感想、日常の中で抱えていること、信仰についての疑問、誰にも言えずにいることなどを、静かに送ることができます。
 					</p>
 					<p>
-						クリスチャンでなくても大丈夫です。手軽にやり取りしたいときは下の<strong>LINE</strong>から、時間をかけてゆっくり言葉を届けたいときや返信不要で送りたいときは（ニックネーム・メールアドレス空欄のまま）<strong>手紙フォーム</strong>をお使いください。無理に何かを勧めることはありません。
+						クリスチャンでなくても大丈夫です。返信が不要な場合は、そのことを選ぶこともできます。ニックネームでも構いません。無理に何かを勧めることはありません。
 					</p>
 				</div>
 				<nav class="letters-hero__jump" aria-label="対話の方法を選ぶ">
@@ -176,7 +158,6 @@ const starterPrompts: Array<{ label: string; topic: string; language?: 'en' | 'j
 									aria-pressed="false"
 									data-letter-starter
 									data-starter-topic={prompt.topic}
-									data-starter-language={prompt.language}
 									data-starter-text={prompt.text}
 								>
 									{prompt.label}
@@ -218,10 +199,7 @@ const starterPrompts: Array<{ label: string; topic: string; language?: 'en' | 'j
 									class="letters-topic-context__clear"
 									data-clear-topic-context
 								>
-									<span>テーマの指定を解除</span>
-									<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-										<path d="M4 4l8 8M12 4l-8 8" />
-									</svg>
+									テーマの指定を解除 ✕
 								</button>
 							</div>
 						</div>
