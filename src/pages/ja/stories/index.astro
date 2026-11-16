@@ -83,22 +83,24 @@ const lettersHref = localizedPath('/letters/', 'ja');
 			</section>
 
 			<!-- 手紙の部屋への扉 -->
-			<section class="stories-letters-doorway section-wrap" aria-labelledby="stories-doorway-heading" data-reveal>
-				<div class="stories-letters-doorway__inner">
-					<p class="eyebrow">静かな対話のために</p>
-					<h2 id="stories-doorway-heading">物語を読んで、心に浮かんだ思いはありませんか。</h2>
-					<p>
-						物語は時に、自分一人では言葉にできなかった感情にそっと光を当てます。もし心の中に、誰にも言えなかった記憶や、抱えきれない迷いが残っているなら、「手紙」の部屋へお越しください。
-					</p>
-					<div class="stories-letters-doorway__actions">
-						<a href={lettersHref} class="button button--primary">
-							<span>手紙を書く</span>
-							<span aria-hidden="true">→</span>
-						</a>
-						<a href={`${lettersHref}#letters-topics-directory`} class="button button--quiet">
-							<span>十二の問いをめぐる</span>
-							<span aria-hidden="true">↗</span>
-						</a>
+			<section class="stories-letters-doorway" aria-labelledby="stories-doorway-heading" data-reveal>
+				<div class="section-wrap">
+					<div class="stories-letters-doorway__inner">
+						<p class="eyebrow">静かな対話のために</p>
+						<h2 id="stories-doorway-heading">物語を読んで、心に浮かんだ思いはありませんか。</h2>
+						<p>
+							物語は時に、自分一人では言葉にできなかった感情にそっと光を当てます。もし心の中に、誰にも言えなかった記憶や、抱えきれない迷いが残っているなら、「手紙」の部屋へお越しください。
+						</p>
+						<div class="stories-letters-doorway__actions">
+							<a href={lettersHref} class="button button--primary">
+								<span>手紙を書く</span>
+								<span aria-hidden="true">→</span>
+							</a>
+							<a href={`${lettersHref}#letters-topics-directory`} class="button button--quiet">
+								<span>十二の問いをめぐる</span>
+								<span aria-hidden="true">↗</span>
+							</a>
+						</div>
 					</div>
 				</div>
 			</section>

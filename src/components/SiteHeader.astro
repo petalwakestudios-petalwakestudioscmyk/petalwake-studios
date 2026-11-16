@@ -19,89 +19,203 @@ const englishHref = localizedPath(Astro.url.pathname, 'en');
 const japaneseHref = localizedPath(Astro.url.pathname, 'ja');
 const isIshiActive = Astro.url.pathname.startsWith('/featured-work/ishi')
 	|| Astro.url.pathname.startsWith('/ja/featured-work/ishi');
+
+const navMeta = locale === 'ja'
+	? {
+			wordmarkSub: '静かな創作と対話の部屋',
+			creationsSummary: '作品を見る',
+			sanctuarySummary: '静かな時間',
+			studioSummary: 'スタジオ',
+			storiesSub: '短編・詩',
+			filmsSub: '映像',
+			mangaSub: '『ISHI』',
+			artworkSub: 'ギャラリー',
+			forTonightSub: '眠れない夜に',
+			placeForWords: 'ことばの場所',
+			placeForWordsSub: '12の問いと手紙',
+			discoverHopeSub: '信仰の問い',
+			aboutSub: '私たちが大切にすること',
+			processSub: '制作姿勢とAI',
+	  }
+	: {
+			wordmarkSub: 'Independent Creative Studio',
+			creationsSummary: 'Creations',
+			sanctuarySummary: 'Sanctuary',
+			studioSummary: 'Studio',
+			storiesSub: 'Prose & Verse',
+			filmsSub: 'Cinema',
+			mangaSub: 'ISHI · 13 Plates',
+			artworkSub: 'Light Plates',
+			forTonightSub: 'Quiet Night Shelter',
+			placeForWords: 'A Place for Words',
+			placeForWordsSub: '12 Questions & Letters',
+			discoverHopeSub: '8 Honest Questions',
+			aboutSub: 'Ethos & Vision',
+			processSub: 'Transparency',
+	  };
 ---
 
 <header class="site-header">
-	<a class="site-header__wordmark" href={homeHref} aria-label={`${SITE_TITLE} ${labels.home}`}>
-		<span>PETALWAKE<br />STUDIOS</span>
-	</a>
-	<div class="site-header__controls">
-		<nav class="site-nav" aria-label={labels.navLabel} data-site-navigation>
-			<button
-				class="site-nav__toggle"
-				type="button"
-				aria-label={labels.menu}
-				aria-expanded="false"
-				aria-controls="site-navigation"
-				data-close-label={labels.closeMenu}
-				data-menu-label-text={labels.menu}
-				data-menu-toggle
-			>
-				<span class="site-nav__icon" aria-hidden="true"><span></span><span></span></span>
-				<span data-menu-label>{labels.menu}</span>
-			</button>
-			<div id="site-navigation" class="site-nav__links">
-				<div class="site-nav__group">
-					<p class="site-nav__group-label">{labels.navGroupCreative}</p>
-					<a href={storiesHref} aria-current={Astro.url.pathname.startsWith(storiesHref) ? 'page' : undefined}>{labels.stories}</a>
-					<a href={workHref} aria-current={Astro.url.pathname.startsWith(workHref) ? 'page' : undefined}>{labels.films}</a>
-					<a href={mangaHref} aria-current={Astro.url.pathname === mangaHref || isIshiActive ? 'page' : undefined}>{labels.manga}</a>
-					<a href={artworkHref} aria-current={Astro.url.pathname === artworkHref ? 'page' : undefined}>{labels.artwork}</a>
+	<div class="site-header__inner">
+		<a class="site-header__wordmark" href={homeHref} aria-label={`${SITE_TITLE} ${labels.home}`}>
+			<svg class="site-header__seal" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+				<path d="M16 4.5C19.2 9.4 20.6 13.5 16 18.8C11.4 13.5 12.8 9.4 16 4.5Z" stroke="currentColor" stroke-width="1.5" />
+				<path d="M6.5 21.5C9.7 20.2 12.8 20.2 16 21.5C19.2 22.8 22.3 22.8 25.5 21.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+				<path d="M9.5 25.5C11.7 24.6 13.8 24.6 16 25.5C18.2 26.4 20.3 26.4 22.5 25.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
+			</svg>
+			<span class="site-header__wordmark-text">
+				<span>PETALWAKE STUDIOS</span>
+				<span class="site-header__wordmark-sub">{navMeta.wordmarkSub}</span>
+			</span>
+		</a>
+
+		<div class="site-header__controls">
+			<nav class="site-nav" aria-label={labels.navLabel} data-site-navigation>
+				<button
+					class="site-nav__toggle"
+					type="button"
+					aria-label={labels.menu}
+					aria-expanded="false"
+					aria-controls="site-navigation"
+					data-close-label={labels.closeMenu}
+					data-menu-label-text={labels.menu}
+					data-menu-toggle
+				>
+					<span class="site-nav__icon" aria-hidden="true"><span></span><span></span></span>
+					<span data-menu-label>{labels.menu}</span>
+				</button>
+
+				<div id="site-navigation" class="site-nav__links">
+					<div class="site-nav__group" data-nav-group>
+						<button type="button" class="site-nav__group-trigger" aria-expanded="false" data-nav-group-trigger>
+							<span>{navMeta.creationsSummary}</span>
+							<svg class="site-nav__chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+								<path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+							</svg>
+						</button>
+						<div class="site-nav__group-panel">
+							<p class="site-nav__group-label">{labels.navGroupCreative}</p>
+							<a href={workHref} aria-current={Astro.url.pathname.startsWith(workHref) ? 'page' : undefined}>
+								<span>{labels.films}</span>
+								<small>{navMeta.filmsSub}</small>
+							</a>
+							<a href={mangaHref} aria-current={Astro.url.pathname === mangaHref || isIshiActive ? 'page' : undefined}>
+								<span>{labels.manga}</span>
+								<small>{navMeta.mangaSub}</small>
+							</a>
+							<a href={storiesHref} aria-current={Astro.url.pathname.startsWith(storiesHref) ? 'page' : undefined}>
+								<span>{labels.stories}</span>
+								<small>{navMeta.storiesSub}</small>
+							</a>
+							<a href={artworkHref} aria-current={Astro.url.pathname === artworkHref ? 'page' : undefined}>
+								<span>{labels.artwork}</span>
+								<small>{navMeta.artworkSub}</small>
+							</a>
+						</div>
+					</div>
+
+					<div class="site-nav__group" data-nav-group>
+						<button type="button" class="site-nav__group-trigger" aria-expanded="false" data-nav-group-trigger>
+							<span>{navMeta.sanctuarySummary}</span>
+							<svg class="site-nav__chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+								<path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+							</svg>
+						</button>
+						<div class="site-nav__group-panel">
+							<p class="site-nav__group-label">{labels.navGroupReflection}</p>
+							<a href={forTonightHref} aria-current={Astro.url.pathname.startsWith(forTonightHref) ? 'page' : undefined}>
+								<span>{labels.forTonight}</span>
+								<small>{navMeta.forTonightSub}</small>
+							</a>
+							<a href={`${lettersHref}#a-place-for-words`}>
+								<span>{navMeta.placeForWords}</span>
+								<small>{navMeta.placeForWordsSub}</small>
+							</a>
+							<a href={discoverHopeHref} aria-current={Astro.url.pathname === discoverHopeHref ? 'page' : undefined}>
+								<span>{labels.discoverHope}</span>
+								<small>{navMeta.discoverHopeSub}</small>
+							</a>
+						</div>
+					</div>
+
+					<div class="site-nav__group" data-nav-group>
+						<button type="button" class="site-nav__group-trigger" aria-expanded="false" data-nav-group-trigger>
+							<span>{navMeta.studioSummary}</span>
+							<svg class="site-nav__chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+								<path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+							</svg>
+						</button>
+						<div class="site-nav__group-panel">
+							<p class="site-nav__group-label">{labels.navGroupStudio}</p>
+							<a href={aboutHref} aria-current={Astro.url.pathname === aboutHref ? 'page' : undefined}>
+								<span>{labels.about}</span>
+								<small>{navMeta.aboutSub}</small>
+							</a>
+							<a href={creativeProcessHref} aria-current={Astro.url.pathname === creativeProcessHref ? 'page' : undefined}>
+								<span>{labels.creativeProcess}</span>
+								<small>{navMeta.processSub}</small>
+							</a>
+						</div>
+					</div>
+
+					<a
+						class="site-nav__direct-link"
+						href={forTonightHref}
+						aria-current={Astro.url.pathname.startsWith(forTonightHref) ? 'page' : undefined}
+					>{labels.forTonight}</a>
+
+					<a
+						class="site-nav__cta"
+						href={lettersHref}
+						aria-current={Astro.url.pathname.startsWith(lettersHref) ? 'page' : undefined}
+					>{labels.writeALetter}</a>
 				</div>
-				<div class="site-nav__group">
-					<p class="site-nav__group-label">{labels.navGroupStudio}</p>
-					<a href={aboutHref} aria-current={Astro.url.pathname === aboutHref ? 'page' : undefined}>{labels.about}</a>
-					<a href={creativeProcessHref} aria-current={Astro.url.pathname === creativeProcessHref ? 'page' : undefined}>{labels.creativeProcess}</a>
-				</div>
-				<div class="site-nav__group">
-					<p class="site-nav__group-label">{labels.navGroupReflection}</p>
-					<a href={forTonightHref} aria-current={Astro.url.pathname.startsWith(forTonightHref) ? 'page' : undefined}>{labels.forTonight}</a>
-					<a href={discoverHopeHref} aria-current={Astro.url.pathname === discoverHopeHref ? 'page' : undefined}>{labels.discoverHope}</a>
-				</div>
-				<a class="site-nav__cta" href={lettersHref} aria-current={Astro.url.pathname.startsWith(lettersHref) ? 'page' : undefined}>{labels.writeALetter}</a>
+			</nav>
+
+			<div class="site-header__utility">
+				<nav class="language-switch" aria-label={labels.languageLabel}>
+					<a
+						href={englishHref}
+						lang="en"
+						aria-label={labels.englishName}
+						aria-current={locale === 'en' ? 'page' : undefined}
+						data-language-choice="en"
+						data-analytics-event="language_switched"
+						data-target-locale="en"
+					>EN</a>
+					<span aria-hidden="true">|</span>
+					<a
+						href={japaneseHref}
+						lang="ja"
+						aria-label={labels.japaneseName}
+						aria-current={locale === 'ja' ? 'page' : undefined}
+						data-language-choice="ja"
+						data-analytics-event="language_switched"
+						data-target-locale="ja"
+					>日本語</a>
+				</nav>
+				<button
+					class="appearance-toggle"
+					type="button"
+					aria-label={labels.appearance}
+					aria-pressed="false"
+					title={labels.appearance}
+					data-appearance-toggle
+					data-system-light-title={labels.appearanceSystemLight}
+					data-system-dark-title={labels.appearanceSystemDark}
+					data-light-title={labels.appearanceLightActive}
+					data-dark-title={labels.appearanceDarkActive}
+				>
+					<svg class="appearance-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+						<circle cx="12" cy="12" r="4" />
+						<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+					</svg>
+					<svg class="appearance-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M20.2 15.2A8.4 8.4 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z" />
+					</svg>
+				</button>
 			</div>
-		</nav>
-		<nav class="language-switch" aria-label={labels.languageLabel}>
-			<a
-				href={englishHref}
-				lang="en"
-				aria-label={labels.englishName}
-				aria-current={locale === 'en' ? 'page' : undefined}
-				data-language-choice="en"
-				data-analytics-event="language_switched"
-				data-target-locale="en"
-			>EN</a>
-			<span aria-hidden="true">|</span>
-			<a
-				href={japaneseHref}
-				lang="ja"
-				aria-label={labels.japaneseName}
-				aria-current={locale === 'ja' ? 'page' : undefined}
-				data-language-choice="ja"
-				data-analytics-event="language_switched"
-				data-target-locale="ja"
-			>日本語</a>
-		</nav>
-		<button
-			class="appearance-toggle"
-			type="button"
-			aria-label={labels.appearance}
-			aria-pressed="false"
-			title={labels.appearance}
-			data-appearance-toggle
-			data-system-light-title={labels.appearanceSystemLight}
-			data-system-dark-title={labels.appearanceSystemDark}
-			data-light-title={labels.appearanceLightActive}
-			data-dark-title={labels.appearanceDarkActive}
-		>
-			<svg class="appearance-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
-				<circle cx="12" cy="12" r="4" />
-				<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-			</svg>
-			<svg class="appearance-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
-				<path d="M20.2 15.2A8.4 8.4 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z" />
-			</svg>
-		</button>
+		</div>
 	</div>
 </header>
 
@@ -155,16 +269,29 @@ const isIshiActive = Astro.url.pathname.startsWith('/featured-work/ishi')
 	const navigation = document.querySelector<HTMLElement>('[data-site-navigation]');
 	const menuButton = navigation?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 	const navigationLinks = navigation?.querySelector<HTMLElement>('.site-nav__links');
+	const navGroups = Array.from(navigation?.querySelectorAll<HTMLElement>('[data-nav-group]') ?? []);
 	const firstNavigationLink = navigationLinks?.querySelector<HTMLAnchorElement>('a');
 
-	const updateMenuPosition = () => {
-		if (!navigationLinks || !menuButton) return;
-		const buttonRight = menuButton.getBoundingClientRect().right;
-		const viewportWidth = document.documentElement.clientWidth;
-		const panelWidth = Math.min(280, viewportWidth - 32);
-		const preferredLeft = Math.min(Math.max(16, buttonRight - panelWidth), viewportWidth - 16 - panelWidth);
-		navigationLinks.style.setProperty('--menu-preferred-left', `${preferredLeft}px`);
+	const setGroupOpen = (group: HTMLElement, open: boolean) => {
+		group.dataset.open = String(open);
+		const trigger = group.querySelector<HTMLButtonElement>('[data-nav-group-trigger]');
+		trigger?.setAttribute('aria-expanded', String(open));
 	};
+
+	const closeDesktopGroups = (except?: HTMLElement) => {
+		navGroups.forEach((group) => {
+			if (group !== except) setGroupOpen(group, false);
+		});
+	};
+
+	navGroups.forEach((group) => {
+		const trigger = group.querySelector<HTMLButtonElement>('[data-nav-group-trigger]');
+		trigger?.addEventListener('click', () => {
+			const isOpen = group.dataset.open === 'true';
+			closeDesktopGroups(group);
+			setGroupOpen(group, !isOpen);
+		});
+	});
 
 	const setNavigationOpen = (open: boolean, restoreFocus = false) => {
 		if (!navigation || !menuButton) return;
@@ -183,7 +310,6 @@ const isIshiActive = Astro.url.pathname.startsWith('/featured-work/ishi')
 		}
 		if (open && !wasOpen) {
 			document.body.classList.add('menu-open');
-			updateMenuPosition();
 			requestAnimationFrame(() => firstNavigationLink?.focus());
 		} else if (!open && wasOpen) {
 			document.body.classList.remove('menu-open');
@@ -199,29 +325,31 @@ const isIshiActive = Astro.url.pathname.startsWith('/featured-work/ishi')
 	});
 
 	navigationLinks?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
-		link.addEventListener('click', () => setNavigationOpen(false));
-	});
-
-	window.addEventListener('resize', () => {
-		if (navigation?.dataset.open === 'true') updateMenuPosition();
+		link.addEventListener('click', () => {
+			setNavigationOpen(false);
+			closeDesktopGroups();
+		});
 	});
 
 	document.addEventListener('click', (event) => {
-		if (
-			navigation?.dataset.open === 'true'
-			&& event.target instanceof Node
-			&& !navigation.contains(event.target)
-		) {
-			setNavigationOpen(false);
+		if (!(event.target instanceof Node)) return;
+		if (!navigation?.contains(event.target)) {
+			closeDesktopGroups();
+			if (navigation?.dataset.open === 'true') {
+				setNavigationOpen(false);
+			}
 		}
 	});
 
 	document.addEventListener('keydown', (event) => {
-		if (navigation?.dataset.open !== 'true') return;
 		if (event.key === 'Escape') {
-			setNavigationOpen(false, true);
+			closeDesktopGroups();
+			if (navigation?.dataset.open === 'true') {
+				setNavigationOpen(false, true);
+			}
 			return;
 		}
+		if (navigation?.dataset.open !== 'true') return;
 		if (event.key === 'Tab' && navigationLinks && menuButton) {
 			const focusables = [menuButton, ...Array.from(navigationLinks.querySelectorAll<HTMLAnchorElement>('a'))];
 			const first = focusables[0];

@@ -27,32 +27,64 @@ const {
 	showConversationCta = defaultShowCta,
 	showNewsletter = defaultShowNewsletter,
 } = Astro.props;
+
+const closingNote = locale === 'ja'
+	? '体験が先にあり、問いは開かれていて、希望へと続く道が用意されています。'
+	: 'Experience first. Questions welcome. Hope available.';
 ---
 
 {showConversationCta && <GlobalConversationCTA locale={locale} sourcePath={pathname} />}
 {showNewsletter && <NewsletterSubscription locale={locale} />}
 
 <footer class="site-footer">
-	<a class="site-footer__name" href={localizedPath('/', locale)}>{SITE_TITLE}</a>
-	<p>{locale === 'ja' ? '物語が、心に驚きを呼び覚ます。' : 'Stories That Awaken Wonder.'}</p>
-	<p class="site-footer__discipline">{labels.footerDiscipline}</p>
-	<nav aria-label={labels.footerNavLabel}>
-		<a href={localizedPath('/', locale)}>{labels.home}</a>
-		<a href={localizedPath('/stories/', locale)}>{labels.stories}</a>
-		<a href={localizedPath('/work/', locale)}>{labels.films}</a>
-		<a href={localizedPath('/manga/', locale)}>{labels.manga}</a>
-		<a href={localizedPath('/artwork/', locale)}>{labels.artwork}</a>
-		<a href={localizedPath('/about/', locale)}>{labels.about}</a>
-		<a
-			href={localizedPath('/creative-process/', locale)}
-			data-analytics-event="creative_process_opened"
-			data-cta-placement="footer-creative-process"
-		>{labels.creativeProcess}</a>
-		<a href={localizedPath('/discover-hope/', locale)}>{labels.discoverHope}</a>
-		<a href={localizedPath('/for-tonight/', locale)}>{labels.forTonight}</a>
-		<a href={localizedPath('/letters/', locale)}>{labels.letters}</a>
-		<a href={localizedPath('/privacy/', locale)}>{labels.privacy}</a>
-	</nav>
-	<SocialLinks class="site-footer__social" label={labels.socialLabel} />
-	<small>© {year} {SITE_TITLE}</small>
+	<div class="site-footer__inner">
+		<div class="site-footer__brand">
+			<a class="site-footer__name" href={localizedPath('/', locale)}>
+				<svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+					<path d="M16 4.5C19.2 9.4 20.6 13.5 16 18.8C11.4 13.5 12.8 9.4 16 4.5Z" stroke="currentColor" stroke-width="1.6" />
+					<path d="M6.5 21.5C9.7 20.2 12.8 20.2 16 21.5C19.2 22.8 22.3 22.8 25.5 21.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+				</svg>
+				<span>{SITE_TITLE}</span>
+			</a>
+			<p class="site-footer__motto">
+				{locale === 'ja' ? '物語が、心に驚きを呼び覚ます。' : 'Stories That Awaken Wonder.'}
+			</p>
+			<p class="site-footer__discipline">{labels.footerDiscipline}</p>
+			<SocialLinks class="site-footer__social" label={labels.socialLabel} />
+		</div>
+
+		<nav class="site-footer__nav" aria-label={labels.footerNavLabel}>
+			<div class="site-footer__nav-col">
+				<p class="site-footer__col-title">{labels.navGroupCreative}</p>
+				<a href={localizedPath('/', locale)}>{labels.home}</a>
+				<a href={localizedPath('/work/', locale)}>{labels.films}</a>
+				<a href={localizedPath('/manga/', locale)}>{labels.manga}</a>
+				<a href={localizedPath('/stories/', locale)}>{labels.stories}</a>
+				<a href={localizedPath('/artwork/', locale)}>{labels.artwork}</a>
+			</div>
+
+			<div class="site-footer__nav-col">
+				<p class="site-footer__col-title">{labels.navGroupReflection}</p>
+				<a href={localizedPath('/for-tonight/', locale)}>{labels.forTonight}</a>
+				<a href={localizedPath('/discover-hope/', locale)}>{labels.discoverHope}</a>
+				<a href={localizedPath('/letters/', locale)}>{labels.letters}</a>
+			</div>
+
+			<div class="site-footer__nav-col">
+				<p class="site-footer__col-title">{labels.navGroupStudio}</p>
+				<a href={localizedPath('/about/', locale)}>{labels.about}</a>
+				<a
+					href={localizedPath('/creative-process/', locale)}
+					data-analytics-event="creative_process_opened"
+					data-cta-placement="footer-creative-process"
+				>{labels.creativeProcess}</a>
+				<a href={localizedPath('/privacy/', locale)}>{labels.privacy}</a>
+			</div>
+		</nav>
+	</div>
+
+	<div class="site-footer__bottom">
+		<small>© {year} {SITE_TITLE}</small>
+		<p>{closingNote}</p>
+	</div>
 </footer>

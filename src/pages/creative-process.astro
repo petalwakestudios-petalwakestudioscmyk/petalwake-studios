@@ -4,7 +4,6 @@ export const prerender = true;
 import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import TrustSafetyDisclosure from '../components/TrustSafetyDisclosure.astro';
 import { CREATIVE_PROCESS_DESCRIPTION, SITE_TITLE } from '../consts';
 
 const processSteps = [
@@ -72,7 +71,7 @@ const processSteps = [
 					Creativity begins with people: our questions, grief, wonder, faith, memory, and love for beauty.
 				</p>
 				<p>
-					Petalwake Studios is a small independent creative studio based in the United States. Every project starts with a human-created concept and human creative direction. Because we value honesty with readers and viewers—especially in Japan&rsquo;s manga, animation, and visual storytelling culture—this page explains how our work is made, how AI tools are used across different projects, and what we hope for the future.
+					Petalwake Studios is an independent creative studio. Every project starts with a human-created concept and human creative direction. Out of deep respect for our readers, viewers, and the traditions of manga, animation, and visual storytelling, this page explains how our work is made, how AI tools are used across different projects, and what we hope for future human collaboration.
 				</p>
 			</header>
 
@@ -179,11 +178,12 @@ const processSteps = [
 					<p>
 						You are welcome to watch the films, read the manga, or simply pause here. There is no expectation or pressure.
 					</p>
-					<p><a href="/work/">View the films <span aria-hidden="true">↗</span></a></p>
-					<p><a href="/stories/">Read our stories <span aria-hidden="true">↗</span></a></p>
-					<p><a href="/featured-work/ishi/">Read ISHI <span aria-hidden="true">↗</span></a></p>
-					<p><a href="/about/">About Petalwake <span aria-hidden="true">↗</span></a></p>
-					<TrustSafetyDisclosure locale="en" compact={true} />
+					<div class="about-page__closing-links">
+						<p><a href="/work/">View the films <span aria-hidden="true">↗</span></a></p>
+						<p><a href="/stories/">Read our stories <span aria-hidden="true">↗</span></a></p>
+						<p><a href="/featured-work/ishi/">Read ISHI <span aria-hidden="true">↗</span></a></p>
+						<p><a href="/about/">About Petalwake <span aria-hidden="true">↗</span></a></p>
+					</div>
 				</div>
 			</section>
 		</main>

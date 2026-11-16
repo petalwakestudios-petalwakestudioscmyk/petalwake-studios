@@ -27,42 +27,49 @@ const featuredFilms = FILMS.filter((film) => film.featured);
 		<a class="skip-link" href="#main-content">Skip to content</a>
 		<SiteHeader />
 		<main id="main-content" tabindex="-1">
-			<header class="work-page__intro" data-reveal>
-				<p class="eyebrow">Petalwake Studios</p>
-				<h1>Films & visual stories</h1>
-				<p>
-				Explore Petalwake Studios’ film work, beginning with <em>The Last Winter</em>, an animated
-				short about memory, responsibility, and forgiveness.
-				</p>
+			<header class="work-hero" data-reveal>
+				<div class="work-hero__inner">
+					<p class="eyebrow">Petalwake Studios · Screening Archive</p>
+					<h1>Films &amp; visual stories</h1>
+					<p class="work-hero__lead">
+						Explore Petalwake Studios’ film work, beginning with <em>The Last Winter</em>, an animated short about memory, responsibility, and forgiveness.
+					</p>
+				</div>
 			</header>
 
-			<section class="work-page__films" aria-labelledby="work-films-title" data-reveal>
+			<section class="work-film-list" aria-labelledby="work-films-title" data-reveal>
 				<div class="section-heading">
-					<p class="eyebrow">A film by Petalwake Studios</p>
-					<h2 id="work-films-title">Featured Film</h2>
+					<div>
+						<p class="eyebrow">Featured Screening</p>
+						<h2 id="work-films-title">Selected Films</h2>
+					</div>
 				</div>
-				{featuredFilms.map((film) => (
-					<article class="film-feature">
-						<a class="film-feature__image" href={`/work/${film.slug}/`} aria-label={`Explore the story of ${film.title}`}>
+				{FILMS.map((film, index) => (
+					<article class:list={['exhibition-plate', index % 2 === 1 && 'exhibition-plate--reverse']}>
+						<a class="exhibition-plate__media" href={`/work/${film.slug}/`} aria-label={`Explore the story of ${film.title}`}>
 							<img
 								src={film.thumbnail}
 								srcset="/images/the-last-winter-thumbnail-640.webp 640w, /images/the-last-winter-thumbnail.webp 1280w"
-								sizes="(max-width: 760px) calc(100vw - 48px), 60vw"
+								sizes="(max-width: 860px) calc(100vw - 48px), 58vw"
 								alt={film.thumbnailAlt}
 								width={film.imageWidth}
 								height={film.imageHeight}
-								fetchpriority="high"
+								fetchpriority={index === 0 ? 'high' : 'auto'}
 								decoding="async"
 							/>
-							<span class="film-feature__play" aria-hidden="true">↗</span>
+							<span class="exhibition-plate__badge">Film · {film.type}</span>
 						</a>
-						<div class="film-feature__info">
-							<p class="eyebrow">{film.type}</p>
+						<div class="exhibition-plate__meta">
+							<span class="exhibition-plate__num">0{index + 1} / SCREENING ROOM</span>
 							<h3>{film.title}</h3>
 							<p>{film.shortDescription}</p>
-							<div class="film-feature__links">
-								<a href={film.youtubeUrl} target="_blank" rel="noopener noreferrer">Watch {film.title}</a>
-								<a href={`/work/${film.slug}/`}>Explore {film.title}</a>
+							<div class="exhibition-plate__actions">
+								<a class="button button--primary" href={`/work/${film.slug}/`}>
+									Enter screening room <span aria-hidden="true">→</span>
+								</a>
+								<a class="text-link" href={film.youtubeUrl} target="_blank" rel="noopener noreferrer">
+									Watch on YouTube <span aria-hidden="true">↗</span>
+								</a>
 							</div>
 						</div>
 					</article>

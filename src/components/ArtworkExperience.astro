@@ -1,5 +1,6 @@
 ---
 import { ARTWORK, type ArtworkCollection } from '../data/artwork';
+import { buildLettersHref } from '../i18n/routing';
 import CreativeProcessDisclosure from './CreativeProcessDisclosure.astro';
 import ReflectionCTA from './ReflectionCTA.astro';
 
@@ -26,55 +27,80 @@ const collectionLabel = (collection: ArtworkCollection) =>
 	locale === 'ja'
 		? (collection === 'Little Lights' ? copy.littleLights : copy.eternalLight)
 		: collection;
+
+const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書く' : 'Write a letter about this piece';
 ---
 
 <main id="main-content" class="artwork-page" tabindex="-1">
-	<section class="artwork-page__intro" aria-labelledby="artwork-title">
-		<p class="eyebrow">{copy.eyebrow}</p>
-		<h1 id="artwork-title">{copy.title}</h1>
-		<p>{copy.intro}</p>
-	</section>
-	<section class="artwork-gallery" aria-label={copy.title}>
-		<div class="artwork-filters" aria-label={copy.collectionLabel} data-artwork-filters hidden>
-			<button type="button" aria-pressed="true" data-artwork-filter="all">{copy.all}</button>
-			<button type="button" aria-pressed="false" data-artwork-filter="Little Lights">{copy.littleLights}</button>
-			<button type="button" aria-pressed="false" data-artwork-filter="Eternal Light">{copy.eternalLight}</button>
-		</div>
-		<div class="artwork-grid" data-artwork-grid>
-			{ARTWORK.map((item) => (
-				<article class="artwork-card" data-artwork-card data-collection={item.collection}>
-					<button
-						class="artwork-card__open"
-						type="button"
-						aria-label={`${copy.viewArtwork}: ${locale === 'ja' ? item.titleJa : item.title}`}
-						data-artwork-open={item.id}
-					>
-						<img
-							src={item.thumbnail}
-							srcset={item.srcset}
-							sizes="(min-width: 1400px) 380px, (min-width: 1200px) 340px, (min-width: 901px) 28vw, (min-width: 601px) 42vw, calc(100vw - 48px)"
-							alt={locale === 'ja' ? item.altJa : item.alt}
-							width={item.imageWidth}
-							height={item.imageHeight}
-							loading="lazy"
-							decoding="async"
-							fetchpriority="auto"
-							data-artwork-image
-							data-original-src={item.image}
-							data-original-width={item.imageWidth}
-							data-original-height={item.imageHeight}
-						/>
-						<span class="artwork-card__caption">
-							<span>{collectionLabel(item.collection)}</span>
-							<strong>{locale === 'ja' ? item.titleJa : item.title}</strong>
-							{item.scriptureReference && <small>{locale === 'ja' ? (item.scriptureReferenceJa ?? item.scriptureReference) : item.scriptureReference}</small>}
-						</span>
-					</button>
-				</article>
-			))}
-		</div>
-	</section>
-	<div class="section-wrap">
+	<div class="artwork-gallery-shell">
+		<header class="artwork-hero" aria-labelledby="artwork-title">
+			<p class="eyebrow">{copy.eyebrow}</p>
+			<h1 id="artwork-title">{copy.title}</h1>
+			<p>{copy.intro}</p>
+		</header>
+
+		<section aria-label={copy.title}>
+			<div class="artwork-filters" role="group" aria-label={copy.collectionLabel} data-artwork-filters hidden>
+				<button type="button" class="story-filter-chip" aria-pressed="true" data-artwork-filter="all">{copy.all}</button>
+				<button type="button" class="story-filter-chip" aria-pressed="false" data-artwork-filter="Little Lights">{copy.littleLights}</button>
+				<button type="button" class="story-filter-chip" aria-pressed="false" data-artwork-filter="Eternal Light">{copy.eternalLight}</button>
+			</div>
+
+			<div class="artwork-grid" data-artwork-grid>
+				{ARTWORK.map((item) => {
+					const letterHref = buildLettersHref(locale, {
+						from: item.id,
+						type: 'artwork',
+					});
+					const localizedTitle = locale === 'ja' ? item.titleJa : item.title;
+					const localizedRef = item.scriptureReference
+						? (locale === 'ja' ? (item.scriptureReferenceJa ?? item.scriptureReference) : item.scriptureReference)
+						: '';
+					return (
+						<article
+							class="artwork-plate"
+							data-artwork-card
+							data-collection={item.collection}
+							data-collection-label={collectionLabel(item.collection)}
+							data-piece-title={localizedTitle}
+							data-scripture-ref={localizedRef}
+							data-letter-href={letterHref}
+						>
+							<button
+								class="artwork-plate__trigger"
+								type="button"
+								aria-label={`${copy.viewArtwork}: ${localizedTitle}`}
+								data-artwork-open={item.id}
+							>
+								<img
+									src={item.thumbnail}
+									srcset={item.srcset}
+									sizes="(min-width: 1400px) 380px, (min-width: 1200px) 340px, (min-width: 901px) 28vw, (min-width: 601px) 42vw, calc(100vw - 48px)"
+									alt={locale === 'ja' ? item.altJa : item.alt}
+									width={item.imageWidth}
+									height={item.imageHeight}
+									loading="lazy"
+									decoding="async"
+									fetchpriority="auto"
+									data-artwork-image
+									data-original-src={item.image}
+									data-original-width={item.imageWidth}
+									data-original-height={item.imageHeight}
+								/>
+							</button>
+							<div class="artwork-plate__placard">
+								<strong>{localizedTitle}</strong>
+								<span>
+									{collectionLabel(item.collection)}
+									{localizedRef && ` · ${localizedRef}`}
+								</span>
+							</div>
+						</article>
+					);
+				})}
+			</div>
+		</section>
+
 		<CreativeProcessDisclosure
 			locale={locale}
 			projectType="artwork"
@@ -115,24 +141,48 @@ const collectionLabel = (collection: ArtworkCollection) =>
 			}
 		/>
 	</div>
+
 	<ReflectionCTA
 		locale={locale}
 		contentType="artwork"
 		sourceSlug="artwork"
 		compact={true}
 	/>
-	<dialog class="artwork-dialog" aria-label={copy.title} data-artwork-dialog data-position-label={copy.position}>
-		<div class="artwork-dialog__toolbar">
-			<p data-artwork-counter aria-live="polite"></p>
-			<button class="artwork-dialog__control" type="button" data-artwork-close aria-label={copy.close}>×</button>
-		</div>
-		<div class="artwork-dialog__body">
-			<button class="artwork-dialog__control" type="button" data-artwork-previous aria-label={copy.previous}>‹</button>
-			<figure>
+
+	<dialog
+		class="artwork-lightbox"
+		aria-label={copy.title}
+		data-artwork-dialog
+		data-position-label={copy.position}
+	>
+		<div class="artwork-lightbox__inner">
+			<div class="artwork-lightbox__media">
 				<img src="" alt="" width="1024" height="1536" data-artwork-dialog-image />
-				<figcaption data-artwork-dialog-caption></figcaption>
-			</figure>
-			<button class="artwork-dialog__control" type="button" data-artwork-next aria-label={copy.next}>›</button>
+			</div>
+			<div class="artwork-lightbox__meta">
+				<p class="eyebrow" data-artwork-counter aria-live="polite"></p>
+				<h2 data-artwork-dialog-title></h2>
+				<p data-artwork-dialog-collection></p>
+				<blockquote data-artwork-dialog-ref hidden></blockquote>
+				<div class="artwork-lightbox__controls">
+					<button class="button button--quiet on-dark" type="button" data-artwork-previous aria-label={copy.previous}>
+						← {copy.previous}
+					</button>
+					<button class="button button--quiet on-dark" type="button" data-artwork-next aria-label={copy.next}>
+						{copy.next} →
+					</button>
+					<a
+						class="button button--primary on-dark"
+						href={buildLettersHref(locale, { from: 'artwork', type: 'artwork' })}
+						data-artwork-dialog-letter
+					>
+						{writeAboutLabel} ↗
+					</a>
+					<button class="button button--quiet on-dark" type="button" data-artwork-close aria-label={copy.close}>
+						× {copy.close}
+					</button>
+				</div>
+			</div>
 		</div>
 	</dialog>
 </main>
@@ -142,7 +192,10 @@ const collectionLabel = (collection: ArtworkCollection) =>
 	const cards = [...document.querySelectorAll<HTMLElement>('[data-artwork-card]')];
 	const dialog = document.querySelector<HTMLDialogElement>('[data-artwork-dialog]');
 	const dialogImage = dialog?.querySelector<HTMLImageElement>('[data-artwork-dialog-image]');
-	const dialogCaption = dialog?.querySelector<HTMLElement>('[data-artwork-dialog-caption]');
+	const dialogTitle = dialog?.querySelector<HTMLElement>('[data-artwork-dialog-title]');
+	const dialogCollection = dialog?.querySelector<HTMLElement>('[data-artwork-dialog-collection]');
+	const dialogRef = dialog?.querySelector<HTMLElement>('[data-artwork-dialog-ref]');
+	const dialogLetter = dialog?.querySelector<HTMLAnchorElement>('[data-artwork-dialog-letter]');
 	const counter = dialog?.querySelector<HTMLElement>('[data-artwork-counter]');
 	const closeButton = dialog?.querySelector<HTMLButtonElement>('[data-artwork-close]');
 	const visibleCards = () => cards.filter((card) => !card.hidden);
@@ -164,22 +217,28 @@ const collectionLabel = (collection: ArtworkCollection) =>
 	});
 
 	const showCard = (card: HTMLElement) => {
-		if (!dialog || !dialogImage || !dialogCaption) return;
+		if (!dialog || !dialogImage) return;
 		activeCard = card;
 		const image = card.querySelector<HTMLImageElement>('[data-artwork-image]');
-		const title = card.querySelector<HTMLElement>('.artwork-card__caption strong');
-		const labels = card.querySelectorAll<HTMLElement>('.artwork-card__caption > span, .artwork-card__caption small');
 		dialogImage.src = image?.dataset.originalSrc || image?.currentSrc || image?.src || '';
 		dialogImage.alt = image?.alt ?? '';
 		dialogImage.width = Number(image?.dataset.originalWidth) || 1024;
 		dialogImage.height = Number(image?.dataset.originalHeight) || 1536;
-		dialogCaption.replaceChildren(...[...labels, title].filter((node): node is HTMLElement => Boolean(node)).map((node) => {
-			const span = document.createElement('span');
-			span.textContent = node.textContent;
-			return span;
-		}));
+		if (dialogTitle) dialogTitle.textContent = card.dataset.pieceTitle ?? '';
+		if (dialogCollection) dialogCollection.textContent = card.dataset.collectionLabel ?? '';
+		const ref = card.dataset.scriptureRef ?? '';
+		if (dialogRef) {
+			dialogRef.textContent = ref;
+			dialogRef.hidden = !ref;
+		}
+		if (dialogLetter && card.dataset.letterHref) {
+			dialogLetter.href = card.dataset.letterHref;
+		}
 		const visible = visibleCards();
-		if (counter) counter.textContent = `${dialog?.dataset.positionLabel ?? ''} ${visible.indexOf(card) + 1} / ${visible.length}`;
+		if (counter) {
+			const label = dialog.dataset.positionLabel ? `${dialog.dataset.positionLabel} ` : '';
+			counter.textContent = `${label}${visible.indexOf(card) + 1} / ${visible.length}`;
+		}
 	};
 
 	document.querySelectorAll<HTMLButtonElement>('[data-artwork-open]').forEach((opener) => {
@@ -214,8 +273,5 @@ const collectionLabel = (collection: ArtworkCollection) =>
 	dialog?.addEventListener('close', () => {
 		document.body.style.overflow = bodyOverflowBeforeDialog;
 		activeOpener?.focus();
-	});
-	document.querySelectorAll<HTMLImageElement>('[data-artwork-image]').forEach((image) => {
-		image.addEventListener('error', () => image.closest('.artwork-card')?.classList.add('artwork-card--missing'), { once: true });
 	});
 </script>

@@ -3,7 +3,6 @@ import BaseHead from './BaseHead.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import LettersRelatedTopics from './LettersRelatedTopics.astro';
-import TrustSafetyDisclosure from './TrustSafetyDisclosure.astro';
 import CreativeDisclosure from './CreativeDisclosure.astro';
 import {
 	LETTERS_TOPIC_META_BY_SLUG,
@@ -352,10 +351,9 @@ const topicPath = lettersTopicPath(slug, locale);
 				currentSlug={slug}
 			/>
 
-			<!-- Studio trust and safety statement -->
-			<div class="section-wrap">
+			<!-- Studio creative process colophon -->
+			<div class="letters-topic-colophon">
 				<CreativeDisclosure workId="letters-artwork" locale={locale} compact={true} headingLevel="h2" />
-				<TrustSafetyDisclosure locale={locale} />
 			</div>
 		</main>
 		<SiteFooter showConversationCta={false} />

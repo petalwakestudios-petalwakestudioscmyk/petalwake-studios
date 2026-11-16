@@ -4,13 +4,19 @@ export const prerender = true;
 import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import InstagramSpotlight from '../components/InstagramSpotlight.astro';
 import { getFeaturedFilm } from '../data/films';
 import { FEATURED_ARTWORK } from '../data/artwork';
-import IshiFeatureCard from '../components/IshiFeatureCard.astro';
-import InstagramSpotlight from '../components/InstagramSpotlight.astro';
+import { ishiCopy, ISHI_PATH } from '../data/ishi';
+import { MANGA_PROJECTS } from '../data/manga';
+import { getFeaturedStory, STORIES_LIST, STORY_FORMAT_INFOS, storyPath } from '../data/stories';
 import { SITE_SETTINGS } from '../data/siteSettings';
 
 const featuredFilm = getFeaturedFilm();
+const ishiProject = MANGA_PROJECTS.find((item) => item.id === 'ishi');
+const featuredStory = getFeaturedStory();
+const catalogueStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slug).slice(0, 4);
+const ishiText = ishiCopy.en;
 ---
 
 <!doctype html>
@@ -29,8 +35,8 @@ const featuredFilm = getFeaturedFilm();
 		<a class="skip-link" href="#main-content">Skip to content</a>
 		<SiteHeader />
 		<main id="main-content" tabindex="-1">
-			<section class="hero" aria-labelledby="hero-title">
-				<div class="hero__art">
+			<section class="home-stage on-dark" aria-labelledby="hero-title">
+				<div class="home-stage__backdrop">
 					<img
 						src="/images/petalwake-hero-1536.webp"
 						srcset="/images/petalwake-hero-640.webp 640w, /images/petalwake-hero-960.webp 960w, /images/petalwake-hero-1536.webp 1536w"
@@ -42,141 +48,50 @@ const featuredFilm = getFeaturedFilm();
 						decoding="async"
 					/>
 				</div>
-				<div class="hero__atmosphere" aria-hidden="true"></div>
-				<div class="hero__content">
-					<p class="eyebrow hero__overline" data-hero-enter>Story · Film · Animation · Manga · Art</p>
-					<h1 class="hero__title" id="hero-title" data-hero-enter>
-						<span>Petalwake</span>
-						<span>Studios</span>
-					</h1>
-					<p class="hero__localized-name" lang="ja" data-hero-enter>ペタルウェイク・スタジオ</p>
-					<p class="hero__descriptor" data-hero-enter>Stories That Awaken Wonder.</p>
-					<a class="hero__explore" href="#featured-work" aria-label="Explore featured work" data-hero-enter>
-						<span class="hero__explore-label">EXPLORE</span>
-						<span class="hero__explore-ja" lang="ja">探索する</span>
-						<span class="hero__explore-arrow" aria-hidden="true">↓</span>
-					</a>
-				</div>
-			</section>
-
-			<section class="home-disciplines section-wrap" aria-label="Creative Disciplines" data-reveal>
-				<div class="home-disciplines__grid">
-					<a class="home-discipline-card" href="/stories/">
-						<div class="home-discipline-card__header">
-							<span class="home-discipline-card__title">Stories</span>
-							<span class="home-discipline-card__ja" lang="ja">物語</span>
-						</div>
-						<p class="home-discipline-card__desc">Original literary short fiction and reflective prose.</p>
-						<span class="home-discipline-card__link">Read stories <span aria-hidden="true">→</span></span>
-					</a>
-					<a class="home-discipline-card" href="/work/">
-						<div class="home-discipline-card__header">
-							<span class="home-discipline-card__title">Films</span>
-							<span class="home-discipline-card__ja" lang="ja">映画</span>
-						</div>
-						<p class="home-discipline-card__desc">Animated short films exploring memory, conscience, and grace.</p>
-						<span class="home-discipline-card__link">Explore films <span aria-hidden="true">→</span></span>
-					</a>
-					<a class="home-discipline-card" href="/manga/">
-						<div class="home-discipline-card__header">
-							<span class="home-discipline-card__title">Manga</span>
-							<span class="home-discipline-card__ja" lang="ja">漫画</span>
-						</div>
-						<p class="home-discipline-card__desc">Bilingual allegorical manga, beginning with ISHI: Silence.</p>
-						<span class="home-discipline-card__link">Read manga <span aria-hidden="true">→</span></span>
-					</a>
-					<a class="home-discipline-card" href="/artwork/">
-						<div class="home-discipline-card__header">
-							<span class="home-discipline-card__title">Artwork</span>
-							<span class="home-discipline-card__ja" lang="ja">アート</span>
-						</div>
-						<p class="home-discipline-card__desc">Contemplative visual art and reflections centered on light.</p>
-						<span class="home-discipline-card__link">View artwork <span aria-hidden="true">→</span></span>
-					</a>
-				</div>
-			</section>
-
-			<section class="work section-wrap" id="featured-work" aria-labelledby="work-title" data-reveal>
-				<div class="section-heading">
-					<p class="eyebrow">Petalwake Studios</p>
-					<h2 id="work-title">Featured Work</h2>
-				</div>
-				<article class="film-feature">
-					<a class="film-feature__image" href={`/work/${featuredFilm.slug}/`} aria-label={`Explore the story of ${featuredFilm.title}`}>
-						<img
-							src={featuredFilm.thumbnail}
-							srcset="/images/the-last-winter-thumbnail-640.webp 640w, /images/the-last-winter-thumbnail.webp 1280w"
-							sizes="(max-width: 760px) calc(100vw - 48px), 60vw"
-							alt={featuredFilm.thumbnailAlt}
-							width={featuredFilm.imageWidth}
-							height={featuredFilm.imageHeight}
-							loading="lazy"
-							decoding="async"
-						/>
-						<span class="film-feature__play" aria-hidden="true">↗</span>
-					</a>
-					<div class="film-feature__info">
-						<p class="eyebrow">FILM · {featuredFilm.type}</p>
-						<h3>{featuredFilm.title}</h3>
-						<p class="film-feature__logline">{featuredFilm.shortDescription}</p>
-						<div class="film-feature__links">
-							<a href={featuredFilm.youtubeUrl} target="_blank" rel="noopener noreferrer">
-								Watch the film <span aria-hidden="true">↗</span>
+				<div class="home-stage__content">
+					<div>
+						<p class="eyebrow home-stage__eyebrow" data-hero-enter>
+							STORIES · FILM · MANGA · ART
+						</p>
+						<h1 class="home-stage__title" id="hero-title" data-hero-enter>
+							Stories That <br /><em>Awaken Wonder.</em>
+						</h1>
+						<p class="home-stage__lead" data-hero-enter>
+							An independent creative studio making original short films, bilingual manga, literature, and contemplative visual art.
+						</p>
+						<div class="home-stage__actions" data-hero-enter>
+							<a class="home-stage__explore" href="#featured-work">
+								Explore the exhibition <span class="home-stage__explore-arrow" aria-hidden="true">↓</span>
 							</a>
-							<a href={`/work/${featuredFilm.slug}/`}>Film details <span aria-hidden="true">↗</span></a>
 						</div>
 					</div>
-				</article>
-				<div class="work__medium-grid work__medium-grid--single" aria-label="Featured creative work">
-					<IshiFeatureCard language="en" />
+					<aside class="home-stage__aside" aria-label="Quiet sanctuary invitation" data-hero-enter>
+						<p class="home-stage__aside-label">Quiet sanctuary · 深夜の灯り</p>
+						<p>
+							If tonight feels heavy or sleepless, step into the quiet room—unhurried words, scripture, and ambient warmth.
+						</p>
+						<a href="/for-tonight/">Enter For Tonight <span aria-hidden="true">→</span></a>
+					</aside>
 				</div>
 			</section>
 
-			{SITE_SETTINGS.showHomeArtworkStrip && (
-				<section class="home-artwork section-wrap" aria-labelledby="home-artwork-title" data-reveal>
-					<div class="section-heading">
-						<div>
-							<p class="eyebrow">Featured artwork</p>
-							<h2 id="home-artwork-title">Small reflections in light.</h2>
+			<section class="home-manifesto" aria-labelledby="studio-intro-title" data-reveal>
+				<div class="section-wrap home-manifesto__grid">
+					<div class="home-manifesto__index">
+						<p class="eyebrow">The studio · At your own pace</p>
+						<span class="home-manifesto__ja-stamp" lang="ja">ペタルウェイク・スタジオ</span>
+					</div>
+					<div class="home-manifesto__body">
+						<h2 id="studio-intro-title">Experience first.<br /><em>Questions are welcome.</em></h2>
+						<div class="home-manifesto__prose">
+							<p>
+								Petalwake Studios is an independent creative studio making stories, short films, bilingual manga, and visual art across English and Japanese.
+							</p>
+							<p>
+								Every work stands on its own. Simply experiencing a story is enough—and if something lingers, or brings a question to mind, you are always welcome to write.
+							</p>
 						</div>
-						<a class="text-link" href="/artwork/">View the collection <span aria-hidden="true">↗</span></a>
-					</div>
-					<div class="home-artwork__grid">
-						{FEATURED_ARTWORK.map((item) => (
-							<a class="home-artwork__card" href="/artwork/">
-								<img src={item.thumbnail} srcset={item.srcset} sizes="(min-width: 1000px) 28vw, (min-width: 601px) 42vw, calc(100vw - 48px)" alt={item.alt} width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async" />
-								<span>{item.collection}</span>
-								<strong>{item.title}</strong>
-							</a>
-						))}
-					</div>
-				</section>
-			)}
-
-			<section class="studio-intro section-wrap" aria-labelledby="studio-intro-title" data-reveal>
-				<p class="eyebrow">The studio · At your own pace</p>
-				<div class="studio-intro__content">
-					<h2 id="studio-intro-title">Stories for the<br /><em>quiet places in us.</em></h2>
-					<p class="studio-intro__lead">
-						Petalwake Studios is a small creative studio based in the United States, rooted in Christian faith, making stories, film, animation, manga, and art.
-					</p>
-					<p>
-						Enjoying the work is enough—we do not use art as bait. If a story stays with you, or if you would like to share a thought or ask a question, you are always welcome to write.
-					</p>
-					<div class="studio-intro__actions">
-						<a
-							class="button button--primary"
-							href="/letters/"
-							data-analytics-event="homepage_primary_cta_clicked"
-							data-cta-placement="home-write-letter"
-						>Write to us <span aria-hidden="true">→</span></a>
-						<div class="studio-intro__links">
-							<a
-								class="text-link"
-								href="/discover-hope/"
-								data-analytics-event="homepage_primary_cta_clicked"
-								data-cta-placement="home-discover-hope"
-							>Discover Hope <span aria-hidden="true">↗</span></a>
+						<div class="home-manifesto__links">
 							<a class="text-link" href="/about/">About Petalwake <span aria-hidden="true">↗</span></a>
 							<a
 								class="text-link"
@@ -184,13 +99,217 @@ const featuredFilm = getFeaturedFilm();
 								data-analytics-event="creative_process_opened"
 								data-cta-placement="home-studio-intro"
 							>Creative Process <span aria-hidden="true">↗</span></a>
+							<a
+								class="text-link"
+								href="/letters/"
+								data-analytics-event="homepage_primary_cta_clicked"
+								data-cta-placement="home-write-letter"
+							>Write a Letter <span aria-hidden="true">→</span></a>
 						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="home-exhibition" id="featured-work" aria-labelledby="work-title" data-reveal>
+				<div class="section-wrap">
+					<div class="section-heading">
+						<div>
+							<p class="eyebrow">Current Exhibition · Film &amp; Manga</p>
+							<h2 id="work-title">Featured Work</h2>
+						</div>
+						<a class="text-link" href="/work/">View screening archive <span aria-hidden="true">↗</span></a>
+					</div>
+
+					<article class="exhibition-plate">
+						<a class="exhibition-plate__media" href={`/work/${featuredFilm.slug}/`} aria-label={`Explore the story of ${featuredFilm.title}`}>
+							<img
+								src={featuredFilm.thumbnail}
+								srcset="/images/the-last-winter-thumbnail-640.webp 640w, /images/the-last-winter-thumbnail.webp 1280w"
+								sizes="(max-width: 860px) calc(100vw - 48px), 58vw"
+								alt={featuredFilm.thumbnailAlt}
+								width={featuredFilm.imageWidth}
+								height={featuredFilm.imageHeight}
+								loading="lazy"
+								decoding="async"
+							/>
+							<span class="exhibition-plate__badge">Film · {featuredFilm.type}</span>
+						</a>
+						<div class="exhibition-plate__meta">
+							<span class="exhibition-plate__num">01 / ANIMATED SHORT FILM</span>
+							<h3>{featuredFilm.title}</h3>
+							<p>{featuredFilm.shortDescription}</p>
+							<div class="exhibition-plate__actions">
+								<a class="button button--primary" href={`/work/${featuredFilm.slug}/`}>
+									Enter screening room <span aria-hidden="true">→</span>
+								</a>
+								<a class="text-link" href={featuredFilm.youtubeUrl} target="_blank" rel="noopener noreferrer">
+									Watch on YouTube <span aria-hidden="true">↗</span>
+								</a>
+							</div>
+						</div>
+					</article>
+
+					{ishiProject && ishiProject.coverImage && (
+						<article class="exhibition-plate exhibition-plate--reverse">
+							<a class="exhibition-plate__media exhibition-plate__media--portrait" href={ISHI_PATH} aria-label={ishiText.readAccessible}>
+								<img
+									src={ishiProject.coverImage}
+									alt={ishiProject.coverAlt?.en ?? ''}
+									width="1254"
+									height="1254"
+									loading="lazy"
+									decoding="async"
+								/>
+								<span class="exhibition-plate__badge">Bilingual Manga · Available Now</span>
+							</a>
+							<div class="exhibition-plate__meta">
+								<span class="exhibition-plate__num">02 / ORIGINAL MANGA · 石</span>
+								<h3>
+									{ishiProject.title}
+									<span class="exhibition-plate__subtitle">{ishiText.subtitle}</span>
+								</h3>
+								<p>{ishiText.homeDescription}</p>
+								<div class="exhibition-plate__actions">
+									<a class="button button--primary" href={ISHI_PATH}>
+										Read ISHI <span aria-hidden="true">→</span>
+									</a>
+									<a class="text-link" href="/manga/">Manga directory <span aria-hidden="true">↗</span></a>
+								</div>
+							</div>
+						</article>
+					)}
+				</div>
+			</section>
+
+			<section class="home-stories-showcase" aria-labelledby="home-stories-title" data-reveal>
+				<div class="section-wrap">
+					<div class="section-heading">
+						<div>
+							<p class="eyebrow">Literary Anthology · {STORIES_LIST.length} Published Works</p>
+							<h2 id="home-stories-title">Stories, Poetry &amp; Essays</h2>
+						</div>
+						<a class="text-link" href="/stories/">Read all stories <span aria-hidden="true">↗</span></a>
+					</div>
+					<div class="home-stories-split">
+						<a class="home-story-featured-card" href={storyPath(featuredStory.slug, 'en')}>
+							{featuredStory.coverImage && (
+								<div class="home-story-featured-card__img">
+									<img
+										src={featuredStory.coverImage.src}
+										alt={featuredStory.coverImage.alt_en}
+										width={featuredStory.coverImage.width}
+										height={featuredStory.coverImage.height}
+										loading="lazy"
+										decoding="async"
+									/>
+								</div>
+							)}
+							<div>
+								<p class="eyebrow">
+									Featured · {STORY_FORMAT_INFOS[featuredStory.format].label.en} · {featuredStory.readingTimeMinutes} min read
+								</p>
+								<h3>{featuredStory.content.en.title}</h3>
+								<p>{featuredStory.content.en.lead}</p>
+							</div>
+						</a>
+						<div class="home-stories-list" aria-label="More works in the anthology">
+							{catalogueStories.map((story) => (
+								<a class="home-stories-list__item" href={storyPath(story.slug, 'en')}>
+									<span class="home-stories-list__item-meta">
+										{STORY_FORMAT_INFOS[story.format].label.en} · {story.readingTimeMinutes} min
+									</span>
+									<strong>{story.content.en.title}</strong>
+									<span>{story.content.en.subtitle || story.content.en.lead}</span>
+								</a>
+							))}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			{SITE_SETTINGS.showHomeArtworkStrip && (
+				<section class="home-artwork-strip" aria-labelledby="home-artwork-title" data-reveal>
+					<div class="section-wrap">
+						<div class="section-heading">
+							<div>
+								<p class="eyebrow">Featured Artwork · Curated Plates</p>
+								<h2 id="home-artwork-title">Small reflections in light.</h2>
+							</div>
+							<a class="text-link" href="/artwork/">View the 12-plate gallery <span aria-hidden="true">↗</span></a>
+						</div>
+						<div class="home-artwork-strip__grid">
+							{FEATURED_ARTWORK.map((item) => (
+								<figure class="home-artwork-plate">
+									<a class="home-artwork-plate__frame" href="/artwork/">
+										<img
+											src={item.thumbnail}
+											srcset={item.srcset}
+											sizes="(min-width: 1000px) 28vw, (min-width: 821px) 30vw, calc(100vw - 48px)"
+											alt={item.alt}
+											width={item.imageWidth}
+											height={item.imageHeight}
+											loading="lazy"
+											decoding="async"
+										/>
+									</a>
+									<figcaption>
+										<strong>{item.title}</strong>
+										<span>{item.collection}{item.scriptureReference ? ` · ${item.scriptureReference}` : ''}</span>
+									</figcaption>
+								</figure>
+							))}
+						</div>
+					</div>
+				</section>
+			)}
+
+			<section class="home-sanctuary on-dark" aria-labelledby="home-sanctuary-title" data-reveal>
+				<div class="section-wrap">
+					<div class="section-heading">
+						<div>
+							<p class="eyebrow">Story → Reflection → Question → Hope</p>
+							<h2 id="home-sanctuary-title">Open doors when you want to talk.</h2>
+						</div>
+						<p>
+							Every work stands on its own. If something lingers—or tonight simply weighs on you—these rooms are always open.
+						</p>
+					</div>
+					<div class="home-sanctuary__grid">
+						<a class="home-sanctuary__card" href="/for-tonight/">
+							<div>
+								<span class="home-sanctuary__card-num">01 · LATE NIGHT</span>
+								<h3>For Tonight</h3>
+								<p>A quiet refuge if you cannot sleep, feel alone, or need unhurried words rather than advice.</p>
+							</div>
+							<span class="home-sanctuary__card-cta">Enter the quiet room <span aria-hidden="true">→</span></span>
+						</a>
+						<a class="home-sanctuary__card" href="/letters/#letters-topics-directory">
+							<div>
+								<span class="home-sanctuary__card-num">02 · TWELVE ROOMS</span>
+								<h3>12 Human Questions &amp; Letters</h3>
+								<p>Essays on loneliness, regret, wounds, forgiveness, and memory—each with a private way to write.</p>
+							</div>
+							<span class="home-sanctuary__card-cta">Write or read by question <span aria-hidden="true">→</span></span>
+						</a>
+						<a
+							class="home-sanctuary__card"
+							href="/discover-hope/"
+							data-analytics-event="homepage_primary_cta_clicked"
+							data-cta-placement="home-discover-hope"
+						>
+							<div>
+								<span class="home-sanctuary__card-num">03 · CHRISTIAN FOUNDATION</span>
+								<h3>Discover Hope</h3>
+								<p>An unhurried, transparent explanation of the gospel of Jesus Christ that anchors everything we make.</p>
+							</div>
+							<span class="home-sanctuary__card-cta">Discover Hope <span aria-hidden="true">↗</span></span>
+						</a>
 					</div>
 				</div>
 			</section>
 
 			{SITE_SETTINGS.showInstagramSpotlight && <InstagramSpotlight language="en" />}
 		</main>
-		<SiteFooter showConversationCta={false} />
+		<SiteFooter showConversationCta={false} showNewsletter={false} />
 	</body>
 </html>

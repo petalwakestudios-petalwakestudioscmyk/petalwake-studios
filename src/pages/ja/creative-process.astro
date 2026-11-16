@@ -4,7 +4,6 @@ export const prerender = true;
 import BaseHead from '../../components/BaseHead.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import TrustSafetyDisclosure from '../../components/TrustSafetyDisclosure.astro';
 import { common } from '../../i18n/common';
 import { ja } from '../../i18n/ja';
 import { localizedPath } from '../../i18n/routing';
@@ -75,7 +74,7 @@ const processSteps = [
 					創作は、人から始まります。問い、痛み、驚き、信仰、記憶、そして美しさへの愛が、すべての出発点です。
 				</p>
 				<p>
-					Petalwake Studiosは、米国を拠点とする小さな独立系クリエイティブスタジオです。日本の漫画、アニメーション、ビジュアルストーリーテリングの文化と、それを支える作り手への深い敬意から、私たちがどのように作品をつくっているのか、各作品で生成AIツールがどのような役割を担っているのか、そしてこれからどのような制作を目指しているのかを率直にお伝えします。
+					Petalwake Studiosは、独立系クリエイティブスタジオです。日本の漫画、アニメーション、ビジュアルストーリーテリングの文化と、それを支える作り手への深い敬意から、私たちがどのように作品をつくっているのか、各作品で生成AIツールがどのような役割を担っているのか、そしてこれからどのような制作を目指しているのかを率直にお伝えします。
 				</p>
 			</header>
 
@@ -182,11 +181,12 @@ const processSteps = [
 					<p>
 						映像や漫画を見るだけでも、ここでページを閉じても大丈夫です。何かを求められることはありません。
 					</p>
-					<p><a href={localizedPath('/work/', 'ja')}>映像作品を見る <span aria-hidden="true">↗</span></a></p>
-					<p><a href={localizedPath('/stories/', 'ja')}>物語を読む <span aria-hidden="true">↗</span></a></p>
-					<p><a href="/ja/featured-work/ishi/">『ISHI』を読む <span aria-hidden="true">↗</span></a></p>
-					<p><a href={localizedPath('/about/', 'ja')}>スタジオについて <span aria-hidden="true">↗</span></a></p>
-					<TrustSafetyDisclosure locale="ja" compact={true} />
+					<div class="about-page__closing-links">
+						<p><a href={localizedPath('/work/', 'ja')}>映像作品を見る <span aria-hidden="true">↗</span></a></p>
+						<p><a href={localizedPath('/stories/', 'ja')}>物語を読む <span aria-hidden="true">↗</span></a></p>
+						<p><a href="/ja/featured-work/ishi/">『ISHI』を読む <span aria-hidden="true">↗</span></a></p>
+						<p><a href={localizedPath('/about/', 'ja')}>スタジオについて <span aria-hidden="true">↗</span></a></p>
+					</div>
 				</div>
 			</section>
 		</main>
