@@ -363,4 +363,23 @@ const navMeta = locale === 'ja'
 			}
 		}
 	});
+
+	const siteHeader = document.querySelector<HTMLElement>('.site-header');
+	const homeStage = document.querySelector<HTMLElement>('.home-stage');
+	const discoverHopeDawn = document.querySelector<HTMLElement>('.discover-hope-dawn');
+	if (siteHeader && (homeStage || discoverHopeDawn)) {
+		const syncHeaderOverLight = () => {
+			const headerBottom = siteHeader.getBoundingClientRect().height || 68;
+			let overLight = false;
+			if (homeStage) {
+				overLight = homeStage.getBoundingClientRect().bottom <= headerBottom + 4;
+			} else if (discoverHopeDawn) {
+				overLight = discoverHopeDawn.getBoundingClientRect().top <= headerBottom + 4;
+			}
+			siteHeader.dataset.headerOver = overLight ? 'light' : 'dark';
+		};
+		syncHeaderOverLight();
+		window.addEventListener('scroll', syncHeaderOverLight, { passive: true });
+		window.addEventListener('resize', syncHeaderOverLight, { passive: true });
+	}
 </script>

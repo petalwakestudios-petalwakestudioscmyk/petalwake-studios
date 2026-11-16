@@ -527,16 +527,42 @@ html[lang="ja"] .home-manifesto__body h2 em {
 .home-artwork-plate__frame {
 	display: block;
 	padding: 10px;
-	background: #fdfbf6;
-	border: 1px solid rgb(24 23 27 / 12%);
+	background: var(--color-surface);
+	border: 1px solid rgb(24 23 27 / 14%);
 	border-radius: var(--radius-plate);
 	box-shadow: 0 12px 32px rgb(16 14 22 / 10%);
-	transition: transform 280ms var(--ease-petal), box-shadow 280ms var(--ease-petal);
+	transition: transform 280ms var(--ease-petal), box-shadow 280ms var(--ease-petal), border-color 220ms var(--ease-petal);
+}
+
+html[data-theme="dark"] .home-artwork-plate__frame {
+	background: var(--color-surface-elevated);
+	border-color: rgb(240 235 225 / 18%);
+	box-shadow: 0 18px 42px rgb(0 0 0 / 48%);
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme]) .home-artwork-plate__frame {
+		background: var(--color-surface-elevated);
+		border-color: rgb(240 235 225 / 18%);
+		box-shadow: 0 18px 42px rgb(0 0 0 / 48%);
+	}
 }
 
 .home-artwork-plate__frame:hover {
 	transform: translateY(-4px);
 	box-shadow: 0 20px 44px rgb(16 14 22 / 16%);
+}
+
+html[data-theme="dark"] .home-artwork-plate__frame:hover {
+	box-shadow: 0 24px 52px rgb(0 0 0 / 60%);
+	border-color: rgb(240 235 225 / 32%);
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme]) .home-artwork-plate__frame:hover {
+		box-shadow: 0 24px 52px rgb(0 0 0 / 60%);
+		border-color: rgb(240 235 225 / 32%);
+	}
 }
 
 .home-artwork-plate__frame img {
@@ -569,16 +595,17 @@ html[lang="ja"] .home-manifesto__body h2 em {
 
 /* The Sanctuary Progression Band — For Tonight / 12 Questions / Discover Hope */
 .home-sanctuary {
-	background: #0d1119;
-	color: var(--color-text-on-dark);
+	background: var(--color-page);
+	color: var(--color-text-primary);
+	border-top: 1px solid var(--color-border-subtle);
 }
 
 .home-sanctuary .eyebrow {
-	color: var(--color-accent-amber);
+	color: var(--color-text-accent);
 }
 
 .home-sanctuary .section-heading > p {
-	color: var(--color-text-on-dark-muted);
+	color: var(--color-text-secondary);
 }
 
 .home-sanctuary__grid {
@@ -593,9 +620,9 @@ html[lang="ja"] .home-manifesto__body h2 em {
 	justify-content: space-between;
 	gap: 18px;
 	padding: clamp(22px, 3vw, 32px);
-	background: #141925;
-	border: 1px solid rgb(240 235 225 / 14%);
-	border-top: 2px solid var(--color-accent-amber);
+	background: var(--color-surface);
+	border: 1px solid color-mix(in srgb, var(--color-border) 36%, transparent);
+	border-top: 2px solid var(--color-accent);
 	border-radius: var(--radius-plate);
 	text-decoration: none;
 	transition: border-color 220ms var(--ease-petal), transform 220ms var(--ease-petal);
@@ -603,13 +630,13 @@ html[lang="ja"] .home-manifesto__body h2 em {
 
 .home-sanctuary__card:hover {
 	transform: translateY(-3px);
-	border-color: var(--color-accent-amber);
+	border-color: var(--color-accent);
 }
 
 .home-sanctuary__card-num {
 	font-family: var(--mono-font);
 	font-size: 11px;
-	color: var(--color-accent-amber);
+	color: var(--color-accent-warm);
 	letter-spacing: 0.14em;
 }
 
@@ -619,14 +646,14 @@ html[lang="ja"] .home-manifesto__body h2 em {
 	font-size: clamp(22px, 2.2vw, 28px);
 	font-weight: 400;
 	line-height: 1.2;
-	color: var(--color-text-on-dark);
+	color: var(--color-text-primary);
 }
 
 .home-sanctuary__card p {
 	margin: 0;
 	font-size: 14px;
 	line-height: 1.7;
-	color: var(--color-text-on-dark-muted);
+	color: var(--color-text-secondary);
 }
 
 .home-sanctuary__card-cta {
@@ -635,7 +662,83 @@ html[lang="ja"] .home-manifesto__body h2 em {
 	gap: 8px;
 	font-size: 13px;
 	font-weight: 700;
+	color: var(--color-accent);
+}
+
+html[data-theme="dark"] .home-sanctuary {
+	background: #0d1119;
+	color: var(--color-text-on-dark);
+	border-top-color: rgb(240 235 225 / 12%);
+}
+
+html[data-theme="dark"] .home-sanctuary .eyebrow {
 	color: var(--color-accent-amber);
+}
+
+html[data-theme="dark"] .home-sanctuary .section-heading > p {
+	color: var(--color-text-on-dark-muted);
+}
+
+html[data-theme="dark"] .home-sanctuary__card {
+	background: #141925;
+	border: 1px solid rgb(240 235 225 / 14%);
+	border-top: 2px solid var(--color-accent-amber);
+}
+
+html[data-theme="dark"] .home-sanctuary__card:hover {
+	border-color: var(--color-accent-amber);
+}
+
+html[data-theme="dark"] .home-sanctuary__card-num,
+html[data-theme="dark"] .home-sanctuary__card-cta {
+	color: var(--color-accent-amber);
+}
+
+html[data-theme="dark"] .home-sanctuary__card h3 {
+	color: var(--color-text-on-dark);
+}
+
+html[data-theme="dark"] .home-sanctuary__card p {
+	color: var(--color-text-on-dark-muted);
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme]) .home-sanctuary {
+		background: #0d1119;
+		color: var(--color-text-on-dark);
+		border-top-color: rgb(240 235 225 / 12%);
+	}
+
+	html:not([data-theme]) .home-sanctuary .eyebrow {
+		color: var(--color-accent-amber);
+	}
+
+	html:not([data-theme]) .home-sanctuary .section-heading > p {
+		color: var(--color-text-on-dark-muted);
+	}
+
+	html:not([data-theme]) .home-sanctuary__card {
+		background: #141925;
+		border: 1px solid rgb(240 235 225 / 14%);
+		border-top: 2px solid var(--color-accent-amber);
+	}
+
+	html:not([data-theme]) .home-sanctuary__card:hover {
+		border-color: var(--color-accent-amber);
+	}
+
+	html:not([data-theme]) .home-sanctuary__card-num,
+	html:not([data-theme]) .home-sanctuary__card-cta {
+		color: var(--color-accent-amber);
+	}
+
+	html:not([data-theme]) .home-sanctuary__card h3 {
+		color: var(--color-text-on-dark);
+	}
+
+	html:not([data-theme]) .home-sanctuary__card p {
+		color: var(--color-text-on-dark-muted);
+	}
 }
 
 @media (max-width: 900px) {
@@ -1480,7 +1583,7 @@ html[lang="ja"] .home-manifesto__body h2 em {
 .story-filter-chip {
 	min-height: 36px;
 	padding: 0 14px;
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 	background: var(--color-surface);
 	color: var(--color-text-secondary);
@@ -1854,17 +1957,42 @@ html[lang="ja"] .story-reading__content--prose > p:first-of-type::first-letter {
 	display: block;
 	width: 100%;
 	padding: 10px;
-	background: #fdfbf6;
-	border: 1px solid var(--color-border-subtle);
+	background: var(--color-surface);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 	cursor: zoom-in;
 	box-shadow: 0 12px 28px rgb(16 14 22 / 9%);
-	transition: transform 240ms var(--ease-petal), box-shadow 240ms var(--ease-petal);
+	transition: transform 240ms var(--ease-petal), box-shadow 240ms var(--ease-petal), border-color 220ms var(--ease-petal);
 }
 
 .artwork-plate__trigger:hover {
 	transform: translateY(-4px);
 	box-shadow: 0 20px 44px rgb(16 14 22 / 15%);
+	border-color: var(--color-accent);
+}
+
+html[data-theme="dark"] .artwork-plate__trigger {
+	background: var(--color-surface-elevated);
+	border-color: rgb(240 235 225 / 22%);
+	box-shadow: 0 18px 40px rgb(0 0 0 / 48%);
+}
+
+html[data-theme="dark"] .artwork-plate__trigger:hover {
+	box-shadow: 0 24px 52px rgb(0 0 0 / 62%);
+	border-color: var(--color-accent);
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme]) .artwork-plate__trigger {
+		background: var(--color-surface-elevated);
+		border-color: rgb(240 235 225 / 22%);
+		box-shadow: 0 18px 40px rgb(0 0 0 / 48%);
+	}
+
+	html:not([data-theme]) .artwork-plate__trigger:hover {
+		box-shadow: 0 24px 52px rgb(0 0 0 / 62%);
+		border-color: var(--color-accent);
+	}
 }
 
 .artwork-plate__trigger img {
@@ -2381,7 +2509,7 @@ html[lang="ja"] .story-reading__content--prose > p:first-of-type::first-letter {
 
 .discover-hope-question {
 	background: var(--color-surface);
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 }
 
@@ -2484,7 +2612,7 @@ html[lang="ja"] .story-reading__content--prose > p:first-of-type::first-letter {
 	gap: 8px;
 	padding: 10px 12px;
 	background: var(--color-surface-soft);
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 	font-size: 13px;
 	cursor: pointer;
@@ -2507,7 +2635,7 @@ html[lang="ja"] .story-reading__content--prose > p:first-of-type::first-letter {
 	text-align: left;
 	padding: 10px 12px;
 	background: var(--color-surface-soft);
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 	color: var(--color-text-primary);
 	font-family: inherit;
@@ -3148,7 +3276,7 @@ html[lang="ja"] .about-page__intro h1 em {
 .story-explore__tab {
 	min-height: 38px;
 	padding: 0 16px;
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 	background: var(--color-surface);
 	color: var(--color-text-secondary);
@@ -3193,7 +3321,7 @@ html[lang="ja"] .about-page__intro h1 em {
 	min-height: 34px;
 	padding: 0 12px;
 	background: var(--color-surface-soft);
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 	font-size: 12px;
 	text-decoration: none;
@@ -3570,7 +3698,7 @@ html[lang="ja"] .story-reading--prose .story-reading__body > p:first-of-type::fi
 .letters-topic-context__clear {
 	padding: 4px 10px;
 	background: transparent;
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 	font-size: 12px;
 	color: var(--color-text-secondary);
@@ -3608,7 +3736,7 @@ html[lang="ja"] .story-reading--prose .story-reading__body > p:first-of-type::fi
 	gap: 8px;
 	padding: 10px 12px;
 	background: var(--color-surface-soft);
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 	font-size: 13px;
 	font-weight: 400;
@@ -4026,7 +4154,7 @@ html[lang="ja"] .story-reading--prose .story-reading__body > p:first-of-type::fi
 	gap: 6px;
 	padding: 16px;
 	background: var(--color-surface-soft);
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 	text-decoration: none;
 	transition: border-color 180ms ease, transform 180ms ease;
@@ -4308,7 +4436,7 @@ html[lang="ja"] .story-reading--prose .story-reading__body > p:first-of-type::fi
 
 .discover-hope-faq__item {
 	background: var(--color-surface);
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 }
 
