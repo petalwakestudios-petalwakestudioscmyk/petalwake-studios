@@ -931,17 +931,19 @@
 	font-size: 12px;
 }
 
-/* Dark closing band styling for About page */
+/* Closing band styling for About & Creative Process — Daylight Monograph in Light, Nocturnal in Dark */
 .about-page__section--closing {
-	background: #0d1119;
-	color: var(--color-text-on-dark);
+	background: var(--color-surface-soft);
+	color: var(--color-text-primary);
+	border-top: 1px solid var(--color-border-subtle);
+	border-bottom: 0;
 	max-width: none;
 	width: 100%;
 	padding: clamp(54px, 7vw, 92px) max(var(--gutter), calc((100% - var(--container-max)) / 2 + var(--gutter)));
 }
 
 .about-page__section--closing .eyebrow {
-	color: var(--color-accent-amber);
+	color: var(--color-accent);
 }
 
 .about-page__section--closing > div {
@@ -949,11 +951,11 @@
 }
 
 .about-page__section--closing h2 {
-	color: var(--color-text-on-dark);
+	color: var(--color-text-primary);
 }
 
 .about-page__section--closing p a {
-	color: var(--color-accent-amber);
+	color: var(--color-accent);
 }
 
 .about-page__closing-links {
@@ -968,30 +970,98 @@
 }
 
 .about-page__section--closing p {
+	color: var(--color-text-secondary);
+}
+
+html[data-theme="dark"] .about-page__section--closing {
+	background: #0d1119;
+	color: var(--color-text-on-dark);
+	border-top-color: rgb(240 235 225 / 12%);
+}
+
+html[data-theme="dark"] .about-page__section--closing .eyebrow,
+html[data-theme="dark"] .about-page__section--closing p a {
+	color: var(--color-accent-amber);
+}
+
+html[data-theme="dark"] .about-page__section--closing h2 {
+	color: var(--color-text-on-dark);
+}
+
+html[data-theme="dark"] .about-page__section--closing p {
 	color: var(--color-text-on-dark-muted);
 }
 
-.about-page__section--closing .trust-safety-disclosure__inner {
+html[data-theme="dark"] .about-page__section--closing .trust-safety-disclosure__inner {
 	background: #131824;
 	border-color: rgb(240 235 225 / 16%);
 	color: var(--color-text-on-dark);
 }
 
-.about-page__section--closing .trust-safety-disclosure__header h2,
-.about-page__section--closing .trust-safety-disclosure__summary,
-.about-page__section--closing .trust-safety-disclosure__card h3,
-.about-page__section--closing .trust-safety-disclosure__crisis h3 {
+html[data-theme="dark"] .about-page__section--closing .trust-safety-disclosure__header h2,
+html[data-theme="dark"] .about-page__section--closing .trust-safety-disclosure__header h3,
+html[data-theme="dark"] .about-page__section--closing .trust-safety-disclosure__summary,
+html[data-theme="dark"] .about-page__section--closing .trust-safety-disclosure__card h3,
+html[data-theme="dark"] .about-page__section--closing .trust-safety-disclosure__crisis h3,
+html[data-theme="dark"] .about-page__section--closing .trust-safety-disclosure__links a {
 	color: var(--color-text-on-dark);
 }
 
-.about-page__section--closing .trust-safety-disclosure__card,
-.about-page__section--closing .trust-safety-disclosure__crisis {
+html[data-theme="dark"] .about-page__section--closing .trust-safety-disclosure__card,
+html[data-theme="dark"] .about-page__section--closing .trust-safety-disclosure__crisis {
 	background: #191f2e;
 }
 
-.about-page__section--closing .trust-safety-disclosure__statement,
-.about-page__section--closing .trust-safety-disclosure__card p,
-.about-page__section--closing .trust-safety-disclosure__crisis p {
+html[data-theme="dark"] .about-page__section--closing .trust-safety-disclosure__statement,
+html[data-theme="dark"] .about-page__section--closing .trust-safety-disclosure__card p,
+html[data-theme="dark"] .about-page__section--closing .trust-safety-disclosure__crisis p {
 	color: var(--color-text-on-dark-muted);
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme]) .about-page__section--closing {
+		background: #0d1119;
+		color: var(--color-text-on-dark);
+		border-top-color: rgb(240 235 225 / 12%);
+	}
+
+	html:not([data-theme]) .about-page__section--closing .eyebrow,
+	html:not([data-theme]) .about-page__section--closing p a {
+		color: var(--color-accent-amber);
+	}
+
+	html:not([data-theme]) .about-page__section--closing h2 {
+		color: var(--color-text-on-dark);
+	}
+
+	html:not([data-theme]) .about-page__section--closing p {
+		color: var(--color-text-on-dark-muted);
+	}
+
+	html:not([data-theme]) .about-page__section--closing .trust-safety-disclosure__inner {
+		background: #131824;
+		border-color: rgb(240 235 225 / 16%);
+		color: var(--color-text-on-dark);
+	}
+
+	html:not([data-theme]) .about-page__section--closing .trust-safety-disclosure__header h2,
+	html:not([data-theme]) .about-page__section--closing .trust-safety-disclosure__header h3,
+	html:not([data-theme]) .about-page__section--closing .trust-safety-disclosure__summary,
+	html:not([data-theme]) .about-page__section--closing .trust-safety-disclosure__card h3,
+	html:not([data-theme]) .about-page__section--closing .trust-safety-disclosure__crisis h3,
+	html:not([data-theme]) .about-page__section--closing .trust-safety-disclosure__links a {
+		color: var(--color-text-on-dark);
+	}
+
+	html:not([data-theme]) .about-page__section--closing .trust-safety-disclosure__card,
+	html:not([data-theme]) .about-page__section--closing .trust-safety-disclosure__crisis {
+		background: #191f2e;
+	}
+
+	html:not([data-theme]) .about-page__section--closing .trust-safety-disclosure__statement,
+	html:not([data-theme]) .about-page__section--closing .trust-safety-disclosure__card p,
+	html:not([data-theme]) .about-page__section--closing .trust-safety-disclosure__crisis p {
+		color: var(--color-text-on-dark-muted);
+	}
 }
 

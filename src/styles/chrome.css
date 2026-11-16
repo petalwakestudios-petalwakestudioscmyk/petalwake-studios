@@ -7,7 +7,7 @@
 	top: 0;
 	z-index: 60;
 	width: 100%;
-	background: color-mix(in srgb, var(--color-page) 92%, transparent);
+	background: color-mix(in srgb, var(--color-page) 94%, transparent);
 	border-bottom: 1px solid var(--color-border-subtle);
 	backdrop-filter: blur(12px);
 	-webkit-backdrop-filter: blur(12px);
@@ -16,18 +16,22 @@
 }
 
 /* Dark atmospheric pages invert masthead contrast cleanly */
-.home-page .site-header,
+.home-page .site-header:not([data-header-over="light"]),
 .for-tonight-page .site-header,
-.discover-hope-page .site-header,
+.discover-hope-page .site-header:not([data-header-over="light"]),
 .ishi-project-page .site-header {
 	background: rgb(11 12 18 / 78%);
-	border-bottom-color: rgb(240 235 225 / 12%);
+	border-bottom-color: rgb(240 235 225 / 14%);
 	color: var(--color-text-on-dark);
 }
 
-.home-page .site-header {
+.home-page .site-header:not([data-header-over="light"]) {
 	position: fixed;
 	background: linear-gradient(180deg, rgb(10 11 16 / 74%), rgb(10 11 16 / 38%));
+}
+
+.home-page .site-header[data-header-over="light"] {
+	position: fixed;
 }
 
 .site-header__inner {
@@ -72,7 +76,7 @@
 	font-size: 9px;
 	font-weight: 400;
 	letter-spacing: 0.22em;
-	opacity: 0.72;
+	opacity: 0.78;
 }
 
 .site-header__controls {
@@ -121,7 +125,7 @@
 	width: 10px;
 	height: 10px;
 	transition: transform 200ms var(--ease-petal);
-	opacity: 0.65;
+	opacity: 0.72;
 }
 
 .site-nav__group[data-open="true"] .site-nav__chevron {
@@ -136,23 +140,37 @@
 	z-index: 80;
 	min-width: 250px;
 	padding: 14px 16px;
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid color-mix(in srgb, var(--color-border) 42%, transparent);
 	border-radius: var(--radius-plate);
 	background: var(--color-surface);
 	color: var(--color-text-primary);
-	box-shadow: 0 20px 50px rgb(10 11 16 / 20%);
+	box-shadow: 0 18px 44px rgb(24 23 27 / 14%);
+}
+
+html[data-theme="dark"] .site-nav__group-panel {
+	background: var(--color-surface-elevated);
+	border-color: rgb(240 235 225 / 18%);
+	box-shadow: 0 22px 54px rgb(5 6 10 / 48%);
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme]) .site-nav__group-panel {
+		background: var(--color-surface-elevated);
+		border-color: rgb(240 235 225 / 18%);
+		box-shadow: 0 22px 54px rgb(5 6 10 / 48%);
+	}
 }
 
 .site-nav__group[data-open="true"] .site-nav__group-panel {
 	display: block;
 }
 
-.home-page .site-nav__group-panel,
+.home-page .site-header:not([data-header-over="light"]) .site-nav__group-panel,
 .for-tonight-page .site-nav__group-panel,
-.discover-hope-page .site-nav__group-panel,
+.discover-hope-page .site-header:not([data-header-over="light"]) .site-nav__group-panel,
 .ishi-project-page .site-nav__group-panel {
 	background: var(--color-deep-elevated);
-	border-color: rgb(240 235 225 / 16%);
+	border-color: rgb(240 235 225 / 18%);
 	color: var(--color-text-on-dark);
 }
 
@@ -167,12 +185,12 @@
 	text-transform: uppercase;
 }
 
-.home-page .site-nav__group-label,
+.home-page .site-header:not([data-header-over="light"]) .site-nav__group-label,
 .for-tonight-page .site-nav__group-label,
-.discover-hope-page .site-nav__group-label,
+.discover-hope-page .site-header:not([data-header-over="light"]) .site-nav__group-label,
 .ishi-project-page .site-nav__group-label {
 	color: var(--color-text-on-dark-muted);
-	border-bottom-color: rgb(240 235 225 / 12%);
+	border-bottom-color: rgb(240 235 225 / 14%);
 }
 
 .site-nav__group-panel a {
@@ -190,14 +208,32 @@
 
 .site-nav__group-panel a small {
 	font-size: 11px;
-	opacity: 0.65;
+	color: var(--color-text-muted);
 	font-weight: 400;
+}
+
+.home-page .site-header:not([data-header-over="light"]) .site-nav__group-panel a small,
+.for-tonight-page .site-nav__group-panel a small,
+.discover-hope-page .site-header:not([data-header-over="light"]) .site-nav__group-panel a small,
+.ishi-project-page .site-nav__group-panel a small {
+	color: var(--color-text-on-dark-muted);
 }
 
 .site-nav__group-panel a:hover,
 .site-nav__group-panel a[aria-current="page"] {
 	color: var(--color-accent-warm);
 	padding-left: 8px;
+}
+
+.home-page .site-header:not([data-header-over="light"]) .site-nav__group-panel a:hover,
+.home-page .site-header:not([data-header-over="light"]) .site-nav__group-panel a[aria-current="page"],
+.for-tonight-page .site-nav__group-panel a:hover,
+.for-tonight-page .site-nav__group-panel a[aria-current="page"],
+.discover-hope-page .site-header:not([data-header-over="light"]) .site-nav__group-panel a:hover,
+.discover-hope-page .site-header:not([data-header-over="light"]) .site-nav__group-panel a[aria-current="page"],
+.ishi-project-page .site-nav__group-panel a:hover,
+.ishi-project-page .site-nav__group-panel a[aria-current="page"] {
+	color: var(--color-accent-amber);
 }
 
 .site-nav__direct-link {
@@ -238,9 +274,9 @@
 	color: var(--color-text-on-accent);
 }
 
-.home-page .site-nav__cta:hover,
+.home-page .site-header:not([data-header-over="light"]) .site-nav__cta:hover,
 .for-tonight-page .site-nav__cta:hover,
-.discover-hope-page .site-nav__cta:hover,
+.discover-hope-page .site-header:not([data-header-over="light"]) .site-nav__cta:hover,
 .ishi-project-page .site-nav__cta:hover {
 	background: var(--color-accent-amber);
 	border-color: var(--color-accent-amber);
@@ -259,17 +295,17 @@
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 	padding-inline: 4px;
 	font-size: 11px;
 }
 
-.home-page .language-switch,
+.home-page .site-header:not([data-header-over="light"]) .language-switch,
 .for-tonight-page .language-switch,
-.discover-hope-page .language-switch,
+.discover-hope-page .site-header:not([data-header-over="light"]) .language-switch,
 .ishi-project-page .language-switch {
-	border-color: rgb(240 235 225 / 24%);
+	border-color: rgb(240 235 225 / 34%);
 }
 
 .language-switch a {
@@ -279,7 +315,7 @@
 	min-height: 44px;
 	padding: 0 8px;
 	text-decoration: none;
-	opacity: 0.72;
+	opacity: 0.8;
 	transition: opacity 160ms ease;
 }
 
@@ -289,7 +325,7 @@
 }
 
 .language-switch span {
-	opacity: 0.35;
+	opacity: 0.45;
 }
 
 .appearance-toggle {
@@ -299,7 +335,7 @@
 	width: 44px;
 	height: 44px;
 	padding: 0;
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 	background: transparent;
 	color: inherit;
@@ -308,11 +344,11 @@
 	transition: border-color 180ms ease, background-color 180ms ease;
 }
 
-.home-page .appearance-toggle,
+.home-page .site-header:not([data-header-over="light"]) .appearance-toggle,
 .for-tonight-page .appearance-toggle,
-.discover-hope-page .appearance-toggle,
+.discover-hope-page .site-header:not([data-header-over="light"]) .appearance-toggle,
 .ishi-project-page .appearance-toggle {
-	border-color: rgb(240 235 225 / 24%);
+	border-color: rgb(240 235 225 / 34%);
 }
 
 .appearance-toggle:hover {
@@ -352,7 +388,7 @@ html[data-theme="dark"] .appearance-toggle__moon {
 	gap: 7px;
 	min-height: 44px;
 	padding: 0 12px;
-	border: 1px solid var(--color-border-subtle);
+	border: 1px solid var(--color-border-ui);
 	border-radius: var(--radius-plate);
 	background: transparent;
 	color: inherit;
@@ -363,11 +399,11 @@ html[data-theme="dark"] .appearance-toggle__moon {
 	cursor: pointer;
 }
 
-.home-page .site-nav__toggle,
+.home-page .site-header:not([data-header-over="light"]) .site-nav__toggle,
 .for-tonight-page .site-nav__toggle,
-.discover-hope-page .site-nav__toggle,
+.discover-hope-page .site-header:not([data-header-over="light"]) .site-nav__toggle,
 .ishi-project-page .site-nav__toggle {
-	border-color: rgb(240 235 225 / 26%);
+	border-color: rgb(240 235 225 / 34%);
 }
 
 .site-nav__icon {
@@ -422,9 +458,9 @@ html[data-theme="dark"] .appearance-toggle__moon {
 		border-top: 1px solid var(--color-border-subtle);
 	}
 
-	.home-page .site-nav[data-open="true"] .site-nav__links,
+	.home-page .site-header:not([data-header-over="light"]) .site-nav[data-open="true"] .site-nav__links,
 	.for-tonight-page .site-nav[data-open="true"] .site-nav__links,
-	.discover-hope-page .site-nav[data-open="true"] .site-nav__links,
+	.discover-hope-page .site-header:not([data-header-over="light"]) .site-nav[data-open="true"] .site-nav__links,
 	.ishi-project-page .site-nav[data-open="true"] .site-nav__links {
 		background: var(--color-deep-surface);
 		color: var(--color-text-on-dark);
