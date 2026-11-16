@@ -8,6 +8,7 @@ import TrustSafetyDisclosure from '../../components/TrustSafetyDisclosure.astro'
 import { common } from '../../i18n/common';
 import { ja } from '../../i18n/ja';
 import { localizedPath } from '../../i18n/routing';
+import { buildBreadcrumbSchema, organizationRef } from '../../lib/seo';
 
 const processSteps = [
 	{
@@ -15,7 +16,7 @@ const processSteps = [
 		title: '人が生み出した原案・コンセプト',
 		enTitle: 'Human-created concept',
 		description:
-			'すべての作品は、人の中にある問い、寓話的な着想、記憶、痛み、祈り、あるいは静かな感情の動きから始まります。',
+			'すべての作品は、人の中にある問い、創作の着想、記憶、痛み、祈り、あるいは静かな感情の動きから始まります。',
 	},
 	{
 		step: '02',
@@ -53,6 +54,22 @@ const processSteps = [
 			'これからのPetalwakeの作品には、特に日本の言葉や文化を深く理解する方々を含め、さまざまなアーティストやクリエイターの感性と技術を取り入れていきたいと考えています。',
 	},
 ];
+
+const creativeProcessJsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		name: ja.metadata.creativeProcessTitle,
+		description: ja.metadata.creativeProcessDescription,
+		url: new URL('/ja/creative-process/', Astro.site).href,
+		inLanguage: 'ja',
+		publisher: organizationRef(Astro.site),
+	},
+	buildBreadcrumbSchema(Astro.site, [
+		{ name: 'ホーム', path: '/ja/' },
+		{ name: '制作について', path: '/ja/creative-process/' },
+	]),
+];
 ---
 
 <!doctype html>
@@ -62,6 +79,7 @@ const processSteps = [
 			language="ja"
 			title={ja.metadata.creativeProcessTitle}
 			description={ja.metadata.creativeProcessDescription}
+			jsonLd={creativeProcessJsonLd}
 		/>
 	</head>
 	<body class="about-page creative-process-page" lang="ja">
@@ -141,7 +159,7 @@ const processSteps = [
 							<strong>短編映画『The Last Winter』：</strong>『The Last Winter』は、Petalwake Studiosによるクリエイティブディレクションのもとで制作されました。物語のコンセプト、感情の歩み、場面の選定と修正、iMovieでの編集、そして最終的な仕上げはPetalwakeが担い、映像シーンの生成（Google Flow）や音楽の生成（Suno）などの制作工程に生成AIツールを使用しています。
 						</li>
 						<li>
-							<strong>オリジナル漫画『ISHI 石』：</strong>ISHIは、Petalwake Studiosが生み出したオリジナルの寓話的なコンセプトから始まりました。制作の過程では、対話表現の検討、物語をSFの世界観へ発展させる過程、そしてビジュアル制作に生成AIツールを使用しています。制作はAIに任せた自動的なものではなく、物語、テーマ、登場人物、トーン、世界観の整合性、ビジュアル表現について、Petalwakeが繰り返し方向性を示し、生成された内容を選び、却下し、修正しながら進めています。AIは対話表現の発展に大きく関わり、ビジュアルアートはAIによって生成されていますが、作品全体のクリエイティブディレクションと最終的な判断はPetalwakeが行っています。
+							<strong>オリジナル漫画『ISHI 石』：</strong>ISHIは、Petalwake Studiosが生み出したオリジナルのコンセプトから始まりました。制作の過程では、対話表現の検討、物語をSFの世界観へ発展させる過程、そしてビジュアル制作に生成AIツールを使用しています。制作はAIに任せた自動的なものではなく、物語、テーマ、登場人物、トーン、世界観の整合性、ビジュアル表現について、Petalwakeが繰り返し方向性を示し、生成された内容を選び、却下し、修正しながら進めています。AIは対話表現の発展に大きく関わり、ビジュアルアートはAIによって生成されていますが、作品全体のクリエイティブディレクションと最終的な判断はPetalwakeが行っています。
 						</li>
 						<li>
 							<strong>アートワーク・ギャラリー：</strong>このギャラリーのビジュアルアートは、Petalwakeのクリエイティブディレクションのもと、AIツールを使用して生成されています。コンセプトの考案・選定、ビジュアルの方向性、生成結果の検討と修正、作品の選定、ギャラリーの構成、最終的な見せ方はPetalwakeが判断しています。

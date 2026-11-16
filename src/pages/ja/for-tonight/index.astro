@@ -12,8 +12,24 @@ import CreativeDisclosure from '../../../components/CreativeDisclosure.astro';
 import { common } from '../../../i18n/common';
 import { ja } from '../../../i18n/ja';
 import { buildLettersHref, localizedPath } from '../../../i18n/routing';
+import { buildBreadcrumbSchema, organizationRef } from '../../../lib/seo';
 
 const publishedEntries = getPublishedForTonightEntries();
+const forTonightJsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		name: ja.metadata.forTonightTitle,
+		description: ja.metadata.forTonightDescription,
+		url: new URL('/ja/for-tonight/', Astro.site).href,
+		inLanguage: 'ja',
+		publisher: organizationRef(Astro.site),
+	},
+	buildBreadcrumbSchema(Astro.site, [
+		{ name: 'ホーム', path: '/ja/' },
+		{ name: '今夜のために', path: '/ja/for-tonight/' },
+	]),
+];
 ---
 
 <!doctype html>
@@ -27,6 +43,7 @@ const publishedEntries = getPublishedForTonightEntries();
 			imageAlt="雨粒のつく窓の向こうに遠くの街明かりが滲み、小さなランプと温かいお茶が置かれた夜の静かな和室"
 			imageWidth={1440}
 			imageHeight={810}
+			jsonLd={forTonightJsonLd}
 		/>
 	</head>
 	<body class="for-tonight-page" lang="ja">
@@ -67,9 +84,6 @@ const publishedEntries = getPublishedForTonightEntries();
 						<span>夜更けの静かな部屋で。今夜、すべてに答えを出さなくても大丈夫です。</span>
 					</figcaption>
 				</figure>
-				<div class="section-wrap" style="max-width: 980px; margin: 16px auto 0;">
-					<CreativeDisclosure workId="for-tonight-artwork" locale="ja" compact={true} headingLevel="h2" />
-				</div>
 			</header>
 
 			<section class="for-tonight-feelings" aria-labelledby="for-tonight-feelings-title" data-reveal>
@@ -192,6 +206,10 @@ const publishedEntries = getPublishedForTonightEntries();
 					</a>
 				</div>
 			</section>
+
+			<div class="section-wrap" style="max-width: 980px; margin: 32px auto 0;">
+				<CreativeDisclosure workId="for-tonight-artwork" locale="ja" compact={true} headingLevel="h2" />
+			</div>
 		</main>
 		<SiteFooter showConversationCta={false} />
 	</body>

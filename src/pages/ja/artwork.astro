@@ -8,9 +8,25 @@ import ArtworkExperience from '../../components/ArtworkExperience.astro';
 import { ARTWORK } from '../../data/artwork';
 import { common } from '../../i18n/common';
 import { ja } from '../../i18n/ja';
+import { buildBreadcrumbSchema, organizationRef } from '../../lib/seo';
 
 const description = ja.artwork.metadataDescription;
 const socialImage = ARTWORK.find((item) => item.featured) ?? ARTWORK[0];
+const artworkJsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: ja.artwork.metadataTitle,
+		description,
+		url: new URL('/ja/artwork/', Astro.site).href,
+		inLanguage: 'ja',
+		publisher: organizationRef(Astro.site),
+	},
+	buildBreadcrumbSchema(Astro.site, [
+		{ name: 'ホーム', path: '/ja/' },
+		{ name: 'アートワーク', path: '/ja/artwork/' },
+	]),
+];
 ---
 
 <!doctype html>
@@ -24,6 +40,7 @@ const socialImage = ARTWORK.find((item) => item.featured) ?? ARTWORK[0];
 			imageAlt={socialImage.altJa}
 			imageWidth={socialImage.imageWidth}
 			imageHeight={socialImage.imageHeight}
+			jsonLd={artworkJsonLd}
 		/>
 	</head>
 	<body class="artwork-page-body" lang="ja">

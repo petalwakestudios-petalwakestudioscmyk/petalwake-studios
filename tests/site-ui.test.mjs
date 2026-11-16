@@ -268,13 +268,14 @@ test('CreativeProcessDisclosure, TrustSafetyDisclosure, and /creative-process/ r
 		assert.doesNotMatch(doc, /よりそいホットライン|いのちの電話|988|110|119|0120-|0570-/);
 	}
 
-	// 5. ISHI disclosure explicitly acknowledges all 5 elements
-	assert.match(ishiProject, /ISHI began with an original allegorical concept created by Petalwake Studios/);
+	// 5. ISHI disclosure explicitly acknowledges all 5 elements without spoiling interpretive freedom
+	assert.match(ishiProject, /ISHI began with an original concept created by Petalwake Studios/);
 	assert.match(ishiProject, /AI contributed substantially to dialogue development and generated the visual artwork/);
 	assert.match(ishiProject, /The process was iterative rather than autonomous/);
 	assert.match(ishiProject, /maintained creative direction and made the final decisions/);
-	assert.match(ishiProject, /ISHIは、Petalwake Studiosが生み出したオリジナルの寓話的なコンセプトから始まりました/);
+	assert.match(ishiProject, /ISHIは、Petalwake Studiosが生み出したオリジナルのコンセプトから始まりました/);
 	assert.match(ishiProject, /AIは対話表現の発展に大きく関わり、ビジュアルアートはAIによって生成されていますが、作品全体のクリエイティブディレクションと最終的な判断はPetalwakeが行っています/);
+	assert.doesNotMatch(ishiProject, /allegorical|寓話的|David and Goliath|ダビデとゴリアテ/i);
 
 	// 6. Artwork disclosure clearly identifies the gallery visuals as AI-generated under Petalwake's creative direction
 	assert.match(artworkExperience, /The visual artwork in this gallery was generated using AI tools under Petalwake's creative direction\./);
@@ -397,7 +398,9 @@ test('The Last Winter (EN/JA) and ISHI implement the Story -> Reflection -> Chri
 	);
 	assert.match(enLastWinter, /<em>The Last Winter<\/em> is a story about something deeply human: living with what cannot be\s+undone\./);
 	assert.doesNotMatch(enLastWinter, /not a direct biblical allegory/i);
-	assert.match(enLastWinter, /Romans 5:8 \(King James Version\)/);
+	assert.match(enLastWinter, /ENGLISH_SCRIPTURE\.romans5_8\.text/);
+	assert.match(enLastWinter, /ENGLISH_SCRIPTURE\.romans5_8\.citation/);
+	assert.doesNotMatch(enLastWinter, /King James/i);
 	assert.match(enLastWinter, /Ephesians 4:32; Colossians 3:13/);
 	assert.match(enLastWinter, /Psalm 103:10–12/);
 	assert.match(enLastWinter, /Discover the hope found in Jesus Christ/);
@@ -443,11 +446,12 @@ test('The Last Winter (EN/JA) and ISHI implement the Story -> Reflection -> Chri
 	);
 	assert.match(ishiProject, /Beneath the story/);
 	assert.match(ishiProject, /Courage, faith, and a greater hope/);
-	assert.match(ishiProject, /early echoes of the biblical account of David and Goliath/);
+	assert.match(ishiProject, /what a person trusts when fear is real/);
 	assert.match(ishiProject, /物語の奥にあるもの/);
 	assert.match(ishiProject, /小さな者、恐れ、そして大いなる希望/);
-	assert.match(ishiProject, /ダビデとゴリアテ/);
+	assert.match(ishiProject, /人は何をよりどころとして立つのかという問いです/);
 	assert.match(ishiProject, /自己啓発のメッセージへと向かうのではありません/);
+	assert.doesNotMatch(ishiProject, /David and Goliath|ダビデとゴリアテ/i);
 });
 
 test('full-site dev sweep: zero broken internal links, exact single H1, valid hreflang, and safe 404 across dist', async () => {
@@ -670,4 +674,104 @@ test('P0-P2 regressions: header contrast selectors, valid CSS tokens, Letters va
 	assert.match(jaForTonight, /<CreativeDisclosure[^>]*headingLevel="h2"/);
 	assert.match(enStoriesIndex, /data-stories-reset/);
 	assert.match(jaStoriesIndex, /data-stories-reset/);
+});
+
+test('site refinement: centralized WEBP Scripture, zero decorative emojis, Start Here navigation, Letters archive schema, SEO helpers, and llms.txt', async () => {
+	const {
+		ENGLISH_SCRIPTURE,
+		JA_SCRIPTURE_AUDIT,
+		SCRIPTURE_EDITION_NOTE,
+		SCRIPTURE_FOOTER_NOTE,
+	} = await import('../src/data/scripture.ts');
+	const { LETTERS_ARCHIVE_ENTRIES } = await import('../src/data/letters-archive.ts');
+	const { buildBreadcrumbSchema, organizationRef } = await import('../src/lib/seo.ts');
+
+	// 1. Centralized WEBP Scripture (LORD edition) + JA Scripture audit
+	assert.match(SCRIPTURE_EDITION_NOTE, /World English Bible/i);
+	assert.match(SCRIPTURE_FOOTER_NOTE.en, /World English Bible/);
+	assert.ok(JA_SCRIPTURE_AUDIT.length >= 1);
+	for (const entry of Object.values(ENGLISH_SCRIPTURE)) {
+		assert.match(entry.citation, /\(WEB\)$/);
+		assert.doesNotMatch(entry.text, /\bYahweh\b/);
+		assert.doesNotMatch(entry.text, /\b(sheweth|waiteth|commendeth|unto|thy|thou|ye)\b/i);
+	}
+
+	// 2. Removed decorative emojis / symbols
+	const [
+		ambientAudio,
+		enIndex,
+		jaIndex,
+		enAbout,
+		jaAbout,
+		enDiscoverHope,
+		jaDiscoverHope,
+		enForTonight,
+		footerSource,
+		llmsTxt,
+		jaI18n,
+	] = await Promise.all([
+		readFile(new URL('../src/components/AmbientNightAudio.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/index.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/index.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/about.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/about.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/discover-hope.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/discover-hope.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/for-tonight/index.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/components/SiteFooter.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../public/llms.txt', import.meta.url), 'utf8'),
+		readFile(new URL('../src/i18n/ja.ts', import.meta.url), 'utf8'),
+	]);
+
+	assert.doesNotMatch(ambientAudio, /♪/);
+	assert.doesNotMatch(englishLetters, /✕/);
+	assert.doesNotMatch(japaneseLetters, /✕/);
+	assert.doesNotMatch(styles, /"✳"/);
+
+	// 3. Start Here navigation & footer WEB attribution
+	assert.match(enIndex, /class="start-here"/);
+	assert.match(jaIndex, /class="start-here"/);
+	assert.match(enAbout, /class="start-here"/);
+	assert.match(jaAbout, /class="start-here"/);
+	assert.match(footerSource, /SCRIPTURE_FOOTER_NOTE/);
+
+	// 4. What to Expect removed from About & Discover Hope; For Tonight disclosure moved after closing
+	for (const doc of [enAbout, jaAbout, enDiscoverHope, jaDiscoverHope]) {
+		assert.doesNotMatch(doc, /TrustSafetyDisclosure/);
+	}
+	assert.ok(
+		enForTonight.indexOf('for-tonight-closing') < enForTonight.indexOf('<CreativeDisclosure'),
+		'For Tonight artwork disclosure must appear after closing section rather than hero stage',
+	);
+
+	// 5. No defensive "bait" / "sales pitch" / "釣り餌" copy or ISHI spoilers
+	for (const doc of [enIndex, jaIndex, enAbout, jaAbout, jaI18n, lineComponent]) {
+		assert.doesNotMatch(doc, /\bbait\b|釣り餌|automated sales pitches|pressure campaigns/i);
+	}
+
+	// 6. Letters starters, language preference, analytics, and empty Letters archive schema
+	assert.match(englishLetters, /data-starter-language/);
+	assert.match(japaneseLetters, /data-starter-language/);
+	const starterEvent = sanitizeAnalyticsPayload('letter_starter_selected', {
+		locale: 'en',
+		sourcePage: '/letters/',
+		message: 'must be dropped',
+	});
+	assert.deepEqual(starterEvent, {
+		event: 'letter_starter_selected',
+		props: { locale: 'en', sourcePage: '/letters/' },
+	});
+	assert.deepEqual(LETTERS_ARCHIVE_ENTRIES, []);
+
+	// 7. SEO helpers & llms.txt
+	assert.equal(organizationRef(new URL('https://petalwakestudios.com'))['@id'], 'https://petalwakestudios.com/#organization');
+	const crumbs = buildBreadcrumbSchema(new URL('https://petalwakestudios.com'), [
+		{ name: 'Home', path: '/' },
+		{ name: 'About', path: '/about/' },
+	]);
+	assert.equal(crumbs['@type'], 'BreadcrumbList');
+	assert.equal(crumbs.itemListElement.length, 2);
+	assert.match(llmsTxt, /World English Bible/);
+	assert.match(llmsTxt, /https:\/\/petalwakestudios\.com\/creative-process\//);
+	assert.match(llmsTxt, /https:\/\/petalwakestudios\.com\/ja\/featured-work\/ishi\//);
 });

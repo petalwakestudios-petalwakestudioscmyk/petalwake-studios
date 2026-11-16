@@ -7,6 +7,23 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import MangaExperience from '../../components/MangaExperience.astro';
 import { common } from '../../i18n/common';
 import { ja } from '../../i18n/ja';
+import { buildBreadcrumbSchema, organizationRef } from '../../lib/seo';
+
+const mangaJsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: ja.metadata.mangaTitle,
+		description: ja.metadata.mangaDescription,
+		url: new URL('/ja/manga/', Astro.site).href,
+		inLanguage: 'ja',
+		publisher: organizationRef(Astro.site),
+	},
+	buildBreadcrumbSchema(Astro.site, [
+		{ name: 'ホーム', path: '/ja/' },
+		{ name: 'オリジナル漫画', path: '/ja/manga/' },
+	]),
+];
 ---
 
 <!doctype html>
@@ -20,6 +37,7 @@ import { ja } from '../../i18n/ja';
 			imageAlt="Petalwake Studiosによる日英バイリンガルSF漫画『ISHI 石』プロローグ01「静寂」のアートワーク。"
 			imageWidth={1254}
 			imageHeight={1254}
+			jsonLd={mangaJsonLd}
 		/>
 	</head>
 	<body class="manga-page-body" lang="ja">

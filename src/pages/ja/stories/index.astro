@@ -11,10 +11,26 @@ import StoryCard from '../../../components/StoryCard.astro';
 import { getFeaturedStory, STORIES_LIST, STORY_COLLECTIONS } from '../../../data/stories';
 import { ja } from '../../../i18n/ja';
 import { localizedPath } from '../../../i18n/routing';
+import { buildBreadcrumbSchema, organizationRef } from '../../../lib/seo';
 
 const featuredStory = getFeaturedStory();
 const collection = STORY_COLLECTIONS['the-wonder-of-grace'];
 const lettersHref = localizedPath('/letters/', 'ja');
+const storiesJsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: ja.metadata.storiesTitle,
+		description: ja.metadata.storiesDescription,
+		url: new URL('/ja/stories/', Astro.site).href,
+		inLanguage: 'ja',
+		publisher: organizationRef(Astro.site),
+	},
+	buildBreadcrumbSchema(Astro.site, [
+		{ name: 'ホーム', path: '/ja/' },
+		{ name: '物語', path: '/ja/stories/' },
+	]),
+];
 ---
 
 <!doctype html>
@@ -28,6 +44,7 @@ const lettersHref = localizedPath('/letters/', 'ja');
 			imageAlt="静かな部屋の低いテーブルに置かれた二つの湯のみと、空いた座布団。"
 			imageWidth={1672}
 			imageHeight={941}
+			jsonLd={storiesJsonLd}
 		/>
 	</head>
 	<body class="stories-page" lang="ja">

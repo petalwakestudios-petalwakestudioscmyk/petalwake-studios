@@ -81,7 +81,11 @@ test('Mobile Sweep: Progressive enhancement, visibility, tap targets, menu focus
 
 	let browser;
 	try {
-		browser = await chromium.launch();
+		const bundledPath = chromium.executablePath();
+		const executablePath = !fs.existsSync(bundledPath) && fs.existsSync('/usr/bin/chromium')
+			? '/usr/bin/chromium'
+			: undefined;
+		browser = await chromium.launch(executablePath ? { executablePath } : undefined);
 
 		await t.test('all published EN+JA story pages render with full opacity and text on iPhone 14', async () => {
 			const context = await browser.newContext({ ...devices['iPhone 14'] });

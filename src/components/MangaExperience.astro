@@ -129,5 +129,15 @@ const projectLabel = (project: (typeof MANGA_PROJECTS)[number]) => locale === 'j
 		contentType="manga"
 		sourceSlug="manga"
 		compact={true}
+		heading={
+			locale === 'ja'
+				? '描かれた物語について、心に浮かんだことはありますか。'
+				: 'Did a scene or question from the manga stay with you?'
+		}
+		body={
+			locale === 'ja'
+				? ['うまくまとまっていなくても構いません。作品を読んで感じたことがあれば、お聞かせください。']
+				: ['You do not need a polished response. Feel free to share any impression or question from reading.']
+		}
 	/>
 </main>

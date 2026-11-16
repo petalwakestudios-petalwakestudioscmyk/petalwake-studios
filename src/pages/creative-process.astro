@@ -6,6 +6,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import TrustSafetyDisclosure from '../components/TrustSafetyDisclosure.astro';
 import { CREATIVE_PROCESS_DESCRIPTION, SITE_TITLE } from '../consts';
+import { buildBreadcrumbSchema, organizationRef } from '../lib/seo';
 
 const processSteps = [
 	{
@@ -13,7 +14,7 @@ const processSteps = [
 		title: 'Human-created concept',
 		jpTitle: '人が生み出した原案・コンセプト',
 		description:
-			'Every project begins with a human-created concept: a question, allegory, moral tension, memory, or quiet emotional reality worth exploring.',
+			'Every project begins with a human-created concept: a question, theme, moral tension, memory, or quiet emotional reality worth exploring.',
 	},
 	{
 		step: '02',
@@ -51,6 +52,22 @@ const processSteps = [
 			'We hope future Petalwake projects will increasingly include the perspectives and craft of other artists and creators, particularly people who understand Japanese language and culture.',
 	},
 ];
+
+const creativeProcessJsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		name: `Creative Process | ${SITE_TITLE}`,
+		description: CREATIVE_PROCESS_DESCRIPTION,
+		url: new URL('/creative-process/', Astro.site).href,
+		inLanguage: 'en',
+		publisher: organizationRef(Astro.site),
+	},
+	buildBreadcrumbSchema(Astro.site, [
+		{ name: 'Home', path: '/' },
+		{ name: 'Creative Process', path: '/creative-process/' },
+	]),
+];
 ---
 
 <!doctype html>
@@ -59,6 +76,7 @@ const processSteps = [
 		<BaseHead
 			title={`Creative Process | ${SITE_TITLE}`}
 			description={CREATIVE_PROCESS_DESCRIPTION}
+			jsonLd={creativeProcessJsonLd}
 		/>
 	</head>
 	<body class="about-page creative-process-page">
@@ -138,7 +156,7 @@ const processSteps = [
 							<strong><em>The Last Winter</em> (Animated Short Film):</strong> <em>The Last Winter</em> was developed under human creative direction by Petalwake Studios. Petalwake directed the narrative concept, emotional pacing, selection, revision, editing in iMovie, and final presentation, while generative AI tools assisted with visual scene generation (Google Flow) and musical score generation (Suno).
 						</li>
 						<li>
-							<strong><em>ISHI</em> (Original Manga):</strong> <em>ISHI</em> began with an original allegorical concept created by Petalwake Studios. During development, generative AI tools were used to help explore dialogue, develop the concept into its science-fiction setting, and generate visual artwork. The process was iterative rather than autonomous: Petalwake repeatedly directed the story, themes, characters, tone, continuity, and visual development through feedback, selection, rejection, and revision. AI contributed substantially to dialogue development and generated the visual artwork, while Petalwake maintained creative direction and made the final decisions about the story and its presentation.
+							<strong><em>ISHI</em> (Original Manga):</strong> <em>ISHI</em> began with an original concept created by Petalwake Studios. During development, generative AI tools were used to help explore dialogue, develop the concept into its science-fiction setting, and generate visual artwork. The process was iterative rather than autonomous: Petalwake repeatedly directed the story, themes, characters, tone, continuity, and visual development through feedback, selection, rejection, and revision. AI contributed substantially to dialogue development and generated the visual artwork, while Petalwake maintained creative direction and made the final decisions about the story and its presentation.
 						</li>
 						<li>
 							<strong>Featured Artwork Gallery:</strong> The visual artwork in the gallery was generated using AI tools under Petalwake&rsquo;s creative direction. Petalwake develops or selects the concepts, directs the visual approach, iterates on generated results, selects and revises material, curates the collection, and makes the final presentation decisions.

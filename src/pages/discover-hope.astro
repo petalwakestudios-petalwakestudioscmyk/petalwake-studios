@@ -5,11 +5,28 @@ import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import LineContactCTA from '../components/LineContactCTA.astro';
-import TrustSafetyDisclosure from '../components/TrustSafetyDisclosure.astro';
 import CreativeDisclosure from '../components/CreativeDisclosure.astro';
 import { DISCOVER_HOPE_DESCRIPTION, LINE_URL, SITE_TITLE } from '../consts';
 import { DISCOVER_HOPE_QUESTIONS } from '../data/discover-hope-questions';
+import { ENGLISH_SCRIPTURE } from '../data/scripture';
 import { buildLettersHref } from '../i18n/routing';
+import { buildBreadcrumbSchema, organizationRef } from '../lib/seo';
+
+const discoverHopeJsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		name: `Discover Hope | ${SITE_TITLE}`,
+		description: DISCOVER_HOPE_DESCRIPTION,
+		url: new URL('/discover-hope/', Astro.site).href,
+		inLanguage: 'en',
+		publisher: organizationRef(Astro.site),
+	},
+	buildBreadcrumbSchema(Astro.site, [
+		{ name: 'Home', path: '/' },
+		{ name: 'Discover Hope', path: '/discover-hope/' },
+	]),
+];
 ---
 
 <!doctype html>
@@ -22,6 +39,7 @@ import { buildLettersHref } from '../i18n/routing';
 			imageAlt="Gentle morning sunlight over a quiet Japanese coastal shoreline at dawn."
 			imageWidth={1440}
 			imageHeight={810}
+			jsonLd={discoverHopeJsonLd}
 		/>
 	</head>
 	<body class="gospel-page discover-hope-page">
@@ -107,10 +125,10 @@ import { buildLettersHref } from '../i18n/routing';
 								主よ、あなたは私を探り、私を知っておられます。あなたは私の座るのも立つのも知っておられ、私の思いを遠くから読み取られます。
 							</p>
 							<p class="scripture-literary__subtext">
-								O Lord, You have searched me and known me. You know when I sit down and when I rise up; You discern my thoughts from afar.
+								{ENGLISH_SCRIPTURE.psalm139_1_2.text}
 							</p>
 							<footer class="scripture-literary__footer">
-								<cite class="scripture-literary__cite">Psalm 139:1–2 · <span lang="ja">詩篇 139篇1–2節</span></cite>
+								<cite class="scripture-literary__cite">{ENGLISH_SCRIPTURE.psalm139_1_2.citation} · <span lang="ja">詩篇 139篇1–2節</span></cite>
 							</footer>
 						</blockquote>
 					</aside>
@@ -204,10 +222,10 @@ import { buildLettersHref } from '../i18n/routing';
 								私たちがまだ罪人であったとき、キリストが私たちのために死んでくださったことにより、神は私たちに対するご自身の愛を明らかにされました。
 							</p>
 							<p class="scripture-literary__subtext">
-								God shows His love for us in that while we were still sinners, Christ died for us.
+								{ENGLISH_SCRIPTURE.romans5_8.text}
 							</p>
 							<footer class="scripture-literary__footer">
-								<cite class="scripture-literary__cite">Romans 5:8 · <span lang="ja">ローマ人への手紙 5章8節</span></cite>
+								<cite class="scripture-literary__cite">{ENGLISH_SCRIPTURE.romans5_8.citation} · <span lang="ja">ローマ人への手紙 5章8節</span></cite>
 							</footer>
 						</blockquote>
 					</aside>
@@ -272,10 +290,10 @@ import { buildLettersHref } from '../i18n/routing';
 								神は、ご自分の大きなあわれみのゆえに、イエス・キリストが死者の中からよみがえられたことによって、私たちを新しく生まれさせ、生ける望みを持つようにしてくださいました。
 							</p>
 							<p class="scripture-literary__subtext">
-								According to His great mercy, He has caused us to be born again to a living hope through the resurrection of Jesus Christ from the dead.
+								{ENGLISH_SCRIPTURE.firstPeter1_3.text}
 							</p>
 							<footer class="scripture-literary__footer">
-								<cite class="scripture-literary__cite">1 Peter 1:3 · <span lang="ja">ペテロの第一の手紙 1章3節</span></cite>
+								<cite class="scripture-literary__cite">{ENGLISH_SCRIPTURE.firstPeter1_3.citation} · <span lang="ja">ペテロの第一の手紙 1章3節</span></cite>
 							</footer>
 						</blockquote>
 					</aside>
@@ -400,7 +418,6 @@ import { buildLettersHref } from '../i18n/routing';
 						/>
 					</div>
 					<CreativeDisclosure workId="discover-hope-artwork" locale="en" compact={true} />
-					<TrustSafetyDisclosure locale="en" compact={true} />
 				</div>
 			</section>
 		</main>

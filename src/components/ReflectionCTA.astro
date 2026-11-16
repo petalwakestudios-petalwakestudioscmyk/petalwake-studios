@@ -10,6 +10,8 @@ interface Props {
 	compact?: boolean;
 	heading?: string;
 	body?: string[];
+	headingByLocale?: Record<Locale, string>;
+	bodyByLocale?: Record<Locale, string[]>;
 	dynamicIshiLanguage?: boolean;
 }
 
@@ -22,6 +24,8 @@ const {
 	compact = false,
 	heading,
 	body,
+	headingByLocale,
+	bodyByLocale,
 	dynamicIshiLanguage = false,
 } = Astro.props;
 
@@ -51,8 +55,8 @@ const defaultCopy = {
 };
 
 const activeCopy = defaultCopy[locale];
-const resolvedHeading = heading ?? activeCopy.heading;
-const resolvedBody = body ?? activeCopy.body;
+const resolvedHeading = headingByLocale?.[locale] ?? heading ?? activeCopy.heading;
+const resolvedBody = bodyByLocale?.[locale] ?? body ?? activeCopy.body;
 
 const lettersHrefEn = buildLettersHref('en', {
 	from: sourceSlug,
@@ -74,11 +78,15 @@ const clientCopyPayload = dynamicIshiLanguage
 	? JSON.stringify({
 			en: {
 				...defaultCopy.en,
+				heading: headingByLocale?.en ?? (locale === 'en' && heading ? heading : defaultCopy.en.heading),
+				body: bodyByLocale?.en ?? (locale === 'en' && body ? body : defaultCopy.en.body),
 				lettersHref: lettersHrefEn,
 				hopeHref: hopeHrefEn,
 			},
 			ja: {
 				...defaultCopy.ja,
+				heading: headingByLocale?.ja ?? (locale === 'ja' && heading ? heading : defaultCopy.ja.heading),
+				body: bodyByLocale?.ja ?? (locale === 'ja' && body ? body : defaultCopy.ja.body),
 				lettersHref: lettersHrefJa,
 				hopeHref: hopeHrefJa,
 			},

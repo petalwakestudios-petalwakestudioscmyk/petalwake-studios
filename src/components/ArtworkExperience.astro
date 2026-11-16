@@ -120,6 +120,16 @@ const collectionLabel = (collection: ArtworkCollection) =>
 		contentType="artwork"
 		sourceSlug="artwork"
 		compact={true}
+		heading={
+			locale === 'ja'
+				? '静かな光の中に、心に触れる一枚はありましたか。'
+				: 'Did one of these images linger with you?'
+		}
+		body={
+			locale === 'ja'
+				? ['感じたことや心に留まった思いがあれば、いつでも手紙で分かち合ってください。']
+				: ['If an image or phrase from Scripture stayed with you, you are welcome to share a note.']
+		}
 	/>
 	<dialog class="artwork-dialog" aria-label={copy.title} data-artwork-dialog data-position-label={copy.position}>
 		<div class="artwork-dialog__toolbar">
