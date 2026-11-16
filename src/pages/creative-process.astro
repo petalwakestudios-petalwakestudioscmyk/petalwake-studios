@@ -50,6 +50,18 @@ const processSteps = [
 			'We hope future Petalwake projects will increasingly include the perspectives and craft of other artists and creators, particularly people who understand Japanese language and culture.',
 	},
 ];
+const pageUrl = new URL('/creative-process/', Astro.site).href;
+const organizationId = new URL('/#organization', Astro.site).href;
+const creativeProcessJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	name: `Creative Process | ${SITE_TITLE}`,
+	description: CREATIVE_PROCESS_DESCRIPTION,
+	url: pageUrl,
+	inLanguage: 'en',
+	about: { '@id': organizationId },
+	publisher: { '@id': organizationId },
+};
 ---
 
 <!doctype html>
@@ -58,6 +70,7 @@ const processSteps = [
 		<BaseHead
 			title={`Creative Process | ${SITE_TITLE}`}
 			description={CREATIVE_PROCESS_DESCRIPTION}
+			jsonLd={creativeProcessJsonLd}
 		/>
 	</head>
 	<body class="about-page creative-process-page">

@@ -52,6 +52,18 @@ const processSteps = [
 			'これからのPetalwakeの作品には、特に日本の言葉や文化を深く理解する方々を含め、さまざまなアーティストやクリエイターの感性と技術を取り入れていきたいと考えています。',
 	},
 ];
+const pageUrl = new URL('/ja/creative-process/', Astro.site).href;
+const organizationId = new URL('/#organization', Astro.site).href;
+const creativeProcessJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	name: ja.metadata.creativeProcessTitle,
+	description: ja.metadata.creativeProcessDescription,
+	url: pageUrl,
+	inLanguage: 'ja',
+	about: { '@id': organizationId },
+	publisher: { '@id': organizationId },
+};
 ---
 
 <!doctype html>
@@ -61,6 +73,7 @@ const processSteps = [
 			language="ja"
 			title={ja.metadata.creativeProcessTitle}
 			description={ja.metadata.creativeProcessDescription}
+			jsonLd={creativeProcessJsonLd}
 		/>
 	</head>
 	<body class="about-page creative-process-page" lang="ja">

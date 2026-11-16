@@ -23,6 +23,7 @@ if (!story) {
 const content = story.content.ja;
 const currentPath = storyPath(story.slug, 'ja');
 const publishing = getStoryPublishingInfo(story);
+const organizationId = new URL('/#organization', Astro.site).href;
 
 const articleJsonLd = {
 	'@context': 'https://schema.org',
@@ -37,8 +38,9 @@ const articleJsonLd = {
 	},
 	publisher: {
 		'@type': 'Organization',
+		'@id': organizationId,
 		name: 'Petalwake Studios',
-		url: 'https://petalwakestudios.com',
+		url: 'https://petalwakestudios.com/',
 		logo: new URL('/apple-touch-icon.png', Astro.site).href,
 	},
 	author: publishing.hasHumanAuthor && publishing.author
@@ -48,8 +50,9 @@ const articleJsonLd = {
 		  }
 		: {
 				'@type': 'Organization',
+				'@id': organizationId,
 				name: 'Petalwake Studios',
-				url: 'https://petalwakestudios.com',
+				url: 'https://petalwakestudios.com/',
 		  },
 	...(story.coverImage ? { image: [new URL(story.coverImage.src, Astro.site).href] } : {}),
 };

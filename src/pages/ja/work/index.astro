@@ -9,6 +9,22 @@ import { FILMS } from '../../../data/films';
 import { common } from '../../../i18n/common';
 import { ja } from '../../../i18n/ja';
 import { localizedPath } from '../../../i18n/routing';
+
+const organizationId = new URL('/#organization', Astro.site).href;
+const workJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: ja.metadata.workTitle,
+	description: ja.metadata.workDescription,
+	url: new URL('/ja/work/', Astro.site).href,
+	inLanguage: 'ja',
+	publisher: { '@id': organizationId },
+	hasPart: FILMS.map((film) => ({
+		'@type': 'Movie',
+		name: film.slug === 'the-last-winter' ? 'The Last Winter（最後の冬）' : film.title,
+		url: new URL(localizedPath(`/work/${film.slug}/`, 'ja'), Astro.site).href,
+	})),
+};
 ---
 
 <!doctype html>
@@ -22,6 +38,7 @@ import { localizedPath } from '../../../i18n/routing';
 			imageAlt={ja.metadata.filmImageAlt}
 			imageWidth={1280}
 			imageHeight={720}
+			jsonLd={workJsonLd}
 		/>
 	</head>
 	<body class="work-page" lang="ja">

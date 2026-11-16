@@ -5,6 +5,19 @@ import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
+
+const organizationId = new URL('/#organization', Astro.site).href;
+const pageUrl = new URL('/about/', Astro.site).href;
+const aboutJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'AboutPage',
+	name: `About | ${SITE_TITLE}`,
+	description: ABOUT_DESCRIPTION,
+	url: pageUrl,
+	inLanguage: 'en',
+	mainEntity: { '@id': organizationId },
+	publisher: { '@id': organizationId },
+};
 ---
 
 <!doctype html>
@@ -13,6 +26,7 @@ import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
 		<BaseHead
 			title={`About | ${SITE_TITLE}`}
 			description={ABOUT_DESCRIPTION}
+			jsonLd={aboutJsonLd}
 		/>
 	</head>
 	<body class="about-page">

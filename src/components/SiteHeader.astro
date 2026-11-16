@@ -266,11 +266,25 @@ const navMeta = locale === 'ja'
 		});
 	});
 
+	const siteHeader = document.querySelector<HTMLElement>('.site-header');
 	const navigation = document.querySelector<HTMLElement>('[data-site-navigation]');
 	const menuButton = navigation?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 	const navigationLinks = navigation?.querySelector<HTMLElement>('.site-nav__links');
 	const navGroups = Array.from(navigation?.querySelectorAll<HTMLElement>('[data-nav-group]') ?? []);
-	const firstNavigationLink = navigationLinks?.querySelector<HTMLAnchorElement>('a');
+	const mobileMediaQuery = window.matchMedia('(max-width: 1020px)');
+
+	const syncHeaderOffset = () => {
+		if (!siteHeader) return;
+		const offset = Math.max(0, Math.round(siteHeader.getBoundingClientRect().height));
+		if (offset > 0) {
+			document.documentElement.style.setProperty('--site-header-offset', `${offset}px`);
+		}
+	};
+
+	const getVisibleNavLinks = () =>
+		Array.from(navigationLinks?.querySelectorAll<HTMLAnchorElement>('a') ?? []).filter(
+			(link) => link.getClientRects().length > 0,
+		);
 
 	const setGroupOpen = (group: HTMLElement, open: boolean) => {
 		group.dataset.open = String(open);
@@ -293,9 +307,16 @@ const navMeta = locale === 'ja'
 		});
 	});
 
+	const setBackgroundInert = (isInert: boolean) => {
+		document.querySelectorAll<HTMLElement>('main, .site-footer').forEach((element) => {
+			element.inert = isInert;
+		});
+	};
+
 	const setNavigationOpen = (open: boolean, restoreFocus = false) => {
 		if (!navigation || !menuButton) return;
 		const wasOpen = navigation.dataset.open === 'true';
+		if (open) syncHeaderOffset();
 		navigation.dataset.open = String(open);
 		menuButton.setAttribute('aria-expanded', String(open));
 		menuButton.setAttribute(
@@ -309,15 +330,34 @@ const navMeta = locale === 'ja'
 				: menuButton.dataset.menuLabelText ?? '';
 		}
 		if (open && !wasOpen) {
+			document.documentElement.classList.add('menu-open');
 			document.body.classList.add('menu-open');
-			requestAnimationFrame(() => firstNavigationLink?.focus());
+			setBackgroundInert(true);
+			if (navigationLinks) navigationLinks.scrollTop = 0;
+			requestAnimationFrame(() => {
+				const firstLink = getVisibleNavLinks()[0];
+				firstLink?.focus({ preventScroll: true });
+			});
 		} else if (!open && wasOpen) {
+			document.documentElement.classList.remove('menu-open');
 			document.body.classList.remove('menu-open');
-			if (restoreFocus) menuButton.focus();
+			setBackgroundInert(false);
+			if (restoreFocus) menuButton.focus({ preventScroll: true });
 		}
 	};
 
 	setNavigationOpen(false);
+	syncHeaderOffset();
+
+	mobileMediaQuery.addEventListener('change', (event) => {
+		if (!event.matches && navigation?.dataset.open === 'true') {
+			setNavigationOpen(false);
+		}
+		syncHeaderOffset();
+	});
+
+	window.addEventListener('resize', syncHeaderOffset, { passive: true });
+	window.visualViewport?.addEventListener('resize', syncHeaderOffset, { passive: true });
 
 	menuButton?.addEventListener('click', () => {
 		const closing = navigation?.dataset.open === 'true';
@@ -351,7 +391,7 @@ const navMeta = locale === 'ja'
 		}
 		if (navigation?.dataset.open !== 'true') return;
 		if (event.key === 'Tab' && navigationLinks && menuButton) {
-			const focusables = [menuButton, ...Array.from(navigationLinks.querySelectorAll<HTMLAnchorElement>('a'))];
+			const focusables = [menuButton, ...getVisibleNavLinks()];
 			const first = focusables[0];
 			const last = focusables[focusables.length - 1];
 			if (event.shiftKey && document.activeElement === first) {
@@ -364,7 +404,6 @@ const navMeta = locale === 'ja'
 		}
 	});
 
-	const siteHeader = document.querySelector<HTMLElement>('.site-header');
 	const homeStage = document.querySelector<HTMLElement>('.home-stage');
 	const discoverHopeDawn = document.querySelector<HTMLElement>('.discover-hope-dawn');
 	if (siteHeader && (homeStage || discoverHopeDawn)) {

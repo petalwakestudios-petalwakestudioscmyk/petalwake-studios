@@ -2235,6 +2235,14 @@ html[data-theme="dark"] .artwork-plate__trigger:hover {
 	color: var(--color-text-on-dark-muted);
 }
 
+.for-tonight-stop .for-tonight-stop__boundary {
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px solid rgb(240 235 225 / 12%);
+	font-size: 13px;
+	line-height: 1.65;
+}
+
 .for-tonight-article {
 	width: min(760px, 100%);
 	margin-inline: auto;

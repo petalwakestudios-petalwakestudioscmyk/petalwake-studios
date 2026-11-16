@@ -62,6 +62,17 @@ const starterPrompts = [
 		text: 'I wanted to reach out about:',
 	},
 ];
+const organizationId = new URL('/#organization', Astro.site).href;
+const lettersJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ContactPage',
+	name: `Letters | ${SITE_TITLE}`,
+	description: LETTERS_DESCRIPTION,
+	url: new URL('/letters/', Astro.site).href,
+	inLanguage: 'en',
+	mainEntity: { '@id': organizationId },
+	publisher: { '@id': organizationId },
+};
 ---
 
 <!doctype html>
@@ -74,6 +85,7 @@ const starterPrompts = [
 			imageAlt={LETTERS_TOPIC_META_BY_SLUG.loneliness.image.alt.en}
 			imageWidth={1672}
 			imageHeight={941}
+			jsonLd={lettersJsonLd}
 		/>
 	</head>
 	<body class="contact-page letters-page">

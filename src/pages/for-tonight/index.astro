@@ -12,6 +12,21 @@ import CreativeDisclosure from '../../components/CreativeDisclosure.astro';
 import { buildLettersHref, localizedPath } from '../../i18n/routing';
 
 const publishedEntries = getPublishedForTonightEntries();
+const organizationId = new URL('/#organization', Astro.site).href;
+const forTonightJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: `For Tonight | ${SITE_TITLE}`,
+	description: FOR_TONIGHT_DESCRIPTION,
+	url: new URL('/for-tonight/', Astro.site).href,
+	inLanguage: 'en',
+	publisher: { '@id': organizationId },
+	hasPart: publishedEntries.map((entry) => ({
+		'@type': 'Article',
+		headline: entry.titles.en,
+		url: new URL(localizedPath(`/for-tonight/${entry.slug}/`, 'en'), Astro.site).href,
+	})),
+};
 ---
 
 <!doctype html>
@@ -24,6 +39,7 @@ const publishedEntries = getPublishedForTonightEntries();
 			imageAlt="A quiet Japanese apartment at night with soft rain on the balcony window and a warm table lamp beside a cup of tea."
 			imageWidth={1440}
 			imageHeight={810}
+			jsonLd={forTonightJsonLd}
 		/>
 	</head>
 	<body class="for-tonight-page">
@@ -149,6 +165,9 @@ const publishedEntries = getPublishedForTonightEntries();
 				<p lang="ja" class="for-tonight-stop__jp">今日はここまででも大丈夫です。</p>
 				<p>
 					You do not have to decide anything, write anything, or click another link tonight. If simply sitting in the quiet for a few minutes was enough, you are welcome to close this page and rest.
+				</p>
+				<p class="for-tonight-stop__boundary">
+					For Tonight offers quiet creative and Christian reflection rather than emergency intervention, medical care, or professional counseling. If you are facing urgent danger or acute distress, please reach out to local emergency or healthcare services where you live.
 				</p>
 			</section>
 

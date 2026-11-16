@@ -5,6 +5,17 @@ import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { PRIVACY_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const organizationId = new URL('/#organization', Astro.site).href;
+const privacyJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	name: `Privacy Policy | ${SITE_TITLE}`,
+	description: PRIVACY_DESCRIPTION,
+	url: new URL('/privacy/', Astro.site).href,
+	inLanguage: 'en',
+	publisher: { '@id': organizationId },
+};
 ---
 
 <!doctype html>
@@ -13,6 +24,7 @@ import { PRIVACY_DESCRIPTION, SITE_TITLE } from '../consts';
 		<BaseHead
 			title={`Privacy Policy | ${SITE_TITLE}`}
 			description={PRIVACY_DESCRIPTION}
+			jsonLd={privacyJsonLd}
 		/>
 	</head>
 	<body class="privacy-page">

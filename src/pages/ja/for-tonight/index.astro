@@ -14,6 +14,21 @@ import { ja } from '../../../i18n/ja';
 import { buildLettersHref, localizedPath } from '../../../i18n/routing';
 
 const publishedEntries = getPublishedForTonightEntries();
+const organizationId = new URL('/#organization', Astro.site).href;
+const forTonightJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: ja.metadata.forTonightTitle,
+	description: ja.metadata.forTonightDescription,
+	url: new URL('/ja/for-tonight/', Astro.site).href,
+	inLanguage: 'ja',
+	publisher: { '@id': organizationId },
+	hasPart: publishedEntries.map((entry) => ({
+		'@type': 'Article',
+		headline: entry.titles.ja,
+		url: new URL(localizedPath(`/for-tonight/${entry.slug}/`, 'ja'), Astro.site).href,
+	})),
+};
 ---
 
 <!doctype html>
@@ -27,6 +42,7 @@ const publishedEntries = getPublishedForTonightEntries();
 			imageAlt="雨粒のつく窓の向こうに遠くの街明かりが滲み、小さなランプと温かいお茶が置かれた夜の静かな和室"
 			imageWidth={1440}
 			imageHeight={810}
+			jsonLd={forTonightJsonLd}
 		/>
 	</head>
 	<body class="for-tonight-page" lang="ja">
@@ -146,6 +162,9 @@ const publishedEntries = getPublishedForTonightEntries();
 				<h2 id="for-tonight-stop-title">今日はここまででも大丈夫です。</h2>
 				<p>
 					今夜、何かの答えを出したり、メッセージを送ったり、次のページへ進んだりしなくても構いません。ここで少し深呼吸できたなら、このままページを閉じて休んでください。
+				</p>
+				<p class="for-tonight-stop__boundary">
+					「今夜のために」は静かな言葉と信仰の黙想のためのページであり、医療・専門的カウンセリング・緊急対応を行うものではありません。急を要する場合はお住まいの地域の公的窓口や医療機関にご相談ください。
 				</p>
 			</section>
 

@@ -8,7 +8,7 @@ import StoryFeatured from '../../components/StoryFeatured.astro';
 import StoryCollectionBanner from '../../components/StoryCollectionBanner.astro';
 import StoryTopicExplore from '../../components/StoryTopicExplore.astro';
 import StoryCard from '../../components/StoryCard.astro';
-import { getFeaturedStory, STORIES_LIST, STORY_COLLECTIONS } from '../../data/stories';
+import { getFeaturedStory, STORIES_LIST, STORY_COLLECTIONS, storyPath } from '../../data/stories';
 import { SITE_TITLE } from '../../consts';
 import { localizedPath } from '../../i18n/routing';
 
@@ -16,6 +16,22 @@ const featuredStory = getFeaturedStory();
 const remainingStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slug);
 const collection = STORY_COLLECTIONS['the-wonder-of-grace'];
 const lettersHref = localizedPath('/letters/', 'en');
+const description = 'Quiet stories, poems, and essays from Petalwake Studios. Literary reflections on memory, loneliness, forgiveness, and Christian hope.';
+const organizationId = new URL('/#organization', Astro.site).href;
+const storiesJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: `Stories | ${SITE_TITLE}`,
+	description,
+	url: new URL('/stories/', Astro.site).href,
+	inLanguage: 'en',
+	publisher: { '@id': organizationId },
+	hasPart: STORIES_LIST.map((story) => ({
+		'@type': 'Article',
+		headline: story.content.en.title,
+		url: new URL(storyPath(story.slug, 'en'), Astro.site).href,
+	})),
+};
 ---
 
 <!doctype html>
@@ -23,11 +39,12 @@ const lettersHref = localizedPath('/letters/', 'en');
 	<head>
 		<BaseHead
 			title={`Stories | ${SITE_TITLE}`}
-			description="Quiet stories, poems, and essays from Petalwake Studios. Literary reflections on memory, loneliness, forgiveness, and Christian hope."
+			description={description}
 			image="/images/letters/topics/letters-loss-hero.webp"
 			imageAlt="Two tea cups and an empty floor cushion in a quiet room."
 			imageWidth={1672}
 			imageHeight={941}
+			jsonLd={storiesJsonLd}
 		/>
 	</head>
 	<body class="stories-page">
