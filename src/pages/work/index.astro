@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import BaseHead from '../../components/BaseHead.astro';
+import ContextualCollaborationCTA from '../../components/ContextualCollaborationCTA.astro';
 import ReflectionCTA from '../../components/ReflectionCTA.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -98,6 +99,12 @@ const workJsonLd = {
 				sourcePath="/work/"
 				sourceSlug="films"
 				compact={true}
+			/>
+
+			<ContextualCollaborationCTA
+				locale="en"
+				placement="work-index"
+				body="If you work in film, animation, sound, writing, or Japanese–English localization and resonate with stories like these, we would be glad to hear from you."
 			/>
 		</main>
 		<SiteFooter showConversationCta={false} />

@@ -9,12 +9,12 @@ export const ja = {
 		storiesTitle: '短編小説・詩・エッセイ｜Petalwake Studios',
 		storiesDescription:
 			'Petalwake Studiosがお届けする短編小説・詩・エッセイ・手記の一覧。喪失や孤独、言えなかった言葉、赦しとキリスト教の希望をめぐる静かな物語を掲載しています。',
-		mangaTitle: 'オリジナルSF漫画『ISHI 石』｜無料Web漫画',
+		mangaTitle: 'オリジナルSF漫画『ISHI 石』｜Web漫画・単行本案内',
 		mangaDescription:
-			'Petalwake StudiosのオリジナルSF漫画『ISHI 石』公式ページ。孤独や記憶、忘れられた石をめぐるプロローグ01「静寂」を、日本語版・英語版で無料公開しています。',
+			'Petalwake StudiosのオリジナルSF漫画『ISHI 石』公式ページ。孤独や記憶、忘れられた石をめぐるプロローグ01「静寂」の公開と、pixivでの本編案内を掲載しています。',
 		ishiTitle: '『ISHI 石』を読む｜オリジナルSF・Web漫画',
 		ishiDescription:
-			'孤独や記憶、ただ一人に反応する忘れられた石を描く、Petalwake StudiosのオリジナルSF・Web漫画『ISHI 石』プロローグ01「静寂」（全13ページ）をブラウザでそのままお読みいただけます。',
+			'孤独や記憶、ただ一人に反応する忘れられた石を描く、Petalwake StudiosのオリジナルSF・Web漫画『ISHI 石』プロローグ01「静寂」（全13ページ）およびpixivでの全編案内ページです。',
 		workTitle: 'オリジナル短編アニメ・映像作品｜Petalwake Studios',
 		workDescription:
 			'Petalwake Studios（ペタルウェイク・スタジオ）が制作するオリジナル短編アニメ・映像作品一覧。記憶と責任、赦しを描く短編映画『The Last Winter（最後の冬）』を公開しています。',
@@ -35,10 +35,13 @@ export const ja = {
 			'孤独や不安で眠れない夜、心が少し重く感じる方のための静かな居場所。今の気持ちに寄り添う短い言葉、聖書の箇所、穏やかな祈りと読むページをお届けします。',
 		privacyTitle: 'プライバシーポリシー | Petalwake Studios',
 		privacyDescription:
-			'手紙フォーム（ニックネーム・返信不要での送信を含む）、メール配信、LINEでの対話、CAPTCHA、ローカルストレージ、外部コンテンツに関するPetalwake Studiosのプライバシーポリシーです。',
+			'手紙フォーム（ニックネーム・返信不要での送信を含む）、制作協働フォーム、外部読書リンク、計測、ローカルストレージ、外部サービスに関するPetalwake Studiosのプライバシーポリシーです。',
 		creativeProcessTitle: '制作について | Petalwake Studios',
 		creativeProcessDescription:
 			'Petalwake Studiosの人を中心とした制作方針、生成AIツールの利用、クリエイターへの敬意、そしてこれから目指す協働についてご紹介します。',
+		collaborateTitle: 'Petalwakeとつくる・創作の協働｜Petalwake Studios',
+		collaborateDescription:
+			'イラスト、漫画、日英ローカライズ・翻訳、執筆、映像、音楽、オリジナル作品の持ち込みなど、小規模な独立系プロジェクトとしてのPetalwake Studiosとの創作協働のご案内。',
 		filmTitle: 'The Last Winter（最後の冬）｜オリジナル短編アニメ',
 		filmDescription:
 			'幾十年もの別離を経て、人生の終わりに近づいた元夫を訪ねる女性。記憶や後悔、取り戻せない過去と赦しを描く、Petalwake Studiosのオリジナル短編アニメ『The Last Winter（最後の冬）』作品ページ。',

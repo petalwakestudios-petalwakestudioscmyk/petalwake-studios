@@ -1,6 +1,7 @@
 ---
 import { ISHI_PAGE_COUNT, ishiCopy, ISHI_PATH, type IshiLanguage } from '../data/ishi';
-import { MANGA_PROJECTS } from '../data/manga';
+import { getConfiguredPixivUrl, MANGA_PROJECTS } from '../data/manga';
+import { buildLettersHref, localizedPath } from '../i18n/routing';
 import CreativeProcessDisclosure from './CreativeProcessDisclosure.astro';
 import IshiShare from './IshiShare.astro';
 import MangaReader from './MangaReader.astro';
@@ -21,6 +22,14 @@ if (!project) throw new Error('The ISHI manga project is missing from src/data/m
 if (!project.coverImage) throw new Error('The ISHI cover image is missing from src/data/manga.ts.');
 if (project.status !== 'available') throw new Error('The ISHI release page requires an available manga project.');
 const releaseStatus = language === 'ja' ? '公開中' : 'Available Now';
+const pixivUrlEn = getConfiguredPixivUrl('ishi', 'en');
+const pixivUrlJa = getConfiguredPixivUrl('ishi', 'ja');
+const activePixivUrl = language === 'ja' ? pixivUrlJa : pixivUrlEn;
+const lettersHrefEn = buildLettersHref('en', { from: 'ishi', type: 'manga', topic: 'work' });
+const lettersHrefJa = buildLettersHref('ja', { from: 'ishi', type: 'manga', topic: 'work' });
+const collaborateHrefEn = localizedPath('/collaborate/', 'en');
+const collaborateHrefJa = localizedPath('/collaborate/', 'ja');
+
 const readerCopy = {
 	en: {
 		back: ishiCopy.en.backToFeatured,
@@ -31,6 +40,17 @@ const readerCopy = {
 		edition: 'English Edition',
 		pageCount: `${pageCount} pages`,
 		read: 'Begin Reading ↓',
+		pixivCta: 'Read Volume I',
+		pixivBadge: 'on pixiv',
+		pixivAriaLabel: 'Read Volume I on pixiv (opens external website in a new tab)',
+		pixivMicrocopy: 'Read the complete volume on pixiv.',
+		pixivPendingHeading: 'Complete Volume I · External Reader on pixiv',
+		pixivPendingNote: 'Complete volumes of ISHI will be hosted externally on pixiv while Petalwake remains its editorial home. Until the Volume I link is published, you can read Prologue 01 (13 plates) below.',
+		lettersBridgeHeading: 'Finished reading?',
+		lettersBridgeBody: 'If something in the story stayed with you, you’re welcome to tell us. You don’t need to write much.',
+		lettersBridgeCta: 'Share a thought',
+		collaboratePrompt: 'Interested in illustration, manga lettering, or Japanese–English translation?',
+		collaborateCta: 'Create With Petalwake',
 		scrollMode: 'Continuous Scroll',
 		singleMode: 'Single Plate',
 		prevPlate: 'Previous Plate',
@@ -60,6 +80,17 @@ const readerCopy = {
 		edition: '日本語版',
 		pageCount: `全${pageCount}ページ`,
 		read: '読みはじめる ↓',
+		pixivCta: 'pixivで第1巻を読む',
+		pixivBadge: 'pixiv（外部サイト）',
+		pixivAriaLabel: 'pixivで『ISHI』第1巻を読む（新しいタブで外部サイトを開きます）',
+		pixivMicrocopy: '本編（第1巻）の全ページはpixivにて公開しています。',
+		pixivPendingHeading: '第1巻の本編公開について（pixiv）',
+		pixivPendingNote: '『ISHI』の本編は外部サイト（pixiv）での公開を予定しています。リンクの準備が整うまでの間も、このページでプロローグ01（全13ページ）をご覧いただけます。',
+		lettersBridgeHeading: '読み終えたあとで',
+		lettersBridgeBody: '物語のなかで心に残った場面や言葉があれば、短い一言でも構いません。よければ、あなたの感じたことをお聞かせください。',
+		lettersBridgeCta: '思ったことを伝える',
+		collaboratePrompt: '作画、写植、日英の言葉の橋渡しなど、制作への関心をお持ちの方へ。',
+		collaborateCta: 'Petalwakeとつくる',
 		scrollMode: '縦スクロールで読む',
 		singleMode: '1枚ずつ集中して読む',
 		prevPlate: '前のページ',
@@ -95,6 +126,8 @@ const readerCopy = {
 	data-reader-description-ja={descriptions.ja}
 	data-reader-cover-alt-en={project.coverAlt?.en ?? ''}
 	data-reader-cover-alt-ja={project.coverAlt?.ja ?? ''}
+	data-pixiv-url-en={pixivUrlEn ?? ''}
+	data-pixiv-url-ja={pixivUrlJa ?? ''}
 >
 	<header class="ishi-hero" aria-labelledby="ishi-title">
 		<div class="ishi-hero__copy">
@@ -129,11 +162,46 @@ const readerCopy = {
 			</nav>
 
 			<div class="ishi-hero__actions">
-				<a class="button button--primary" href="#manga-pages" data-reader-copy-key="read">{readerCopy[language].read}</a>
+				{activePixivUrl ? (
+					<a
+						class="button button--primary"
+						href={activePixivUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={readerCopy[language].pixivAriaLabel}
+						data-pixiv-external-link
+						data-analytics-event="manga_external_read"
+						data-manga-title="ishi"
+						data-manga-volume="1"
+						data-manga-language={language}
+						data-manga-destination="pixiv"
+						data-cta-placement="ishi-hero"
+						data-source-page={language === 'ja' ? '/ja/featured-work/ishi/' : ISHI_PATH}
+					>
+						<span data-reader-copy-key="pixivCta">{readerCopy[language].pixivCta}</span>
+						<span class="ishi-external-badge" data-reader-copy-key="pixivBadge">{readerCopy[language].pixivBadge}</span>
+						<svg class="ishi-external-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+							<path d="M6.5 3.5H3.5V12.5H12.5V9.5M9.5 3.5H12.5V6.5M12.5 3.5L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</a>
+				) : null}
+				<a class={activePixivUrl ? 'button button--quiet on-dark' : 'button button--primary'} href="#manga-pages" data-reader-copy-key="read">
+					{readerCopy[language].read}
+				</a>
 				<span class="eyebrow" style="color: var(--color-text-on-dark-muted);">
 					<span data-reader-copy-key="status">{releaseStatus}</span> · <span data-reader-copy-key="pageCount">{readerCopy[language].pageCount}</span>
 				</span>
 			</div>
+
+			{activePixivUrl ? (
+				<p class="ishi-hero__pixiv-note" data-reader-copy-key="pixivMicrocopy">
+					{readerCopy[language].pixivMicrocopy}
+				</p>
+			) : (
+				<p class="ishi-hero__pixiv-note ishi-hero__pixiv-note--pending" data-reader-copy-key="pixivPendingNote">
+					{readerCopy[language].pixivPendingNote}
+				</p>
+			)}
 
 			<div style="margin-top: 18px;">
 				<IshiShare language={language} />
@@ -163,9 +231,77 @@ const readerCopy = {
 		>
 			<p lang="en" style="margin:0;letter-spacing:0.25em;font-size:12px;color:var(--color-accent-amber);">END OF PROLOGUE 01</p>
 			<p lang="ja" style="margin:6px 0 18px;font-family:var(--display-font);font-size:28px;">終</p>
-			<a class="text-link" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'}>
-				<span data-reader-copy-key="back">{copy.backToFeatured}</span> <span aria-hidden="true">↗</span>
-			</a>
+
+			<div class="ishi-end-pathways">
+				{activePixivUrl ? (
+					<div class="ishi-end-pathway">
+						<p class="ishi-end-pathway__micro" data-reader-copy-key="pixivMicrocopy">{readerCopy[language].pixivMicrocopy}</p>
+						<a
+							class="button button--primary"
+							href={activePixivUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={readerCopy[language].pixivAriaLabel}
+							data-pixiv-external-link
+							data-analytics-event="manga_external_read"
+							data-manga-title="ishi"
+							data-manga-volume="1"
+							data-manga-language={language}
+							data-manga-destination="pixiv"
+							data-cta-placement="ishi-end"
+							data-source-page={language === 'ja' ? '/ja/featured-work/ishi/' : ISHI_PATH}
+						>
+							<span data-reader-copy-key="pixivCta">{readerCopy[language].pixivCta}</span>
+							<span class="ishi-external-badge" data-reader-copy-key="pixivBadge">{readerCopy[language].pixivBadge}</span>
+							<svg class="ishi-external-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+								<path d="M6.5 3.5H3.5V12.5H12.5V9.5M9.5 3.5H12.5V6.5M12.5 3.5L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+							</svg>
+						</a>
+					</div>
+				) : (
+					<div class="ishi-end-pathway ishi-end-pathway--pending">
+						<p class="eyebrow" style="color: var(--color-accent-amber);" data-reader-copy-key="pixivPendingHeading">
+							{readerCopy[language].pixivPendingHeading}
+						</p>
+						<p class="ishi-end-pathway__micro" data-reader-copy-key="pixivPendingNote">
+							{readerCopy[language].pixivPendingNote}
+						</p>
+					</div>
+				)}
+
+				<div class="ishi-end-letters">
+					<h2 class="ishi-end-letters__heading" data-reader-copy-key="lettersBridgeHeading">
+						{readerCopy[language].lettersBridgeHeading}
+					</h2>
+					<p class="ishi-end-letters__body" data-reader-copy-key="lettersBridgeBody">
+						{readerCopy[language].lettersBridgeBody}
+					</p>
+					<div class="ishi-end-letters__actions">
+						<a
+							class="button button--quiet on-dark"
+							href={language === 'ja' ? lettersHrefJa : lettersHrefEn}
+							data-ishi-letters-link
+							data-analytics-event="reflection_cta_click"
+							data-source-page={language === 'ja' ? '/ja/featured-work/ishi/' : ISHI_PATH}
+							data-source-type="manga"
+							data-source-slug="ishi"
+							data-cta-placement="ishi-finished-reading"
+						>
+							<span data-reader-copy-key="lettersBridgeCta">{readerCopy[language].lettersBridgeCta}</span>
+							<span aria-hidden="true">→</span>
+						</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="ishi-end-footer-links">
+				<a class="text-link" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'} data-ishi-featured-link>
+					<span data-reader-copy-key="back">{copy.backToFeatured}</span> <span aria-hidden="true">↗</span>
+				</a>
+				<a class="text-link" href={language === 'ja' ? collaborateHrefJa : collaborateHrefEn} data-ishi-collaborate-link>
+					<span data-reader-copy-key="collaborateCta">{readerCopy[language].collaborateCta}</span> <span aria-hidden="true">→</span>
+				</a>
+			</div>
 		</section>
 
 		<section class="ishi-project__bridge ishi-beneath" aria-labelledby="ishi-bridge-title" data-reveal>
@@ -250,10 +386,42 @@ const readerCopy = {
 </main>
 
 <script>
+	const root = document.querySelector<HTMLElement>('.ishi-project');
 	const bridgeLink = document.querySelector<HTMLAnchorElement>('[data-ishi-discover-hope-link]');
+	const lettersLink = document.querySelector<HTMLAnchorElement>('[data-ishi-letters-link]');
+	const featuredLink = document.querySelector<HTMLAnchorElement>('[data-ishi-featured-link]');
+	const collaborateLink = document.querySelector<HTMLAnchorElement>('[data-ishi-collaborate-link]');
+	const pixivLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-pixiv-external-link]')];
+	const copyData = root?.dataset.readerCopy ? JSON.parse(root.dataset.readerCopy) as Record<'en' | 'ja', Record<string, string>> : undefined;
+
 	const syncBridgeLocale = (lang: 'en' | 'ja') => {
-		if (!bridgeLink) return;
-		bridgeLink.setAttribute('href', lang === 'ja' ? '/ja/discover-hope/' : '/discover-hope/');
+		const ishiSourcePage = lang === 'ja' ? '/ja/featured-work/ishi/' : '/featured-work/ishi/';
+		if (bridgeLink) {
+			bridgeLink.setAttribute('href', lang === 'ja' ? '/ja/discover-hope/' : '/discover-hope/');
+		}
+		if (lettersLink) {
+			lettersLink.setAttribute(
+				'href',
+				lang === 'ja'
+					? '/ja/letters/?from=ishi&type=manga&topic=work'
+					: '/letters/?from=ishi&type=manga&topic=work',
+			);
+			lettersLink.dataset.sourcePage = ishiSourcePage;
+		}
+		if (featuredLink) {
+			featuredLink.setAttribute('href', lang === 'ja' ? '/ja/#featured-work' : '/#featured-work');
+		}
+		if (collaborateLink) {
+			collaborateLink.setAttribute('href', lang === 'ja' ? '/ja/collaborate/' : '/collaborate/');
+		}
+		const targetPixivUrl = lang === 'ja' ? root?.dataset.pixivUrlJa : root?.dataset.pixivUrlEn;
+		for (const link of pixivLinks) {
+			if (targetPixivUrl) link.href = targetPixivUrl;
+			link.dataset.mangaLanguage = lang;
+			link.dataset.sourcePage = ishiSourcePage;
+			const aria = copyData?.[lang]?.pixivAriaLabel;
+			if (aria) link.setAttribute('aria-label', aria);
+		}
 	};
 	const initialParam = new URLSearchParams(window.location.search).get('lang');
 	if (initialParam === 'ja' || initialParam === 'en') {

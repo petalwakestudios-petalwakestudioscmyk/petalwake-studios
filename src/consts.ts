@@ -5,7 +5,7 @@ export const SITE_DESCRIPTION =
 export const ABOUT_DESCRIPTION =
 	"Learn about Petalwake Studios' approach to storytelling across film, animation, manga, and art, and the Christian convictions that guide our work.";
 export const MANGA_DESCRIPTION =
-	"Read ISHI: Prologue 01, Silence, an original science-fiction manga from Petalwake Studios, in English or Japanese.";
+	"Read ISHI: Prologue 01, Silence on Petalwake Studios and explore complete volumes externally on pixiv, in English and Japanese.";
 export const WORK_DESCRIPTION =
 	"Explore films and visual stories by Petalwake Studios, including The Last Winter, an animated short about memory, responsibility, and forgiveness.";
 export const DISCOVER_HOPE_DESCRIPTION =
@@ -21,7 +21,9 @@ export const FOR_TONIGHT_ALONE_DESCRIPTION =
 export const CREATIVE_PROCESS_DESCRIPTION =
 	"Learn how Petalwake Studios creates human-directed stories across film, manga, and art, how AI tools assist production, and our vision for collaboration.";
 export const PRIVACY_DESCRIPTION =
-	"Read Petalwake Studios' privacy policy on private letters, email delivery, LINE chats, CAPTCHA verification, local storage, and third-party embeds.";
+	"Read Petalwake Studios' privacy policy on private letters, collaboration inquiries, outbound reading links, analytics, and third-party embeds.";
+export const COLLABORATE_DESCRIPTION =
+	"Create with Petalwake Studios: introduce your art, Japanese–English localization, manga, writing, film, audio, or original work for voluntary creative collaboration.";
 
 export const YOUTUBE_CHANNEL = "https://www.youtube.com/@PetalwakeStudios";
 export const LINE_URL = "https://line.me/ti/p/T5XCLqFt88";

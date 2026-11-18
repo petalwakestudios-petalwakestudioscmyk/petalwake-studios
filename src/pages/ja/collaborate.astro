@@ -1,0 +1,40 @@
+---
+export const prerender = true;
+
+import BaseHead from '../../components/BaseHead.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import CollaborationExperience from '../../components/CollaborationExperience.astro';
+import { common } from '../../i18n/common';
+import { ja } from '../../i18n/ja';
+
+const organizationId = new URL('/#organization', Astro.site).href;
+const collaborateJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	name: ja.metadata.collaborateTitle,
+	description: ja.metadata.collaborateDescription,
+	url: new URL('/ja/collaborate/', Astro.site).href,
+	inLanguage: 'ja',
+	about: { '@id': organizationId },
+	publisher: { '@id': organizationId },
+};
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead
+			language="ja"
+			title={ja.metadata.collaborateTitle}
+			description={ja.metadata.collaborateDescription}
+			jsonLd={collaborateJsonLd}
+		/>
+	</head>
+	<body class="contact-page collaborate-page" lang="ja">
+		<a class="skip-link" href="#main-content">{common.ja.skipToContent}</a>
+		<SiteHeader />
+		<CollaborationExperience locale="ja" />
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

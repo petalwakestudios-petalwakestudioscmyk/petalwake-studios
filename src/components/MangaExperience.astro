@@ -1,5 +1,6 @@
 ---
-import { MANGA_PROJECTS } from '../data/manga';
+import { getConfiguredPixivUrl, MANGA_PROJECTS } from '../data/manga';
+import { buildLettersHref, localizedPath } from '../i18n/routing';
 import CreativeProcessDisclosure from './CreativeProcessDisclosure.astro';
 import ReflectionCTA from './ReflectionCTA.astro';
 
@@ -19,6 +20,42 @@ interface Props {
 const { locale, copy } = Astro.props;
 const availableProjects = MANGA_PROJECTS.filter((project) => project.status === 'available');
 const projectLabel = (project: (typeof MANGA_PROJECTS)[number]) => locale === 'ja' ? project.titleJa : project.title;
+const pixivUrl = getConfiguredPixivUrl('ishi', locale);
+const sourcePage = locale === 'ja' ? '/ja/manga/' : '/manga/';
+const lettersHref = buildLettersHref(locale, { from: 'ishi', type: 'manga', topic: 'work' });
+const collaborateHref = localizedPath('/collaborate/', locale);
+
+const mangaPathCopy = locale === 'ja'
+	? {
+			readLocal: 'プロローグ01を読む（全13ページ）',
+			pixivCta: 'pixivで第1巻を読む',
+			pixivBadge: 'pixiv（外部サイト）',
+			pixivAriaLabel: 'pixivで『ISHI』第1巻を読む（新しいタブで外部サイトを開きます）',
+			pixivMicrocopy: '本編（第1巻）の全ページはpixivにて公開しています。',
+			pixivPending: '本編第1巻は外部サイト（pixiv）にて公開予定です。公開までの間もプロローグ01をお読みいただけます。',
+			lettersEyebrow: '読み終えたあとで',
+			lettersHeading: '物語の余韻が残ったら。',
+			lettersBody: '読み終えて心に浮かんだことがあれば、長い文章でなくても構いません。静かにお手紙をお送りいただけます。',
+			lettersCta: '思ったことを伝える',
+			collabHeading: '漫画づくりに関心のある方へ',
+			collabBody: '作画、写植・レタリング、日英の言葉の橋渡し、またオリジナル作品の相談に関心がありましたら、どうぞ自己紹介をお送りください。',
+			collabCta: 'Petalwakeとつくる',
+	  }
+	: {
+			readLocal: 'Read Prologue 01 (13 plates)',
+			pixivCta: 'Read Volume I',
+			pixivBadge: 'on pixiv',
+			pixivAriaLabel: 'Read Volume I on pixiv (opens external website in a new tab)',
+			pixivMicrocopy: 'Read the complete volume on pixiv.',
+			pixivPending: 'Complete volumes of ISHI will be read externally on pixiv once Volume I is published. Until then, Prologue 01 (13 plates) is open here.',
+			lettersEyebrow: 'After reading',
+			lettersHeading: 'Finished reading?',
+			lettersBody: 'If something in the story stayed with you, you’re welcome to tell us. You don’t need to write much.',
+			lettersCta: 'Share a thought',
+			collabHeading: 'Interested in manga, lettering, or translation?',
+			collabBody: 'We welcome quiet introductions from illustrators, manga artists, letterers, and Japanese–English localization contributors.',
+			collabCta: 'Create With Petalwake',
+	  };
 ---
 
 <main id="main-content" class="manga-page" tabindex="-1">
@@ -56,23 +93,76 @@ const projectLabel = (project: (typeof MANGA_PROJECTS)[number]) => locale === 'j
 							{locale === 'ja' ? project.title : project.titleJa}
 						</p>
 						{project.description?.[locale] && <p>{project.description[locale]}</p>}
-						{href && (
-							<a
-								class="button button--primary"
-								style="margin-top: 16px;"
-								href={href}
-								aria-label={`${projectLabel(project)} · ${copy.originalManga}`}
-							>
-								<span>{locale === 'ja' ? '読む' : 'Read ISHI'}</span>
-								<span aria-hidden="true">↗</span>
-							</a>
-						)}
+						<div class="manga-showcase__actions">
+							{pixivUrl ? (
+								<a
+									class="button button--primary"
+									href={pixivUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label={mangaPathCopy.pixivAriaLabel}
+									data-analytics-event="manga_external_read"
+									data-manga-title="ishi"
+									data-manga-volume="1"
+									data-manga-language={locale}
+									data-manga-destination="pixiv"
+									data-cta-placement="manga-archive"
+									data-source-page={sourcePage}
+								>
+									<span>{mangaPathCopy.pixivCta}</span>
+									<span class="ishi-external-badge">{mangaPathCopy.pixivBadge}</span>
+									<svg class="ishi-external-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+										<path d="M6.5 3.5H3.5V12.5H12.5V9.5M9.5 3.5H12.5V6.5M12.5 3.5L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+									</svg>
+								</a>
+							) : null}
+							{href && (
+								<a
+									class={pixivUrl ? 'button button--quiet' : 'button button--primary'}
+									href={href}
+									aria-label={`${projectLabel(project)} · ${copy.originalManga}`}
+								>
+									<span>{mangaPathCopy.readLocal}</span>
+									<span aria-hidden="true">↗</span>
+								</a>
+							)}
+						</div>
+						<p class="manga-showcase__pixiv-note">
+							{pixivUrl ? mangaPathCopy.pixivMicrocopy : mangaPathCopy.pixivPending}
+						</p>
 					</div>
 				</article>
 			);
 		})}
 
 		<p style="margin: 28px 0 0; color: var(--color-text-secondary); font-size: 14px;">{copy.inDevelopment}</p>
+
+		<div class="manga-pathways-grid" data-reveal>
+			<div class="manga-pathway-card">
+				<p class="eyebrow">{mangaPathCopy.lettersEyebrow}</p>
+				<h2>{mangaPathCopy.lettersHeading}</h2>
+				<p>{mangaPathCopy.lettersBody}</p>
+				<a
+					class="text-link"
+					href={lettersHref}
+					data-analytics-event="reflection_cta_click"
+					data-source-page={sourcePage}
+					data-source-type="manga"
+					data-source-slug="ishi"
+					data-cta-placement="manga-finished-reading"
+				>
+					{mangaPathCopy.lettersCta} <span aria-hidden="true">→</span>
+				</a>
+			</div>
+			<div class="manga-pathway-card">
+				<p class="eyebrow">{locale === 'ja' ? '制作への参加' : 'Creative Collaboration'}</p>
+				<h2>{mangaPathCopy.collabHeading}</h2>
+				<p>{mangaPathCopy.collabBody}</p>
+				<a class="text-link" href={collaborateHref}>
+					{mangaPathCopy.collabCta} <span aria-hidden="true">→</span>
+				</a>
+			</div>
+		</div>
 
 		<CreativeProcessDisclosure
 			locale={locale}

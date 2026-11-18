@@ -1,6 +1,7 @@
 ---
 import { ARTWORK, type ArtworkCollection } from '../data/artwork';
 import { buildLettersHref } from '../i18n/routing';
+import ContextualCollaborationCTA from './ContextualCollaborationCTA.astro';
 import CreativeProcessDisclosure from './CreativeProcessDisclosure.astro';
 import ReflectionCTA from './ReflectionCTA.astro';
 
@@ -147,6 +148,16 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 		contentType="artwork"
 		sourceSlug="artwork"
 		compact={true}
+	/>
+
+	<ContextualCollaborationCTA
+		locale={locale}
+		placement="artwork-gallery"
+		body={
+			locale === 'ja'
+				? 'イラストレーション、ビジュアル表現、写植、または日英の表現づくりに関心のあるクリエイターの方は、どうぞお気軽にお声がけください。'
+				: 'Illustrators, visual artists, letterers, and creative contributors who feel drawn to Petalwake’s quiet visual language are welcome to introduce themselves.'
+		}
 	/>
 
 	<dialog

@@ -1,0 +1,48 @@
+---
+import { localizedPath, type Locale } from '../i18n/routing';
+
+interface Props {
+	locale: Locale;
+	eyebrow?: string;
+	heading?: string;
+	body?: string;
+	placement?: string;
+}
+
+const { locale, eyebrow, heading, body, placement } = Astro.props;
+const collaborateHref = localizedPath('/collaborate/', locale);
+
+const defaults = locale === 'ja'
+	? {
+			eyebrow: '創作への関心 · Create With Petalwake',
+			heading: 'Petalwakeとつくることにご関心はありますか？',
+			body: '作画、写植、映像・アニメーション、音楽・サウンド、執筆、日英の橋渡し、またオリジナル作品の相談に関心のある方は、こちらから自己紹介をお送りいただけます。',
+			cta: 'Petalwakeとつくる',
+	  }
+	: {
+			eyebrow: 'Creative Collaboration · Create With Petalwake',
+			heading: 'Interested in creating with Petalwake?',
+			body: 'If you work in film, animation, illustration, writing, sound, or Japanese–English localization, you are welcome to introduce yourself.',
+			cta: 'Create With Petalwake',
+	  };
+---
+
+<aside class="contextual-collab" aria-label={defaults.cta} data-reveal>
+	<div class="contextual-collab__inner">
+		<div class="contextual-collab__copy">
+			<p class="eyebrow">{eyebrow ?? defaults.eyebrow}</p>
+			<h2>{heading ?? defaults.heading}</h2>
+			<p>{body ?? defaults.body}</p>
+		</div>
+		<div class="contextual-collab__action">
+			<a
+				class="text-link"
+				href={collaborateHref}
+				data-cta-placement={placement}
+			>
+				<span>{defaults.cta}</span>
+				<span aria-hidden="true">→</span>
+			</a>
+		</div>
+	</div>
+</aside>

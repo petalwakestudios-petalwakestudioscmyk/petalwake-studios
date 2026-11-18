@@ -2,6 +2,59 @@ import type { Locale } from '../i18n/routing';
 
 export type MangaCoverStyle = 'rain' | 'petals' | 'light' | 'mountains' | 'letters' | 'sea';
 
+/**
+ * ============================================================================
+ * PIXIV EXTERNAL FULL-VOLUME MANGA CONFIGURATION (SINGLE SOURCE OF TRUTH)
+ * ============================================================================
+ * Petalwake Studios remains the canonical editorial home for ISHI and future
+ * manga works, while pixiv serves as the primary external destination for
+ * reading complete volumes.
+ *
+ * INSERT FINAL PIXIV URL HERE once published:
+ * Update `volume1Url` (and optionally `volume1UrlJa` if a separate Japanese
+ * release URL exists) with the verified HTTPS pixiv URL, e.g.:
+ *   volume1Url: 'https://www.pixiv.net/artworks/XXXXXXXX'
+ *
+ * Leave empty (`''`) while pending publication; components fail safely and
+ * do not render broken links when unconfigured.
+ */
+export const PIXIV_PUBLICATIONS = {
+	ishi: {
+		title: 'ishi',
+		volume: 1,
+		destination: 'pixiv',
+		/** Paste the verified English/shared pixiv Volume I URL here when ready: */
+		volume1Url: '' as string,
+		/** Optional Japanese-edition pixiv Volume I URL (falls back to volume1Url): */
+		volume1UrlJa: '' as string,
+	},
+} as const;
+
+export type PixivPublicationId = keyof typeof PIXIV_PUBLICATIONS;
+
+export function resolvePixivUrl(candidate: string | null | undefined): string | null {
+	if (!candidate) return null;
+	const trimmed = candidate.trim();
+	if (!trimmed) return null;
+	try {
+		const parsed = new URL(trimmed);
+		if (parsed.protocol !== 'https:') return null;
+		const host = parsed.hostname.toLowerCase();
+		if (host !== 'pixiv.net' && !host.endsWith('.pixiv.net')) return null;
+		if (!parsed.pathname || parsed.pathname === '/') return null;
+		return parsed.href;
+	} catch {
+		return null;
+	}
+}
+
+export function getConfiguredPixivUrl(workId: PixivPublicationId, locale: Locale = 'en'): string | null {
+	const entry = PIXIV_PUBLICATIONS[workId];
+	if (!entry) return null;
+	const preferred = locale === 'ja' ? (entry.volume1UrlJa || entry.volume1Url) : entry.volume1Url;
+	return resolvePixivUrl(preferred);
+}
+
 export interface MangaProject {
 	id: string;
 	number: string;

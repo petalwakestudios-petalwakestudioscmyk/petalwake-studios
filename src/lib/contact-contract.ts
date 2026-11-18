@@ -25,11 +25,40 @@ export type LetterTopic = (typeof LETTER_TOPICS)[number];
 export type LegacyContactTopic = (typeof LEGACY_CONTACT_TOPICS)[number];
 export type ContactTopic = LetterTopic | LegacyContactTopic;
 
+export const SUBMISSION_TYPES = ['letter', 'collaborate'] as const;
+export type SubmissionType = (typeof SUBMISSION_TYPES)[number];
+
+export const COLLABORATION_INTEREST_AREAS = [
+	'illustration',
+	'manga',
+	'translation',
+	'writing_editing',
+	'film_animation',
+	'music_audio',
+	'original_work',
+	'other',
+] as const;
+
+export type CollaborationInterestArea = (typeof COLLABORATION_INTEREST_AREAS)[number];
+
 export const PREFERRED_LANGUAGES = ['ja', 'en', 'either'] as const;
 export type PreferredLanguage = (typeof PREFERRED_LANGUAGES)[number];
 
 export const RESPONSE_PREFERENCES = ['yes', 'no'] as const;
 export type ResponsePreference = (typeof RESPONSE_PREFERENCES)[number];
+
+export function normalizeHttpUrl(candidate: string): string | null {
+	const trimmed = candidate.trim();
+	if (!trimmed || trimmed.length > 300 || /[\s\r\n\0]/.test(trimmed)) return null;
+	try {
+		const parsed = new URL(trimmed);
+		if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+		if (!parsed.hostname || !parsed.hostname.includes('.')) return null;
+		return parsed.href;
+	} catch {
+		return null;
+	}
+}
 
 export const CONTACT_RESPONSE_CODES = [
 	'sent',
@@ -44,6 +73,10 @@ export const CONTACT_RESPONSE_CODES = [
 	'invalid_language',
 	'invalid_response_preference',
 	'invalid_topic',
+	'invalid_interest_area',
+	'invalid_languages',
+	'invalid_portfolio_url',
+	'collaboration_acknowledgment_required',
 	'invalid_message',
 	'duplicate_submission',
 	'rate_limited',

@@ -36,6 +36,13 @@ export const SAFE_ANALYTICS_EVENTS = [
 	'story_letter_bridge_clicked',
 	'story_hope_bridge_clicked',
 	'story_shared',
+	// Outbound external reading click event (does NOT prove completed reads; zero PII collected)
+	'manga_external_read',
+	// Create With Petalwake pathway events (zero PII or submission content collected)
+	'collaborate_view',
+	'collaborate_form_start',
+	'collaborate_submit_success',
+	'collaborate_submit_error',
 ] as const;
 
 export type SafeAnalyticsEvent = (typeof SAFE_ANALYTICS_EVENTS)[number];
@@ -50,6 +57,12 @@ export const SAFE_ANALYTICS_PROPERTY_KEYS = [
 	'questionId',
 	'feelingState',
 	'targetLocale',
+	'title',
+	'volume',
+	'language',
+	'destination',
+	'source_page',
+	'interestArea',
 ] as const;
 
 export type SafeAnalyticsPropertyKey = (typeof SAFE_ANALYTICS_PROPERTY_KEYS)[number];
@@ -64,6 +77,12 @@ export interface SafeAnalyticsProperties {
 	questionId?: string;
 	feelingState?: string;
 	targetLocale?: string;
+	title?: string;
+	volume?: number | string;
+	language?: Locale;
+	destination?: string;
+	source_page?: string;
+	interestArea?: string;
 }
 
 const EVENT_SET = new Set<string>(SAFE_ANALYTICS_EVENTS);
@@ -71,8 +90,14 @@ const ALLOWED_PROP_SET = new Set<string>(SAFE_ANALYTICS_PROPERTY_KEYS);
 const FORBIDDEN_PROP_PATTERN = /name|email|message|body|text|prayer|phone|ip|token|secret|lineid|portfolio|intro/i;
 
 function sanitizeValue(value: unknown): string | undefined {
-	if (typeof value !== 'string') return undefined;
-	const trimmed = value.trim();
+	const raw =
+		typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
+			? String(value)
+			: typeof value === 'string'
+				? value
+				: undefined;
+	if (raw === undefined) return undefined;
+	const trimmed = raw.trim();
 	if (!trimmed || trimmed.length > 80) return undefined;
 	if (trimmed.includes('@') || /\s{2,}/.test(trimmed)) return undefined;
 	return trimmed.replace(/[^\w\-/:.?=]/g, '').slice(0, 80) || undefined;

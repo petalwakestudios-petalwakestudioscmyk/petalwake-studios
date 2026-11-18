@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { CONTACT_RESPONSE_CODES, CONTACT_TOPICS } from '../src/lib/contact-contract.ts';
-import { contactTopicLabels } from '../src/i18n/contact-topics.ts';
+import {
+	COLLABORATION_INTEREST_AREAS,
+	CONTACT_RESPONSE_CODES,
+	CONTACT_TOPICS,
+	normalizeHttpUrl,
+} from '../src/lib/contact-contract.ts';
+import { collaborationInterestLabels, contactTopicLabels } from '../src/i18n/contact-topics.ts';
 import { PRIVATE_EMAIL_ADDRESSES, getContactDestination } from '../src/server/contact-routing.ts';
 import { handleContactPost } from '../src/server/contact-handler.ts';
 import { createContactPost } from '../src/pages/api/contact.ts';
-import { contactMessages } from '../src/i18n/contact-messages.ts';
+import { collaborateMessages, contactMessages } from '../src/i18n/contact-messages.ts';
 
 const wranglerConfig = JSON.parse(await readFile(new URL('../wrangler.json', import.meta.url), 'utf8'));
 
@@ -441,4 +446,107 @@ test('English and Japanese Letters pages render the shared topic identifiers and
 	assert.match(legacyContactJa, /Astro\.redirect\('\/ja\/letters\/', 301\)/);
 	assert.match(legacyGospelEn, /Astro\.redirect\('\/discover-hope\/', 301\)/);
 	assert.match(legacyGospelJa, /Astro\.redirect\('\/ja\/discover-hope\/', 301\)/);
+});
+
+function createCollaborateRequest(fields = {}, headers = {}) {
+	return createRequest(
+		{
+			submissionType: 'collaborate',
+			name: 'Ren Sato',
+			email: 'ren.sato@example.net',
+			preferredLanguage: 'ja',
+			interestArea: 'translation',
+			languages: 'Japanese (native), English (fluent)',
+			portfolioUrl: 'https://portfolio.site/ren-sato',
+			collaborationAcknowledged: 'yes',
+			message: 'Hello, I translate short indie manga and would love to help with Japanese and English nuance.',
+			topic: '',
+			wantsResponse: 'yes',
+			...fields,
+		},
+		headers,
+	);
+}
+
+test('Create With Petalwake (submissionType=collaborate) routes EN and JA submissions to contact@petalwakestudios.com', async (t) => {
+	assert.deepEqual(Object.keys(collaborationInterestLabels.en), COLLABORATION_INTEREST_AREAS);
+	assert.deepEqual(Object.keys(collaborationInterestLabels.ja), COLLABORATION_INTEREST_AREAS);
+	assert.ok(collaborateMessages.en.sent.length > 0);
+	assert.ok(collaborateMessages.ja.sent.length > 0);
+
+	for (const action of ['contact', 'collaborate']) {
+		await t.test(`accepts Turnstile action "${action}" and includes structured collaboration fields`, async () => {
+			const { env } = createEnvironment();
+			const calls = [];
+			const response = await handleContactPost(
+				createCollaborateRequest({ interestArea: 'manga', sourcePath: '/ja/collaborate/' }),
+				env,
+				async (url, init) => {
+					calls.push({ url: String(url), init });
+					if (String(url).includes('/siteverify')) {
+						return Response.json({
+							success: true,
+							hostname: 'petalwakestudios.com',
+							action,
+						});
+					}
+					return Response.json({ id: 'collab-email-id' }, { status: 200 });
+				},
+			);
+			assert.equal(response.status, 200);
+			assert.equal(await responseCode(response), 'sent');
+
+			const resendRequest = calls.find(({ url }) => url.includes('api.resend.com/emails'));
+			assert.ok(resendRequest);
+			const payload = JSON.parse(resendRequest.init.body);
+			assert.deepEqual(payload.to, ['contact@petalwakestudios.com']);
+			assert.match(payload.subject, /^\[Petalwake Collaborate\]/);
+			assert.equal(payload.reply_to, 'ren.sato@example.net');
+			assert.match(payload.text, /Area of Creative Interest: Manga \/ Lettering \/ Production/);
+			assert.match(payload.text, /Portfolio \/ Website \/ Social Link: https:\/\/portfolio\.site\/ren-sato/);
+			assert.match(payload.text, /Voluntary \/ Unpaid Acknowledgment: Confirmed/);
+			assert.match(payload.text, /Originating Path: \/ja\/collaborate\//);
+		});
+	}
+});
+
+test('validates collaboration fields strictly and keeps Letters isolated from collaborate fields', async (t) => {
+	assert.equal(normalizeHttpUrl('https://portfolio.site/work'), 'https://portfolio.site/work');
+	assert.equal(normalizeHttpUrl('javascript:alert(1)'), null);
+	assert.equal(normalizeHttpUrl('ftp://portfolio.site/work'), null);
+	assert.equal(normalizeHttpUrl('not a url'), null);
+
+	const cases = [
+		['missing name', { name: '' }, 'invalid_name'],
+		['missing email', { email: '' }, 'invalid_email'],
+		['invalid interest area', { interestArea: 'salary_role' }, 'invalid_interest_area'],
+		['dangerous markup in languages', { languages: '<script>alert(1)</script>' }, 'invalid_languages'],
+		['javascript portfolioUrl', { portfolioUrl: 'javascript:alert(1)' }, 'invalid_portfolio_url'],
+		['malformed portfolioUrl', { portfolioUrl: 'just-text' }, 'invalid_portfolio_url'],
+		['message shorter than 20 chars', { message: 'Too short note' }, 'invalid_message'],
+		['missing voluntary/unpaid acknowledgment', { collaborationAcknowledged: '' }, 'collaboration_acknowledgment_required'],
+		['honeypot filled', { website: 'https://spam.example' }, 'spam_detected'],
+	];
+
+	for (const [label, overrides, expectedCode] of cases) {
+		await t.test(label, async () => {
+			const response = await handleContactPost(
+				createCollaborateRequest(overrides),
+				createEnvironment().env,
+				createSuccessfulFetch(),
+			);
+			assert.equal(response.status, 400);
+			assert.equal(await responseCode(response), expectedCode);
+		});
+	}
+
+	await t.test('rejects collaborate-only fields sent to a standard letter submission', async () => {
+		const response = await handleContactPost(
+			createRequest({ interestArea: 'translation' }),
+			createEnvironment().env,
+			createSuccessfulFetch(),
+		);
+		assert.equal(response.status, 400);
+		assert.equal(await responseCode(response), 'invalid_fields');
+	});
 });

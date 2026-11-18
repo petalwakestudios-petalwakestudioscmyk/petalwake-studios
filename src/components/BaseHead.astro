@@ -302,9 +302,11 @@ const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 		if (!trigger) return;
 		const eventName = trigger.dataset.analyticsEvent as SafeAnalyticsEvent | undefined;
 		if (!eventName) return;
+		const sourcePageValue = trigger.dataset.sourcePage || window.location.pathname;
+		const languageValue = (trigger.dataset.mangaLanguage || currentLocale()) as Locale;
 		trackPetalwakeEvent(eventName, {
 			locale: currentLocale(),
-			sourcePage: trigger.dataset.sourcePage || window.location.pathname,
+			sourcePage: sourcePageValue,
 			sourceContentType: trigger.dataset.sourceType,
 			sourceSlug: trigger.dataset.sourceSlug,
 			ctaPlacement: trigger.dataset.ctaPlacement,
@@ -312,6 +314,12 @@ const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 			questionId: trigger.dataset.questionId,
 			feelingState: trigger.dataset.feelingState,
 			targetLocale: trigger.dataset.targetLocale,
+			title: trigger.dataset.mangaTitle,
+			volume: trigger.dataset.mangaVolume,
+			language: eventName === 'manga_external_read' ? languageValue : undefined,
+			destination: trigger.dataset.mangaDestination,
+			source_page: eventName === 'manga_external_read' ? sourcePageValue : undefined,
+			interestArea: trigger.dataset.interestArea,
 		});
 	});
 

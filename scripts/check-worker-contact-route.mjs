@@ -66,10 +66,10 @@ for (const legacyRoute of ['/contact', '/ja/contact', '/gospel', '/ja/gospel']) 
 	);
 }
 
-for (const route of ['letters', 'ja/letters']) {
+for (const route of ['letters', 'ja/letters', 'collaborate', 'ja/collaborate']) {
 	await readFile(join('dist', route, 'index.html'), 'utf8');
 }
-for (const route of ['letters', 'ja/letters']) {
+for (const route of ['letters', 'ja/letters', 'collaborate', 'ja/collaborate']) {
 	const html = await readFile(join('dist', route, 'index.html'), 'utf8');
 	assert.ok(html.includes('action="/api/contact"'), `${route} form must submit to /api/contact`);
 	const siteKey = html.match(/data-turnstile-site-key="([^"]+)"/);

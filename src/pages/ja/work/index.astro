@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import BaseHead from '../../../components/BaseHead.astro';
+import ContextualCollaborationCTA from '../../../components/ContextualCollaborationCTA.astro';
 import ReflectionCTA from '../../../components/ReflectionCTA.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
@@ -105,6 +106,12 @@ const workJsonLd = {
 				sourcePath="/ja/work/"
 				sourceSlug="films"
 				compact={true}
+			/>
+
+			<ContextualCollaborationCTA
+				locale="ja"
+				placement="work-index"
+				body="映像・アニメーション・音楽やサウンド・脚本・日英ローカライズなどに関心をお持ちで、私たちの物語に共鳴してくださる方がいらっしゃいましたら、ぜひ自己紹介をお送りください。"
 			/>
 		</main>
 		<SiteFooter showConversationCta={false} />

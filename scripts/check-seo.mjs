@@ -10,6 +10,8 @@ const localizedRoutePairs = {
 	'ja/index.html': { en: '/', ja: '/ja/' },
 	'about/index.html': { en: '/about/', ja: '/ja/about/' },
 	'ja/about/index.html': { en: '/about/', ja: '/ja/about/' },
+	'collaborate/index.html': { en: '/collaborate/', ja: '/ja/collaborate/' },
+	'ja/collaborate/index.html': { en: '/collaborate/', ja: '/ja/collaborate/' },
 	'letters/index.html': { en: '/letters/', ja: '/ja/letters/' },
 	'ja/letters/index.html': { en: '/letters/', ja: '/ja/letters/' },
 	'privacy/index.html': { en: '/privacy/', ja: '/ja/privacy/' },

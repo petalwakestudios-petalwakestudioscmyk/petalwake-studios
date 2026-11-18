@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import BaseHead from '../../components/BaseHead.astro';
+import ContextualCollaborationCTA from '../../components/ContextualCollaborationCTA.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import StoryFeatured from '../../components/StoryFeatured.astro';
@@ -121,6 +122,12 @@ const storiesJsonLd = {
 					</div>
 				</div>
 			</section>
+
+			<ContextualCollaborationCTA
+				locale="en"
+				placement="stories-index"
+				body="Writers, editors, illustrators, and Japanese–English literary translators who share a love for contemplative storytelling can introduce themselves here."
+			/>
 		</main>
 		<SiteFooter showConversationCta={false} />
 	</body>

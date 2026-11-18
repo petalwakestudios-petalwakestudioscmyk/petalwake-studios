@@ -1,29 +1,39 @@
 import {
+	COLLABORATION_INTEREST_AREAS,
 	PREFERRED_LANGUAGES,
 	RESPONSE_PREFERENCES,
+	normalizeHttpUrl,
+	type CollaborationInterestArea,
 	type ContactResponseCode,
 	type ContactTopic,
 	type PreferredLanguage,
 	type ResponsePreference,
 } from '../lib/contact-contract.ts';
+import { collaborationInterestLabels } from '../i18n/contact-topics.ts';
 import { CONTACT_ROUTING, getContactDestination } from './contact-routing.ts';
 
 const MAX_REQUEST_BYTES = 16_384;
 const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 254;
+const MAX_LANGUAGES_LENGTH = 120;
 const MAX_MESSAGE_LENGTH = 2_500;
 const MAX_TOKEN_LENGTH = 2_048;
 const MAX_CONTEXT_LENGTH = 120;
 const MIN_ELAPSED_MS = 600;
 const SITEVERIFY_TIMEOUT_MS = 5_000;
 const RESEND_TIMEOUT_MS = 10_000;
-const EXPECTED_ACTION = 'contact';
+const EXPECTED_ACTIONS = new Set(['contact', 'collaborate']);
 const PRODUCTION_HOSTNAMES = new Set(['petalwakestudios.com', 'www.petalwakestudios.com']);
 const ALLOWED_FIELDS = new Set([
+	'submissionType',
 	'name',
 	'email',
 	'preferredLanguage',
 	'topic',
+	'interestArea',
+	'languages',
+	'portfolioUrl',
+	'collaborationAcknowledged',
 	'message',
 	'wantsResponse',
 	'sourceWork',
@@ -33,6 +43,13 @@ const ALLOWED_FIELDS = new Set([
 	'submissionId',
 	'website',
 	'cf-turnstile-response',
+]);
+
+const COLLABORATE_ONLY_FIELDS = new Set([
+	'interestArea',
+	'languages',
+	'portfolioUrl',
+	'collaborationAcknowledged',
 ]);
 
 const DANGEROUS_MARKUP_PATTERN =
@@ -162,7 +179,9 @@ async function verifyTurnstile(
 		if (typeof result.hostname !== 'string' || result.hostname.toLowerCase() !== expectedHostname) {
 			return { code: 'captcha_hostname_mismatch' as const };
 		}
-		if (result.action !== EXPECTED_ACTION) return { code: 'captcha_action_mismatch' as const };
+		if (typeof result.action !== 'string' || !EXPECTED_ACTIONS.has(result.action)) {
+			return { code: 'captcha_action_mismatch' as const };
+		}
 		return { code: undefined };
 	} catch {
 		return { code: 'captcha_unavailable' as const };
@@ -221,11 +240,27 @@ export async function handleContactPost(
 	const fields = readFormFields(formData);
 	if (!fields) return jsonResponse(400, 'invalid_fields');
 
+	const submissionType = fields.get('submissionType') || 'letter';
+	if (submissionType !== 'letter' && submissionType !== 'collaborate') {
+		return jsonResponse(400, 'invalid_fields');
+	}
+	const isCollaborate = submissionType === 'collaborate';
+
+	if (!isCollaborate) {
+		for (const field of COLLABORATE_ONLY_FIELDS) {
+			if (fields.has(field)) return jsonResponse(400, 'invalid_fields');
+		}
+	}
+
 	const name = fields.get('name') ?? '';
 	const email = fields.get('email') ?? '';
 	const rawPreferredLanguage = fields.get('preferredLanguage') ?? '';
 	const rawWantsResponse = fields.get('wantsResponse') ?? '';
 	const topic = fields.get('topic') ?? '';
+	const interestArea = fields.get('interestArea') ?? '';
+	const languages = fields.get('languages') ?? '';
+	const portfolioUrlRaw = fields.get('portfolioUrl') ?? '';
+	const collaborationAcknowledged = fields.get('collaborationAcknowledged') ?? '';
 	const message = fields.get('message') ?? '';
 	const sourceWork = fields.get('sourceWork') ?? '';
 	const sourceType = fields.get('sourceType') ?? '';
@@ -253,7 +288,8 @@ export async function handleContactPost(
 	}
 
 	if (
-		name.length > MAX_NAME_LENGTH
+		(isCollaborate && !name)
+		|| name.length > MAX_NAME_LENGTH
 		|| HEADER_INJECTION_PATTERN.test(name)
 		|| CONTROL_CHAR_PATTERN.test(name)
 		|| DANGEROUS_MARKUP_PATTERN.test(name)
@@ -268,14 +304,16 @@ export async function handleContactPost(
 		: 'either';
 	if (!preferredLanguage) return jsonResponse(400, 'invalid_language');
 
-	const wantsResponse: ResponsePreference = rawWantsResponse
-		? (RESPONSE_PREFERENCES.includes(rawWantsResponse as ResponsePreference)
-			? (rawWantsResponse as ResponsePreference)
-			: (null as never))
-		: 'yes';
+	const wantsResponse: ResponsePreference = isCollaborate
+		? 'yes'
+		: rawWantsResponse
+			? (RESPONSE_PREFERENCES.includes(rawWantsResponse as ResponsePreference)
+				? (rawWantsResponse as ResponsePreference)
+				: (null as never))
+			: 'yes';
 	if (!wantsResponse) return jsonResponse(400, 'invalid_response_preference');
 
-	const emailRequired = wantsResponse === 'yes';
+	const emailRequired = isCollaborate || wantsResponse === 'yes';
 	if (emailRequired && !email) {
 		return jsonResponse(400, 'invalid_email');
 	}
@@ -290,10 +328,41 @@ export async function handleContactPost(
 		return jsonResponse(400, 'invalid_email');
 	}
 
-	if (!Object.hasOwn(CONTACT_ROUTING, topic)) return jsonResponse(400, 'invalid_topic');
+	let normalizedPortfolioUrl = '';
+	if (isCollaborate) {
+		if (!COLLABORATION_INTEREST_AREAS.includes(interestArea as CollaborationInterestArea)) {
+			return jsonResponse(400, 'invalid_interest_area');
+		}
+		if (
+			languages.length > MAX_LANGUAGES_LENGTH
+			|| HEADER_INJECTION_PATTERN.test(languages)
+			|| CONTROL_CHAR_PATTERN.test(languages)
+			|| DANGEROUS_MARKUP_PATTERN.test(languages)
+		) {
+			return jsonResponse(400, 'invalid_languages');
+		}
+		if (portfolioUrlRaw) {
+			if (
+				HEADER_INJECTION_PATTERN.test(portfolioUrlRaw)
+				|| CONTROL_CHAR_PATTERN.test(portfolioUrlRaw)
+				|| DANGEROUS_MARKUP_PATTERN.test(portfolioUrlRaw)
+			) {
+				return jsonResponse(400, 'invalid_portfolio_url');
+			}
+			const cleanUrl = normalizeHttpUrl(portfolioUrlRaw);
+			if (!cleanUrl) return jsonResponse(400, 'invalid_portfolio_url');
+			normalizedPortfolioUrl = cleanUrl;
+		}
+		if (collaborationAcknowledged !== 'yes') {
+			return jsonResponse(400, 'collaboration_acknowledgment_required');
+		}
+	} else {
+		if (!Object.hasOwn(CONTACT_ROUTING, topic)) return jsonResponse(400, 'invalid_topic');
+	}
 
+	const minMessageLength = isCollaborate ? 20 : 10;
 	if (
-		message.length < 10
+		message.length < minMessageLength
 		|| message.length > MAX_MESSAGE_LENGTH
 		|| CONTROL_CHAR_PATTERN.test(message)
 		|| DANGEROUS_MARKUP_PATTERN.test(message)
@@ -331,9 +400,10 @@ export async function handleContactPost(
 	const resendFrom = env.RESEND_FROM_EMAIL?.trim();
 	if (!resendApiKey || !resendFrom) return jsonResponse(503, 'not_configured');
 
-	const destination = getContactDestination(topic);
+	const routeTopicKey = isCollaborate ? 'collaboration' : topic;
+	const destination = getContactDestination(routeTopicKey);
 	if (!destination) return jsonResponse(400, 'invalid_topic');
-	const route = CONTACT_ROUTING[topic as ContactTopic];
+	const route = CONTACT_ROUTING[routeTopicKey as ContactTopic];
 	const sender = resendFrom.includes('<') ? resendFrom : `Petalwake Studios <${resendFrom}>`;
 	const safeName = name ? sanitizePlainText(name) : 'Anonymous (not provided)';
 	const safeEmail = email || 'Not provided (no reply requested)';
@@ -345,22 +415,45 @@ export async function handleContactPost(
 		sourcePath ? `Originating Path: ${sanitizePlainText(sourcePath)}` : '',
 	].filter(Boolean);
 
-	const emailBody = [
-		`Name: ${safeName}`,
-		`Email: ${safeEmail}`,
-		`Response Requested: ${wantsResponse === 'yes' ? 'Yes' : 'No (read-only / anonymous)'}`,
-		`Preferred Language: ${preferredLanguage}`,
-		`Topic: ${route.label}`,
-		...contextLines,
-		'',
-		'Message:',
-		safeMessage,
-	].join('\n');
+	let emailSubject: string;
+	let emailBody: string;
+
+	if (isCollaborate) {
+		const typedInterest = interestArea as CollaborationInterestArea;
+		const interestLabel = `${collaborationInterestLabels.en[typedInterest]} / ${collaborationInterestLabels.ja[typedInterest]}`;
+		emailSubject = `[Petalwake Collaborate] ${collaborationInterestLabels.en[typedInterest]}`;
+		emailBody = [
+			`Name: ${safeName}`,
+			`Email: ${safeEmail}`,
+			`Area of Creative Interest: ${interestLabel}`,
+			`Languages: ${languages ? sanitizePlainText(languages) : 'Not specified'}`,
+			`Portfolio / Website / Social Link: ${normalizedPortfolioUrl || 'Not provided'}`,
+			`Preferred Correspondence Language: ${preferredLanguage}`,
+			'Voluntary / Unpaid Acknowledgment: Confirmed (explicit agreement checked)',
+			...contextLines,
+			'',
+			'About what they would like to make or explore:',
+			safeMessage,
+		].join('\n');
+	} else {
+		emailSubject = `[Petalwake Letters] ${route.label}`;
+		emailBody = [
+			`Name: ${safeName}`,
+			`Email: ${safeEmail}`,
+			`Response Requested: ${wantsResponse === 'yes' ? 'Yes' : 'No (read-only / anonymous)'}`,
+			`Preferred Language: ${preferredLanguage}`,
+			`Topic: ${route.label}`,
+			...contextLines,
+			'',
+			'Message:',
+			safeMessage,
+		].join('\n');
+	}
 
 	const resendPayload: Record<string, unknown> = {
 		from: sender,
 		to: [destination],
-		subject: `[Petalwake Letters] ${route.label}`,
+		subject: emailSubject,
 		text: emailBody,
 	};
 	if (email) {

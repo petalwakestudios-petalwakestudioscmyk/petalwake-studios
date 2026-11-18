@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import BaseHead from '../../components/BaseHead.astro';
+import ContextualCollaborationCTA from '../../components/ContextualCollaborationCTA.astro';
 import CreativeProcessDisclosure from '../../components/CreativeProcessDisclosure.astro';
 import ProductionNotes from '../../components/ProductionNotes.astro';
 import ReflectionCTA from '../../components/ReflectionCTA.astro';
@@ -246,6 +247,12 @@ const filmJsonLd = {
 					/>
 				</div>
 			</section>
+
+			<ContextualCollaborationCTA
+				locale="en"
+				placement="the-last-winter"
+				body="Animators, filmmakers, composers, and Japanese–English translators who connect with work like The Last Winter are always welcome to introduce themselves."
+			/>
 
 			<nav class="project-back" aria-label="Project navigation">
 				<a class="text-link" href="/work/"><span aria-hidden="true">←</span> Back to Work</a>

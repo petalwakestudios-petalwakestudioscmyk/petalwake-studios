@@ -12,6 +12,7 @@ const mangaHref = localizedPath('/manga/', locale);
 const artworkHref = localizedPath('/artwork/', locale);
 const aboutHref = localizedPath('/about/', locale);
 const creativeProcessHref = localizedPath('/creative-process/', locale);
+const collaborateHref = localizedPath('/collaborate/', locale);
 const discoverHopeHref = localizedPath('/discover-hope/', locale);
 const forTonightHref = localizedPath('/for-tonight/', locale);
 const lettersHref = localizedPath('/letters/', locale);
@@ -36,6 +37,7 @@ const navMeta = locale === 'ja'
 			discoverHopeSub: '信仰の問い',
 			aboutSub: '私たちが大切にすること',
 			processSub: '制作姿勢とAI',
+			collaborateSub: '創作の協働について',
 	  }
 	: {
 			wordmarkSub: 'Independent Creative Studio',
@@ -52,6 +54,7 @@ const navMeta = locale === 'ja'
 			discoverHopeSub: '8 Honest Questions',
 			aboutSub: 'Ethos & Vision',
 			processSub: 'Transparency',
+			collaborateSub: 'Create With Us',
 	  };
 ---
 
@@ -154,6 +157,10 @@ const navMeta = locale === 'ja'
 							<a href={creativeProcessHref} aria-current={Astro.url.pathname === creativeProcessHref ? 'page' : undefined}>
 								<span>{labels.creativeProcess}</span>
 								<small>{navMeta.processSub}</small>
+							</a>
+							<a href={collaborateHref} aria-current={Astro.url.pathname === collaborateHref ? 'page' : undefined}>
+								<span>{labels.createWithPetalwake}</span>
+								<small>{navMeta.collaborateSub}</small>
 							</a>
 						</div>
 					</div>

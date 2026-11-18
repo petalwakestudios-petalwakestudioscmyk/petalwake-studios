@@ -1,4 +1,4 @@
-import type { LetterTopic } from '../lib/contact-contract.ts';
+import type { CollaborationInterestArea, LetterTopic } from '../lib/contact-contract.ts';
 
 export const contactTopicLabels: Record<'en' | 'ja', Record<LetterTopic, string>> = {
 	en: {
@@ -23,6 +23,29 @@ export const contactTopicLabels: Record<'en' | 'ja', Record<LetterTopic, string>
 		bible: '聖書について',
 		prayer: '祈ってほしい',
 		business: 'ビジネス・創作のご相談',
+		other: 'その他',
+	},
+};
+
+export const collaborationInterestLabels: Record<'en' | 'ja', Record<CollaborationInterestArea, string>> = {
+	en: {
+		illustration: 'Art / Illustration',
+		manga: 'Manga / Lettering / Production',
+		translation: 'Translation / Cultural Localization (Japanese ↔ English)',
+		writing_editing: 'Writing / Editing',
+		film_animation: 'Film / Animation',
+		music_audio: 'Composers / Musicians / Audio',
+		original_work: 'Original Work / Future Publication',
+		other: 'Other',
+	},
+	ja: {
+		illustration: 'イラスト・ビジュアルアート',
+		manga: '漫画・写植・制作補助',
+		translation: '翻訳・日英ローカライズ（日本語 ↔ 英語）',
+		writing_editing: '執筆・編集・構成',
+		film_animation: '映像・アニメーション',
+		music_audio: '音楽・サウンド制作',
+		original_work: 'オリジナル作品の相談・発表',
 		other: 'その他',
 	},
 };

@@ -7,6 +7,7 @@
 - Japanese Site: https://petalwakestudios.com/ja/
 - About: https://petalwakestudios.com/about/ (JA: https://petalwakestudios.com/ja/about/)
 - Creative Process & AI Disclosure: https://petalwakestudios.com/creative-process/ (JA: https://petalwakestudios.com/ja/creative-process/)
+- Create With Petalwake (Creative Collaboration): https://petalwakestudios.com/collaborate/ (JA: https://petalwakestudios.com/ja/collaborate/)
 - Privacy Policy: https://petalwakestudios.com/privacy/ (JA: https://petalwakestudios.com/ja/privacy/)
 - YouTube: https://www.youtube.com/@PetalwakeStudios
 - Instagram: https://www.instagram.com/petalwakestudios/
@@ -16,7 +17,7 @@
 - Films Archive: https://petalwakestudios.com/work/ (JA: https://petalwakestudios.com/ja/work/)
 - The Last Winter (Animated Short Film): https://petalwakestudios.com/work/the-last-winter/ (JA: https://petalwakestudios.com/ja/work/the-last-winter/)
 - Manga Archive: https://petalwakestudios.com/manga/ (JA: https://petalwakestudios.com/ja/manga/)
-- ISHI: Prologue 01, Silence (13-page Bilingual Sci-Fi Manga): https://petalwakestudios.com/featured-work/ishi/ (JA: https://petalwakestudios.com/ja/featured-work/ishi/)
+- ISHI: Prologue 01, Silence (13-page Bilingual Sci-Fi Manga + external Volume I reading via pixiv): https://petalwakestudios.com/featured-work/ishi/ (JA: https://petalwakestudios.com/ja/featured-work/ishi/)
 - Stories Anthology (Short Fiction, Poetry, Personal Narrative): https://petalwakestudios.com/stories/ (JA: https://petalwakestudios.com/ja/stories/)
 - Featured Artwork Gallery (Scripture-Inspired Visual Art): https://petalwakestudios.com/artwork/ (JA: https://petalwakestudios.com/ja/artwork/)
 
@@ -25,6 +26,9 @@
 - Discover Hope (Christian gospel overview & honest questions FAQ): https://petalwakestudios.com/discover-hope/ (JA: https://petalwakestudios.com/ja/discover-hope/)
 - Letters (Private correspondence desk, LINE link, and Twelve Questions): https://petalwakestudios.com/letters/ (JA: https://petalwakestudios.com/ja/letters/)
 
-## Production Transparency & Scope
+## Production Transparency, Collaboration & Privacy
 - Every released work carries project-specific authorship and AI production disclosures detailing human creative direction and where generative tools assisted production.
+- Petalwake Studios serves as the editorial home for ISHI while full volumes are published externally on pixiv.
+- Collaboration opportunities on /collaborate/ are voluntary and unpaid unless explicitly agreed in writing beforehand; creators retain 100% copyright in shared links and original works.
+- Letters are private by default and never published as testimonials or used to train generative AI models without explicit consent.
 - For Tonight and Letters are creative and Christian spaces, not medical care, clinical therapy, or emergency/crisis intervention.

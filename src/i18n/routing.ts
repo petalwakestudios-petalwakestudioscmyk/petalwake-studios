@@ -17,6 +17,7 @@ const englishRoutes = new Set([
 	'/work/the-last-winter/',
 	'/about/',
 	'/creative-process/',
+	'/collaborate/',
 	'/discover-hope/',
 	'/letters/',
 	'/for-tonight/',

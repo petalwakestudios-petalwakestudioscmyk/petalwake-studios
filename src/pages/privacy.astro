@@ -37,7 +37,8 @@ const privacyJsonLd = {
 			<p class="lead">
 				Petalwake Studios values thoughtful, respectful communication. This policy describes the
 				actual technical behavior of our website, our private letter form (<a href="/letters/">Letters</a>),
-				and third-party services linked from this site.
+				our collaboration introduction form (<a href="/collaborate/">Create With Petalwake</a>),
+				privacy-safe event measurements, and third-party services linked from this site.
 			</p>
 
 			<section>
@@ -62,11 +63,14 @@ const privacyJsonLd = {
 			</section>
 
 			<section>
-				<h2>2. Why we collect this information and how responses are handled</h2>
+				<h2>2. Letters privacy, language tools, and no unconsented publication or AI training</h2>
 				<p>
 					We use submitted information solely to read your letter with care, route it to the
 					appropriate studio inbox, and—when you request a reply—respond to you thoughtfully.
 					Translation and AI-assisted language tools may help us understand messages across languages or prepare a response. Personal replies are reviewed by a person before they are sent.
+				</p>
+				<p>
+					<strong>Private by default:</strong> Letters are confidential correspondence to the studio and will never be published, quoted publicly, or used as testimonials or promotional endorsements unless separate explicit permission is requested and granted. Petalwake Studios does not use or submit private Letters to train external generative AI models without your explicit consent.
 				</p>
 				<p>
 					If you select <em>“No, I only wanted someone to read this”</em>, you may submit your letter
@@ -75,51 +79,51 @@ const privacyJsonLd = {
 			</section>
 
 			<section>
-				<h2>3. Email delivery and storage</h2>
+				<h2>3. Information collected through Create With Petalwake</h2>
 				<p>
-					The letter endpoint runs on a Cloudflare Worker that validates your submission in memory
-					and forwards it through <strong>Resend</strong> (our transactional email provider) to a
-					server-selected Petalwake Studios inbox. When you provide an email address, it is included
-					as the <code>Reply-To</code> address so we can reply directly.
+					When you send an introduction through <a href="/collaborate/">Create With Petalwake</a>, we collect only the details you provide:
 				</p>
+				<ul>
+					<li>Your name or creative handle and your reply email address (both required so we can respond if appropriate).</li>
+					<li>Your area of creative interest, preferred reply language, and optional working languages.</li>
+					<li>An optional public <code>http(s)://</code> URL to your website, portfolio, or profile (we do not accept file uploads or manuscript attachments through this form).</li>
+					<li>Your introduction message and your required confirmation acknowledging that current collaboration opportunities are voluntary and unpaid unless explicitly agreed otherwise.</li>
+				</ul>
 				<p>
-					The website itself does not write your letter to a site database or log message bodies in
-					application error logs. Delivered messages reside in the studio's email inbox and are
-					processed by Resend according to Resend's service terms and our account settings. Petalwake
-					Studios has not established a fixed automated retention schedule; inbox retention policies
-					remain subject to studio owner review.
-				</p>
-			</section>
-
-			<section>
-				<h2>4. LINE as a third-party messaging platform</h2>
-				<p>
-					For visitors who prefer a casual conversation, we provide a direct link and QR code to
-					connect with Petalwake Studios on <strong>LINE</strong>. LINE is an independent third-party
-					platform operated by LY Corporation.
-				</p>
-				<p>
-					If you open LINE or message our account on LINE, your profile information, messages, and
-					usage are governed by LINE’s own terms of service and privacy policy, which Petalwake
-					Studios does not control. Please do not treat LINE or our web form as medical care,
-					professional counseling, emergency support, or a legally privileged confidential channel.
+					We use this information strictly to read your introduction and consider potential creative collaboration or future publication conversations. Submitting an introduction or link does not transfer copyright in your work, and Petalwake Studios does not submit collaborator introductions, portfolio links, or unpublished creative material to train external generative AI models without separate explicit consent. External links you share remain hosted by third parties under their own policies.
 				</p>
 			</section>
 
 			<section>
-				<h2>5. CAPTCHA, bot protection, and hosting infrastructure</h2>
+				<h2>4. Email delivery and storage</h2>
+				<p>
+					Both forms submit to the <code>/api/contact</code> endpoint running on Cloudflare Workers, which validates your submission in memory and forwards it through <strong>Resend</strong> (our transactional email provider) to a server-selected Petalwake Studios inbox (<code>letters@</code>, <code>prayer@</code>, <code>hello@</code>, or <code>contact@petalwakestudios.com</code>). When you provide an email address, it is included as the <code>Reply-To</code> address so we can reply directly.
+				</p>
+				<p>
+					The website itself does not write your letter or collaboration introduction to a site database or log message bodies in application error logs. Delivered messages reside in the studio's email inbox and are processed by Resend according to Resend's service terms and our account settings. Petalwake Studios has not established a fixed automated retention schedule; inbox retention policies remain subject to studio owner review.
+				</p>
+			</section>
+
+			<section>
+				<h2>5. External reading platforms (pixiv) &amp; LINE</h2>
+				<p>
+					<strong>pixiv external manga reader:</strong> Complete volumes of Petalwake manga (beginning with <em>ISHI</em>) may be published externally on <strong>pixiv</strong>. Following an external pixiv link opens a third-party platform governed by pixiv’s own terms of service and privacy policy, which Petalwake Studios does not control.
+				</p>
+				<p>
+					<strong>LINE messaging platform:</strong> For visitors who prefer a casual conversation, we provide a direct link and QR code to connect with Petalwake Studios on <strong>LINE</strong>. LINE is an independent third-party platform operated by LY Corporation. If you open LINE or message our account on LINE, your profile information, messages, and usage are governed by LINE’s own terms of service and privacy policy. Please do not treat LINE or our web forms as medical care, professional counseling, emergency support, or a legally privileged confidential channel.
+				</p>
+			</section>
+
+			<section>
+				<h2>6. CAPTCHA, bot protection, and hosting infrastructure</h2>
 				<p>
 					The website and <code>/api/contact</code> endpoint are hosted on <strong>Cloudflare Workers</strong>.
-					The Letters page loads <strong>Cloudflare Turnstile</strong> to verify that submissions come
-					from a real browser session. Cloudflare's rate-limiting binding uses the connecting IP
-					address as a short-window counter key per Cloudflare location. Cloudflare may process
-					technical, operational, and security data as part of hosting and protecting the site under
-					its own privacy practices.
+					The Letters and Create With Petalwake pages load <strong>Cloudflare Turnstile</strong> to verify that submissions come from a real browser session. Cloudflare's rate-limiting binding uses the connecting IP address as a short-window counter key per Cloudflare location. Cloudflare may process technical, operational, and security data as part of hosting and protecting the site under its own privacy practices.
 				</p>
 			</section>
 
 			<section>
-				<h2>6. Cookies and local storage</h2>
+				<h2>7. Cookies and local storage</h2>
 				<p>
 					Petalwake Studios does not set first-party tracking cookies or use <code>sessionStorage</code>. Your
 					browser's <code>localStorage</code> is used only for two functional preferences:
@@ -129,24 +133,24 @@ const privacyJsonLd = {
 					<li><code>petalwake-appearance</code> — remembers an explicit light or dark appearance preference.</li>
 				</ul>
 				<p>
-					Third-party services loaded on specific pages—Cloudflare Turnstile on the Letters page and
+					Third-party services loaded on specific pages—Cloudflare Turnstile on form pages and
 					YouTube’s privacy-enhanced <code>youtube-nocookie.com</code> player when you press play on a film—may
 					process browser or device data under their own policies.
 				</p>
 			</section>
 
 			<section>
-				<h2>7. Privacy-safe interaction events</h2>
+				<h2>8. Privacy-safe interaction &amp; outbound reading analytics</h2>
 				<p>
-					We do not use advertising trackers or cross-site behavioral profiling. High-level page and
-					button interaction events (such as which language, page, or general topic category was
-					used) strictly exclude names, email addresses, prayer requests, and free-form message
-					contents. Personal message contents are never sent to analytics.
+					We do not use advertising trackers, cross-site behavioral profiling, or device fingerprinting. High-level page and interaction events strictly exclude names, email addresses, URLs entered in forms, prayer requests, and free-form message contents.
+				</p>
+				<p>
+					When a visitor clicks an external manga reading link (such as reading <em>ISHI</em> Volume I on pixiv), our privacy-safe telemetry records an aggregate outbound click event (<code>manga_external_read</code> with title, volume, language, destination, and source route). This records only that an outbound link was clicked—not whether a work was finished, who clicked it, or any personal profile—and does not trigger per-click notification emails.
 				</p>
 			</section>
 
 			<section>
-				<h2>8. Embedded third-party content</h2>
+				<h2>9. Embedded third-party content</h2>
 				<p>
 					Film videos on our site use a click-to-load poster and do not connect to YouTube until you
 					choose to play the video or follow an external YouTube link. Once activated, YouTube
@@ -155,24 +159,20 @@ const privacyJsonLd = {
 			</section>
 
 			<section>
-				<h2>9. Age notice and scope of conversation</h2>
+				<h2>10. Age notice and scope of communication</h2>
 				<p>
-					Private conversations through Letters and LINE are intended for adults (18+). Petalwake
-					offers creative and spiritual correspondence, not emergency or professional mental-health
-					care. If you or someone else may be in immediate danger or needs urgent professional
-					support, please contact the appropriate emergency, crisis, medical, or mental-health
-					services where you live.
+					Private conversations through Letters, LINE, and collaboration introductions through Create With Petalwake are intended for adults (18+). Petalwake offers creative projects and personal creative/spiritual correspondence, not emergency care, employment recruitment, or professional mental-health care. If you or someone else may be in immediate danger or needs urgent professional support, please contact the appropriate emergency, crisis, medical, or mental-health services where you live.
 				</p>
 			</section>
 
 			<section>
-				<h2>10. Stopping communication and requesting deletion</h2>
+				<h2>11. Stopping communication and requesting deletion</h2>
 				<p>
 					You are always in control of whether you continue talking with us:
 				</p>
 				<ul>
 					<li><strong>To stop communication:</strong> You may stop replying at any time, block or remove our account on LINE, or reply to any email from us asking that we do not contact you again.</li>
-					<li><strong>To request deletion:</strong> If you previously sent a letter with your email address or contact details and would like us to delete your message from our studio inbox, please send a request through the <a href="/letters/">Letters</a> page (selecting “Something else”) from the same email address, or reply directly to our email thread. We will delete the correspondence from our studio inbox upon verification, while noting that third-party infrastructure providers (Cloudflare, Resend, and LINE) handle their own system logs under their respective policies.</li>
+					<li><strong>To request deletion:</strong> If you previously sent a letter or collaboration introduction with your email address and would like us to delete your message from our studio inbox, please send a request through the <a href="/letters/">Letters</a> page (selecting “Something else”) from the same email address, or reply directly to our email thread. We will delete the correspondence from our studio inbox upon verification, while noting that third-party infrastructure providers (Cloudflare, Resend, LINE, and pixiv) handle their own system logs under their respective policies.</li>
 				</ul>
 			</section>
 		</main>

@@ -1,0 +1,38 @@
+---
+export const prerender = true;
+
+import BaseHead from '../components/BaseHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import CollaborationExperience from '../components/CollaborationExperience.astro';
+import { COLLABORATE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const organizationId = new URL('/#organization', Astro.site).href;
+const collaborateJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	name: `Create With Petalwake | ${SITE_TITLE}`,
+	description: COLLABORATE_DESCRIPTION,
+	url: new URL('/collaborate/', Astro.site).href,
+	inLanguage: 'en',
+	about: { '@id': organizationId },
+	publisher: { '@id': organizationId },
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Create With Petalwake | ${SITE_TITLE}`}
+			description={COLLABORATE_DESCRIPTION}
+			jsonLd={collaborateJsonLd}
+		/>
+	</head>
+	<body class="contact-page collaborate-page">
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<SiteHeader />
+		<CollaborationExperience locale="en" />
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

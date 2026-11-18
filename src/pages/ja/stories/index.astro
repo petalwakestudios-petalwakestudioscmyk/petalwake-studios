@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import BaseHead from '../../../components/BaseHead.astro';
+import ContextualCollaborationCTA from '../../../components/ContextualCollaborationCTA.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import StoryFeatured from '../../../components/StoryFeatured.astro';
@@ -120,6 +121,12 @@ const storiesJsonLd = {
 					</div>
 				</div>
 			</section>
+
+			<ContextualCollaborationCTA
+				locale="ja"
+				placement="stories-index"
+				body="短編小説・詩・エッセイの執筆、編集、挿絵、あるいは日英の文芸翻訳や表現づくりに関心をお持ちの方は、よろしければ自己紹介をお送りください。"
+			/>
 		</main>
 		<SiteFooter showConversationCta={false} />
 	</body>
