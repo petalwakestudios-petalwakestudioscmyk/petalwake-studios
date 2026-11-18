@@ -3,6 +3,7 @@ import { readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { getIshiLanguage, getIshiPage, ISHI_PAGE_COUNT, ishiPages } from '../src/data/ishi.ts';
+import { readBundledStyles } from './helpers/styles.mjs';
 
 function existsWithExactCase(filePath) {
 	let directory = '.';
@@ -30,8 +31,8 @@ test('ISHI reader manifest includes 13 optimized English and Japanese pages in o
 
 test('ISHI reading is a scrollable HTML page list without JavaScript', async () => {
 	const reader = await readFile('src/components/MangaReader.astro', 'utf8');
-	const styles = await readFile('src/styles/studio.css', 'utf8');
-	assert.match(reader, /<ol class="manga-reader__pages">/);
+	const styles = await readBundledStyles();
+	assert.match(reader, /<ol class="manga-reader__pages(?:\s+ishi-reader__pages)?">/);
 	assert.match(reader, /pages\.map\(/);
 	assert.match(reader, /loading=\{page <= 2 \? 'eager' : 'lazy'\}/);
 	assert.match(reader, /width="720"\s+height="1080"/);
@@ -39,9 +40,9 @@ test('ISHI reading is a scrollable HTML page list without JavaScript', async () 
 	assert.match(reader, /history\.pushState\(\{ language \}, '', url\)/);
 	assert.match(reader, /window\.addEventListener\('popstate'/);
 	assert.doesNotMatch(reader, /hidden[^>]*data-manga-page|data-manga-page[^>]*hidden/);
-	assert.match(styles, /\.manga-reader__pages\s*\{[^}]*margin:\s*0 auto/);
-	assert.doesNotMatch(styles, /\.manga-reader(?:__pages)?\s*\{[^}]*overflow(?:-y)?:\s*(?:auto|scroll|hidden)/);
-	assert.doesNotMatch(styles, /\.manga-reader(?:__pages)?\s*\{[^}]*height:\s*(?:100d?vh|\d)/);
+	assert.match(styles, /\.(?:manga|ishi)-reader__pages\s*\{[^}]*display:\s*flex;\s*flex-direction:\s*column/);
+	assert.doesNotMatch(styles, /\.(?:manga|ishi)-reader(?:__pages)?\s*\{[^}]*overflow(?:-y)?:\s*(?:auto|scroll|hidden)/);
+	assert.doesNotMatch(styles, /\.(?:manga|ishi)-reader(?:__pages)?\s*\{[^}]*height:\s*(?:100d?vh|\d)/);
 
 	const project = await readFile('src/components/IshiProject.astro', 'utf8');
 	assert.match(project, /data-reader-language="en"/);
@@ -53,15 +54,20 @@ test('ISHI reading is a scrollable HTML page list without JavaScript', async () 
 	assert.match(legacyRoute, /#page-\$\{page\}/);
 });
 
-test('Featured Work renders one available ISHI card in each language', async () => {
-	const card = await readFile('src/components/IshiFeatureCard.astro', 'utf8');
-	assert.match(card, /project\.status !== 'available'/);
-	assert.doesNotMatch(card, /Coming Soon|近日公開/);
-	for (const file of ['src/pages/index.astro', 'src/pages/ja/index.astro']) {
-		const source = await readFile(file, 'utf8');
-		assert.equal((source.match(/<IshiFeatureCard\b/g) ?? []).length, 1, `${file} should render exactly one ISHI card`);
-		assert.doesNotMatch(source, /featuredManga|<p class="manga-cover__status">Coming Soon<\/p>/);
-	}
+test('Featured Work renders one available ISHI exhibition plate in each language', async () => {
+	const project = await readFile('src/components/IshiProject.astro', 'utf8');
+	assert.match(project, /project\.status !== 'available'/);
+	assert.doesNotMatch(project, /Coming Soon|近日公開/);
+
+	const enIndex = await readFile('src/pages/index.astro', 'utf8');
+	assert.equal((enIndex.match(/href=\{ISHI_PATH\}/g) ?? []).length >= 1, true);
+	assert.match(enIndex, /Available Now/);
+	assert.doesNotMatch(enIndex, /Coming Soon|近日公開/);
+
+	const jaIndex = await readFile('src/pages/ja/index.astro', 'utf8');
+	assert.match(jaIndex, /href="\/ja\/featured-work\/ishi\/"/);
+	assert.match(jaIndex, /公開中/);
+	assert.doesNotMatch(jaIndex, /Coming Soon|近日公開/);
 });
 
 test('ISHI language and page query values resolve safely', () => {

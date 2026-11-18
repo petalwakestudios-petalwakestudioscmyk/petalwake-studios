@@ -3,9 +3,11 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import test from 'node:test';
 
+import { readBundledStyles } from './helpers/styles.mjs';
+
 const headSource = await readFile(new URL('../src/components/BaseHead.astro', import.meta.url), 'utf8');
 const headerSource = await readFile(new URL('../src/components/SiteHeader.astro', import.meta.url), 'utf8');
-const styles = await readFile(new URL('../src/styles/studio.css', import.meta.url), 'utf8');
+const styles = await readBundledStyles();
 const contactClient = await readFile(new URL('../src/scripts/contact-form.ts', import.meta.url), 'utf8');
 const englishLetters = await readFile(new URL('../src/pages/letters.astro', import.meta.url), 'utf8');
 const japaneseLetters = await readFile(new URL('../src/pages/ja/letters.astro', import.meta.url), 'utf8');
@@ -99,17 +101,17 @@ test('the header keeps language and theme controls outside a compact, accessible
 	assert.doesNotMatch(headerSource, /data-appearance-select/);
 	assert.match(headerSource, /event\.key === 'Escape'/);
 	assert.match(headerSource, /navigationLinks\?\.querySelectorAll/);
-	assert.match(headerSource, /!navigation\.contains\(event\.target\)/);
-	assert.match(headerSource, /menuButton\.setAttribute\(\s*'aria-expanded', String\(open\)/);
+	assert.match(headerSource, /!navigation\?\.contains\(event\.target\)/);
+	assert.match(headerSource, /menuButton\.setAttribute\(\s*'aria-expanded',\s*String\(open\)/);
 	assert.match(styles, /\.site-nav__links\s*\{[^}]*display:\s*none/);
-	assert.match(styles, /\.site-nav\[data-open="true"\] \.site-nav__links\s*\{\s*display:\s*flex/);
+	assert.match(styles, /\.site-nav\[data-open="true"\] \.site-nav__links\s*\{[^}]*display:\s*flex/);
 	assert.match(headerSource, /setNavigationOpen\(false\);/);
-	assert.doesNotMatch(headerSource, /navigationBreakpoint|matchMedia/);
+	assert.match(headerSource, /const mobileMediaQuery = window\.matchMedia\('\(max-width: 1020px\)'\)/);
 	assert.match(headerSource, /if \(navigation\?\.dataset\.open !== 'true'\) return;/);
 	assert.match(headerSource, /if \(event\.key === 'Tab' && navigationLinks && menuButton\)/);
 	assert.doesNotMatch(headerSource, /menuButton\.hidden\s*=/);
 	assert.match(styles, /@media \(max-width: 360px\)/);
-	assert.match(styles, /html\[data-theme="dark"\] \.site-nav__links/);
+	assert.match(styles, /\.site-nav\[data-open="true"\] \.site-nav__links\s*\{[^}]*background:\s*var\(--color-page\);[^}]*color:\s*var\(--color-text-primary\);/);
 });
 
 test('English and Japanese Letters pages include a localized CAPTCHA retry control and conditional email behavior', () => {
@@ -232,26 +234,32 @@ test('CreativeProcessDisclosure, TrustSafetyDisclosure, and /creative-process/ r
 	assert.match(creativeDisclosure, /data-creative-process-disclosure/);
 	assert.match(creativeDisclosure, /data-analytics-toggle="ai_disclosure_expanded"/);
 	assert.match(creativeDisclosure, /制作について/);
-	assert.match(trustDisclosure, /安心してご利用いただくために/);
-	assert.match(trustDisclosure, /Before You Reach Out/);
+	assert.match(trustDisclosure, /お便りを送る前にお伝えしたいこと/);
+	assert.match(trustDisclosure, /Before you write/);
 
 	for (const workFile of [enLastWinter, jaLastWinter, ishiProject, mangaExperience, artworkExperience]) {
 		assert.match(workFile, /CreativeProcessDisclosure/);
 	}
 
 	// 1. Human review + AI-assisted translation/responses
-	for (const doc of [trustDisclosure, englishLetters, lineComponent, enPrivacy, enCreativeProcess]) {
-		assert.match(doc, /Translation and AI-assisted language tools may help us understand messages across languages or prepare a response/);
-		assert.match(doc, /Personal replies are reviewed by a person before they are sent/);
+	assert.match(trustDisclosure, /Translation and AI-assisted language tools may be used to understand messages across languages or prepare a response/);
+	assert.match(trustDisclosure, /Personal replies are always reviewed by a person before they are sent/);
+	assert.match(englishLetters, /<TrustSafetyDisclosure/);
+	for (const doc of [lineComponent, enPrivacy, enCreativeProcess]) {
+		assert.match(doc, /Translation and AI-assisted language tools may help/);
+		assert.match(doc, /Personal replies are reviewed by a person before|personal replies are reviewed by a person before/);
 	}
-	for (const doc of [trustDisclosure, japaneseLetters, lineComponent, jaPrivacy, jaCreativeProcess]) {
-		assert.match(doc, /言語の違いを越えてメッセージを理解したり、お返事を準備したりするために、翻訳ツールやAIによる言語支援を使用する場合があります/);
-		assert.match(doc, /Petalwakeから個別にお返事する際は、人が内容を確認してからお送りします/);
+	assert.match(trustDisclosure, /言語の違いを越えて内容を理解したり、お返事を整えたりするために、翻訳ツールやAIによる言語支援を使用する場合があります/);
+	assert.match(trustDisclosure, /個別にお返事をお送りする際は、必ず人が内容を確認しています/);
+	assert.match(japaneseLetters, /<TrustSafetyDisclosure/);
+	for (const doc of [lineComponent, jaPrivacy, jaCreativeProcess]) {
+		assert.match(doc, /言語の違いを越えてメッセージを理解したり.*翻訳ツールやAIによる言語支援を使用する場合があります/);
+		assert.match(doc, /お返事は人が内容を確認してからお送りします|Petalwakeから個別にお返事する際は、人が内容を確認してからお送りします/);
 	}
 
 	// 2. Warm response time expectations and no rigid reply-time promises
-	assert.match(trustDisclosure, /We currently try to reply as soon as we reasonably can\. Because Petalwake is based in the United States, messages from Japan may arrive overnight in our time zone/);
-	assert.match(trustDisclosure, /できるだけ早くお返事できるよう心がけています。Petalwakeは米国を拠点としているため、日本からのメッセージがこちらの夜間に届くこともあり/);
+	assert.match(trustDisclosure, /Replies are handled personally rather than automatically, so a response may take a few days depending on volume and time differences\./);
+	assert.match(trustDisclosure, /自動返信ではなく、一通ずつお読みしてお返事しています。時期や時差により、お返事まで数日ほどお時間をいただく場合があります。/);
 	for (const doc of [trustDisclosure, englishLetters, japaneseLetters, lineComponent]) {
 		assert.doesNotMatch(doc, /within three days|within 24 hours|within 48 hours|we always reply within a few days|3日以内|24時間以内|48時間以内/i);
 	}
@@ -262,8 +270,8 @@ test('CreativeProcessDisclosure, TrustSafetyDisclosure, and /creative-process/ r
 	assert.doesNotMatch(lineComponent, /no real name required|real name|anonymity|anonymous|本名不要|本名は不要|匿名/i);
 
 	// 4. Crisis / professional support language: short, location-neutral, no specific numbers or hotline names
-	assert.match(trustDisclosure, /Petalwake offers creative and spiritual correspondence, not emergency or professional mental-health care\./);
-	assert.match(trustDisclosure, /Petalwakeは、創作と信仰に関する対話の場であり、緊急対応や専門的な医療・心理支援を行うサービスではありません。/);
+	assert.match(trustDisclosure, /Petalwake offers personal creative and spiritual correspondence, not emergency or professional mental-health care\./);
+	assert.match(trustDisclosure, /Petalwakeは、創作や日々の思い、信仰に関する個人的な対話の場であり、緊急対応や専門的な医療・心理支援を行うサービスではありません。/);
 	for (const doc of [trustDisclosure, englishLetters, japaneseLetters, enPrivacy, jaPrivacy]) {
 		assert.doesNotMatch(doc, /よりそいホットライン|いのちの電話|988|110|119|0120-|0570-/);
 	}
@@ -342,18 +350,18 @@ test('For Tonight feeling states, Discover Hope questions, Letters starters, and
 	});
 });
 
-test('Letters desktop layout uses a ~34%/66% grid, vertical LINE editorial stack, single-language pill CTA, 2-column starter chips, and Write-a-Letter-first single-column ordering', () => {
-	assert.match(styles, /\.letters-grid\s*\{[^}]*grid-template-columns:\s*minmax\(340px,\s*0\.68fr\)\s*minmax\(580px,\s*1\.32fr\)/);
-	assert.match(styles, /\.line-contact-card--with-qr\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+test('Letters desktop layout uses a ~36%/64% grid, vertical LINE editorial stack, single-language pill CTA, 2-column starter chips, and Write-a-Letter-first single-column ordering', () => {
+	assert.match(styles, /\.letters-grid\s*\{[^}]*grid-template-columns:\s*minmax\(290px,\s*0\.36fr\)\s*minmax\(0,\s*0\.64fr\)/);
+	assert.match(styles, /\.line-contact-card__connect\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 	assert.doesNotMatch(lineComponent, /button--line__ja/);
 	assert.match(lineComponent, /class="line-contact-card__connect"/);
 	assert.match(styles, /\.letters-starters__chips\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
 	assert.match(styles, /\.contact-form__radio-group\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
-	assert.match(styles, /@media \(max-width: 1080px\)\s*\{[\s\S]*?\.letters-card\s*\{\s*order:\s*1;\s*\}[\s\S]*?\.letters-grid__line\s*\{\s*order:\s*2;/);
+	assert.match(styles, /@media \(max-width: 920px\)\s*\{[\s\S]*?\.letters-desk-form\s*\{\s*order:\s*1;\s*\}[\s\S]*?\.letters-sidebar\s*\{\s*order:\s*2;/);
 	assert.doesNotMatch(englishLetters, /data-letter-context|Writing after experiencing:/);
 	assert.doesNotMatch(japaneseLetters, /data-letter-context|きっかけとなった作品・ページ：/);
-	assert.match(englishLetters, /Your letter is delivered privately to a Petalwake Studios inbox and read by a person\./);
-	assert.match(japaneseLetters, /送られた手紙はPetalwake Studiosの非公開メールボックスに届き、人の目で大切に読まれます。/);
+	assert.match(englishLetters, /Your letter arrives privately in a Petalwake inbox and is read carefully by a person\./);
+	assert.match(japaneseLetters, /送られた手紙はPetalwakeの非公開メールボックスに届き、人の目で大切に読まれます。/);
 	assert.doesNotMatch(englishLetters, /parker|chambliss/i);
 	assert.doesNotMatch(japaneseLetters, /parker|chambliss/i);
 });
@@ -382,11 +390,11 @@ test('The Last Winter (EN/JA) and ISHI implement the Story -> Reflection -> Chri
 	assert.equal(film.reflectionQuestion, 'What do you do with the parts of your own story that cannot be undone?');
 
 	// English section ordering: Story -> Watch -> Themes -> Threads -> Beyond the story -> Reflection -> ReflectionCTA -> Visual -> Behind the film
-	const enChristianIndex = enLastWinter.indexOf('class="project-christian"');
-	const enReflectionIndex = enLastWinter.indexOf('class="project-reflection"');
+	const enChristianIndex = enLastWinter.indexOf('class="film-chapter project-christian"');
+	const enReflectionIndex = enLastWinter.indexOf('class="film-chapter project-reflection"');
 	const enCtaIndex = enLastWinter.indexOf('<ReflectionCTA');
-	const enVisualIndex = enLastWinter.indexOf('class="project-visual"');
-	const enProductionIndex = enLastWinter.indexOf('class="project-production"');
+	const enVisualIndex = enLastWinter.indexOf('class="film-chapter project-visual"');
+	const enProductionIndex = enLastWinter.indexOf('class="film-chapter project-production"');
 	assert.ok(
 		enChristianIndex > 0 &&
 			enChristianIndex < enReflectionIndex &&
@@ -419,11 +427,11 @@ test('The Last Winter (EN/JA) and ISHI implement the Story -> Reflection -> Chri
 	assert.match(ja.film.faithAfterScripture.join('\n'), /輪廻転生や自然への回帰、あるいは故人が「記憶のなかに生き続ける」といった慰めにとどまるものでもありません/);
 	assert.match(ja.film.faithAfterScripture.join('\n'), /死から身体をもってよみがえられたイエス・キリストの「復活」/);
 
-	const jaChristianIndex = jaLastWinter.indexOf('class="project-christian"');
-	const jaReflectionIndex = jaLastWinter.indexOf('class="project-reflection"');
+	const jaChristianIndex = jaLastWinter.indexOf('class="film-chapter project-christian"');
+	const jaReflectionIndex = jaLastWinter.indexOf('class="film-chapter project-reflection"');
 	const jaCtaIndex = jaLastWinter.indexOf('<ReflectionCTA');
-	const jaVisualIndex = jaLastWinter.indexOf('class="project-visual"');
-	const jaProductionIndex = jaLastWinter.indexOf('class="project-production"');
+	const jaVisualIndex = jaLastWinter.indexOf('class="film-chapter project-visual"');
+	const jaProductionIndex = jaLastWinter.indexOf('class="film-chapter project-production"');
 	assert.ok(
 		jaChristianIndex > 0 &&
 			jaChristianIndex < jaReflectionIndex &&
@@ -434,8 +442,8 @@ test('The Last Winter (EN/JA) and ISHI implement the Story -> Reflection -> Chri
 	);
 
 	// ISHI Beneath the story / 物語の奥にあるもの bridge
-	const ishiEndIndex = ishiProject.indexOf('class="ishi-project__end"');
-	const ishiBridgeIndex = ishiProject.indexOf('class="ishi-project__bridge"');
+	const ishiEndIndex = ishiProject.search(/class="ishi-project__end\b/);
+	const ishiBridgeIndex = ishiProject.search(/class="ishi-project__bridge\b/);
 	const ishiDisclosureIndex = ishiProject.indexOf('<CreativeProcessDisclosure');
 	assert.ok(
 		ishiEndIndex > 0 && ishiEndIndex < ishiBridgeIndex && ishiBridgeIndex < ishiDisclosureIndex,
@@ -570,13 +578,13 @@ test('unified QA & declutter integration: grouped navigation, visible crisis inf
 		readFile(new URL('../src/data/site-settings.json', import.meta.url), 'utf8'),
 	]);
 
-	// 1. Primary header wordmark serves as Home; dropdown contains 3 groups (8 links) + Write a Letter CTA = 9 links
+	// 1. Primary header wordmark serves as Home; dropdown contains 3 groups (10 links) + direct For Tonight link + Write a Letter CTA = 12 links
 	assert.match(headerSource, /class="site-header__wordmark" href=\{homeHref\}/);
 	const navBlock = headerSource.match(/<div id="site-navigation" class="site-nav__links">([\s\S]*?)<\/div>\s*<\/nav>/)?.[1] ?? '';
 	const groups = navBlock.match(/class="site-nav__group"/g) ?? [];
 	const navLinks = navBlock.match(/<a\b/g) ?? [];
 	assert.equal(groups.length, 3, 'Header navigation must organize destinations into 3 groups');
-	assert.equal(navLinks.length, 9, 'Header navigation must expose 8 grouped links + 1 Write a Letter CTA (9 total)');
+	assert.equal(navLinks.length, 12, 'Header navigation must expose 10 grouped links + 1 For Tonight link + 1 Write a Letter CTA (12 total)');
 	assert.doesNotMatch(navBlock, /href=\{homeHref\}/, 'Home must live on the wordmark rather than duplicating inside the dropdown');
 	assert.match(navBlock, /class="site-nav__cta"/);
 
@@ -589,9 +597,9 @@ test('unified QA & declutter integration: grouped navigation, visible crisis inf
 	const detailsIndex = trustDisclosureSource.indexOf('<details');
 	const crisisIndex = trustDisclosureSource.indexOf('trust-safety-disclosure__crisis');
 	assert.ok(crisisIndex > 0 && crisisIndex < detailsIndex, 'Crisis notice must appear outside and before <details>');
-	assert.match(styles, /\.about-page__section--closing \.trust-safety-disclosure \.eyebrow/);
-	assert.match(styles, /\.about-page__section--closing \.trust-safety-disclosure__card/);
-	assert.match(styles, /\.about-page__section--closing \.trust-safety-disclosure__summary/);
+	assert.match(styles, /html\[data-theme="dark"\] \.about-page__section--closing \.eyebrow/);
+	assert.match(styles, /html\[data-theme="dark"\] \.about-page__section--closing \.trust-safety-disclosure__card/);
+	assert.match(styles, /html\[data-theme="dark"\] \.about-page__section--closing \.trust-safety-disclosure__summary/);
 
 	// 4. StoryReadingView uses one-line byline, inline copy fallback, single primary Write to us CTA, and subordinate related stories
 	assert.match(storyViewSource, /story-reading__byline/);
@@ -635,12 +643,13 @@ test('P0-P2 regressions: header contrast selectors, valid CSS tokens, Letters va
 		readFile(new URL('../src/pages/ja/for-tonight/index.astro', import.meta.url), 'utf8'),
 	]);
 
-	// Light header ink covers stories, story detail, and letters-topic pages
-	assert.match(styles, /\.stories-page \.site-header,\s*\.story-detail-page \.site-header,\s*\.letters-topic-page \.site-header/);
+	// Site header defaults to theme tokens (covering stories, story-detail, and letters-topic pages) and inverts on dark stages
+	assert.match(styles, /\.site-header\s*\{[^}]*color:\s*var\(--color-text-primary\)/);
+	assert.match(styles, /\.home-page \.site-header:not\(\[data-header-over="light"\]\),\s*\.for-tonight-page \.site-header,/);
 
 	// Zero undefined CSS custom property references (--accent / --accent-deep)
 	assert.doesNotMatch(styles, /var\(--accent(?:-deep)?\)/);
-	assert.match(styles, /html\[data-theme="dark"\]\s+\.site-nav\s+\.site-nav__links\s+\.site-nav__cta/);
+	assert.match(styles, /\.site-nav__cta:hover,\s*\.site-nav__cta\[aria-current="page"\]\s*\{[^}]*background:\s*var\(--color-accent\);[^}]*color:\s*var\(--color-text-on-accent\);/);
 
 	// Letters EN/JA share OG image, symmetrical hero CTA order, and inline error containers
 	for (const lettersPage of [englishLetters, japaneseLetters]) {

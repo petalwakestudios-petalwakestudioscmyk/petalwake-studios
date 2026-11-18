@@ -400,6 +400,16 @@ html[data-theme="dark"] .appearance-toggle__moon {
 	display: none;
 }
 
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme]) .appearance-toggle__sun {
+		display: block;
+	}
+
+	html:not([data-theme]) .appearance-toggle__moon {
+		display: none;
+	}
+}
+
 /* Mobile Toggle Button */
 .site-nav__toggle {
 	display: none;
@@ -745,6 +755,22 @@ html[data-theme="dark"] .newsletter-subscription .ml-form-embedSubmit button:hov
 	background: var(--color-accent-amber) !important;
 	border-color: var(--color-accent-amber) !important;
 	color: #141218 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme]) .newsletter-subscription .ml-form-embedWrapper {
+		color: var(--color-text-primary) !important;
+	}
+
+	html:not([data-theme]) .newsletter-subscription .ml-form-fieldRow input.form-control:focus {
+		outline-color: var(--color-focus) !important;
+	}
+
+	html:not([data-theme]) .newsletter-subscription .ml-form-embedSubmit button:hover {
+		background: var(--color-accent-amber) !important;
+		border-color: var(--color-accent-amber) !important;
+		color: #141218 !important;
+	}
 }
 
 @media (max-width: 480px) {

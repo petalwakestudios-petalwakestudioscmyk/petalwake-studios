@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { readBundledStyles } from './helpers/styles.mjs';
 
 const head = await readFile(new URL('../src/components/BaseHead.astro', import.meta.url), 'utf8');
 const footer = await readFile(new URL('../src/components/SiteFooter.astro', import.meta.url), 'utf8');
 const newsletter = await readFile(new URL('../src/components/NewsletterSubscription.astro', import.meta.url), 'utf8');
 const notFoundEn = await readFile(new URL('../src/pages/404.astro', import.meta.url), 'utf8');
 const notFoundJa = await readFile(new URL('../src/pages/ja/[...path].astro', import.meta.url), 'utf8');
-const styles = await readFile(new URL('../src/styles/studio.css', import.meta.url), 'utf8');
+const styles = await readBundledStyles();
 
 test('MailerLite Universal script is embedded exactly once in BaseHead with account 2791324', () => {
 	const scriptMatches = head.match(/https:\/\/assets\.mailerlite\.com\/js\/universal\.js/g);
@@ -38,10 +39,11 @@ test('404 pages explicitly suppress the newsletter subscription', () => {
 	assert.match(notFoundJa, /<SiteFooter showNewsletter=\{false\} \/>/, 'Japanese 404 should disable newsletter');
 });
 
-test('studio.css styles the newsletter section, MailerLite overrides, and dark mode', () => {
+test('bundled studio styles cover the newsletter section, MailerLite overrides, and dark mode', () => {
 	assert.match(styles, /\.newsletter-subscription\s*\{/, 'should define .newsletter-subscription section styles');
 	assert.match(styles, /\.newsletter-subscription \.ml-form-embedWrapper\s*\{/, 'should style .ml-form-embedWrapper');
 	assert.match(styles, /\.newsletter-subscription \.ml-form-embedSubmit button\s*\{/, 'should style submit button');
 	assert.match(styles, /html\[data-theme="dark"\] \.newsletter-subscription/, 'should include dark theme overrides');
+	assert.match(styles, /html:not\(\[data-theme\]\) \.newsletter-subscription/, 'should include system dark theme fallback');
 	assert.match(styles, /@media \(max-width: 480px\)\s*\{\s*\.newsletter-subscription/, 'should include mobile responsive styles');
 });
