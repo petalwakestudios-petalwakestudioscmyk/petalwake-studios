@@ -74,6 +74,7 @@ const websiteSchema = isHomepage
 			'@id': websiteId,
 			name: 'Petalwake Studios',
 			...(language === 'ja' ? { alternateName: 'ペタルウェイク・スタジオ' } : {}),
+			description,
 			url: canonicalURL.href,
 			inLanguage: language,
 			publisher: { '@id': organizationId },

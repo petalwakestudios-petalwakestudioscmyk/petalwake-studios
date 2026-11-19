@@ -16,7 +16,7 @@ if (!film) throw new Error('The Last Winter film entry is missing from src/data/
 if (!film.productionSteps) throw new Error('The Last Winter production steps are missing from src/data/films.ts.');
 
 const description =
-	'Watch The Last Winter, an animated short film by Petalwake Studios. An elderly woman visits her dying former husband decades after their separation, exploring memory, responsibility, and forgiveness.';
+	'Watch The Last Winter, an animated short film by Petalwake Studios: an elderly woman visits her dying former husband, exploring memory and forgiveness.';
 const organizationId = new URL('/#organization', Astro.site).href;
 const filmJsonLd = {
 	'@context': 'https://schema.org',
@@ -27,7 +27,8 @@ const filmJsonLd = {
 	image: new URL(film.thumbnail, Astro.site).href,
 	inLanguage: 'en',
 	genre: ['Animated Short Film', 'Drama'],
-	director: { '@id': organizationId },
+	creator: { '@id': organizationId },
+	publisher: { '@id': organizationId },
 	productionCompany: { '@id': organizationId },
 	sameAs: [film.youtubeUrl],
 };

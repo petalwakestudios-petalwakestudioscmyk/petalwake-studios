@@ -6,15 +6,16 @@ import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import IshiProject from '../../../components/IshiProject.astro';
 import { MANGA_PROJECTS } from '../../../data/manga';
+import { ja } from '../../../i18n/ja';
 
 const language = 'en' as const;
 const titles = {
 	en: 'ISHI: Prologue 01, Silence | Original Manga by Petalwake Studios',
-	ja: '『ISHI 石』オリジナルマンガ | Petalwake Studios',
+	ja: ja.metadata.ishiTitle,
 };
 const descriptions = {
-	en: 'Read ISHI: Prologue 01, Silence (13 pages), an original science-fiction mystery manga from Petalwake Studios about isolation, memory, and a forgotten stone—free in English and Japanese.',
-	ja: '記憶と発見、そして地表の下で待ち続けるものを描く、Petalwake Studiosのオリジナルマンガ『ISHI 石』を読む。',
+	en: 'Read ISHI: Prologue 01, Silence (13 pages), a bilingual sci-fi mystery manga from Petalwake Studios about isolation, memory, and a forgotten stone.',
+	ja: ja.metadata.ishiDescription,
 };
 const ishi = MANGA_PROJECTS.find((project) => project.id === 'ishi');
 if (!ishi?.coverImage) throw new Error('The ISHI cover image is missing from src/data/manga.ts.');

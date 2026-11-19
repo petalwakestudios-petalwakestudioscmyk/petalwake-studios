@@ -5,7 +5,7 @@ import BaseHead from '../../../components/BaseHead.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import StoryReadingView from '../../../components/StoryReadingView.astro';
-import { getAllStorySlugs, getStoryBySlug, storyPath } from '../../../data/stories';
+import { getAllStorySlugs, getStoryBySlug, STORY_FORMAT_INFOS, storyPath } from '../../../data/stories';
 import { getStoryPublishingInfo } from '../../../data/stories/authors';
 
 export function getStaticPaths() {
@@ -31,7 +31,12 @@ const articleJsonLd = {
 	inLanguage: 'ja',
 	headline: content.title,
 	description: content.metaDescription,
+	genre: STORY_FORMAT_INFOS[story.format].label.ja,
 	datePublished: story.publishedDate,
+	isPartOf: {
+		'@type': 'CollectionPage',
+		'@id': new URL('/ja/stories/', Astro.site).href,
+	},
 	mainEntityOfPage: {
 		'@type': 'WebPage',
 		'@id': new URL(currentPath, Astro.site).href,

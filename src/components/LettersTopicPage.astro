@@ -89,7 +89,13 @@ const topicJsonLd = {
 	'@type': 'Article',
 	inLanguage: locale,
 	headline: title,
+	alternativeHeadline: subtitle,
 	description: content.metaDescription,
+	isPartOf: {
+		'@type': 'CollectionPage',
+		'@id': new URL(lettersBase, Astro.site).href,
+		name: locale === 'ja' ? '手紙' : 'Letters',
+	},
 	mainEntityOfPage: {
 		'@type': 'WebPage',
 		'@id': new URL(topicPath, Astro.site).href,

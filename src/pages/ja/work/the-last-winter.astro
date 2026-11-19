@@ -26,7 +26,8 @@ const filmJsonLd = {
 	image: new URL('/images/the-last-winter-thumbnail.webp', Astro.site).href,
 	inLanguage: 'ja',
 	genre: ['アニメーション短編映画', 'ドラマ'],
-	director: { '@id': organizationId },
+	creator: { '@id': organizationId },
+	publisher: { '@id': organizationId },
 	productionCompany: { '@id': organizationId },
 	sameAs: [filmUrl],
 };

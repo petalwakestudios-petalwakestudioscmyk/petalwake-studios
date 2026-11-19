@@ -12,20 +12,26 @@ import { buildLettersHref } from '../i18n/routing';
 
 const organizationId = new URL('/#organization', Astro.site).href;
 const pageUrl = new URL('/discover-hope/', Astro.site).href;
+const heroImageUrl = new URL('/images/discover-hope/dawn-shoreline-1440.webp', Astro.site).href;
 const webPageJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'WebPage',
 	name: `Discover Hope | ${SITE_TITLE}`,
 	description: DISCOVER_HOPE_DESCRIPTION,
 	url: pageUrl,
+	image: heroImageUrl,
 	inLanguage: 'en',
 	publisher: { '@id': organizationId },
 };
 const faqPageJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'FAQPage',
+	name: `Honest Questions About Christianity — Discover Hope | ${SITE_TITLE}`,
+	description: DISCOVER_HOPE_DESCRIPTION,
 	inLanguage: 'en',
 	url: pageUrl,
+	image: heroImageUrl,
+	publisher: { '@id': organizationId },
 	mainEntity: DISCOVER_HOPE_QUESTIONS.map((item) => ({
 		'@type': 'Question',
 		name: item.en.question,

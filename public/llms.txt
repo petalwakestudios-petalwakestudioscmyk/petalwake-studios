@@ -15,16 +15,25 @@
 
 ## Original Works
 - Films Archive: https://petalwakestudios.com/work/ (JA: https://petalwakestudios.com/ja/work/)
-- The Last Winter (Animated Short Film): https://petalwakestudios.com/work/the-last-winter/ (JA: https://petalwakestudios.com/ja/work/the-last-winter/)
+- The Last Winter（最後の冬）(Animated Short Film): https://petalwakestudios.com/work/the-last-winter/ (JA: https://petalwakestudios.com/ja/work/the-last-winter/)
 - Manga Archive: https://petalwakestudios.com/manga/ (JA: https://petalwakestudios.com/ja/manga/)
-- ISHI: Prologue 01, Silence (13-page Bilingual Sci-Fi Manga + external Volume I reading via pixiv): https://petalwakestudios.com/featured-work/ishi/ (JA: https://petalwakestudios.com/ja/featured-work/ishi/)
+- ISHI: Prologue 01, Silence / ISHI 石：プロローグ01「静寂」(13-page Bilingual Sci-Fi Manga + external Volume I reading via pixiv): https://petalwakestudios.com/featured-work/ishi/ (JA: https://petalwakestudios.com/ja/featured-work/ishi/)
 - Stories Anthology (Short Fiction, Poetry, Personal Narrative): https://petalwakestudios.com/stories/ (JA: https://petalwakestudios.com/ja/stories/)
-- Featured Artwork Gallery (Scripture-Inspired Visual Art): https://petalwakestudios.com/artwork/ (JA: https://petalwakestudios.com/ja/artwork/)
+  - The Pilgrim of the Eighth Station（八合目の巡礼）: https://petalwakestudios.com/stories/the-pilgrim-of-the-eighth-station/ (JA: https://petalwakestudios.com/ja/stories/the-pilgrim-of-the-eighth-station/)
+  - The Keeper of the Green Sprout（緑の芽の守り手）: https://petalwakestudios.com/stories/the-keeper-of-the-green-sprout/ (JA: https://petalwakestudios.com/ja/stories/the-keeper-of-the-green-sprout/)
+  - The Constellation of Empty Cups（空の器の星座）: https://petalwakestudios.com/stories/the-constellation-of-empty-cups/ (JA: https://petalwakestudios.com/ja/stories/the-constellation-of-empty-cups/)
+  - The Shoot Beneath the Frost（霜の下の萌芽）: https://petalwakestudios.com/stories/the-shoot-beneath-the-frost/ (JA: https://petalwakestudios.com/ja/stories/the-shoot-beneath-the-frost/)
+  - The Petal and the Current（ひとひらの行方）: https://petalwakestudios.com/stories/the-petal-and-the-current/ (JA: https://petalwakestudios.com/ja/stories/the-petal-and-the-current/)
+  - From Familiarity to Grace（知識から恵みへ）: https://petalwakestudios.com/stories/from-familiarity-to-grace/ (JA: https://petalwakestudios.com/ja/stories/from-familiarity-to-grace/)
+  - Abyss（深淵）: https://petalwakestudios.com/stories/abyss/ (JA: https://petalwakestudios.com/ja/stories/abyss/)
+- Featured Artwork Gallery (Scripture-Inspired Visual Art, 12 plates across Little Lights & Eternal Light): https://petalwakestudios.com/artwork/ (JA: https://petalwakestudios.com/ja/artwork/)
 
 ## Reflection, Faith & Correspondence
-- For Tonight (Quiet late-evening reflections, Scripture, and prayer): https://petalwakestudios.com/for-tonight/ (JA: https://petalwakestudios.com/ja/for-tonight/)
-- Discover Hope (Christian gospel overview & honest questions FAQ): https://petalwakestudios.com/discover-hope/ (JA: https://petalwakestudios.com/ja/discover-hope/)
-- Letters (Private correspondence desk, LINE link, and Twelve Questions): https://petalwakestudios.com/letters/ (JA: https://petalwakestudios.com/ja/letters/)
+- For Tonight / 今夜のために (Quiet late-evening reflections, Scripture, and prayer): https://petalwakestudios.com/for-tonight/ (JA: https://petalwakestudios.com/ja/for-tonight/)
+  - When You Feel Alone（一人だと感じるとき）: https://petalwakestudios.com/for-tonight/when-you-feel-alone/ (JA: https://petalwakestudios.com/ja/for-tonight/when-you-feel-alone/)
+- Discover Hope / 希望を見つける (Christian gospel overview & 8 honest questions FAQ): https://petalwakestudios.com/discover-hope/ (JA: https://petalwakestudios.com/ja/discover-hope/)
+- Letters / 手紙 (Private correspondence desk, LINE link, and Twelve Questions essays): https://petalwakestudios.com/letters/ (JA: https://petalwakestudios.com/ja/letters/)
+  - Twelve Questions topics under `/letters/<topic>/` and `/ja/letters/<topic>/`: loneliness (孤独), belonging (居場所), anxiety (不安), loss (喪失), forgiveness (赦し), regret (後悔), hope (希望), meaning (生きる意味), love (愛), wounds (傷), memory (記憶), home (帰る場所)
 
 ## Production Transparency, Collaboration & Privacy
 - Every released work carries project-specific authorship and AI production disclosures detailing human creative direction and where generative tools assisted production.

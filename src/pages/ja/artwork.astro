@@ -18,9 +18,18 @@ const galleryJsonLd = {
 	name: ja.artwork.metadataTitle,
 	description,
 	url: new URL('/ja/artwork/', Astro.site).href,
+	image: new URL(socialImage.image, Astro.site).href,
 	inLanguage: 'ja',
 	creator: { '@id': organizationId },
 	publisher: { '@id': organizationId },
+	hasPart: ARTWORK.map((item) => ({
+		'@type': 'VisualArtwork',
+		name: item.scriptureReferenceJa ? `${item.titleJa}（${item.scriptureReferenceJa}）` : item.titleJa,
+		description: item.altJa,
+		image: new URL(item.image, Astro.site).href,
+		artform: 'デジタルビジュアルアート',
+		creator: { '@id': organizationId },
+	})),
 };
 ---
 
