@@ -49,7 +49,7 @@ export const ishiCopy = {
 		copySuccess: 'リンクをコピーしました',
 		copyFailure: 'リンクをコピーできませんでした。アドレスバーからコピーしてください。',
 		shareTitle: '『ISHI 石』プロローグ01「静寂」',
-		shareText: 'Petalwake Studiosのオリジナルマンガ『ISHI 石』を読む。',
+		shareText: 'Petalwake Studiosのオリジナル漫画『ISHI 石』を読む。',
 		shareUnavailable: '共有機能を利用できません。以下の方法をお選びください。',
 		shareEmail: 'メール',
 	},

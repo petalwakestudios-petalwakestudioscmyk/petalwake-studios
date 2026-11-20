@@ -2,7 +2,7 @@ import type { CollaborationInterestArea, LetterTopic } from '../lib/contact-cont
 
 export const contactTopicLabels: Record<'en' | 'ja', Record<LetterTopic, string>> = {
 	en: {
-		work: 'Petalwake’s work',
+		work: 'Petalwake’s work or phrasing',
 		life: 'Life',
 		anxiety_loneliness: 'Anxiety or loneliness',
 		expectations: 'Family or social expectations',
@@ -14,7 +14,7 @@ export const contactTopicLabels: Record<'en' | 'ja', Record<LetterTopic, string>
 		other: 'Something else',
 	},
 	ja: {
-		work: 'ペタルウェイクの作品',
+		work: 'Petalwakeの作品・日本語について',
 		life: '人生について',
 		anxiety_loneliness: '不安や孤独について',
 		expectations: '家族や周囲からの期待',

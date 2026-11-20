@@ -1,6 +1,6 @@
 # Petalwake Studios (ペタルウェイク・スタジオ)
 
-> Petalwake Studios is an independent bilingual creative studio making original stories across film, animation, manga, and visual art in English and Japanese.
+> Petalwake Studios is an independent, founder-led, Christian-founded creative studio based in the United States, creating original human-directed stories across film, animation, manga, prose, and visual art for English- and Japanese-speaking readers, with generative AI tools assisting portions of production and translation.
 
 ## Studio Overview
 - Official Site: https://petalwakestudios.com/
@@ -35,8 +35,10 @@
 - Letters / 手紙 (Private correspondence desk, LINE link, and Twelve Questions essays): https://petalwakestudios.com/letters/ (JA: https://petalwakestudios.com/ja/letters/)
   - Twelve Questions topics under `/letters/<topic>/` and `/ja/letters/<topic>/`: loneliness (孤独), belonging (居場所), anxiety (不安), loss (喪失), forgiveness (赦し), regret (後悔), hope (希望), meaning (生きる意味), love (愛), wounds (傷), memory (記憶), home (帰る場所)
 
-## Production Transparency, Collaboration & Privacy
+## Production Transparency, Cultural Positioning, Collaboration & Privacy
+- Petalwake Studios is based in the United States and approaches Japanese language and culture as learners; Japanese text and translations are currently prepared with AI-assisted language tools under human direction and await independent native Japanese editorial review.
 - Every released work carries project-specific authorship and AI production disclosures detailing human creative direction and where generative tools assisted production.
+- Christian faith shapes the studio's worldview, while creative works stand on their own and explicit faith sections (Discover Hope, For Tonight) are clearly identified for voluntary reading by visitors of any background.
 - Petalwake Studios serves as the editorial home for ISHI while full volumes are published externally on pixiv.
 - Collaboration opportunities on /collaborate/ are voluntary and unpaid unless explicitly agreed in writing beforehand; creators retain 100% copyright in shared links and original works.
 - Letters are private by default and never published as testimonials or used to train generative AI models without explicit consent.

@@ -1,9 +1,9 @@
 export const SITE_TITLE = "Petalwake Studios";
 export const TURNSTILE_SITE_KEY = import.meta.env?.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 export const SITE_DESCRIPTION =
-	"Petalwake Studios is an independent creative studio making original stories across film, animation, manga, and art. Stories that awaken wonder.";
+	"Petalwake Studios is an independent U.S. studio shaped by Christian hope, creating original manga, short films, stories, and art in English and Japanese.";
 export const ABOUT_DESCRIPTION =
-	"Learn about Petalwake Studios' approach to storytelling across film, animation, manga, and art, and the Christian convictions that guide our work.";
+	"Learn about Petalwake Studios—an independent, Christian-founded U.S. studio creating stories across film, manga, and art with humble bilingual care.";
 export const MANGA_DESCRIPTION =
 	"Read ISHI: Prologue 01, Silence on Petalwake Studios and explore complete volumes externally on pixiv, in English and Japanese.";
 export const WORK_DESCRIPTION =
@@ -19,7 +19,7 @@ export const FOR_TONIGHT_DESCRIPTION =
 export const FOR_TONIGHT_ALONE_DESCRIPTION =
 	"A quiet reflection, Scripture, and prayer for nights when you feel alone—and an invitation to discover hope or write a private letter to Petalwake Studios.";
 export const CREATIVE_PROCESS_DESCRIPTION =
-	"Learn how Petalwake Studios creates human-directed stories across film, manga, and art, how AI tools assist production, and our vision for collaboration.";
+	"How Petalwake Studios creates human-directed stories, where AI tools assist production and translation, and our vision for future collaboration.";
 export const PRIVACY_DESCRIPTION =
 	"Read Petalwake Studios' privacy policy on private letters, collaboration inquiries, outbound reading links, analytics, and third-party embeds.";
 export const COLLABORATE_DESCRIPTION =

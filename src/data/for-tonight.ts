@@ -69,7 +69,7 @@ export const FOR_TONIGHT_ENTRIES: ForTonightEntry[] = [
 				scriptureHeading: '今夜のための聖書のことば',
 				scriptureQuote:
 					'「主は打ち砕かれた心の近くにおられ、たましいの砕かれた者を救われる。」',
-				scriptureReference: '詩篇 34篇18節（Petalwake Studiosによる訳）',
+				scriptureReference: '詩篇 34篇18節（聖書箇所の参考訳）',
 				scriptureNote:
 					'聖書の詩篇には、恐れや孤独のなかで神に正直な心を打ち明けた人々の祈りが数多く記されています。神は、強い言葉ではなく、砕かれた心に近づいてくださる方です。',
 				prayerHeading: '短い祈り（心の中で、あるいは声に出して）',

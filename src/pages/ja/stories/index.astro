@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseHead from '../../../components/BaseHead.astro';
 import ContextualCollaborationCTA from '../../../components/ContextualCollaborationCTA.astro';
+import CreativeDisclosure from '../../../components/CreativeDisclosure.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import StoryFeatured from '../../../components/StoryFeatured.astro';
@@ -97,6 +98,15 @@ const storiesJsonLd = {
 					<p>現在、この形式に該当する作品はありません。</p>
 					<button type="button" class="button button--quiet" data-stories-reset>すべての作品を表示する</button>
 				</div>
+
+				<CreativeDisclosure
+					locale="ja"
+					projectType="story"
+					sourceSlug="stories"
+					compact={true}
+					headingLevel="h2"
+					compactNote="各物語は創設者の原案や手記をもとに、展開や表紙イラスト、日本語訳にAI支援を取り入れて制作しています。詳細は各作品ページに記しています。"
+				/>
 			</section>
 
 			<!-- 手紙の部屋への扉 -->

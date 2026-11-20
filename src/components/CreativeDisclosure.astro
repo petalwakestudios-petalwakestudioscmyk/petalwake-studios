@@ -42,38 +42,48 @@ const isArtworkOnly = activeDisclosure?.scope === 'artwork-only';
 
 const conciseMaterialNotes: Record<string, { en: string; ja: string }> = {
 	artwork: {
-		en: "AI-assisted visual production under Petalwake's creative direction",
-		ja: 'PetalwakeのクリエイティブディレクションによるAIビジュアル制作',
+		en: "AI-generated visual art under Petalwake's creative direction",
+		ja: 'PetalwakeのクリエイティブディレクションによるAI生成ビジュアルアート',
 	},
 	ishi: {
-		en: 'Original concept by Petalwake; AI-assisted dialogue and visual production under human direction',
-		ja: 'Petalwake原案・ディレクション／対話表現の検討と作画にAIツールを使用',
+		en: 'Original concept & direction by Petalwake; dialogue, artwork, and Japanese translation are AI-assisted',
+		ja: 'Petalwake原案・ディレクション／セリフ検討・作画・日本語訳にAI支援を使用',
 	},
 	'the-last-winter': {
 		en: 'Human-directed story and editing; AI-generated visual scenes and musical score',
 		ja: '人の発案・構成・編集／映像シーンと音楽の生成にAIツールを使用',
 	},
+	'for-tonight-artwork': {
+		en: "Page illustration created with AI tools under Petalwake's direction",
+		ja: '情景イラストはPetalwakeのディレクションのもとAIツールで制作',
+	},
+	'discover-hope-artwork': {
+		en: "Page visuals created with AI tools under Petalwake's direction",
+		ja: '情景ビジュアルはPetalwakeのディレクションのもとAIツールで制作',
+	},
+	'letters-artwork': {
+		en: "Topic illustrations created with AI tools under Petalwake's direction",
+		ja: '挿絵はPetalwakeのディレクションのもとAIツールで制作',
+	},
 };
 
 const resolvedConciseNoteByLocale = {
-	en: isArtworkOnly
-		? ''
-		: (compactNoteByLocale?.en ??
-			(locale === 'en' ? compactNote : undefined) ??
-			(workId ? conciseMaterialNotes[workId]?.en : undefined) ??
-			activeDisclosure?.summary.en ??
-			''),
-	ja: isArtworkOnly
-		? ''
-		: (compactNoteByLocale?.ja ??
-			(locale === 'ja' ? compactNote : undefined) ??
-			(workId ? conciseMaterialNotes[workId]?.ja : undefined) ??
-			activeDisclosure?.summary.ja ??
-			''),
+	en:
+		compactNoteByLocale?.en ??
+		(locale === 'en' ? compactNote : undefined) ??
+		(workId ? conciseMaterialNotes[workId]?.en : undefined) ??
+		activeDisclosure?.summary.en ??
+		'',
+	ja:
+		compactNoteByLocale?.ja ??
+		(locale === 'ja' ? compactNote : undefined) ??
+		(workId ? conciseMaterialNotes[workId]?.ja : undefined) ??
+		activeDisclosure?.summary.ja ??
+		'',
 };
 
 const linkLabelByLocale = {
-	en: isArtworkOnly ? 'About the creative process' : 'Creative Process',
+	en: isArtworkOnly ? 'Creative Process' : 'Creative Process',
 	ja: '制作について',
 };
 

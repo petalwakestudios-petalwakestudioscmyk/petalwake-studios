@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseHead from '../../components/BaseHead.astro';
 import ContextualCollaborationCTA from '../../components/ContextualCollaborationCTA.astro';
+import CreativeDisclosure from '../../components/CreativeDisclosure.astro';
 import ReflectionCTA from '../../components/ReflectionCTA.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -91,6 +92,14 @@ const workJsonLd = {
 						</div>
 					</article>
 				))}
+				<CreativeDisclosure
+					locale="en"
+					workId="the-last-winter"
+					projectType="film"
+					sourceSlug="films"
+					compact={true}
+					headingLevel="h2"
+				/>
 			</section>
 
 			<ReflectionCTA

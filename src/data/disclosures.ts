@@ -186,6 +186,10 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 			en: 'Artwork and lettering created using PowerPoint and Copilot with human creative direction.',
 			ja: 'PowerPointおよびCopilotを使用し、人間のクリエイティブディレクションのもとで制作された作画とレタリング。',
 		},
+		translationProcess: {
+			en: 'The Japanese edition was prepared with AI-assisted translation under human direction and has not yet undergone independent native Japanese editing.',
+			ja: '日本語版のセリフ翻訳にはAI支援を用いており、日本語話者による独立した編集・校正はまだ経ていません。',
+		},
 		editingAndCuration: {
 			en: 'Final decisions made by Petalwake on story, continuity, chapter direction, and presentation.',
 			ja: '物語、世界観の整合性、章構成、最終的な見せ方に関するPetalwakeによる最終判断。',
@@ -209,11 +213,13 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 				'AI-assisted story and science-fiction setting development',
 				'Substantial AI contribution to dialogue exploration and development',
 				'AI-generated visual artwork and panel imagery',
+				'AI-assisted Japanese translation (awaiting independent native review)',
 			],
 			ja: [
 				'寓話的コンセプトをSFの世界観へ発展させる過程でのAI支援',
 				'対話表現（セリフ）の検討・発展への大きなAIの関与',
 				'AIによって生成されたビジュアルアート・作画',
+				'AI支援による日本語翻訳（日本語話者による独立した校閲前）',
 			],
 		},
 	},
@@ -230,24 +236,32 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 		},
 		labels: ['ai-assisted'],
 		summary: {
-			en: "Based on original stories by a Petalwake curator, adapted with AI assistance to develop their presentation and fit the collection's broader narrative.",
-			ja: 'Petalwakeキュレーターによるオリジナルの物語に基づき、作品集全体の文脈に合わせてAI支援により脚色・推敲された作品。',
+			en: "Based on original stories and concepts by the studio founder, substantially adapted with generative AI to fit the collection's narrative arc; cover art and Japanese editions are also AI-assisted.",
+			ja: 'スタジオ創設者の原案をもとに生成AIを用いて作品集の構成に合わせて大幅に脚色・展開した作品です（表紙イラストおよび日本語版にもAI支援を使用・日本語は独立校閲前）。',
 		},
 		expandedDescription: {
-			en: "These literary works originated from original stories written by the human creator. The creator provided AI with the stories and requested adaptations to develop their presentation and fit the collection's broader narrative. The adaptations were not extensively supervised or individually rewritten by the creator.",
-			ja: 'これらの文学作品は、人間の制作者が書き留めたオリジナルの物語から始まりました。制作者が物語をAIに提供し、作品集全体の文脈に合わせて表現を発展・調和させる脚色を依頼しました。個別の詳細な推敲や大幅な書き直しは行われていません。',
+			en: "These literary works originated from original stories and poems written by the studio founder. The founder provided AI with the source material and requested adaptations to develop their presentation and fit the collection's broader narrative. The adaptations were not extensively supervised or individually rewritten line-by-line by hand, and the Japanese editions were prepared with AI-assisted translation awaiting independent native review.",
+			ja: 'これらの文学作品は、スタジオ創設者が書き留めたオリジナルの物語や詩から始まりました。創設者が原案をAIに提供し、作品集全体の文脈に合わせて表現を発展・調和させる脚色を依頼しています。細部の表現を一行ずつ手作業で書き直したものではなく、日本語版もAI翻訳支援を用いて作成されており、日本語話者による独立した校閲はまだ経ていません。',
 		},
 		creativeOrigin: {
-			en: 'Human-originated: Original story concepts and source material written by the human creator.',
-			ja: '人間による発案：人間の制作者によるオリジナルの物語構想および着想原案。',
+			en: 'Human-originated: Original story concepts and source material written by the studio founder.',
+			ja: '人間による発案：スタジオ創設者によるオリジナルの物語構想および着想原案。',
 		},
 		writingScriptProcess: {
-			en: "AI-assisted literary refinement and adaptation to fit Petalwake's broader narrative.",
-			ja: '作品集全体の文脈に合わせたAI支援による脚色と文章の推敲。',
+			en: "AI-assisted literary adaptation to fit Petalwake's broader collection narrative.",
+			ja: '作品集全体の文脈に合わせたAI支援による脚色と展開。',
+		},
+		visualProduction: {
+			en: 'AI-generated cover illustrations under human creative direction.',
+			ja: '人のディレクションのもとAIツールで生成された表紙イラスト。',
+		},
+		translationProcess: {
+			en: 'Japanese editions were generated with AI-assisted translation and have not yet undergone independent native Japanese review.',
+			ja: '日本語版はAI翻訳支援を用いて作成されており、日本語話者による独立した校閲はまだ行われていません。',
 		},
 		editingAndCuration: {
-			en: 'Petalwake-curated: Editorial direction, collection selection, and presentation.',
-			ja: 'Petalwakeによる監修：編集方針の提示、作品集への選定、最終的な公開判断。',
+			en: 'Petalwake-directed: Editorial direction, collection selection, and final publication approval.',
+			ja: 'Petalwakeによる方針決定：編集方針の提示、作品集への選定、最終的な公開判断。',
 		},
 	},
 
@@ -263,24 +277,28 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 		},
 		labels: ['personal-testimony', 'ai-assisted'],
 		summary: {
-			en: 'Personal testimony by a Petalwake curator. An original personal testimony developed with AI-assisted editorial refinement.',
-			ja: 'Petalwakeキュレーターによる個人の信仰の証し。AI支援による推敲を経て制作された、オリジナルの信仰の証し。',
+			en: 'Personal testimony of the studio founder, developed with AI-assisted editorial drafting and AI-assisted Japanese translation.',
+			ja: 'スタジオ創設者の実際の信仰の歩みに基づく手記。AI支援による文章構成および日本語翻訳（独立校閲前）を経て公開しています。',
 		},
 		expandedDescription: {
-			en: "Personal testimony by a Petalwake curator. The human creator is the source of the testimony and its underlying lived experiences. The published narrative was developed with AI-assisted editorial refinement under the creator's direction. It is not presented as a fictional story or an institutional statement of faith.",
-			ja: 'Petalwakeキュレーターによる個人の信仰の証し。制作者本人の人生経験と信仰の歩みが手記の源泉であり、制作にあたってAIツールの支援を受けて文章の構成・推敲が行われました。架空の物語や形式的な教義の声明ではありません。',
+			en: "Personal testimony of the studio founder. The founder is the source of the testimony and its underlying lived experiences. The published narrative was developed and arranged with AI-assisted editorial refinement under the founder's direction and approval, and the Japanese edition was prepared with AI-assisted translation awaiting independent native review. It is not presented as fiction or an institutional statement of faith.",
+			ja: 'スタジオ創設者による個人の信仰の証しです。創設者本人の人生経験と信仰の歩みが手記の源泉であり、本人の確認と承認のもと、AIツールの支援を受けて文章の構成・推敲を行いました。日本語版はAI翻訳支援を用いて作成されており、日本語話者による独立した校閲はまだ経ていません。架空の物語や形式的な教義の声明ではありません。',
 		},
 		creativeOrigin: {
-			en: 'Human-originated: Personal testimony, spiritual turning point, and lived experiences of the creator.',
-			ja: '人間による発案：制作者本人の人生経験、信仰の転機、実際の歩み。',
+			en: 'Human-originated: Personal testimony, spiritual turning point, and lived experiences of the founder.',
+			ja: '人間による発案：創設者本人の人生経験、信仰の転機、実際の歩み。',
 		},
 		writingScriptProcess: {
-			en: "Original testimony developed with AI-assisted editorial refinement under the creator's direction.",
-			ja: '制作者本人の手記をもとに、AI支援を活用して文章を構成・推敲。',
+			en: "Original testimony developed with AI-assisted editorial refinement under the founder's direction.",
+			ja: '創設者本人の手記をもとに、AI支援を活用して文章を構成・推敲。',
+		},
+		translationProcess: {
+			en: 'Japanese edition prepared with AI-assisted translation, awaiting independent native Japanese review.',
+			ja: '日本語版はAI翻訳支援を用いて作成されており、日本語話者による独立した校閲はまだ行われていません。',
 		},
 		editingAndCuration: {
-			en: 'Human-directed: Directed, reviewed, and approved by the creator.',
-			ja: '人間による監督：制作者本人が内容の方向性を定め、公開を承認。',
+			en: 'Human-directed: Directed, reviewed, and approved by the founder.',
+			ja: '人間による監督：創設者本人が内容を確認し、公開を承認。',
 		},
 	},
 
@@ -385,16 +403,20 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 		labels: ['human-directed-ai-produced', 'ai-generated'],
 		scope: 'artwork-only',
 		summary: {
-			en: "Artwork disclosure: The visual illustration on this page was generated using AI tools under Petalwake's creative direction. The written reflections, scripture selections, and prayers were human-authored and directed.",
-			ja: '挿絵について：このページのビジュアルアートは、PetalwakeのディレクションのもとでAIツールを用いて生成されたものです。文章、聖書箇所の選定、祈りの言葉は人間が執筆・構成しています。',
+			en: "Artwork disclosure: The visual illustration on this page was generated using AI tools under Petalwake's creative direction. The written reflections, scripture selections, and prayers are human-directed, with Japanese text prepared using AI-assisted translation.",
+			ja: '挿絵について：このページの情景イラストは、PetalwakeのディレクションのもとAIツールで生成しています。文章・聖書箇所の選定・祈りの言葉は人間が方向づけ、日本語版の作成にはAI翻訳支援を用いています（日本語話者による独立校閲前）。',
 		},
 		expandedDescription: {
-			en: "Artwork disclosure: The quiet nighttime atmospheric illustration on this page was generated using AI tools under Petalwake's creative direction. This disclosure applies only to the page's visual art; the written reflections, scripture pairings, and prayers were human-authored and human-directed.",
-			ja: '挿絵について：このページの夜更けの情景ビジュアルは、PetalwakeのディレクションのもとでAIツールを用いて生成されたものです。この開示はビジュアルアートのみを対象としており、書かれた省察、聖書箇所、祈りの言葉は人間が執筆・構成しています。',
+			en: "Artwork disclosure: The quiet nighttime atmospheric illustration on this page was generated using AI tools under Petalwake's creative direction. The written reflections, scripture pairings, and prayers are human-directed, while the Japanese edition was prepared with AI-assisted translation awaiting independent native Japanese review.",
+			ja: '挿絵について：このページの夜更けの情景ビジュアルは、PetalwakeのディレクションのもとAIツールで生成しています。省察、聖書箇所、祈りの言葉は人間が方向づけており、日本語版はAI翻訳支援を用いて作成しています（日本語話者による独立した校閲前）。',
 		},
 		visualProduction: {
 			en: "AI-generated atmospheric illustration under Petalwake's creative direction.",
 			ja: 'Petalwakeのクリエイティブディレクションのもと、AIツールを用いて生成された情景イラスト。',
+		},
+		translationProcess: {
+			en: 'Japanese text was prepared with AI-assisted translation and awaits independent native Japanese review.',
+			ja: '日本語の文章はAI翻訳支援を用いて作成されており、日本語話者による独立した校閲前です。',
 		},
 		editingAndCuration: {
 			en: 'Visual curation and page integration by Petalwake Studios.',
@@ -415,20 +437,24 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 		labels: ['human-directed-ai-produced', 'ai-generated'],
 		scope: 'artwork-only',
 		summary: {
-			en: "Artwork disclosure: The atmospheric shoreline and evening imagery on this page were generated using AI tools under Petalwake's creative direction. The theological content and pastoral reflections were human-authored and directed.",
-			ja: '挿絵について：このページの情景ビジュアルは、PetalwakeのディレクションのもとでAIツールを用いて生成されたものです。神学的な解説や文章は人間が執筆・構成しています。',
+			en: "Artwork disclosure: The atmospheric shoreline and evening imagery on this page were generated using AI tools under Petalwake's creative direction. The explanations of Christian faith are human-directed, with Japanese text prepared using AI-assisted translation.",
+			ja: '挿絵について：このページの情景ビジュアルは、PetalwakeのディレクションのもとAIツールで生成しています。キリスト教の解説は人間が方向づけ、日本語版の作成にはAI翻訳支援を用いています（日本語話者による独立校閲前）。',
 		},
 		expandedDescription: {
-			en: "Artwork disclosure: The atmospheric coastal shoreline and evening visuals on this page were generated using AI tools under Petalwake's creative direction. This disclosure applies only to the page's visual imagery; the biblical explanations, gospel reflections, and pastoral content were human-authored and human-directed.",
-			ja: '挿絵について：このページの海岸や夕暮れの情景ビジュアルは、PetalwakeのディレクションのもとでAIツールを用いて生成されたものです。この開示はビジュアルアートのみを対象としており、聖書の解説や福音のメッセージは人間が執筆・構成しています。',
+			en: "Artwork disclosure: The atmospheric coastal shoreline and evening visuals on this page were generated using AI tools under Petalwake's creative direction. The biblical explanations and reflections on Christian faith are human-directed, while the Japanese edition was prepared with AI-assisted translation awaiting independent native Japanese review.",
+			ja: '挿絵について：このページの海岸や夕暮れの情景ビジュアルは、PetalwakeのディレクションのもとAIツールで生成しています。聖書の解説やキリスト教の希望についての文章は人間が方向づけており、日本語版はAI翻訳支援を用いて作成しています（日本語話者による独立した校閲前）。',
 		},
 		visualProduction: {
 			en: "AI-generated shoreline and night imagery under Petalwake's creative direction.",
 			ja: 'Petalwakeのクリエイティブディレクションのもと、AIツールを用いて生成された情景ビジュアル。',
 		},
+		translationProcess: {
+			en: 'Japanese text was prepared with AI-assisted translation and awaits independent native Japanese review.',
+			ja: '日本語の文章はAI翻訳支援を用いて作成されており、日本語話者による独立した校閲前です。',
+		},
 		editingAndCuration: {
 			en: 'Visual curation, sequencing, and theological alignment by Petalwake Studios.',
-			ja: 'Petalwake Studiosによる画像選定、順序構成、および神学的整合性の確認。',
+			ja: 'Petalwake Studiosによる画像選定、順序構成、および内容確認。',
 		},
 	},
 
@@ -445,16 +471,20 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 		labels: ['human-directed-ai-produced', 'ai-generated'],
 		scope: 'artwork-only',
 		summary: {
-			en: "Artwork disclosure: The hero illustrations for the Letters topics were generated using AI tools under Petalwake's creative direction. The written reflections, biblical explanations, and personal correspondence are human-directed.",
-			ja: '挿絵について：各手紙テーマのヘッダーイラストは、PetalwakeのディレクションのもとでAIツールを用いて生成されたものです。文章や聖書の解説、対話の返信は人間が担当しています。',
+			en: "Artwork disclosure: The hero illustrations for the Letters topics were generated using AI tools under Petalwake's creative direction. Written reflections are human-directed (Japanese prepared with AI-assisted translation), and letters are read and answered by a person.",
+			ja: '挿絵について：各手紙テーマのヘッダーイラストは、PetalwakeのディレクションのもとAIツールで生成しています。文章は人間が方向づけ（日本語はAI翻訳支援を使用）、個別のお返事は人が確認してお送りします。',
 		},
 		expandedDescription: {
-			en: "Artwork disclosure: The hero illustrations for the Letters topics were generated using AI tools under Petalwake's creative direction. This disclosure applies only to the artwork; all written topic reflections, biblical passages, and correspondence replies are human-authored and human-directed.",
-			ja: '挿絵について：手紙の各テーマのヘッダーイラストは、PetalwakeのディレクションのもとでAIツールを用いて生成されたものです。この開示は挿絵のみを対象としており、文章や聖書の解説、個別のお返事は人間が担当しています。',
+			en: "Artwork disclosure: The hero illustrations for the Letters topics were generated using AI tools under Petalwake's creative direction. Topic reflections are human-directed (with Japanese versions prepared using AI-assisted translation awaiting independent native review), and all personal correspondence is read and reviewed by a person.",
+			ja: '挿絵について：手紙の各テーマのヘッダーイラストは、PetalwakeのディレクションのもとAIツールで生成しています。各テーマの文章は人間が方向づけており（日本語版はAI翻訳支援を使用・独立校閲前）、お送りいただいたお手紙や個別のお返事は人が担当しています。',
 		},
 		visualProduction: {
 			en: "AI-generated hero illustrations under Petalwake's creative direction.",
 			ja: 'Petalwakeのクリエイティブディレクションのもと、AIツールを用いて生成されたヘッダーイラスト。',
+		},
+		translationProcess: {
+			en: 'Japanese topic essays were prepared with AI-assisted translation and await independent native Japanese review.',
+			ja: '各テーマの日本語エッセイはAI翻訳支援を用いて作成されており、日本語話者による独立した校閲前です。',
 		},
 		editingAndCuration: {
 			en: 'Art curation, theme pairing, and responsive optimization by Petalwake Studios.',

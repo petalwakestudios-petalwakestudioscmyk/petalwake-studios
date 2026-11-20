@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseHead from '../../components/BaseHead.astro';
 import ContextualCollaborationCTA from '../../components/ContextualCollaborationCTA.astro';
+import CreativeDisclosure from '../../components/CreativeDisclosure.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import StoryFeatured from '../../components/StoryFeatured.astro';
@@ -98,6 +99,15 @@ const storiesJsonLd = {
 					<p>No stories match this format right now.</p>
 					<button type="button" class="button button--quiet" data-stories-reset>Show all stories</button>
 				</div>
+
+				<CreativeDisclosure
+					locale="en"
+					projectType="story"
+					sourceSlug="stories"
+					compact={true}
+					headingLevel="h2"
+					compactNote="Stories begin from founder concepts, poems, and testimony, with AI assisting adaptation, cover artwork, and Japanese translation; each work carries its own note."
+				/>
 			</section>
 
 			<!-- Quiet Bridge to Letters -->

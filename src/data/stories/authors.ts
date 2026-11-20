@@ -35,12 +35,12 @@ export function getStoryAuthor(id?: string): StoryAuthor {
 
 export const AI_DISCLOSURE_TEXTS: Record<AiDisclosureTier, { en: string; ja: string }> = {
 	'reimagined-source': {
-		en: 'This story was developed by Petalwake Studios from original source material and concepts, then substantially reimagined with generative AI. Petalwake Studios guided the creative development and is responsible for its publication.',
-		ja: 'この物語は、Petalwake Studiosに提供されたオリジナルの文章や着想をもとに、生成AIを活用して大幅に再構成・制作したものです。Petalwake Studiosが創作の方向性を定め、公開に責任を持っています。',
+		en: 'Adapted from founder concepts by Petalwake Studios with generative AI; cover art and Japanese translation are also AI-assisted.',
+		ja: '創設者の原案をもとに、生成AIを用いてPetalwake Studiosが物語として展開した作品です。表紙イラストと日本語訳にもAI支援を用いています。',
 	},
 	'human-testimony-edited': {
-		en: 'This reflection is based on the genuine personal testimony of the studio founder. The published narrative was developed and arranged by Petalwake Studios with generative AI assistance. Petalwake Studios directed the creative development and is responsible for its publication.',
-		ja: 'この手記は、スタジオ創設者の実際の信仰の証しをもとに、生成AIツールの支援を活用してPetalwake Studiosが文章を構成・執筆したものです。Petalwake Studiosが創作の方向性を定め、公開に責任を持っています。',
+		en: 'Based on the founder’s personal testimony, shaped with AI-assisted editing under Petalwake Studios’ direction; cover art and Japanese translation are also AI-assisted.',
+		ja: '創設者自身の信仰の歩みをもとに、本人の確認とAI支援を経てPetalwake Studiosが構成した手記です。表紙イラストと日本語訳にもAI支援を用いています。',
 	},
 	'human-edited': {
 		en: 'This work was written by a human author and refined with the assistance of language and editorial tools. Petalwake Studios is responsible for its publication.',
