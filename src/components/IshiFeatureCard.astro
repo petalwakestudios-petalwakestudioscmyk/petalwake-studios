@@ -29,7 +29,7 @@ const ishiHref = language === 'ja' ? '/ja/featured-work/ishi/' : ISHI_PATH;
 		/>
 	</a>
 	<div class="work-medium__details">
-		<p class="eyebrow">{language === 'ja' ? 'オリジナルマンガ' : 'Original Manga'} · {status}</p>
+		<p class="eyebrow">{language === 'ja' ? 'オリジナル漫画 · 開発中' : 'Original Manga · In Development'} · {status}</p>
 		<h3>{language === 'ja' ? project.titleJa : project.title} {language === 'en' && <span lang="ja">石</span>}</h3>
 		<p class="ishi-feature__subtitle" lang={language}>{copy.subtitle}</p>
 		<a class="work-medium__link" href={ishiHref} aria-label={accessibleName}>

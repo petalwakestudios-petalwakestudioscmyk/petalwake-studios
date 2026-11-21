@@ -83,10 +83,10 @@ export const MANGA_PROJECTS: MangaProject[] = [
 		coverImage: '/images/releases/ishi/ishi-bilingual-release.png',
 		coverWidth: 1254,
 		coverHeight: 1254,
-		coverAlt: { en: 'ISHI: Prologue 01, Silence bilingual manga cover', ja: '『ISHI 石』プロローグ01「静寂」英日版表紙' },
+		coverAlt: { en: 'ISHI: Prologue 01, Silence bilingual manga concept artwork', ja: '『ISHI 石』プロローグ01「静寂」英日版コンセプトアート' },
 		description: {
-			en: 'A quiet science-fiction mystery about isolation, memory, and a forgotten stone that responds to Ren.',
-			ja: '孤独、記憶、そしてレンに反応する忘れられた石をめぐる、静かなSFミステリー。',
+			en: 'A quiet science-fiction mystery about isolation, memory, and a forgotten stone that responds to Ren. Currently shared as an AI-assisted concept prologue representing the project’s developing visual direction.',
+			ja: '孤独、記憶、そしてレンに反応する忘れられた石をめぐる静かなSFミステリー。現在、本制作に向けた開発段階のビジュアル方向性を伝えるAI支援コンセプト・プロローグとして公開しています。',
 		},
 		href: '/featured-work/ishi/',
 	},

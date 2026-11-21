@@ -5,7 +5,7 @@ export const SITE_DESCRIPTION =
 export const ABOUT_DESCRIPTION =
 	"Learn about Petalwake Studios—an independent, Christian-founded U.S. studio creating stories across film, manga, and art with humble bilingual care.";
 export const MANGA_DESCRIPTION =
-	"Read ISHI: Prologue 01, Silence on Petalwake Studios and explore complete volumes externally on pixiv, in English and Japanese.";
+	"Read ISHI: Prologue 01, Silence—a developing bilingual sci-fi manga concept from Petalwake Studios—and follow future volumes planned for pixiv.";
 export const WORK_DESCRIPTION =
 	"Explore films and visual stories by Petalwake Studios, including The Last Winter, an animated short about memory, responsibility, and forgiveness.";
 export const DISCOVER_HOPE_DESCRIPTION =
@@ -19,7 +19,7 @@ export const FOR_TONIGHT_DESCRIPTION =
 export const FOR_TONIGHT_ALONE_DESCRIPTION =
 	"A quiet reflection, Scripture, and prayer for nights when you feel alone—and an invitation to discover hope or write a private letter to Petalwake Studios.";
 export const CREATIVE_PROCESS_DESCRIPTION =
-	"How Petalwake Studios creates human-directed stories, where AI tools assist production and translation, and our vision for future collaboration.";
+	"How Petalwake Studios has used AI in early development, while aiming to build finished works with human artists and selective creative technology.";
 export const PRIVACY_DESCRIPTION =
 	"Read Petalwake Studios' privacy policy on private letters, collaboration inquiries, outbound reading links, analytics, and third-party embeds.";
 export const COLLABORATE_DESCRIPTION =

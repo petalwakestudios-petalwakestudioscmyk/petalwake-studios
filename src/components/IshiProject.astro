@@ -33,9 +33,10 @@ const collaborateHrefJa = localizedPath('/collaborate/', 'ja');
 const readerCopy = {
 	en: {
 		back: ishiCopy.en.backToFeatured,
-		studio: 'Petalwake Studios · Original Manga',
+		studio: 'Petalwake Studios · Original Manga · In Development',
 		subtitle: ishiCopy.en.subtitle,
 		lead: ishiCopy.en.homeDescription,
+		devNote: 'In development · An AI-assisted concept presentation of ISHI’s story, tone, and visual direction. Petalwake’s goal is to develop the finished manga in collaboration with human artists.',
 		status: 'Available Now',
 		edition: 'English Edition',
 		pageCount: `${pageCount} pages`,
@@ -45,7 +46,7 @@ const readerCopy = {
 		pixivAriaLabel: 'Read Volume I on pixiv (opens external website in a new tab)',
 		pixivMicrocopy: 'Read the complete volume on pixiv.',
 		pixivPendingHeading: 'Complete Volume I · External Reader on pixiv',
-		pixivPendingNote: 'Complete volumes of ISHI will be hosted externally on pixiv while Petalwake remains its editorial home. Until the Volume I link is published, you can read Prologue 01 (13 plates) below.',
+		pixivPendingNote: 'As ISHI continues in development, complete volumes (beginning with Volume I) are planned for external reading on pixiv while Petalwake remains its editorial home. For now, you can read Prologue 01 (13 plates) below.',
 		lettersBridgeHeading: 'Finished reading?',
 		lettersBridgeBody: 'If something in the story stayed with you, you’re welcome to tell us. You don’t need to write much.',
 		lettersBridgeCta: 'Share a thought',
@@ -73,9 +74,10 @@ const readerCopy = {
 	},
 	ja: {
 		back: ishiCopy.ja.backToFeatured,
-		studio: 'Petalwake Studios · オリジナル漫画',
+		studio: 'Petalwake Studios · オリジナル漫画 · 開発中',
 		subtitle: ishiCopy.ja.subtitle,
 		lead: ishiCopy.ja.homeDescription,
+		devNote: 'ビジュアル開発 · プロローグ01は、物語や空気感、視覚的な方向性をお伝えするためにAI支援を用いて制作した開発段階のコンセプト版です。今後の本制作では、人間の漫画家・イラストレーターとの協働による作画を目指しています。',
 		status: '公開中',
 		edition: '日本語版',
 		pageCount: `全${pageCount}ページ`,
@@ -85,7 +87,7 @@ const readerCopy = {
 		pixivAriaLabel: 'pixivで『ISHI』第1巻を読む（新しいタブで外部サイトを開きます）',
 		pixivMicrocopy: '本編（第1巻）の全ページはpixivにて公開しています。',
 		pixivPendingHeading: '第1巻の本編公開について（pixiv）',
-		pixivPendingNote: '『ISHI』の本編は外部サイト（pixiv）での公開を予定しています。リンクの準備が整うまでの間も、このページでプロローグ01（全13ページ）をご覧いただけます。',
+		pixivPendingNote: '『ISHI』は現在開発を進めており、今後の本編（第1巻以降）は外部サイト（pixiv）での公開を予定しています。まずはこのページで、プロローグ01（全13ページ）をご覧ください。',
 		lettersBridgeHeading: '読み終えたあとで',
 		lettersBridgeBody: '物語のなかで心に残った場面や言葉があれば、短い一言でも構いません。よければ、あなたの感じたことをお聞かせください。',
 		lettersBridgeCta: '思ったことを伝える',
@@ -193,12 +195,16 @@ const readerCopy = {
 				</span>
 			</div>
 
+			<p class="ishi-hero__pixiv-note ishi-hero__pixiv-note--pending" data-reader-copy-key="devNote">
+				{readerCopy[language].devNote}
+			</p>
+
 			{activePixivUrl ? (
 				<p class="ishi-hero__pixiv-note" data-reader-copy-key="pixivMicrocopy">
 					{readerCopy[language].pixivMicrocopy}
 				</p>
 			) : (
-				<p class="ishi-hero__pixiv-note ishi-hero__pixiv-note--pending" data-reader-copy-key="pixivPendingNote">
+				<p class="ishi-hero__pixiv-note" data-reader-copy-key="pixivPendingNote">
 					{readerCopy[language].pixivPendingNote}
 				</p>
 			)}
@@ -334,12 +340,12 @@ const readerCopy = {
 			compact={true}
 			headingLevel="h2"
 			compactNoteByLocale={{
-				en: 'Production note: ISHI began with an original concept by Petalwake Studios, with generative AI assisting dialogue exploration, setting development, visual artwork, and Japanese translation under iterative human direction.',
-				ja: '制作について：『ISHI』はPetalwake Studiosの原案から始まり、人の反復的なディレクションのもと、セリフ検討・世界観の発展・作画・日本語訳に生成AIツールを使用しています。',
+				en: 'Visual development note: Prologue 01 is an AI-assisted concept presentation of ISHI’s story and visual direction under Petalwake’s direction. Our goal is to develop the finished manga in collaboration with human artists.',
+				ja: '制作・開発について：プロローグ01は、人のディレクションのもとAI支援を用いて物語と世界観の方向性を形にした開発段階のコンセプト版です。本制作では人間のアーティストとの協働による作画を目指しています。',
 			}}
 			expandedOneByLocale={{
-				en: 'ISHI began with an original allegorical concept created by Petalwake Studios. During development, generative AI tools were used to help explore dialogue, develop the concept into its science-fiction setting, and generate visual artwork.',
-				ja: 'ISHIは、Petalwake Studiosが生み出したオリジナルの寓話的なコンセプトから始まりました。制作の過程では、対話表現の検討、物語をSFの世界観へ発展させる過程、そしてビジュアル制作に生成AIツールを使用しています。',
+				en: 'ISHI began with an original allegorical concept created by Petalwake Studios. The current Prologue 01 release is an AI-assisted concept presentation—sharing the story, atmosphere, and visual direction—with the goal of developing the finished manga in collaboration with human artists. During early development, generative AI tools were used to help explore dialogue, develop the concept into its science-fiction setting, and generate visual artwork.',
+				ja: 'ISHIは、Petalwake Studiosが生み出したオリジナルの寓話的なコンセプトから始まりました。現在公開しているプロローグ01は、今後の本制作において人間のアーティストとの協働による作画を目指しながら、物語や空気感、ビジュアルの方向性を共有するためのAI支援コンセプト版です。初期開発の過程では、対話表現の検討、物語をSFの世界観へ発展させる過程、そしてビジュアル制作に生成AIツールを使用しています。',
 			}}
 			expandedTwoByLocale={{
 				en: 'The process was iterative rather than autonomous: Petalwake repeatedly directed the story, themes, characters, tone, continuity, and visual development through feedback, selection, rejection, and revision. AI contributed substantially to dialogue development and generated the visual artwork, while Petalwake maintained creative direction and made the final decisions about the story and its presentation.',
@@ -363,12 +369,12 @@ const readerCopy = {
 				en: [
 					'AI-assisted story and science-fiction setting development',
 					'Substantial AI contribution to dialogue exploration and development',
-					'AI-generated visual artwork and panel imagery',
+					'AI-generated development artwork and concept panel imagery',
 				],
 				ja: [
 					'寓話的コンセプトをSFの世界観へ発展させる過程でのAI支援',
 					'対話表現（セリフ）の検討・発展への大きなAIの関与',
-					'AIによって生成されたビジュアルアート・作画',
+					'AIによって生成された開発段階のビジュアルアート・コンセプト作画',
 				],
 			}}
 			assistedAreas={[]}

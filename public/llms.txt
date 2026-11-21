@@ -1,6 +1,6 @@
 # Petalwake Studios (ペタルウェイク・スタジオ)
 
-> Petalwake Studios is an independent, founder-led, Christian-founded creative studio based in the United States, creating original human-directed stories across film, animation, manga, prose, and visual art for English- and Japanese-speaking readers, with generative AI tools assisting portions of production and translation.
+> Petalwake Studios is an independent, founder-led, Christian-founded creative studio based in the United States, developing original stories across film, animation, manga, prose, and visual art for English- and Japanese-speaking readers. AI helped prototype and visualize early concepts; as the studio grows, Petalwake intends for its finished works—especially manga and illustrated storytelling—to increasingly be created with human artists, while using AI selectively as an assisting tool.
 
 ## Studio Overview
 - Official Site: https://petalwakestudios.com/
@@ -17,7 +17,7 @@
 - Films Archive: https://petalwakestudios.com/work/ (JA: https://petalwakestudios.com/ja/work/)
 - The Last Winter（最後の冬）(Animated Short Film): https://petalwakestudios.com/work/the-last-winter/ (JA: https://petalwakestudios.com/ja/work/the-last-winter/)
 - Manga Archive: https://petalwakestudios.com/manga/ (JA: https://petalwakestudios.com/ja/manga/)
-- ISHI: Prologue 01, Silence / ISHI 石：プロローグ01「静寂」(13-page Bilingual Sci-Fi Manga + external Volume I reading via pixiv): https://petalwakestudios.com/featured-work/ishi/ (JA: https://petalwakestudios.com/ja/featured-work/ishi/)
+- ISHI: Prologue 01, Silence / ISHI 石：プロローグ01「静寂」(13-page Bilingual Sci-Fi Manga — In Development / AI-assisted concept presentation, with future Volume I reading planned via pixiv): https://petalwakestudios.com/featured-work/ishi/ (JA: https://petalwakestudios.com/ja/featured-work/ishi/)
 - Stories Anthology (Short Fiction, Poetry, Personal Narrative): https://petalwakestudios.com/stories/ (JA: https://petalwakestudios.com/ja/stories/)
   - The Pilgrim of the Eighth Station（八合目の巡礼）: https://petalwakestudios.com/stories/the-pilgrim-of-the-eighth-station/ (JA: https://petalwakestudios.com/ja/stories/the-pilgrim-of-the-eighth-station/)
   - The Keeper of the Green Sprout（緑の芽の守り手）: https://petalwakestudios.com/stories/the-keeper-of-the-green-sprout/ (JA: https://petalwakestudios.com/ja/stories/the-keeper-of-the-green-sprout/)
@@ -37,9 +37,10 @@
 
 ## Production Transparency, Cultural Positioning, Collaboration & Privacy
 - Petalwake Studios is based in the United States and approaches Japanese language and culture as learners; Japanese text and translations are currently prepared with AI-assisted language tools under human direction and await independent native Japanese editorial review.
-- Every released work carries project-specific authorship and AI production disclosures detailing human creative direction and where generative tools assisted production.
+- AI played a meaningful role in prototyping and visualizing Petalwake's early projects, and some published material (such as ISHI: Prologue 01) represents a developing concept presentation rather than final production artwork. Petalwake's long-term goal is for finished visual works—especially manga and illustrated storytelling—to increasingly be created by human artists, with AI used selectively in a supporting role.
+- Every released work carries project-specific authorship and AI production disclosures detailing human creative direction and where generative tools assisted development or production.
 - Christian faith shapes the studio's worldview, while creative works stand on their own and explicit faith sections (Discover Hope, For Tonight) are clearly identified for voluntary reading by visitors of any background.
-- Petalwake Studios serves as the editorial home for ISHI while full volumes are published externally on pixiv.
+- Petalwake Studios serves as the editorial home for ISHI while future full volumes are planned for external reading on pixiv.
 - Collaboration opportunities on /collaborate/ are voluntary and unpaid unless explicitly agreed in writing beforehand; creators retain 100% copyright in shared links and original works.
 - Letters are private by default and never published as testimonials or used to train generative AI models without explicit consent.
 - For Tonight and Letters are creative and Christian spaces, not medical care, clinical therapy, or emergency/crisis intervention.

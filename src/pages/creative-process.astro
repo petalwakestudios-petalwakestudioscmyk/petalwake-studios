@@ -12,42 +12,42 @@ const processSteps = [
 		title: 'Human-created concept',
 		jpTitle: '人が生み出した原案・コンセプト',
 		description:
-			'Every project begins with a human-created concept: a question, allegory, moral tension, memory, or quiet emotional reality worth exploring.',
+			'Every project begins with a human-created idea: writing, sketches, research, references, a moral tension, memory, or quiet emotional reality worth exploring.',
 	},
 	{
 		step: '02',
 		title: 'Human creative direction',
 		jpTitle: '人によるクリエイティブディレクション',
 		description:
-			'Petalwake establishes the thematic grounding, narrative direction, character intent, emotional pacing, and artistic approach.',
+			'Petalwake establishes the thematic grounding, narrative direction, character intent, emotional pacing, and artistic vision.',
 	},
 	{
 		step: '03',
-		title: 'AI-assisted exploration & production',
-		jpTitle: 'AIツールを用いた試作・制作',
+		title: 'Early exploration & prototyping',
+		jpTitle: '初期の試作・ビジュアル開発',
 		description:
-			'Depending on the project, generative AI tools may be used to help explore dialogue or story possibilities, develop settings, generate visual artwork or scenes, or assist with music and language.',
+			'During early development, Petalwake may use sketches, references, experiments, and AI-assisted concepts or prototypes to explore composition, atmosphere, characters, environments, dialogue, and possible visual directions.',
 	},
 	{
 		step: '04',
 		title: 'Human selection & revision',
 		jpTitle: '人による選定・修正',
 		description:
-			'Development is iterative rather than autonomous: Petalwake reviews, selects, rejects, revises, edits, and arranges material through repeated human feedback.',
+			'Development is iterative rather than autonomous: Petalwake reviews, selects, rejects, revises, edits, and refines material to establish a clear creative target.',
 	},
 	{
 		step: '05',
-		title: 'Final decisions by Petalwake',
-		jpTitle: 'Petalwakeによる最終判断',
+		title: 'Moving toward human production',
+		jpTitle: '人間の表現者との本制作へ',
 		description:
-			'Every released film, manga chapter, gallery piece, and written reflection undergoes human review for continuity, tone, and final presentation.',
+			'As projects mature, the goal is to move from conceptual exploration toward finished creative work crafted with human artists, illustrators, writers, filmmakers, designers, and translators—with AI supporting the workflow selectively where appropriate.',
 	},
 	{
 		step: '06',
-		title: 'Future human collaboration',
-		jpTitle: 'これからの人との協働',
+		title: 'Final decisions & honest disclosure',
+		jpTitle: '最終判断と誠実な開示',
 		description:
-			'We hope future Petalwake projects will increasingly include the perspectives and craft of other artists and creators, particularly people who understand Japanese language and culture.',
+			'Every released film, manga chapter, gallery piece, and written work undergoes human review by Petalwake for continuity, tone, and presentation, paired with clear notes on how it was made and its stage of development.',
 	},
 ];
 const pageUrl = new URL('/creative-process/', Astro.site).href;
@@ -84,19 +84,22 @@ const creativeProcessJsonLd = {
 					Creativity begins with people: our questions, grief, wonder, faith, memory, and love for beauty.
 				</p>
 				<p>
-					Petalwake Studios is a small, founder-led independent creative studio based in the United States. Every project starts with a human-created concept and human creative direction. Out of deep respect for our readers, viewers, and the traditions of manga, animation, and visual storytelling, this page explains how our work is made, where generative AI tools assist production and translation, and what we hope for future human collaboration.
+					Petalwake Studios began as an AI-assisted creative project based in the United States. AI played a meaningful role in helping us prototype, visualize, and communicate early ideas that otherwise might not have existed yet. Today, some material published on this site represents those developing visions rather than final production artwork. As Petalwake grows, our long-term direction is clear: we intend for our finished creative works—especially manga and illustrated storytelling—to increasingly be created by human artists, with AI used selectively in a supporting role.
 				</p>
 			</header>
 
 			<section class="about-page__section about-page__section--light" aria-labelledby="human-direction-heading" data-reveal>
-				<p class="eyebrow">01 · Creative direction &amp; responsibility</p>
+				<p class="eyebrow">01 · How ideas grow from prototype to finished work</p>
 				<div>
-					<h2 id="human-direction-heading">Different roles by project, consistent human direction.</h2>
+					<h2 id="human-direction-heading">AI helped establish the vision. Human creativity is where we want it to go.</h2>
 					<p>
-						AI plays different roles across Petalwake projects. In some work it assists with visual production; in others it may help explore dialogue, language, story possibilities, animation, or technical execution. We describe that role as accurately as we can on the individual work.
+						Ideas at Petalwake may begin as writing, sketches, research, references, AI-assisted concepts, experiments, or prototypes. During early development, we may use AI to explore composition, atmosphere, characters, environments, story concepts, or possible visual directions. Those materials help establish a concrete creative target and communicate a story’s intended tone before the resources or collaborators necessary for full production are in place.
 					</p>
 					<p>
-						What remains consistent is Petalwake&rsquo;s responsibility for creative direction: the original intent, the choices made during development, what is accepted or rejected, how material is revised and arranged, and the final decisions about what becomes part of a finished work.
+						As projects mature, our goal is to move from conceptual exploration toward original production work created with human artists, writers, filmmakers, designers, and other collaborators. AI may remain part of our workflow selectively where helpful across appropriate parts of development or production, but it should support the creative process rather than define the creative identity of the studio or remain the primary foundation of our finished visual work.
+					</p>
+					<p>
+						AI plays different roles across Petalwake projects. In our early catalog, it assisted heavily with visual and musical production as well as dialogue exploration; in developing works like <em>ISHI</em>, it helped build a concept presentation to share the world and atmosphere. What remains consistent is Petalwake&rsquo;s responsibility for creative direction: the original intent, the choices made during development, what is accepted or rejected, how material is revised and arranged, and the final decisions about what is shared.
 					</p>
 					<p>
 						Japanese localization and translation: Because Petalwake is a small U.S.-based studio without professional Japanese translators or native editors on staff, Japanese versions of our stories, manga dialogue, and website pages are currently prepared with AI-assisted language tools under human direction and have not yet undergone independent native Japanese review. We approach Japanese language and culture as learners and welcome thoughtful correction.
@@ -108,11 +111,11 @@ const creativeProcessJsonLd = {
 			</section>
 
 			<section class="about-page__section" aria-labelledby="process-sequence-heading" data-reveal>
-				<p class="eyebrow">02 · The production sequence</p>
+				<p class="eyebrow">02 · The creative journey</p>
 				<div>
-					<h2 id="process-sequence-heading">From human-created concept to final decisions.</h2>
+					<h2 id="process-sequence-heading">From early concept and prototyping toward human craft.</h2>
 					<p>
-						While the specific tools vary by project, our process is organized around human-created concept, human creative direction, AI-assisted exploration or production, human selection and revision, and final decisions made by Petalwake.
+						While the specific tools vary by project and stage of development, our goal is for projects to move from human-created ideas and early visual exploration toward predominantly human-crafted production, paired with transparent release notes.
 					</p>
 					<ol class="creative-process-steps" aria-label="Petalwake six-step creative process">
 						{
@@ -136,27 +139,27 @@ const creativeProcessJsonLd = {
 				<div>
 					<h2 id="ai-role-heading">Transparent disclosure by project.</h2>
 					<p>
-						Rather than applying a single blanket claim to every release, we distinguish creative authorship from production across independent dimensions (origin, script, visuals, audio, translation, and curation). We describe how human creative direction and generative AI tools interacted on each individual work using standardized labels:
+						We do not hide or rewrite Petalwake&rsquo;s AI-assisted beginnings. Rather than applying a single blanket claim to every release, we distinguish creative authorship, developmental stage, and production across independent dimensions (origin, script, visuals, audio, translation, and curation). We describe how human creative direction and generative AI tools interacted on each individual work using clear labels:
 					</p>
 					<ul class="creative-process-standards-list">
 						<li><strong>Human-authored:</strong> Works whose creative conception and written expression originated directly from a human writer.</li>
-						<li><strong>AI-assisted:</strong> Works where generative tools assisted human creators in exploring expressions, dialogue, or translations under active guidance.</li>
+						<li><strong>AI-assisted:</strong> Works where generative tools assisted human creators in exploring expressions, dialogue, visual development, or translations under active guidance.</li>
 						<li><strong>AI-generated:</strong> Visuals, music, or audio assets generated by AI systems under human aesthetic direction.</li>
-						<li><strong>Human-directed, AI-produced:</strong> Works conceived, sequenced, and edited by human creators, with AI generating the visual or musical assets.</li>
+						<li><strong>Human-directed, AI-produced:</strong> Early studio works conceived, sequenced, and edited by human creators, with AI generating the visual or musical assets.</li>
 						<li><strong>Personal testimony:</strong> Non-fiction personal reflections and spiritual journeys drawn from real lived human experience.</li>
 					</ul>
 					<p>
-						Here is how these principles apply across our catalog:
+						Here is how these principles apply across our current catalog:
 					</p>
 					<ul class="creative-process-project-list">
 						<li>
-							<strong><em>The Last Winter</em> (Animated Short Film):</strong> <em>The Last Winter</em> was developed under human creative direction by Petalwake Studios. Petalwake directed the narrative concept, emotional pacing, selection, revision, editing in iMovie, and final presentation, while generative AI tools assisted with visual scene generation (Google Flow) and musical score generation (Suno). The film itself has no spoken dialogue; the Japanese text on its webpage was prepared with AI-assisted translation.
+							<strong><em>The Last Winter</em> (Animated Short Film):</strong> An early Petalwake release developed under human creative direction by Petalwake Studios. Petalwake directed the narrative concept, emotional pacing, selection, revision, editing in iMovie, and final presentation, while generative AI tools assisted with visual scene generation (Google Flow) and musical score generation (Suno). The film itself has no spoken dialogue; the Japanese text on its webpage was prepared with AI-assisted translation.
 						</li>
 						<li>
-							<strong><em>ISHI</em> (Original Manga):</strong> <em>ISHI</em> began with an original allegorical concept created by Petalwake Studios. During development, generative AI tools were used to help explore dialogue, develop the concept into its science-fiction setting, and generate visual artwork. The process was iterative rather than autonomous: Petalwake repeatedly directed the story, themes, characters, tone, continuity, and visual development through feedback, selection, rejection, and revision. AI contributed substantially to dialogue development and generated the visual artwork (assembled and lettered using PowerPoint and Copilot), while Petalwake maintained creative direction and made the final decisions about the story and its presentation. The Japanese edition was prepared with AI-assisted translation and has not yet undergone independent native Japanese editing.
+							<strong><em>ISHI</em> (Original Manga · In Development):</strong> <em>ISHI</em> began with an original allegorical concept created by Petalwake Studios. The currently published <em>Prologue 01: Silence</em> is an <strong>AI-assisted concept presentation</strong> created to communicate the story, atmosphere, tone, and visual direction, with the goal of developing the finished manga in collaboration with human artists. During early development, generative AI tools were used to help explore dialogue, develop the concept into its science-fiction setting, and generate visual artwork. The process was iterative rather than autonomous: Petalwake repeatedly directed the story, themes, characters, tone, continuity, and visual development through feedback, selection, rejection, and revision. AI contributed substantially to dialogue development and generated the current development artwork (assembled and lettered using PowerPoint and Copilot), while Petalwake maintained creative direction and made the final decisions about the story and its presentation. The Japanese edition was prepared with AI-assisted translation and has not yet undergone independent native Japanese editing.
 						</li>
 						<li>
-							<strong>Featured Artwork Gallery:</strong> The visual artwork in the gallery was generated using AI tools under Petalwake&rsquo;s creative direction. Petalwake develops or selects the concepts, directs the visual approach, iterates on generated results, selects and revises material, curates the collection, and makes the final presentation decisions.
+							<strong>Featured Artwork Gallery:</strong> The visual artwork in this early gallery was generated using AI tools under Petalwake&rsquo;s creative direction. Petalwake develops or selects the concepts, directs the visual approach, iterates on generated results, selects and revises material, curates the collection, and makes the final presentation decisions.
 						</li>
 						<li>
 							<strong>Stories (物語):</strong> Our literary works begin with original concepts, poems, and personal notes written by the studio founder. Within <em>The Wonder of Grace</em>, five fictional stories were substantially adapted from those founder seeds with generative AI to fit the collection&rsquo;s narrative arc; the founder set the creative direction and selected what to publish, though those adaptations were not individually rewritten line-by-line by hand. <em>From Familiarity to Grace</em> is based on the founder&rsquo;s real personal testimony, developed and arranged with AI-assisted editorial drafting under the founder&rsquo;s direction and approval. The poem <em>Abyss</em> was written in English by the founder with light AI editorial refinement. Across the Stories catalog, cover illustrations were generated with AI tools under human direction, and Japanese editions were prepared with AI-assisted translation (awaiting independent native Japanese review). Every story carries an individual production note, and genuine future human contributors will be credited individually.
@@ -172,14 +175,14 @@ const creativeProcessJsonLd = {
 			</section>
 
 			<section class="about-page__section about-page__section--light" aria-labelledby="respect-for-artists-heading" data-reveal>
-				<p class="eyebrow">04 · Respect for artists &amp; future collaboration</p>
+				<p class="eyebrow">04 · Respect for artists &amp; the road ahead</p>
 				<div>
 					<h2 id="respect-for-artists-heading">Technology does not replace the value of human artists.</h2>
 					<p>
-						We do not believe AI replaces the value, calling, lived experience, or irreplaceable craft of human artists. Japan has a rich and deeply respected tradition of manga artists, animators, illustrators, composers, and storytellers, and we hold that craft in high regard.
+						We are grateful for the role AI played in helping Petalwake explore and share ideas early on, and we do not believe AI replaces the value, calling, lived experience, or irreplaceable craft of human artists. Japan has a rich and deeply respected tradition of manga artists, animators, illustrators, composers, and storytellers, and we hold that craft in high regard.
 					</p>
 					<p>
-						We hope future Petalwake projects will increasingly include the perspectives and craft of other artists and creators, particularly people who understand Japanese language and culture.
+						As Petalwake moves forward, we do not intend for AI-generated artwork to remain the primary foundation of our finished visual work. We want finished projects—especially manga and illustrated storytelling—to increasingly depend upon original human creative work and collaboration. We hope future Petalwake projects will increasingly include the perspectives and craft of other artists and creators, particularly people who understand Japanese language and culture.
 					</p>
 					<p>
 						As Petalwake grows, future opportunities for creative collaboration will be shared clearly when they become available.
