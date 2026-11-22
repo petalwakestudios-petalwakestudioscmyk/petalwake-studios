@@ -59,10 +59,10 @@ const catalogueStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slu
 							{t.heroOverline}
 						</p>
 						<h1 class="home-stage__title" id="hero-title" data-hero-enter>
-							心の静かな場所に届く<br /><em>物語を。</em>
+							心に残る物語を、<br /><em>ひとつずつ。</em>
 						</h1>
 						<p class="home-stage__lead" data-hero-enter>
-							{t.tagline} キリスト教の希望に根ざしながら、物語・短編アニメ・漫画・アートを日英で届ける独立系クリエイティブスタジオです。
+							キリスト教の希望を土台に、物語・短編アニメ・漫画・アートを日英で届ける独立系クリエイティブスタジオです。
 						</p>
 						<div class="home-stage__actions" data-hero-enter>
 							<a
@@ -75,10 +75,10 @@ const catalogueStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slu
 							</a>
 						</div>
 					</div>
-					<aside class="home-stage__aside" aria-label="今夜のための静かな入り口" data-hero-enter>
-						<p class="home-stage__aside-label">深夜の余白 · 今夜のこと</p>
+					<aside class="home-stage__aside" aria-label="今夜のために" data-hero-enter>
+						<p class="home-stage__aside-label">今夜のために · 深夜の灯り</p>
 						<p>
-							眠れない夜や、言葉にできない疲れを感じるときは、静かな言葉と聖書の一節、短い祈りが置かれた場所へどうぞ。
+							眠れない夜や、言葉にならない疲れを抱えているときに。短い言葉と聖書の一節、祈りを置いています。
 						</p>
 						<a href={localizedPath('/for-tonight/', 'ja')}>今夜のための部屋へ <span aria-hidden="true">→</span></a>
 					</aside>
@@ -88,8 +88,8 @@ const catalogueStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slu
 			<section class="home-manifesto" aria-labelledby="studio-intro-title" data-reveal>
 				<div class="section-wrap home-manifesto__grid">
 					<div class="home-manifesto__index">
-						<p class="eyebrow">スタジオについて · ご自身のペースで</p>
-						<span class="home-manifesto__ja-stamp">余白と、微かな灯り</span>
+						<p class="eyebrow">スタジオについて</p>
+						<span class="home-manifesto__ja-stamp">ペタルウェイク・スタジオ</span>
 					</div>
 					<div class="home-manifesto__body">
 						<h2 id="studio-intro-title" set:html={t.studioHeading} />
@@ -181,9 +181,7 @@ const catalogueStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slu
 									『ISHI 石』
 									<span class="exhibition-plate__subtitle">{ishiText.subtitle}</span>
 								</h3>
-								<p>
-									{ishiText.homeDescription} 本制作では人間のアーティストとの協働を目指しており、現在はAI支援による開発段階のコンセプト版プロローグを公開しています。
-								</p>
+								<p>{ishiText.homeDescription}</p>
 								<div class="exhibition-plate__actions">
 									<a class="button button--primary" href="/ja/featured-work/ishi/">
 										{t.readIshi} <span aria-hidden="true">→</span>
@@ -296,16 +294,16 @@ const catalogueStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slu
 						>
 							<div>
 								<span class="home-sanctuary__card-num">01 · 眠れない夜に</span>
-								<h3>今夜、少し心が重く感じる方へ</h3>
-								<p>気持ちを整理しなくて大丈夫です。今の状態に合わせて選べる短い言葉と聖書の静かな箇所を置いています。</p>
+								<h3>今夜のために</h3>
+								<p>今の気持ちに合わせて選べる短い言葉と聖書の一節、祈りを置いています。</p>
 							</div>
 							<span class="home-sanctuary__card-cta">{t.readForTonight} <span aria-hidden="true">→</span></span>
 						</a>
 						<a class="home-sanctuary__card" href="/ja/letters/#letters-topics-directory">
 							<div>
-								<span class="home-sanctuary__card-num">02 · 12の問いと対話</span>
-								<h3>手紙の部屋・LINEで話す</h3>
-								<p>孤独、後悔、赦し、記憶など12の問いのエッセイ。お名前なし・返信不要でも送れる手紙とLINEをご用意しています。</p>
+								<span class="home-sanctuary__card-num">02 · 12の問いと手紙</span>
+								<h3>手紙・LINEで話す</h3>
+								<p>孤独、後悔、赦し、記憶など12の問い。お名前なし・返信不要でも送れる手紙とLINEをご用意しています。</p>
 							</div>
 							<span class="home-sanctuary__card-cta">手紙・LINEの部屋へ <span aria-hidden="true">→</span></span>
 						</a>
@@ -318,7 +316,7 @@ const catalogueStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slu
 							<div>
 								<span class="home-sanctuary__card-num">03 · キリスト教の希望</span>
 								<h3>希望を見つける</h3>
-								<p>すべての作品の土台にあるイエス・キリストの福音を、よくある疑問とともに嘘のない言葉で綴っています。</p>
+								<p>作品の根底にあるイエス・キリストの福音と、よくある疑問をまとめました。</p>
 							</div>
 							<span class="home-sanctuary__card-cta">{t.readGospel} <span aria-hidden="true">↗</span></span>
 						</a>

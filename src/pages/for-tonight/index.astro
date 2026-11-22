@@ -36,7 +36,7 @@ const forTonightJsonLd = {
 			title={`For Tonight | ${SITE_TITLE}`}
 			description={FOR_TONIGHT_DESCRIPTION}
 			image="/images/for-tonight/quiet-apartment-night-1440.webp"
-			imageAlt="A quiet Japanese apartment at night with soft rain on the balcony window and a warm table lamp beside a cup of tea."
+			imageAlt="A Japanese apartment at night with soft rain on the balcony window and a warm table lamp beside a cup of tea."
 			imageWidth={1440}
 			imageHeight={810}
 			jsonLd={forTonightJsonLd}
@@ -60,8 +60,8 @@ const forTonightJsonLd = {
 							今夜が少し重く感じるなら、ここで少し休んでください。
 						</p>
 						<p class="for-tonight-hero__lead">
-							A quiet place for late evenings when the day has taken a lot out of you—with brief
-							reflections, words from Scripture, and a simple prayer.
+							A place for late evenings when the day has taken a lot out of you—brief reflections,
+							Scripture, and a simple prayer.
 						</p>
 						<AmbientNightAudio locale="en" />
 					</div>
@@ -73,13 +73,13 @@ const forTonightJsonLd = {
 							sizes="(max-width: 820px) 92vw, 48vw"
 							width="1440"
 							height="810"
-							alt="A quiet Japanese room late at night with rain on the window, distant city lights, and a warm table lamp beside a cup of tea."
+							alt="A Japanese room late at night with rain on the window, distant city lights, and a warm table lamp beside a cup of tea."
 							loading="eager"
 							fetchpriority="high"
 							decoding="async"
 						/>
 						<figcaption class="for-tonight-visual__caption">
-							<span lang="ja">夜更けの静かな部屋で。今夜すべてを解決しなくても大丈夫です。</span>
+							<span lang="ja">夜更けの部屋で。今夜すべてを解決しなくても大丈夫です。</span>
 							<span>It is late. You do not have to solve everything tonight.</span>
 						</figcaption>
 					</figure>
@@ -123,7 +123,7 @@ const forTonightJsonLd = {
 								</div>
 								<div class="for-tonight-feeling__links">
 									<a href={buildLettersHref('en', { from: 'for-tonight', type: 'for-tonight', topic: state.topic })}>
-										Write a quiet letter about this <span aria-hidden="true">↗</span>
+										Write a letter about this <span aria-hidden="true">↗</span>
 									</a>
 									<a href="/discover-hope/">
 										Explore Discover Hope <span aria-hidden="true">↗</span>
@@ -137,7 +137,7 @@ const forTonightJsonLd = {
 
 			<section class="for-tonight-list" aria-labelledby="for-tonight-readings-title" data-reveal>
 				<div class="section-heading">
-					<p class="eyebrow">Quiet readings</p>
+					<p class="eyebrow">Evening readings</p>
 					<h2 id="for-tonight-readings-title">Available tonight</h2>
 				</div>
 				<div class="for-tonight-grid">
@@ -151,7 +151,7 @@ const forTonightJsonLd = {
 							</h3>
 							<p>{entry.summaries.en}</p>
 							<a class="for-tonight-card__cta" href={localizedPath(`/for-tonight/${entry.slug}/`, 'en')}>
-								<span>Read quietly</span>
+								<span>Read</span>
 								<span aria-hidden="true">→</span>
 							</a>
 						</article>
@@ -160,14 +160,14 @@ const forTonightJsonLd = {
 			</section>
 
 			<section class="for-tonight-stop" aria-labelledby="for-tonight-stop-title" data-reveal>
-				<p class="eyebrow">A quiet stopping point · <span lang="ja">ここで休んでも大丈夫です</span></p>
+				<p class="eyebrow">A stopping point · <span lang="ja">ここで休んでも大丈夫です</span></p>
 				<h2 id="for-tonight-stop-title">It is okay to stop here for tonight.</h2>
 				<p lang="ja" class="for-tonight-stop__jp">今日はここまででも大丈夫です。</p>
 				<p>
-					You do not have to decide anything, write anything, or click another link tonight. If simply sitting in the quiet for a few minutes was enough, you are welcome to close this page and rest.
+					You do not have to decide anything, write anything, or click another link tonight. If pausing here for a few minutes was enough, close this page and rest.
 				</p>
 				<p class="for-tonight-stop__boundary">
-					For Tonight offers quiet creative and Christian reflection rather than emergency intervention, medical care, or professional counseling. If you are facing urgent danger or acute distress, please reach out to local emergency or healthcare services where you live.
+					For Tonight offers creative and Christian reflection rather than emergency intervention, medical care, or professional counseling. If you are facing urgent danger or acute distress, please reach out to local emergency or healthcare services where you live.
 				</p>
 			</section>
 

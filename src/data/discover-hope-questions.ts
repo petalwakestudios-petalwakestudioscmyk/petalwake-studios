@@ -146,7 +146,7 @@ export const DISCOVER_HOPE_QUESTIONS: readonly DiscoverHopeQuestion[] = [
 			shortAnswer:
 				'祈りとは、特別な宗教用語や正しい作法を並べることではなく、あなたを造られた神にそのままの心で語りかけることです。',
 			detail:
-				'「助けてください」「寂しいです」「あなたが本当にいるなら教えてください」という一言も、立派な祈りです。言葉が出てこない夜は、ただ静かにため息をつくだけでも、神はその心の声を知っておられると聖書は語っています。',
+				'「助けてください」「寂しいです」「あなたが本当にいるなら教えてください」という一言も、立派な祈りです。言葉が出てこない夜は、ただため息をつくだけでも、神はその心の声を知っておられると聖書は語っています。',
 			scripture: '詩篇 62篇8節・ローマ人への手紙 8章26節',
 		},
 		en: {
@@ -154,7 +154,7 @@ export const DISCOVER_HOPE_QUESTIONS: readonly DiscoverHopeQuestion[] = [
 			shortAnswer:
 				'Prayer is not performing religious formulas or polished words; it is speaking honestly to the God who made you.',
 			detail:
-				'A quiet “help me,” “I feel alone tonight,” or “if You are there, show me” is a real prayer. Scripture even says that when we do not know what words to pray, God understands the unspoken groaning of the heart.',
+				'A simple “help me,” “I feel alone tonight,” or “if You are there, show me” is a real prayer. Scripture even says that when we do not know what words to pray, God understands the unspoken groaning of the heart.',
 			scripture: 'Psalm 62:8 · Romans 8:26',
 		},
 	},

@@ -167,12 +167,12 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 		},
 		labels: ['human-directed-ai-produced', 'ai-assisted'],
 		summary: {
-			en: 'An original human-conceived biblical science-fiction work in development. Prologue 01 is an AI-assisted concept presentation sharing the story and visual direction, while finished manga artwork is intended to be created with human artists.',
-			ja: '人間が考案した聖書のモチーフとSFの世界観をもとに開発中のオリジナル作品。現在公開中のプロローグ01は、物語とビジュアルの方向性を共有するためのAI支援によるコンセプト版であり、本制作では人間のアーティストとの協働による作画を目指しています。',
+			en: 'An original biblical science-fiction work in development. Prologue 01 is an AI-assisted concept presentation sharing the story and visual direction, while future manga production aims to grow through collaboration with independent artists and creators.',
+			ja: '聖書のモチーフとSFの世界観をもとに開発中のオリジナル作品。現在公開中のプロローグ01は、物語とビジュアルの方向性を共有するためのAI支援によるコンセプト版であり、今後の本制作では独立系のアーティストやクリエイターとの協働を目指しています。',
 		},
 		expandedDescription: {
-			en: 'ISHI began with an original allegorical concept created by Petalwake Studios. The currently published Prologue 01 is an AI-assisted concept presentation—sharing the story, atmosphere, and visual direction—with the goal of developing the finished manga in collaboration with human artists. During early development, generative AI tools were used to help explore dialogue, develop the concept into its science-fiction setting, and generate development artwork. The process was iterative rather than autonomous: Petalwake repeatedly directed the story, themes, characters, tone, continuity, and visual development through feedback, selection, rejection, and revision. AI contributed substantially to dialogue development and generated the current development artwork, while Petalwake maintained creative direction and made the final decisions about the story and its presentation.',
-			ja: 'ISHIは、Petalwake Studiosが生み出したオリジナルの寓話的なコンセプトから始まりました。現在公開中のプロローグ01は、今後の本制作において人間のアーティストとの協働による作画を目指しながら、物語や空気感、ビジュアルの方向性を伝えるためのAI支援コンセプト版です。初期開発の過程では、対話表現の検討、物語をSFの世界観へ発展させる過程、そして開発ビジュアルの制作に生成AIツールを使用しています。制作はAIに任せた自動的なものではなく、物語、テーマ、登場人物、トーン、世界観の整合性、ビジュアル表現について、Petalwakeが繰り返し方向性を示し、生成された内容を選び、却下し、修正しながら進めています。AIは対話表現の発展に大きく関わり、現在の開発ビジュアルはAIによって生成されていますが、作品全体のクリエイティブディレクションと最終的な判断はPetalwakeが行っています。',
+			en: 'ISHI began with an original allegorical concept created by Petalwake Studios. The currently published Prologue 01 is an AI-assisted concept presentation—sharing the story, atmosphere, and visual direction—while we seek to grow future manga production in collaboration with independent artists and creators. During early development, generative AI tools were used to help explore dialogue, develop the concept into its science-fiction setting, and generate development artwork. The process was iterative rather than autonomous: Petalwake repeatedly directed the story, themes, characters, tone, continuity, and visual development through feedback, selection, rejection, and revision. AI contributed substantially to dialogue development and generated the current development artwork, while Petalwake maintained creative direction and made the final decisions about the story and its presentation.',
+			ja: 'ISHIは、Petalwake Studiosが生み出したオリジナルの寓話的なコンセプトから始まりました。現在公開中のプロローグ01は、今後の本制作において独立系のアーティストやクリエイターとの協働を目指しながら、物語や空気感、ビジュアルの方向性を伝えるためのAI支援コンセプト版です。初期開発の過程では、対話表現の検討、物語をSFの世界観へ発展させる過程、そして開発ビジュアルの制作に生成AIツールを使用しています。制作はAIに任せた自動的なものではなく、物語、テーマ、登場人物、トーン、世界観の整合性、ビジュアル表現について、Petalwakeが繰り返し方向性を示し、生成された内容を選び、却下し、修正しながら進めています。AIは対話表現の発展に大きく関わり、現在の開発ビジュアルはAIによって生成されていますが、作品全体のクリエイティブディレクションと最終的な判断はPetalwakeが行っています。',
 		},
 		creativeOrigin: {
 			en: 'Human-originated: The biblical motif (David and Goliath) and science-fiction concept originated with the human creator.',
@@ -407,8 +407,8 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 			ja: '挿絵について：このページの情景イラストは、PetalwakeのディレクションのもとAIツールで生成しています。文章・聖書箇所の選定・祈りの言葉は人間が方向づけ、日本語版の作成にはAI翻訳支援を用いています（日本語話者による独立校閲前）。',
 		},
 		expandedDescription: {
-			en: "Artwork disclosure: The quiet nighttime atmospheric illustration on this page was generated using AI tools under Petalwake's creative direction. The written reflections, scripture pairings, and prayers are human-directed, while the Japanese edition was prepared with AI-assisted translation awaiting independent native Japanese review.",
-			ja: '挿絵について：このページの夜更けの情景ビジュアルは、PetalwakeのディレクションのもとAIツールで生成しています。省察、聖書箇所、祈りの言葉は人間が方向づけており、日本語版はAI翻訳支援を用いて作成しています（日本語話者による独立した校閲前）。',
+			en: "Artwork disclosure: The nighttime illustration on this page was generated using AI tools under Petalwake's creative direction. The written reflections, scripture pairings, and prayers are directed by Petalwake, while the Japanese edition was prepared with AI-assisted translation awaiting independent native Japanese review.",
+			ja: '挿絵について：このページの夜更けの情景ビジュアルは、PetalwakeのディレクションのもとAIツールで生成しています。省察、聖書箇所、祈りの言葉はPetalwakeが方向づけており、日本語版はAI翻訳支援を用いて作成しています（日本語話者による独立した校閲前）。',
 		},
 		visualProduction: {
 			en: "AI-generated atmospheric illustration under Petalwake's creative direction.",

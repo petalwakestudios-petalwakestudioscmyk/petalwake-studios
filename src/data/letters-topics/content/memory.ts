@@ -45,7 +45,7 @@ export const memory: TopicContentByLocale = {
 		invitationLead: '記憶は、書くことで少し形になることがあります。',
 		metaTitle: '記憶について考える | Petalwake Letters',
 		metaDescription:
-			'忘れたくないもの。忘れたいもの。思い出と「忘れられる」ことへの恐れについて、イザヤ書の言葉から静かに考えます。',
+			'忘れたくないもの。忘れたいもの。思い出と「忘れられる」ことへの恐れを、イザヤ書の言葉から見つめ直します。',
 	},
 	en: {
 		questions: ['Is there a word, moment, or place that still returns to you unexpectedly?'],

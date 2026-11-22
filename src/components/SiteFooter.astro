@@ -29,12 +29,12 @@ const {
 } = Astro.props;
 
 const closingNote = locale === 'ja'
-	? 'まずは作品をそのままに。問いも、対話も、ご自身のペースで。'
+	? 'まずは作品から。問いも、希望への扉も、いつでも開いています。'
 	: 'Experience first. Questions welcome. Hope available.';
 
 const studioIdentityNote = locale === 'ja'
-	? 'アメリカを拠点とする独立系スタジオ · キリスト教の希望に根ざして'
-	: 'Independent studio in the United States · Shaped by Christian hope';
+	? '独立系クリエイティブスタジオ · キリスト教の世界観を土台に'
+	: 'Independent Christian-founded studio · English & Japanese';
 ---
 
 {showConversationCta && <GlobalConversationCTA locale={locale} sourcePath={pathname} />}
@@ -51,7 +51,7 @@ const studioIdentityNote = locale === 'ja'
 				<span>{SITE_TITLE}</span>
 			</a>
 			<p class="site-footer__motto">
-				{locale === 'ja' ? '心の静かな場所に届く、物語を。' : 'Stories That Awaken Wonder.'}
+				{locale === 'ja' ? '心に残る物語を、ひとつずつ。' : 'Stories That Awaken Wonder.'}
 			</p>
 			<p class="site-footer__discipline">{labels.footerDiscipline}</p>
 			<p class="site-footer__discipline">{studioIdentityNote}</p>

@@ -23,7 +23,7 @@ export function getIshiPage(value: string | null | undefined): number {
 export const ishiCopy = {
 	en: {
 		subtitle: 'Prologue 01: Silence',
-		homeDescription: 'A quiet science-fiction mystery about isolation, memory, connection, and a forgotten stone that responds to one person alone.',
+		homeDescription: 'A science-fiction mystery about isolation, memory, connection, and a forgotten stone that responds to one person alone.',
 		share: 'Share ISHI',
 		backToFeatured: 'Back to Featured Work',
 		readAccessible: 'Read ISHI: Prologue 01, Silence',
@@ -39,7 +39,7 @@ export const ishiCopy = {
 	},
 	ja: {
 		subtitle: 'プロローグ01：静寂',
-		homeDescription: '孤独、記憶、つながり、そして、ただ一人に反応する忘れられた石をめぐる静かなSFミステリー。',
+		homeDescription: '孤独、記憶、つながり、そして、ただ一人に反応する忘れられた石をめぐるSFミステリー。',
 		share: 'ISHIをシェア',
 		backToFeatured: '注目作品に戻る',
 		readAccessible: '『ISHI 石』プロローグ01「静寂」を読む',

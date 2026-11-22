@@ -60,7 +60,7 @@ export const home: TopicContentByLocale = {
 		invitationLead: '「今さら」と思っている話ほど、聞かせてもらえたらと思います。',
 		metaTitle: '帰る場所について考える | Petalwake Letters',
 		metaDescription:
-			'遠くまで来てしまったと思うとき。放蕩息子のたとえ話から、「今さら戻れない」という気持ちと、帰ることのできる場所について静かに考えます。',
+			'遠くまで来てしまったと思うとき。放蕩息子のたとえ話から、「今さら戻れない」という気持ちと、帰ることのできる場所を見つめます。',
 	},
 	en: {
 		questions: ['Have you ever thought, “It’s too late for me to go back now”?'],

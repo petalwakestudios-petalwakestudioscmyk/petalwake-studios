@@ -167,13 +167,13 @@ const intentStarters: Record<Locale, Record<SafeIntent, string>> = {
 	ja: {
 		topic: 'このテーマについて、今考えていることを書いてみたいと思いました。\n\n',
 		faith: 'キリスト教や聖書について、ひとつ聞いてみたいことがあります。\n\n',
-		listen: '返信はなくても大丈夫ですが、誰かに静かに読んでほしくて書いています。\n\n',
+		listen: '返信はなくても大丈夫ですが、誰かに読んでほしくて書いています。\n\n',
 		anonymous: '誰にも話せなかったことですが、匿名で少しだけ書いてみます。\n\n',
 	},
 	en: {
 		topic: 'I wanted to share what has been on my mind about this topic:\n\n',
 		faith: 'I have an honest question about Christianity or the Bible:\n\n',
-		listen: 'I do not need a reply, but I wanted someone to quietly read this:\n\n',
+		listen: 'I do not need a reply, but I wanted someone to read this:\n\n',
 		anonymous: 'Something I haven’t been able to say out loud, written anonymously:\n\n',
 	},
 };

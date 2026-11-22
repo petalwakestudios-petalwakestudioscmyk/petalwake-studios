@@ -44,7 +44,7 @@ export const regret: TopicContentByLocale = {
 		invitationLead: '誰かに話すことで、少し整理できることもあります。',
 		metaTitle: '後悔について考える | Petalwake Letters',
 		metaDescription:
-			'過去を変えられないなら、どう生きればいい？ 責任と恥の違い、そしてペテロの物語から、やり直しについて静かに考えます。',
+			'過去を変えられないなら、どう生きればいい？ 責任と恥の違い、そしてペテロの物語から、やり直しについて考えます。',
 	},
 	en: {
 		questions: ['Do you ever wish you could go back?'],

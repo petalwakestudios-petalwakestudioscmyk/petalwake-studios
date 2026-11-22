@@ -56,7 +56,7 @@ export const loneliness: TopicContentByLocale = {
 		invitationLead: 'うまくまとまっていなくても大丈夫です。',
 		metaTitle: '孤独について考える | Petalwake Letters',
 		metaDescription:
-			'誰かと一緒にいても、ひとりだと感じるとき。「知られること」と「見捨てられないこと」について、聖書とイエスの姿から静かに考えます。',
+			'誰かと一緒にいても、ひとりだと感じるとき。「知られること」と「見捨てられないこと」を、聖書とイエスの姿から見つめます。',
 	},
 	en: {
 		questions: ['When do you feel as though no one truly knows you?'],
@@ -113,6 +113,6 @@ export const loneliness: TopicContentByLocale = {
 		invitationLead: 'It does not need to be organized.',
 		metaTitle: 'Loneliness | Petalwake Letters',
 		metaDescription:
-			'When you feel alone even in company. A quiet reflection on being known without performing, and on how the Bible and Jesus speak to it.',
+			'When you feel alone even in company. A reflection on being known without performing, and on how the Bible and Jesus speak to it.',
 	},
 };

@@ -41,7 +41,7 @@ export const FOR_TONIGHT_FEELINGS: readonly ForTonightFeelingState[] = [
 			scriptureQuote: '“I will both lay me down in peace, and sleep: for thou, Lord, only makest me dwell in safety.”',
 			scriptureReference: 'Psalm 4:8',
 			scriptureNote: 'An ancient nighttime psalm spoken when safety and rest felt out of reach.',
-			prayer: '“God, my mind will not quiet down tonight. Help me set down what I cannot solve before morning, and give my heart a quiet place to rest.”',
+			prayer: '“God, my mind will not settle down tonight. Help me set down what I cannot solve before morning, and give my heart a place to rest.”',
 		},
 	},
 	{
@@ -81,7 +81,7 @@ export const FOR_TONIGHT_FEELINGS: readonly ForTonightFeelingState[] = [
 		en: {
 			label: 'I want someone to listen',
 			reflection:
-				'Sometimes we do not need advice or a quick fix—only someone to quietly hear what has been sitting in our chest. Even unfinished thoughts matter.',
+				'Sometimes we do not need advice or a quick fix—only someone to hear what has been sitting in our chest. Even unfinished thoughts matter.',
 			scriptureQuote: '“The Lord is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.”',
 			scriptureReference: 'Psalm 34:18',
 			scriptureNote: 'Scripture describes God not as a distant judge keeping score from afar, but as One who draws near to the hurting.',
@@ -94,11 +94,11 @@ export const FOR_TONIGHT_FEELINGS: readonly ForTonightFeelingState[] = [
 		ja: {
 			label: '誰にも会いたくない',
 			reflection:
-				'人と関わること自体がつらく、すべての連絡や視線から離れてしまいたい夜もあります。ここで誰かと無理につながる必要はありません。静かに一人でいる時間も守られていいのです。',
+				'人と関わること自体がつらく、すべての連絡や視線から離れてしまいたい夜もあります。ここで誰かと無理につながる必要はありません。一人で過ごす時間も守られていいのです。',
 			scriptureQuote: '「神よ、私のたましいは黙ってあなたを待ちます。私の救いはあなたから来るからです。」',
 			scriptureReference: '詩篇 62篇1節（聖書の言葉より）',
 			scriptureNote: '無理に言葉を紡がなくても、沈黙のままで神の前にいることができます。',
-			prayer: '「神様、今は人と話す元気がありません。誰の目も気にしなくていい静かな場所で、私の心を守ってください。」',
+			prayer: '「神様、今は人と話す元気がありません。誰の目も気にしなくていい場所で、私の心を守ってください。」',
 		},
 		en: {
 			label: 'I do not want to see anyone',
@@ -129,7 +129,7 @@ export const FOR_TONIGHT_FEELINGS: readonly ForTonightFeelingState[] = [
 			scriptureQuote: '“The Lord is merciful and gracious, slow to anger, and plenteous in mercy.”',
 			scriptureReference: 'Psalm 103:8',
 			scriptureNote: 'Christian hope is not grounded in punishing ourselves enough to deserve peace, but in receiving God’s mercy.',
-			prayer: '“God, quiet the voice that keeps condemning me tonight. Help me bring my regrets to Your mercy instead of carrying them alone.”',
+			prayer: '“God, silence the voice that keeps condemning me tonight. Help me bring my regrets to Your mercy instead of carrying them alone.”',
 		},
 	},
 	{
@@ -164,7 +164,7 @@ export const FOR_TONIGHT_FEELINGS: readonly ForTonightFeelingState[] = [
 			scriptureQuote: '「私は信じます。不信仰な私をお助けください。」',
 			scriptureReference: 'マルコの福音書 9章24節（聖書の言葉より）',
 			scriptureNote: '聖書のなかでも、イエスの前に進み出た人が「信じきれない自分」を正直に打ち明け、イエスはその人を受け止められました。',
-			prayer: '「もし神様、あなたが本当におられるなら、どうか私の心にも分かるように、静かにあなたのことを教えてください。」',
+			prayer: '「もし神様、あなたが本当におられるなら、どうか私の心にも分かるように、あなたのことを教えてください。」',
 		},
 		en: {
 			label: 'I do not know if God is there',
@@ -173,7 +173,7 @@ export const FOR_TONIGHT_FEELINGS: readonly ForTonightFeelingState[] = [
 			scriptureQuote: '“Lord, I believe; help thou mine unbelief.”',
 			scriptureReference: 'Mark 9:24',
 			scriptureNote: 'Even in the Gospels, Jesus welcomed a father who admitted his doubt in the very middle of his prayer.',
-			prayer: '“God, if You are truly there and if You know me, help me see what is true in a quiet, honest way.”',
+			prayer: '“God, if You are truly there and if You know me, help me see what is true.”',
 		},
 	},
 ];

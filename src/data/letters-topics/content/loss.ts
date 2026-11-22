@@ -45,7 +45,7 @@ export const loss: TopicContentByLocale = {
 		invitationLead: '急がなくて大丈夫です。',
 		metaTitle: '喪失について考える | Petalwake Letters',
 		metaDescription:
-			'大切なものを失ったあとに残るもの。悲しみに期限をつけず、ラザロの出来事とイエスの涙から、死と希望について静かに考えます。',
+			'大切なものを失ったあとに残るもの。悲しみに期限をつけず、ラザロの出来事とイエスの涙から、死と希望に向き合います。',
 	},
 	en: {
 		questions: ['Do you ever find yourself still searching, in some way, for something you have lost?'],

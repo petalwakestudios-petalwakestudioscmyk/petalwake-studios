@@ -39,7 +39,7 @@ const forTonightJsonLd = {
 			title={ja.metadata.forTonightTitle}
 			description={ja.metadata.forTonightDescription}
 			image="/images/for-tonight/quiet-apartment-night-1440.webp"
-			imageAlt="雨粒のつく窓の向こうに遠くの街明かりが滲み、小さなランプと温かいお茶が置かれた夜の静かな和室"
+			imageAlt="雨粒のつく窓の向こうに遠くの街明かりが滲み、小さなランプと温かいお茶が置かれた夜の和室"
 			imageWidth={1440}
 			imageHeight={810}
 			jsonLd={forTonightJsonLd}
@@ -61,7 +61,7 @@ const forTonightJsonLd = {
 						<p class="eyebrow">今夜のために · FOR TONIGHT</p>
 						<h1>今夜が少し重く感じるなら、<br />ここで少し休んでください。</h1>
 						<p class="for-tonight-hero__lead">
-							一日を終えて心が疲れている夜、誰にも言えない思いを抱えている夜のために、短い言葉と聖書の箇所、そして静かな祈りを用意しました。
+							一日を終えて心が疲れている夜、誰にも言えない思いを抱えている夜のために、短い言葉と聖書の箇所、祈りを用意しました。
 						</p>
 						<AmbientNightAudio locale="ja" />
 					</div>
@@ -73,13 +73,13 @@ const forTonightJsonLd = {
 							sizes="(max-width: 820px) 92vw, 48vw"
 							width="1440"
 							height="810"
-							alt="雨の降る夜、窓の外に遠くの街の灯りが滲み、小さなランプと湯気の立つ湯呑みが置かれた静かな日本の部屋"
+							alt="雨の降る夜、窓の外に遠くの街の灯りが滲み、小さなランプと湯気の立つ湯呑みが置かれた日本の部屋"
 							loading="eager"
 							fetchpriority="high"
 							decoding="async"
 						/>
 						<figcaption class="for-tonight-visual__caption">
-							<span>夜更けの静かな部屋で。今夜、すべてに答えを出さなくても大丈夫です。</span>
+							<span>夜更けの部屋で。今夜、すべてに答えを出さなくても大丈夫です。</span>
 						</figcaption>
 					</figure>
 				</div>
@@ -93,7 +93,7 @@ const forTonightJsonLd = {
 					<p class="eyebrow">今夜の心の状態から選ぶ</p>
 					<h2 id="for-tonight-feelings-title">今の気持ちに近い言葉はありますか？</h2>
 					<p class="for-tonight-feelings__intro">
-						ひとつ開くと、短い言葉と、聖書の一節、そして静かな祈りが表示されます。全部読む必要はありません。
+						ひとつ開くと、短い言葉と、聖書の一節、祈りが表示されます。全部読む必要はありません。
 					</p>
 				</div>
 				<div class="for-tonight-feelings__list">
@@ -135,7 +135,7 @@ const forTonightJsonLd = {
 
 			<section class="for-tonight-list" aria-labelledby="for-tonight-readings-title" data-reveal>
 				<div class="section-heading">
-					<p class="eyebrow">静かな読みもの</p>
+					<p class="eyebrow">夜の読みもの</p>
 					<h2 id="for-tonight-readings-title">今夜読めるページ</h2>
 				</div>
 				<div class="for-tonight-grid">
@@ -149,7 +149,7 @@ const forTonightJsonLd = {
 							</h3>
 							<p>{entry.summaries.ja}</p>
 							<a class="for-tonight-card__cta" href={localizedPath(`/for-tonight/${entry.slug}/`, 'ja')}>
-								<span>静かに読む</span>
+								<span>読む</span>
 								<span aria-hidden="true">→</span>
 							</a>
 						</article>
@@ -164,7 +164,7 @@ const forTonightJsonLd = {
 					今夜、何かの答えを出したり、メッセージを送ったり、次のページへ進んだりしなくても構いません。ここで少し深呼吸できたなら、このままページを閉じて休んでください。
 				</p>
 				<p class="for-tonight-stop__boundary">
-					「今夜のために」は静かな言葉と信仰の黙想のためのページであり、医療・専門的カウンセリング・緊急対応を行うものではありません。急を要する場合はお住まいの地域の公的窓口や医療機関にご相談ください。
+					「今夜のために」は言葉と信仰の黙想のためのページであり、医療・専門的カウンセリング・緊急対応を行うものではありません。急を要する場合はお住まいの地域の公的窓口や医療機関にご相談ください。
 				</p>
 			</section>
 

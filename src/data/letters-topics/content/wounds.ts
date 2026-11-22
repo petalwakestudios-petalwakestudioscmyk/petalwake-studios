@@ -45,7 +45,7 @@ export const wounds: TopicContentByLocale = {
 		invitationLead: 'ここは、治療や専門的なケアの場ではありません。それでも、読む人がここにいます。',
 		metaTitle: '傷について考える | Petalwake Letters',
 		metaDescription:
-			'見えない傷にも、意味があるのでしょうか。癒しと「なかったことにする」ことの違いを、復活したイエスの傷跡から静かに考えます。',
+			'見えない傷にも、意味があるのでしょうか。癒しと「なかったことにする」ことの違いを、復活したイエスの傷跡から考えます。',
 	},
 	en: {
 		questions: ['Is there a hurt you’re still carrying that no one else can see?'],

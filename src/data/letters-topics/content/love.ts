@@ -57,7 +57,7 @@ export const love: TopicContentByLocale = {
 		invitationLead: '誰かを思い浮かべながら書いてもかまいません。',
 		metaTitle: '愛について考える | Petalwake Letters',
 		metaDescription:
-			'愛されることと、必要とされることは同じ？ 私たちが「愛」と呼ぶものを見つめ直し、聖書が語る愛の始まりについて静かに考えます。',
+			'愛されることと、必要とされることは同じ？ 私たちが「愛」と呼ぶものを見つめ直し、聖書が語る愛の始まりをたどります。',
 	},
 	en: {
 		questions: ['Could you believe you are loved even when you have nothing to give in return?'],

@@ -18,7 +18,7 @@ const featuredStory = getFeaturedStory();
 const remainingStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slug);
 const collection = STORY_COLLECTIONS['the-wonder-of-grace'];
 const lettersHref = localizedPath('/letters/', 'en');
-const description = 'Quiet stories, poems, and essays from Petalwake Studios. Literary reflections on memory, loneliness, forgiveness, and Christian hope.';
+const description = 'Original short stories, poems, and essays from Petalwake Studios on memory, loneliness, forgiveness, and Christian hope.';
 const organizationId = new URL('/#organization', Astro.site).href;
 const storiesJsonLd = {
 	'@context': 'https://schema.org',
@@ -43,7 +43,7 @@ const storiesJsonLd = {
 			title={`Stories | ${SITE_TITLE}`}
 			description={description}
 			image="/images/letters/topics/letters-loss-hero.webp"
-			imageAlt="Two tea cups and an empty floor cushion in a quiet room."
+			imageAlt="Two tea cups and an empty floor cushion in a room."
 			imageWidth={1672}
 			imageHeight={941}
 			jsonLd={storiesJsonLd}
@@ -64,10 +64,7 @@ const storiesJsonLd = {
 				<p class="stories-hero__ja-sub" lang="ja">心に小さな灯りをともす物語、詩、随筆の記録。</p>
 				<div class="stories-hero__welcome">
 					<p>
-						Written for ordinary days and solitary nights. Here you will find short stories, poetry, personal narratives, and reflections that linger on memory, grief, forgiveness, and the quiet arrival of grace.
-					</p>
-					<p>
-						Read at your own pace. You do not have to finish everything today, and you are welcome to pause whenever you need.
+						Short fiction, poetry, and personal essays on memory, grief, forgiveness, and grace.
 					</p>
 				</div>
 			</header>
@@ -110,18 +107,18 @@ const storiesJsonLd = {
 				/>
 			</section>
 
-			<!-- Quiet Bridge to Letters -->
+			<!-- Bridge to Letters -->
 			<section class="stories-letters-doorway" aria-labelledby="stories-doorway-heading" data-reveal>
 				<div class="section-wrap">
 					<div class="stories-letters-doorway__inner">
-						<p class="eyebrow">A Quiet Conversation</p>
+						<p class="eyebrow">Letters</p>
 						<h2 id="stories-doorway-heading">If a story stirred something you carry alone.</h2>
 						<p>
-							Stories often touch the places we could not put into words on our own. If something you read here reminded you of a memory, an unresolved question, or an ache you have carried in silence, our Letters room is open.
+							If something you read here brought to mind a memory, a question, or something you have carried in silence, our Letters room is open.
 						</p>
 						<div class="stories-letters-doorway__actions">
 							<a href={lettersHref} class="button button--primary">
-								<span>Write a Quiet Letter</span>
+								<span>Write a Letter</span>
 								<span aria-hidden="true">→</span>
 							</a>
 							<a href={`${lettersHref}#letters-topics-directory`} class="button button--quiet">
@@ -136,7 +133,7 @@ const storiesJsonLd = {
 			<ContextualCollaborationCTA
 				locale="en"
 				placement="stories-index"
-				body="Writers, editors, illustrators, and Japanese–English literary translators who share a love for contemplative storytelling can introduce themselves here."
+				body="Independent writers, editors, illustrators, and Japanese–English literary translators are welcome to introduce themselves here."
 			/>
 		</main>
 		<SiteFooter showConversationCta={false} />

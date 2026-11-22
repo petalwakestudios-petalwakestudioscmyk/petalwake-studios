@@ -44,7 +44,7 @@ export const meaning: TopicContentByLocale = {
 		invitationLead: '答えがなくても、問いのままで構いません。',
 		metaTitle: '生きる意味について考える | Petalwake Letters',
 		metaDescription:
-			'誰にも評価されなくても、人生に価値はあるのか。成果や比較から少し離れて、聖書が語る人の価値について静かに考えます。',
+			'誰にも評価されなくても、人生に価値はあるのか。成果や比較から離れて、聖書が語る人の価値を見つめます。',
 	},
 	en: {
 		questions: ['Would your life still have value if no one applauded it?'],

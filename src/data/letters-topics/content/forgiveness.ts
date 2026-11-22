@@ -59,7 +59,7 @@ export const forgiveness: TopicContentByLocale = {
 		invitationLead: '書きたくないことは、書かなくて大丈夫です。',
 		metaTitle: '赦しについて考える | Petalwake Letters',
 		metaDescription:
-			'傷つけられたことを、忘れられないとき。赦しは忘れることではない、という前提から、聖書とイエスの十字架を通して静かに考えます。',
+			'傷つけられたことを、忘れられないとき。赦しは忘れることではない、という前提から、聖書とイエスの十字架を通して向き合います。',
 	},
 	en: {
 		questions: ['Does forgiveness mean forgetting?', 'Does it mean pretending we weren’t hurt?'],

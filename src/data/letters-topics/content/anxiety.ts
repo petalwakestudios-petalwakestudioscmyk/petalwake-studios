@@ -44,7 +44,7 @@ export const anxiety: TopicContentByLocale = {
 		invitationLead: 'うまく整理できていなくても、大丈夫です。',
 		metaTitle: '不安について考える | Petalwake Letters',
 		metaDescription:
-			'まだ起きていない明日が怖いとき。先を見通したい気持ちと、今日を生きることについて、イエスの言葉から静かに考えます。',
+			'まだ起きていない明日が怖いとき。先を見通したい気持ちと、今日を生きることについて、イエスの言葉からたどります。',
 	},
 	en: {
 		questions: ['Is there something that hasn’t happened yet that you cannot stop thinking about?'],

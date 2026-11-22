@@ -12,8 +12,8 @@ export const STORY_COLLECTIONS: Record<string, StoryCollection> = {
 			ja: '自力への執着を手放し、思いがけない恵みに出会う物語',
 		},
 		description: {
-			en: 'From mountain pilgrim trails and Tokyo alleys to deep cedar forests, these original stories explore what happens when human striving ends and Christ’s quiet grace meets us in our weakness.',
-			ja: '山深い巡礼路から東京の街角、そして静かな原生林まで。人間の力みが尽きた場所で、キリストの静かな恵みが弱さを包み込む瞬間を描く作品集。',
+			en: 'From mountain pilgrim trails and Tokyo alleys to deep cedar forests, these original stories explore what happens when human striving ends and Christ’s grace meets us in our weakness.',
+			ja: '山深い巡礼路から東京の街角、そして深い原生林まで。人間の力みが尽きた場所で、キリストの恵みが弱さを包み込む瞬間を描く作品集。',
 		},
 		leadStorySlug: 'the-pilgrim-of-the-eighth-station',
 		storySlugs: [
@@ -35,7 +35,7 @@ export const STORY_FORMAT_INFOS: Record<StoryFormat, StoryFormatInfo> = {
 			ja: '短編小説',
 		},
 		description: {
-			en: 'Imaginative literary fiction exploring human hearts and quiet grace.',
+			en: 'Imaginative literary fiction exploring memory, longing, and grace.',
 			ja: '心の機微と日常の情景を描く短編小説。',
 		},
 	},
@@ -57,7 +57,7 @@ export const STORY_FORMAT_INFOS: Record<StoryFormat, StoryFormatInfo> = {
 			ja: '詩',
 		},
 		description: {
-			en: 'Quiet verse for contemplation, unspoken grief, and rest.',
+			en: 'Verse for contemplation, unspoken grief, and rest.',
 			ja: '沈黙と祈りのあいだにある言葉。',
 		},
 	},

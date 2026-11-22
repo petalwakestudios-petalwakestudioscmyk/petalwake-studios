@@ -45,8 +45,8 @@ export const FOR_TONIGHT_ENTRIES: ForTonightEntry[] = [
 			en: 'When You Feel Alone',
 		},
 		summaries: {
-			ja: '周りに人がいても消えない孤独や、誰にも本音を言えない夜のための静かな言葉と聖書の箇所。',
-			en: 'A quiet reflection, Scripture, and prayer for nights when loneliness lingers—even after a day surrounded by people.',
+			ja: '周りに人がいても消えない孤独や、誰にも本音を言えない夜のための言葉と聖書の箇所。',
+			en: 'A reflection, Scripture, and prayer for nights when loneliness lingers—even after a day surrounded by people.',
 		},
 		content: {
 			ja: {
@@ -54,7 +54,7 @@ export const FOR_TONIGHT_ENTRIES: ForTonightEntry[] = [
 				subtitle: '誰にも重荷をかけたくなくて、言葉を飲み込んだ夜に。',
 				metaTitle: '一人だと感じるとき · 今夜のために | Petalwake Studios',
 				metaDescription:
-					'一人で夜を過ごしているとき、あるいは人の輪のなかで孤独を感じているときのための、静かな省察と聖書のことば、そして短い祈り。',
+					'一人で夜を過ごしているとき、あるいは人の輪のなかで孤独を感じているときのための省察と聖書のことば、短い祈り。',
 				empatheticOpening: [
 					'部屋が静まり返った夜、あるいは一日中誰かと顔を合わせていた帰り道に、ふと「自分のことを本当に知っている人は誰もいないのではないか」と感じることがあります。',
 					'誰かに連絡しようか迷って、結局画面を閉じてしまう夜。「こんなことを話したら相手を困らせてしまう」「弱いところを見せたら距離を置かれるかもしれない」——そうやって自分の心をしまい込んできたのなら、今夜ここまで歩いてきただけでも、あなたはたくさんの重さを抱えてきました。',
@@ -76,18 +76,18 @@ export const FOR_TONIGHT_ENTRIES: ForTonightEntry[] = [
 				prayerIntro:
 					'祈りとは、立派な言葉を並べることではありません。もしよければ、今夜このように神に語りかけてみてください。',
 				prayer:
-					'「私を造られた神様。今夜、私はとても一人でいるように感じています。誰にも言えなかった疲れや寂しさを、あなたはすべてご存じです。どうか今夜、私の心のそばにいて、あなたの平安を与えてください。私が一人ではないことを、静かに教えてください。イエスのお名前によって。アーメン。」',
+					'「私を造られた神様。今夜、私はとても一人でいるように感じています。誰にも言えなかった疲れや寂しさを、あなたはすべてご存じです。どうか今夜、私の心のそばにいて、あなたの平安を与えてください。私が一人ではないことを、心に教えてください。イエスのお名前によって。アーメン。」',
 			},
 			en: {
 				title: 'When You Feel Alone',
 				subtitle: 'For the night when you held your words inside so you would not burden anyone.',
 				metaTitle: 'When You Feel Alone · For Tonight | Petalwake Studios',
 				metaDescription:
-					'A quiet reflection, Scripture, and prayer from Petalwake Studios for nights when you feel unseen or alone.',
+					'A reflection, Scripture, and prayer from Petalwake Studios for nights when you feel unseen or alone.',
 				empatheticOpening: [
 					'Sometimes loneliness arrives in a silent room late at night. Other times it arrives on a crowded train or after a long day of smiling around people—when you realize that no one around you knows what you are actually carrying.',
 					'Perhaps you thought about reaching out to someone tonight, then closed your phone because you did not want to be a burden. If you have been hiding your exhaustion behind a calm face, you have been carrying a heavy weight for a long time.',
-					'You do not have to perform or pretend to be strong here. Take a quiet breath.',
+					'You do not have to perform or pretend to be strong here. Take a breath.',
 				],
 				reflectionHeading: 'Known in the place no one else sees',
 				reflection: [
@@ -103,9 +103,9 @@ export const FOR_TONIGHT_ENTRIES: ForTonightEntry[] = [
 					'The Psalms are filled with the honest cries of people who felt forgotten or overwhelmed in the night. God draws near not to those who pretend to have everything together, but to the brokenhearted.',
 				prayerHeading: 'A brief prayer for tonight',
 				prayerIntro:
-					'Prayer does not require polished religious language. If you wish, you can speak to God quietly in your own words, or pray something like this:',
+					'Prayer does not require polished religious language. If you wish, you can speak to God in your own words, or pray something like this:',
 				prayer:
-					'“Living God, tonight I feel very alone. You know the exhaustion and the unspoken thoughts I have carried through this day. Please draw near to me in the quiet of this night, remind me that I am seen and known by You, and teach my heart to rest in the love of Jesus. Amen.”',
+					'“Living God, tonight I feel very alone. You know the exhaustion and the unspoken thoughts I have carried through this day. Please draw near to me tonight, remind me that I am seen and known by You, and teach my heart to rest in the love of Jesus. Amen.”',
 			},
 		},
 	},
@@ -119,8 +119,8 @@ export const FOR_TONIGHT_ENTRIES: ForTonightEntry[] = [
 			en: 'When You Cannot Sleep',
 		},
 		summaries: {
-			ja: '考えごとが止まらず、夜が長く感じられるときのための静かな言葉。',
-			en: 'Quiet words for nights when your thoughts will not slow down.',
+			ja: '考えごとが止まらず、夜が長く感じられるときのための言葉。',
+			en: 'Words for nights when your thoughts will not slow down.',
 		},
 	},
 	{

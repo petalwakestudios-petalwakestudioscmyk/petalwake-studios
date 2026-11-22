@@ -1,12 +1,12 @@
 # Petalwake Studios (ペタルウェイク・スタジオ)
 
-> Petalwake Studios is an independent, founder-led, Christian-founded creative studio based in the United States, developing original stories across film, animation, manga, prose, and visual art for English- and Japanese-speaking readers. AI helped prototype and visualize early concepts; as the studio grows, Petalwake intends for its finished works—especially manga and illustrated storytelling—to increasingly be created with human artists, while using AI selectively as an assisting tool.
+> Petalwake Studios is an independent, Christian-founded creative studio creating original stories, manga, short films, and visual art for Japanese and international audiences. Its Christian worldview is openly part of why it creates. The studio uses modern creative tools, including AI where appropriate, in its current creative process, with a long-term desire to increasingly collaborate with independent artists and creators.
 
 ## Studio Overview
 - Official Site: https://petalwakestudios.com/
 - Japanese Site: https://petalwakestudios.com/ja/
 - About: https://petalwakestudios.com/about/ (JA: https://petalwakestudios.com/ja/about/)
-- Creative Process & AI Disclosure: https://petalwakestudios.com/creative-process/ (JA: https://petalwakestudios.com/ja/creative-process/)
+- Creative Process & Production Notes: https://petalwakestudios.com/creative-process/ (JA: https://petalwakestudios.com/ja/creative-process/)
 - Create With Petalwake (Creative Collaboration): https://petalwakestudios.com/collaborate/ (JA: https://petalwakestudios.com/ja/collaborate/)
 - Privacy Policy: https://petalwakestudios.com/privacy/ (JA: https://petalwakestudios.com/ja/privacy/)
 - YouTube: https://www.youtube.com/@PetalwakeStudios
@@ -29,16 +29,16 @@
 - Featured Artwork Gallery (Scripture-Inspired Visual Art, 12 plates across Little Lights & Eternal Light): https://petalwakestudios.com/artwork/ (JA: https://petalwakestudios.com/ja/artwork/)
 
 ## Reflection, Faith & Correspondence
-- For Tonight / 今夜のために (Quiet late-evening reflections, Scripture, and prayer): https://petalwakestudios.com/for-tonight/ (JA: https://petalwakestudios.com/ja/for-tonight/)
+- For Tonight / 今夜のために (Late-evening reflections, Scripture, and prayer): https://petalwakestudios.com/for-tonight/ (JA: https://petalwakestudios.com/ja/for-tonight/)
   - When You Feel Alone（一人だと感じるとき）: https://petalwakestudios.com/for-tonight/when-you-feel-alone/ (JA: https://petalwakestudios.com/ja/for-tonight/when-you-feel-alone/)
 - Discover Hope / 希望を見つける (Christian gospel overview & 8 honest questions FAQ): https://petalwakestudios.com/discover-hope/ (JA: https://petalwakestudios.com/ja/discover-hope/)
 - Letters / 手紙 (Private correspondence desk, LINE link, and Twelve Questions essays): https://petalwakestudios.com/letters/ (JA: https://petalwakestudios.com/ja/letters/)
   - Twelve Questions topics under `/letters/<topic>/` and `/ja/letters/<topic>/`: loneliness (孤独), belonging (居場所), anxiety (不安), loss (喪失), forgiveness (赦し), regret (後悔), hope (希望), meaning (生きる意味), love (愛), wounds (傷), memory (記憶), home (帰る場所)
 
 ## Production Transparency, Cultural Positioning, Collaboration & Privacy
-- Petalwake Studios is based in the United States and approaches Japanese language and culture as learners; Japanese text and translations are currently prepared with AI-assisted language tools under human direction and await independent native Japanese editorial review.
-- AI played a meaningful role in prototyping and visualizing Petalwake's early projects, and some published material (such as ISHI: Prologue 01) represents a developing concept presentation rather than final production artwork. Petalwake's long-term goal is for finished visual works—especially manga and illustrated storytelling—to increasingly be created by human artists, with AI used selectively in a supporting role.
-- Every released work carries project-specific authorship and AI production disclosures detailing human creative direction and where generative tools assisted development or production.
+- Petalwake Studios is based in the United States and publishes in English and Japanese; Japanese text and translations currently use AI-assisted language tools under studio direction and await independent native Japanese editorial review.
+- The studio uses modern creative tools, including AI where appropriate, in its current creative process, and some published material (such as ISHI: Prologue 01) is an in-development concept presentation. Looking ahead, Petalwake seeks to grow toward greater collaboration with independent artists and creators.
+- Every released work carries project-specific authorship and production notes detailing studio direction and where AI tools assisted development or production.
 - Christian faith shapes the studio's worldview, while creative works stand on their own and explicit faith sections (Discover Hope, For Tonight) are clearly identified for voluntary reading by visitors of any background.
 - Petalwake Studios serves as the editorial home for ISHI while future full volumes are planned for external reading on pixiv.
 - Collaboration opportunities on /collaborate/ are voluntary and unpaid unless explicitly agreed in writing beforehand; creators retain 100% copyright in shared links and original works.

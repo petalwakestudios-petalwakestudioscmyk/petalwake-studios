@@ -53,7 +53,7 @@ export const belonging: TopicContentByLocale = {
 		invitationLead: '居場所の話は、うまく言葉にならないことも多いものです。',
 		metaTitle: '居場所について考える | Petalwake Letters',
 		metaDescription:
-			'「ここにいてもいい」と思える場所とは。所属することと迎えられることの違いを、イエスのたとえ話から静かに考えます。',
+			'「ここにいてもいい」と思える場所とは。所属することと迎えられることの違いを、イエスのたとえ話から考えます。',
 	},
 	en: {
 		questions: ['Is there somewhere you can simply be yourself?'],

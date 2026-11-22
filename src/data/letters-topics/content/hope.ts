@@ -54,7 +54,7 @@ export const hope: TopicContentByLocale = {
 		invitationLead: '疑いや反論も、そのまま書いて大丈夫です。',
 		metaTitle: '希望について考える | Petalwake Letters',
 		metaDescription:
-			'希望とは、「きっとうまくいく」と思うこと？ 楽観とキリスト教の希望の違いを、イエスの復活と聖書の約束から静かに考えます。',
+			'希望とは、「きっとうまくいく」と思うこと？ 楽観とキリスト教の希望の違いを、イエスの復活と聖書の約束からたどります。',
 	},
 	en: {
 		questions: ['Can hope still exist when the situation does not change?'],
