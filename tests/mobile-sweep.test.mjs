@@ -69,9 +69,11 @@ function createStaticServer() {
 async function launchChromium() {
 	try {
 		return await chromium.launch();
-	} catch {
+	} catch (bundledError) {
+		const candidates = ['/usr/bin/chromium', '/usr/bin/google-chrome'].filter((p) => fs.existsSync(p));
+		if (candidates.length === 0) throw bundledError;
 		return await chromium.launch({
-			executablePath: '/usr/bin/chromium',
+			executablePath: candidates[0],
 			args: ['--no-sandbox'],
 		});
 	}
@@ -354,6 +356,147 @@ test('Mobile Sweep: Progressive enhancement, visibility, tap targets, menu focus
 						cta.click(),
 					]);
 					assert.ok(page.url().endsWith('/letters/'), `Expected navigation to /letters/, got ${page.url()}`);
+				}
+
+				await context.close();
+			}
+		});
+
+		await t.test('Twelve Questions interludes: labeled rows stack at <=640px, keep a bounded label track above, and never collapse the response column', async () => {
+			const widths = [320, 360, 375, 390, 414, 768, 1280, 1440];
+			const labeledRoutes = ['loneliness', 'hope', 'love', 'belonging'].flatMap((slug) => [
+				`/letters/${slug}/`,
+				`/ja/letters/${slug}/`,
+			]);
+			const numericRoutes = ['forgiveness', 'home'].flatMap((slug) => [`/letters/${slug}/`, `/ja/letters/${slug}/`]);
+
+			for (const width of widths) {
+				const context = await browser.newContext({ viewport: { width, height: 900 } });
+				const page = await context.newPage();
+
+				for (const route of [...labeledRoutes, ...numericRoutes]) {
+					await page.goto(`${baseUrl}${route}`, { waitUntil: 'load' });
+					const rows = await page.evaluate(() => {
+						const rootFont = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+						return Array.from(document.querySelectorAll('.letters-topic-interlude__item')).map((item) => {
+							const marker = item.querySelector('.letters-topic-interlude__label, .letters-topic-interlude__index');
+							const text = item.querySelector('.letters-topic-interlude__text');
+							const r = (el) => {
+								const b = el.getBoundingClientRect();
+								return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, width: b.width };
+							};
+							return {
+								labeled: item.classList.contains('letters-topic-interlude__item--labeled'),
+								hasLabel: Boolean(item.querySelector('.letters-topic-interlude__label')),
+								tracks: getComputedStyle(item).gridTemplateColumns.split(' ').filter(Boolean).length,
+								item: r(item),
+								itemOverflow: item.scrollWidth - item.clientWidth,
+								marker: marker ? r(marker) : null,
+								text: text ? r(text) : null,
+								textOverflow: text ? text.scrollWidth - text.clientWidth : 0,
+								labelTrackMax: 13 * rootFont,
+							};
+						});
+					});
+
+					const isLabeledRoute = labeledRoutes.includes(route);
+					assert.ok(rows.length > 0, `No interlude items found on ${route} at ${width}px`);
+
+					for (const [i, row] of rows.entries()) {
+						const where = `${route} item ${i + 1} at ${width}px`;
+						assert.ok(row.marker && row.text, `Interlude marker/text missing on ${where}`);
+						assert.equal(row.labeled, row.hasLabel, `--labeled modifier must match presence of a label on ${where}`);
+						assert.equal(row.labeled, isLabeledRoute, `Unexpected interlude row type on ${where}`);
+
+						// Collapse guard: the response column must keep a readable width everywhere.
+						assert.ok(row.text.width >= 180, `Interlude text collapsed to ${row.text.width}px on ${where}`);
+						assert.ok(row.itemOverflow <= 1, `Interlude item overflows by ${row.itemOverflow}px on ${where}`);
+						assert.ok(row.textOverflow <= 1, `Interlude text overflows by ${row.textOverflow}px on ${where}`);
+						assert.ok(row.item.right <= width + 1, `Interlude item extends past viewport on ${where}`);
+
+						if (row.labeled && width <= 640) {
+							assert.equal(row.tracks, 1, `Labeled row should stack (1 track) on ${where}`);
+							assert.ok(row.marker.bottom <= row.text.top + 1, `Label should sit above response on ${where}`);
+							assert.ok(row.text.width >= row.item.width - 2, `Stacked response should span the row on ${where}`);
+						} else if (row.labeled) {
+							assert.equal(row.tracks, 2, `Labeled row should keep two columns on ${where}`);
+							assert.ok(row.marker.right <= row.text.left + 1, `Label overlaps response on ${where}`);
+							assert.ok(row.marker.width <= row.labelTrackMax + 1, `Label track exceeds 13rem bound on ${where}`);
+							assert.ok(row.text.width >= row.item.width * 0.5, `Response column narrower than half the row on ${where}`);
+						} else {
+							assert.equal(row.tracks, 2, `Numeric-index row should keep compact two-column layout on ${where}`);
+							assert.ok(row.marker.width <= 40, `Numeric index unexpectedly wide (${row.marker.width}px) on ${where}`);
+							assert.ok(row.marker.right <= row.text.left + 1, `Index overlaps response on ${where}`);
+						}
+					}
+				}
+
+				await context.close();
+			}
+		});
+
+		await t.test('auto-fit/auto-fill grids and narrow cards stay inside their containers at every target width', async () => {
+			const widths = [320, 360, 375, 390, 414, 768, 1280, 1440];
+			const selector = [
+				'.stories-grid',
+				'.for-tonight-grid',
+				'.collaborate-terms__grid',
+				'.letters-topics__grid',
+				'.letters-directory__grid',
+				'.letters-related__grid',
+				'.story-collection__grid',
+				'.story-collection-banner__list',
+				'.artwork-grid',
+				'.creative-process-steps',
+				'.story-reading__related-grid',
+				'.ishi-end-pathways',
+				'.creative-disclosure__dimensions',
+				'.creative-disclosure__columns',
+				'.trust-safety-disclosure__grid',
+				'.line-contact-card__qr',
+			].join(', ');
+			const routes = [
+				'/stories/', '/ja/stories/',
+				'/for-tonight/', '/ja/for-tonight/',
+				'/collaborate/', '/ja/collaborate/',
+				'/letters/', '/ja/letters/',
+				'/letters/loneliness/', '/ja/letters/loneliness/',
+				'/creative-process/', '/ja/creative-process/',
+			].filter((route) => allRoutes.includes(route));
+			assert.ok(routes.length >= 12, `Expected all grid regression routes in dist, found ${routes.length}`);
+
+			for (const width of widths) {
+				const context = await browser.newContext({ viewport: { width, height: 900 } });
+				const page = await context.newPage();
+
+				for (const route of routes) {
+					await page.goto(`${baseUrl}${route}`, { waitUntil: 'load' });
+					const result = await page.evaluate((sel) => {
+						const vw = document.documentElement.clientWidth;
+						const failures = [];
+						const grids = Array.from(document.querySelectorAll(sel)).filter((el) => el.getClientRects().length > 0);
+						for (const grid of grids) {
+							const name = `.${grid.className.split(' ')[0]}`;
+							const gb = grid.getBoundingClientRect();
+							if (grid.scrollWidth > grid.clientWidth + 1) {
+								failures.push(`${name} scrollWidth ${grid.scrollWidth} > clientWidth ${grid.clientWidth}`);
+							}
+							if (gb.right > vw + 1 || gb.left < -1) {
+								failures.push(`${name} [${gb.left}, ${gb.right}] outside viewport ${vw}`);
+							}
+							for (const child of grid.children) {
+								const cb = child.getBoundingClientRect();
+								if (cb.width > 0 && (cb.right > gb.right + 1 || cb.left < gb.left - 1)) {
+									failures.push(`${name} child [${cb.left}, ${cb.right}] escapes grid [${gb.left}, ${gb.right}]`);
+								}
+							}
+						}
+						return { count: grids.length, failures, docOverflow: document.documentElement.scrollWidth - vw };
+					}, selector);
+
+					assert.ok(result.count > 0, `No regression-target grids found on ${route} at ${width}px`);
+					assert.deepEqual(result.failures, [], `Grid overflow on ${route} at ${width}px`);
+					assert.ok(result.docOverflow <= 1, `Document overflows by ${result.docOverflow}px on ${route} at ${width}px`);
 				}
 
 				await context.close();

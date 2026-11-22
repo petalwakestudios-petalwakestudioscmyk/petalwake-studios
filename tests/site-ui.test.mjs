@@ -296,9 +296,11 @@ test('CreativeProcessDisclosure, TrustSafetyDisclosure, and /creative-process/ r
 
 	// 8. Future human collaboration aspiration wording & no submission portal / portfolio CTA
 	assert.match(enCreativeProcess, /We hope future Petalwake projects will increasingly include the perspectives and craft of other artists and creators, particularly people who understand Japanese language and culture\./);
-	assert.match(enCreativeProcess, /As Petalwake grows, future opportunities for creative collaboration will be shared clearly when they become available\./);
+	assert.match(enCreativeProcess, /The studio is still small and at an early stage, so we cannot promise commissions or roles/);
+	assert.match(enCreativeProcess, /Create With Petalwake is open for voluntary introductions from creators who connect with this vision\./);
 	assert.match(jaCreativeProcess, /これからのPetalwakeの作品には、特に日本の言葉や文化を深く理解する方々を含め、さまざまなアーティストやクリエイターの感性と技術を取り入れていきたいと考えています。/);
-	assert.match(jaCreativeProcess, /Petalwakeの成長に合わせて、今後、創作に関する協働の機会を設ける場合には、内容を明確にしてお知らせします。/);
+	assert.match(jaCreativeProcess, /まだ小さく、歩み始めたばかりのスタジオのため、依頼や役割をお約束することはできません/);
+	assert.match(jaCreativeProcess, /「Petalwakeとつくる」では、このビジョンに共感してくださる方からの任意のご連絡を受け付けています。/);
 
 	for (const page of [enCreativeProcess, jaCreativeProcess, enAbout, jaAbout, jaI18n, englishLetters, japaneseLetters]) {
 		assert.doesNotMatch(page, /type=["']file["']/i);

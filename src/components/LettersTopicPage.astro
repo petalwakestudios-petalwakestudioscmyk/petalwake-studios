@@ -233,7 +233,12 @@ const topicJsonLd = {
 						)}
 						<div class="letters-topic-interlude__items">
 							{content.interlude.items.map((item, idx) => (
-								<div class="letters-topic-interlude__item">
+								<div
+									class:list={[
+										'letters-topic-interlude__item',
+										item.label && 'letters-topic-interlude__item--labeled',
+									]}
+								>
 									{item.label ? (
 										<div class="letters-topic-interlude__label">{item.label}</div>
 									) : (

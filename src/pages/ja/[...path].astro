@@ -31,8 +31,8 @@ Astro.response.status = 404;
 			<h1>{ja.notFound.heading}</h1>
 			<p>{ja.notFound.body}</p>
 			<nav aria-label="ページが見つからない場合のリンク">
-				<a href={localizedPath('/', 'ja')}>{ja.notFound.home}</a>
-				<a href={localizedPath('/work/', 'ja')}>{ja.notFound.films}</a>
+				<a class="button button--primary" href={localizedPath('/', 'ja')}>{ja.notFound.home}</a>
+				<a class="button button--quiet" href={localizedPath('/work/', 'ja')}>{ja.notFound.films}</a>
 			</nav>
 		</main>
 		<SiteFooter showNewsletter={false} />
