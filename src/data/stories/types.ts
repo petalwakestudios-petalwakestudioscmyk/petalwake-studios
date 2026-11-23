@@ -65,6 +65,7 @@ export type StoryBlock =
 	| { type: 'paragraph'; text: string }
 	| { type: 'heading'; text: string }
 	| { type: 'pullquote'; text: string; attribution?: string }
+	| { type: 'scripture-reference'; reference: string; note?: string }
 	| { type: 'divider' };
 
 export interface StoryContent {

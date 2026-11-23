@@ -407,7 +407,7 @@ test('The Last Winter (EN/JA) and ISHI implement the Story -> Reflection -> Chri
 	);
 	assert.match(enLastWinter, /<em>The Last Winter<\/em> is a story about something deeply human: living with what cannot be\s+undone\./);
 	assert.doesNotMatch(enLastWinter, /not a direct biblical allegory/i);
-	assert.match(enLastWinter, /Romans 5:8 \(King James Version\)/);
+	assert.match(enLastWinter, /Romans 5:8 \(CSB\)/);
 	assert.match(enLastWinter, /Ephesians 4:32; Colossians 3:13/);
 	assert.match(enLastWinter, /Psalm 103:10–12/);
 	assert.match(enLastWinter, /Discover the hope found in Jesus Christ/);

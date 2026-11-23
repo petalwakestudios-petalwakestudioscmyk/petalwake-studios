@@ -9,7 +9,8 @@ import { ARTWORK } from '../data/artwork';
 import { SITE_TITLE } from '../consts';
 
 const description = 'Scripture-inspired visual artwork from Petalwake Studios, created with AI tools under studio direction to explore light, rest, and hope.';
-const socialImage = ARTWORK.find((item) => item.featured) ?? ARTWORK[0];
+const socialImage = '/images/petalwake-social.jpg';
+const socialImageAlt = 'Petalwake Studios — Featured Artwork and Scripture-inspired visual plates.';
 const organizationId = new URL('/#organization', Astro.site).href;
 const galleryJsonLd = {
 	'@context': 'https://schema.org',
@@ -17,7 +18,7 @@ const galleryJsonLd = {
 	name: `Featured Artwork | ${SITE_TITLE}`,
 	description,
 	url: new URL('/artwork/', Astro.site).href,
-	image: new URL(socialImage.image, Astro.site).href,
+	image: new URL(socialImage, Astro.site).href,
 	inLanguage: 'en',
 	creator: { '@id': organizationId },
 	publisher: { '@id': organizationId },
@@ -25,7 +26,7 @@ const galleryJsonLd = {
 		'@type': 'VisualArtwork',
 		name: item.scriptureReference ? `${item.title} (${item.scriptureReference})` : item.title,
 		description: item.alt,
-		image: new URL(item.image, Astro.site).href,
+		...(item.image ? { image: new URL(item.image, Astro.site).href } : {}),
 		artform: 'Digital visual art',
 		creator: { '@id': organizationId },
 	})),
@@ -38,10 +39,10 @@ const galleryJsonLd = {
 		<BaseHead
 			title={`Featured Artwork | ${SITE_TITLE}`}
 			description={description}
-			image={socialImage.image}
-			imageAlt={socialImage.alt}
-			imageWidth={socialImage.imageWidth}
-			imageHeight={socialImage.imageHeight}
+			image={socialImage}
+			imageAlt={socialImageAlt}
+			imageWidth={1200}
+			imageHeight={630}
 			jsonLd={galleryJsonLd}
 		/>
 	</head>

@@ -135,12 +135,25 @@ const filmJsonLd = {
 					<p set:html={t.faithOne} />
 					{t.faithBeforeScripture.map((paragraph) => <p>{paragraph}</p>)}
 					<div class="scripture-literary">
-						<blockquote class="scripture-literary__quote">
-							<p class="scripture-literary__text">{t.scriptureQuote}</p>
-							<footer class="scripture-literary__footer">
+						{t.scriptureQuote.trim() ? (
+							<blockquote class="scripture-literary__quote">
+								<p class="scripture-literary__text">
+									{t.scriptureQuote.split('\n').map((line, i, arr) => (
+										<>
+											{line}
+											{i < arr.length - 1 && <br />}
+										</>
+									))}
+								</p>
+								<footer class="scripture-literary__footer">
+									<cite class="scripture-literary__cite">{t.scriptureCitation}</cite>
+								</footer>
+							</blockquote>
+						) : (
+							<p class="scripture-literary__ref-only">
 								<cite class="scripture-literary__cite">{t.scriptureCitation}</cite>
-							</footer>
-						</blockquote>
+							</p>
+						)}
 					</div>
 					<p>{t.faithTwo}</p>
 					{t.faithAfterScripture.map((paragraph) => <p>{paragraph}</p>)}

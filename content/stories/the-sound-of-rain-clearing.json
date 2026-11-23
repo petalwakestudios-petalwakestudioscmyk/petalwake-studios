@@ -68,8 +68,8 @@
         },
         {
           "type": "pullquote",
-          "text": "「涙とともに種まく者は、喜び叫びながら刈り取ることになろう。」",
-          "attribution": "—— 詩篇 126篇5節"
+          "text": "「涙と共に種を蒔く人は\n喜びの歌と共に刈り入れる。」",
+          "attribution": "—— 詩編 126編5節（『聖書 新共同訳』）"
         },
         {
           "type": "paragraph",
@@ -127,8 +127,8 @@
         },
         {
           "type": "pullquote",
-          "text": "\"Those who sow in tears shall reap with shouts of joy.\"",
-          "attribution": "— Psalm 126:5"
+          "text": "\"Those who sow in tears will reap with shouts of joy.\"",
+          "attribution": "— Psalm 126:5 (CSB)"
         },
         {
           "type": "paragraph",

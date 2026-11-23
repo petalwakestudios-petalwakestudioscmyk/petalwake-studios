@@ -26,7 +26,7 @@
   - The Petal and the Current（ひとひらの行方）: https://petalwakestudios.com/stories/the-petal-and-the-current/ (JA: https://petalwakestudios.com/ja/stories/the-petal-and-the-current/)
   - From Familiarity to Grace（知識から恵みへ）: https://petalwakestudios.com/stories/from-familiarity-to-grace/ (JA: https://petalwakestudios.com/ja/stories/from-familiarity-to-grace/)
   - Abyss（深淵）: https://petalwakestudios.com/stories/abyss/ (JA: https://petalwakestudios.com/ja/stories/abyss/)
-- Featured Artwork Gallery (Scripture-Inspired Visual Art, 12 plates across Little Lights & Eternal Light): https://petalwakestudios.com/artwork/ (JA: https://petalwakestudios.com/ja/artwork/)
+- Featured Artwork Gallery (Scripture-Inspired Visual Art, 12 reference plates across Little Lights & Eternal Light, currently presented as reference-only plates pending updated plate typography): https://petalwakestudios.com/artwork/ (JA: https://petalwakestudios.com/ja/artwork/)
 
 ## Reflection, Faith & Correspondence
 - For Tonight / 今夜のために (Late-evening reflections, Scripture, and prayer): https://petalwakestudios.com/for-tonight/ (JA: https://petalwakestudios.com/ja/for-tonight/)
@@ -40,6 +40,7 @@
 - The studio uses modern creative tools, including AI where appropriate, in its current creative process, and some published material (such as ISHI: Prologue 01) is an in-development concept presentation. Looking ahead, Petalwake seeks to grow toward greater collaboration with independent artists and creators.
 - Every released work carries project-specific authorship and production notes detailing studio direction and where AI tools assisted development or production.
 - Christian faith shapes the studio's worldview, while creative works stand on their own and explicit faith sections (Discover Hope, For Tonight) are clearly identified for voluntary reading by visitors of any background.
+- Scripture quotations use the Christian Standard Bible (CSB) in English and 『聖書 新共同訳』 in Japanese, published independently rather than cross-translated between languages.
 - Petalwake Studios serves as the editorial home for ISHI while future full volumes are planned for external reading on pixiv.
 - Collaboration opportunities on /collaborate/ are voluntary and unpaid unless explicitly agreed in writing beforehand; creators retain 100% copyright in shared links and original works.
 - Letters are private by default and never published as testimonials or used to train generative AI models without explicit consent.

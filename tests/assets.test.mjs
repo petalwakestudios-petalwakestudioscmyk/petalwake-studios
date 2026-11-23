@@ -13,14 +13,19 @@ function existsWithExactCase(filePath) {
 	return true;
 }
 
-test('all artwork display, responsive, and original image paths exist', () => {
+test('all artwork entries omit deleted legacy scripture-card images and any present images exist', () => {
 	for (const item of ARTWORK) {
-		const candidates = [item.image, item.thumbnail, item.mediumThumbnail];
-		for (const candidate of item.srcset.split(',')) candidates.push(candidate.trim().split(/\s+/)[0]);
+		const candidates = [item.image, item.thumbnail, item.mediumThumbnail].filter(Boolean);
+		if (item.srcset) {
+			for (const candidate of item.srcset.split(',')) candidates.push(candidate.trim().split(/\s+/)[0]);
+		}
 		for (const candidate of candidates) {
+			assert.ok(
+				!candidate.startsWith('/images/scripture-cards/') && !candidate.startsWith('/images/scripture-card-thumbnails/'),
+				`${item.id} must not reference removed legacy 口語訳 image ${candidate}`,
+			);
 			assert.ok(existsWithExactCase(`public${candidate}`), `${item.id} references missing or mis-cased image ${candidate}`);
 		}
-		assert.ok(item.imageWidth > 0 && item.imageHeight > 0, `${item.id} has invalid intrinsic dimensions`);
 	}
 });
 

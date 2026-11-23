@@ -164,13 +164,31 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 				return <h2 class="story-reading__h2">{block.text}</h2>;
 			}
 			if (block.type === 'pullquote') {
+				const quoteLines = block.text.split('\n');
 				return (
 					<blockquote class="story-reading__pullquote">
-						<p class="story-reading__pullquote-text">{block.text}</p>
+						<p class="story-reading__pullquote-text">
+							{quoteLines.map((line, i) => (
+								<>
+									{line}
+									{i < quoteLines.length - 1 && <br />}
+								</>
+							))}
+						</p>
 						{block.attribution && (
 							<cite class="story-reading__pullquote-cite">{block.attribution}</cite>
 						)}
 					</blockquote>
+				);
+			}
+			if (block.type === 'scripture-reference') {
+				return (
+					<aside class="story-reading__scripture-ref">
+						<p class="story-reading__scripture-ref-cite">{block.reference}</p>
+						{block.note && (
+							<p class="story-reading__scripture-ref-note">{block.note}</p>
+						)}
+					</aside>
 				);
 			}
 			if (block.type === 'divider') {

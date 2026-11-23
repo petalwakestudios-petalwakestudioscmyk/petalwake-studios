@@ -30,7 +30,7 @@ export const belonging: TopicContentByLocale = {
 			],
 		},
 		scripture: {
-			reference: 'ルカの福音書 15章17–24節',
+			reference: 'ルカによる福音書 15章17–24節',
 			paraphrase: [
 				'父親は、帰ってくる息子を見つけると、駆け寄って抱きしめた。息子は用意してきた言葉を口にしかけた。けれど父親は、しもべたちに言った。いちばん良い服を持ってきて着せなさい。指輪をはめ、履物をはかせなさい。この子は死んでいたのに生き返り、いなくなっていたのに見つかったのだ。',
 			],
@@ -39,7 +39,7 @@ export const belonging: TopicContentByLocale = {
 				'この物語で息子は、何も取り戻していません。お金も、評判も、胸を張れる理由もないままです。それでも居場所は、すでに用意されていました。',
 			],
 		},
-		furtherReading: ['エペソ人への手紙 2章19節', 'ヨハネの福音書 1章12節'],
+		furtherReading: ['エフェソの信徒への手紙 2章19節', 'ヨハネによる福音書 1章12節'],
 		christ: {
 			heading: 'このたとえ話を語った方',
 			paragraphs: [

@@ -73,21 +73,34 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 								aria-label={`${copy.viewArtwork}: ${localizedTitle}`}
 								data-artwork-open={item.id}
 							>
-								<img
-									src={item.thumbnail}
-									srcset={item.srcset}
-									sizes="(min-width: 1400px) 380px, (min-width: 1200px) 340px, (min-width: 901px) 28vw, (min-width: 601px) 42vw, calc(100vw - 48px)"
-									alt={locale === 'ja' ? item.altJa : item.alt}
-									width={item.imageWidth}
-									height={item.imageHeight}
-									loading="lazy"
-									decoding="async"
-									fetchpriority="auto"
-									data-artwork-image
-									data-original-src={item.image}
-									data-original-width={item.imageWidth}
-									data-original-height={item.imageHeight}
-								/>
+								{item.thumbnail ? (
+									<img
+										src={item.thumbnail}
+										srcset={item.srcset}
+										sizes="(min-width: 1400px) 380px, (min-width: 1200px) 340px, (min-width: 901px) 28vw, (min-width: 601px) 42vw, calc(100vw - 48px)"
+										alt={locale === 'ja' ? item.altJa : item.alt}
+										width={item.imageWidth}
+										height={item.imageHeight}
+										loading="lazy"
+										decoding="async"
+										fetchpriority="auto"
+										data-artwork-image
+										data-original-src={item.image}
+										data-original-width={item.imageWidth}
+										data-original-height={item.imageHeight}
+									/>
+								) : (
+									<div class="artwork-plate__placeholder">
+										<p class="eyebrow">{collectionLabel(item.collection)}</p>
+										<p class="artwork-plate__placeholder-title">{localizedTitle}</p>
+										{localizedRef && <p class="artwork-plate__placeholder-ref">{localizedRef}</p>}
+										<p class="artwork-plate__placeholder-note">
+											{locale === 'ja'
+												? '『聖書 新共同訳』準拠版の画像へ差し替え予定です。'
+												: 'Visual plate temporarily in reference-only form pending updated typography.'}
+										</p>
+									</div>
+								)}
 							</button>
 							<div class="artwork-plate__placard">
 								<strong>{localizedTitle}</strong>
@@ -167,7 +180,7 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 		data-position-label={copy.position}
 	>
 		<div class="artwork-lightbox__inner">
-			<div class="artwork-lightbox__media">
+			<div class="artwork-lightbox__media" hidden>
 				<img alt="" width="1024" height="1536" data-artwork-dialog-image />
 			</div>
 			<div class="artwork-lightbox__meta">
@@ -231,10 +244,19 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 		if (!dialog || !dialogImage) return;
 		activeCard = card;
 		const image = card.querySelector<HTMLImageElement>('[data-artwork-image]');
-		dialogImage.src = image?.dataset.originalSrc || image?.currentSrc || image?.src || '';
-		dialogImage.alt = image?.alt ?? '';
-		dialogImage.width = Number(image?.dataset.originalWidth) || 1024;
-		dialogImage.height = Number(image?.dataset.originalHeight) || 1536;
+		const src = image?.dataset.originalSrc || image?.currentSrc || image?.src || '';
+		const mediaWrap = dialogImage.parentElement;
+		if (src) {
+			dialogImage.src = src;
+			dialogImage.alt = image?.alt ?? '';
+			dialogImage.width = Number(image?.dataset.originalWidth) || 1024;
+			dialogImage.height = Number(image?.dataset.originalHeight) || 1536;
+			if (mediaWrap) mediaWrap.hidden = false;
+		} else {
+			dialogImage.removeAttribute('src');
+			dialogImage.alt = '';
+			if (mediaWrap) mediaWrap.hidden = true;
+		}
 		if (dialogTitle) dialogTitle.textContent = card.dataset.pieceTitle ?? '';
 		if (dialogCollection) dialogCollection.textContent = card.dataset.collectionLabel ?? '';
 		const ref = card.dataset.scriptureRef ?? '';

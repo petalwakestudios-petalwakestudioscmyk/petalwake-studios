@@ -75,12 +75,25 @@ const sourcePage = localizedPath(`/for-tonight/${entry.slug}/`, locale);
 
 	<section class="for-tonight-article__section for-tonight-article__scripture scripture-literary" aria-labelledby="for-tonight-scripture-title">
 		<p class="eyebrow scripture-literary__eyebrow" id="for-tonight-scripture-title">{content.scriptureHeading}</p>
-		<blockquote class="scripture-literary__quote">
-			<p class="scripture-literary__text">{content.scriptureQuote}</p>
-			<footer class="scripture-literary__footer">
+		{content.scriptureQuote.trim() ? (
+			<blockquote class="scripture-literary__quote">
+				<p class="scripture-literary__text">
+					{content.scriptureQuote.split('\n').map((line, i, arr) => (
+						<>
+							{line}
+							{i < arr.length - 1 && <br />}
+						</>
+					))}
+				</p>
+				<footer class="scripture-literary__footer">
+					<cite class="scripture-literary__cite">{content.scriptureReference}</cite>
+				</footer>
+			</blockquote>
+		) : (
+			<p class="scripture-literary__ref-only">
 				<cite class="scripture-literary__cite">{content.scriptureReference}</cite>
-			</footer>
-		</blockquote>
+			</p>
+		)}
 		<p class="for-tonight-article__scripture-note scripture-literary__note">{content.scriptureNote}</p>
 	</section>
 

@@ -97,10 +97,34 @@ const aboutJsonLd = {
 				<p class="eyebrow">{ja.about.scriptureEyebrow}</p>
 				<div>
 					<h2 id="scripture-title">{ja.about.scriptureHeading}</h2>
-					<blockquote>
-						<p>{ja.about.scriptureQuote}</p>
-						<cite>{ja.about.scriptureCitation}</cite>
-					</blockquote>
+					{ja.about.scriptureQuote ? (
+						<blockquote>
+							<p>
+								{ja.about.scriptureQuote.split('\n').map((line, i, arr) => (
+									<>
+										{line}
+										{i < arr.length - 1 && <br />}
+									</>
+								))}
+							</p>
+							<cite>{ja.about.scriptureCitation}</cite>
+						</blockquote>
+					) : (
+						<p class="about-page__scripture-ref">
+							<cite>{ja.about.scriptureCitation}</cite>
+						</p>
+					)}
+					<div id="scripture-credits" class="about-page__scripture-credits" style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.85;">
+						<p>
+							<strong>聖書の引用と著作権表記：</strong>Petalwake Studiosの日本語版では『聖書 新共同訳』を使用しています（英語版のCSB表記については <a href="/about/#scripture-credits">スタジオについて（英語版）</a> をご覧ください）。
+						</p>
+						<p>
+							『聖書 新共同訳』©1987, 1988 共同訳聖書実行委員会 日本聖書協会
+						</p>
+						<p>
+							『聖書 新共同訳』はYouVersionで無料で読むことができます（<a href="https://www.bible.com/ja/versions/1819" target="_blank" rel="noopener noreferrer">YouVersion 新共同訳ページ <span aria-hidden="true">↗</span></a>）。
+						</p>
+					</div>
 				</div>
 			</section>
 

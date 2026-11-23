@@ -67,11 +67,10 @@ export const FOR_TONIGHT_ENTRIES: ForTonightEntry[] = [
 					'神の御子イエス・キリストご自身もまた、この地上を歩まれたとき、最も親しい友人たちから理解されず、見捨てられ、深い孤独のなかを通られました。だからこそ、イエスはあなたの孤独を外側から眺めるのではなく、その痛みのただなかに寄り添うことができます。あなたの存在は、忘れられていません。',
 				],
 				scriptureHeading: '今夜のための聖書のことば',
-				scriptureQuote:
-					'「主は打ち砕かれた心の近くにおられ、たましいの砕かれた者を救われる。」',
-				scriptureReference: '詩篇 34篇18節（聖書箇所の参考訳）',
+				scriptureQuote: '主は打ち砕かれた心に近くいまし\n悔いる霊を救ってくださる。',
+				scriptureReference: '詩編 34編19節（『聖書 新共同訳』）',
 				scriptureNote:
-					'聖書の詩篇には、恐れや孤独のなかで神に正直な心を打ち明けた人々の祈りが数多く記されています。神は、強い言葉ではなく、砕かれた心に近づいてくださる方です。',
+					'聖書の詩編には、恐れや孤独のなかで神に正直な心を打ち明けた人々の祈りが数多く記されています。神は、強い言葉ではなく、砕かれた心に近づいてくださる方です。',
 				prayerHeading: '短い祈り（心の中で、あるいは声に出して）',
 				prayerIntro:
 					'祈りとは、立派な言葉を並べることではありません。もしよければ、今夜このように神に語りかけてみてください。',
@@ -97,8 +96,8 @@ export const FOR_TONIGHT_ENTRIES: ForTonightEntry[] = [
 				],
 				scriptureHeading: 'Scripture for tonight',
 				scriptureQuote:
-					'“The Lord is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.”',
-				scriptureReference: 'Psalm 34:18',
+					'“The LORD is near the brokenhearted; he saves those crushed in spirit.”',
+				scriptureReference: 'Psalm 34:18 (CSB)',
 				scriptureNote:
 					'The Psalms are filled with the honest cries of people who felt forgotten or overwhelmed in the night. God draws near not to those who pretend to have everything together, but to the brokenhearted.',
 				prayerHeading: 'A brief prayer for tonight',

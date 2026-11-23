@@ -68,8 +68,8 @@
         },
         {
           "type": "pullquote",
-          "text": "「傷んだ葦を折ることもなく、くすぶる灯心を消すこともない。」",
-          "attribution": "—— イザヤ書 42章3節"
+          "text": "「傷ついた葦を折ることなく\n暗くなってゆく灯心を消すことなく\n裁きを導き出して、確かなものとする。」",
+          "attribution": "—— イザヤ書 42章3節（『聖書 新共同訳』）"
         },
         {
           "type": "paragraph",
@@ -123,8 +123,8 @@
         },
         {
           "type": "pullquote",
-          "text": "\"A bruised reed He will not break, and a faintly burning wick He will not quench.\"",
-          "attribution": "— Isaiah 42:3"
+          "text": "\"He will not break a bruised reed, and he will not put out a smoldering wick…\"",
+          "attribution": "— Isaiah 42:3 (CSB)"
         },
         {
           "type": "paragraph",

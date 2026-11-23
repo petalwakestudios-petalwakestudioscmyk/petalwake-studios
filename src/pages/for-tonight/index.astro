@@ -112,10 +112,16 @@ const forTonightJsonLd = {
 							</summary>
 							<div class="for-tonight-feeling__body">
 								<p class="for-tonight-feeling__reflection">{state.en.reflection}</p>
-								<blockquote class="for-tonight-feeling__scripture">
-									<p>{state.en.scriptureQuote}</p>
-									<cite>{state.en.scriptureReference}</cite>
-								</blockquote>
+								{state.en.scriptureQuote.trim() ? (
+									<blockquote class="for-tonight-feeling__scripture">
+										<p>{state.en.scriptureQuote}</p>
+										<cite>{state.en.scriptureReference}</cite>
+									</blockquote>
+								) : (
+									<p class="for-tonight-feeling__ref-only">
+										<cite>{state.en.scriptureReference}</cite>
+									</p>
+								)}
 								<p class="for-tonight-feeling__note">{state.en.scriptureNote}</p>
 								<div class="for-tonight-feeling__prayer">
 									<p class="eyebrow">An optional short prayer</p>

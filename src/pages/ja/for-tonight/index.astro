@@ -110,10 +110,23 @@ const forTonightJsonLd = {
 							</summary>
 							<div class="for-tonight-feeling__body">
 								<p class="for-tonight-feeling__reflection">{state.ja.reflection}</p>
-								<blockquote class="for-tonight-feeling__scripture">
-									<p>{state.ja.scriptureQuote}</p>
-									<cite>{state.ja.scriptureReference}</cite>
-								</blockquote>
+								{state.ja.scriptureQuote.trim() ? (
+									<blockquote class="for-tonight-feeling__scripture">
+										<p>
+											{state.ja.scriptureQuote.split('\n').map((line, i, arr) => (
+												<>
+													{line}
+													{i < arr.length - 1 && <br />}
+												</>
+											))}
+										</p>
+										<cite>{state.ja.scriptureReference}</cite>
+									</blockquote>
+								) : (
+									<p class="for-tonight-feeling__ref-only">
+										<cite>{state.ja.scriptureReference}</cite>
+									</p>
+								)}
 								<p class="for-tonight-feeling__note">{state.ja.scriptureNote}</p>
 								<div class="for-tonight-feeling__prayer">
 									<p class="eyebrow">短い祈り（心の中で読むだけでも構いません）</p>

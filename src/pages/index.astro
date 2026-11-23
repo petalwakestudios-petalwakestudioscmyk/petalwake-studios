@@ -85,7 +85,7 @@ const ishiText = ishiCopy.en;
 						<h2 id="studio-intro-title">Experience first.<br /><em>Questions are welcome.</em></h2>
 						<div class="home-manifesto__prose">
 							<p>
-								Petalwake Studios is an independent, Christian-founded studio creating original stories, manga, short films, and visual art for Japanese and international audiences.
+								Created for Japanese and international readers alike, each story begins with ordinary human longing—and stays grounded in the hope we have found in Christ.
 							</p>
 							<p>
 								Every work is meant to stand on its own. Read or watch first—and if something stays with you, our doors are open.
@@ -241,16 +241,24 @@ const ishiText = ishiCopy.en;
 							{FEATURED_ARTWORK.map((item) => (
 								<figure class="home-artwork-plate">
 									<a class="home-artwork-plate__frame" href="/artwork/">
-										<img
-											src={item.thumbnail}
-											srcset={item.srcset}
-											sizes="(min-width: 1000px) 28vw, (min-width: 821px) 30vw, calc(100vw - 48px)"
-											alt={item.alt}
-											width={item.imageWidth}
-											height={item.imageHeight}
-											loading="lazy"
-											decoding="async"
-										/>
+										{item.thumbnail ? (
+											<img
+												src={item.thumbnail}
+												srcset={item.srcset}
+												sizes="(min-width: 1000px) 28vw, (min-width: 821px) 30vw, calc(100vw - 48px)"
+												alt={item.alt}
+												width={item.imageWidth}
+												height={item.imageHeight}
+												loading="lazy"
+												decoding="async"
+											/>
+										) : (
+											<div class="home-artwork-plate__placeholder">
+												<span class="eyebrow">{item.collection}</span>
+												<strong>{item.title}</strong>
+												{item.scriptureReference && <span>{item.scriptureReference}</span>}
+											</div>
+										)}
 									</a>
 									<figcaption>
 										<strong>{item.title}</strong>
