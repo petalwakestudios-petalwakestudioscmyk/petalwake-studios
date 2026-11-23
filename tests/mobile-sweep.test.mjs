@@ -521,6 +521,217 @@ test('Mobile Sweep: Progressive enhancement, visibility, tap targets, menu focus
 				console.log('WebKit native launch unavailable in this host sandbox (missing Linux shared libs); tested via Chromium iPhone emulation:', err.message.split('\n')[0]);
 			}
 		});
+
+		await t.test('artwork gallery, homepage featured plates, and lightbox behavior across target viewports', async () => {
+			const artworkWidths = [320, 375, 390, 430, 768, 1024, 1280];
+			const capped768Ids = new Set(['little-lights-01', 'eternal-light-02', 'eternal-light-07', 'eternal-light-09']);
+
+			for (const route of ['/artwork/', '/ja/artwork/']) {
+				for (const width of artworkWidths) {
+					const context = await browser.newContext({ viewport: { width, height: 900 } });
+					await context.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (route) => route.abort());
+					const page = await context.newPage();
+					await page.goto(`${baseUrl}${route}`, { waitUntil: 'load' });
+
+					await page.evaluate(async () => {
+						const imgs = Array.from(document.querySelectorAll('.artwork-plate__trigger img'));
+						for (const img of imgs) {
+							img.scrollIntoView({ behavior: 'instant', block: 'center' });
+							if (!img.complete) {
+								await new Promise((resolve) => {
+									img.addEventListener('load', resolve, { once: true });
+									img.addEventListener('error', resolve, { once: true });
+									setTimeout(resolve, 4000);
+								});
+							}
+						}
+						window.scrollTo({ top: 0, behavior: 'instant' });
+					});
+
+					const audit = await page.evaluate((cappedIds) => {
+						const vw = document.documentElement.clientWidth;
+						const docOverflow = document.documentElement.scrollWidth - vw;
+						const cards = Array.from(document.querySelectorAll('[data-artwork-card]'));
+						const chips = Array.from(document.querySelectorAll('.story-filter-chip'));
+						const cardIssues = [];
+						for (const card of cards) {
+							const id = card.dataset.artworkId || '';
+							const trigger = card.querySelector('.artwork-plate__trigger');
+							const img = card.querySelector('img');
+							if (!trigger || !img) {
+								cardIssues.push(`${id}: missing trigger or img`);
+								continue;
+							}
+							const tr = trigger.getBoundingClientRect();
+							if (tr.height < 44) cardIssues.push(`${id}: trigger height ${tr.height} < 44`);
+							const ir = img.getBoundingClientRect();
+							if (!img.complete || img.naturalWidth <= 0) {
+								cardIssues.push(`${id}: image failed to load`);
+							}
+							if (ir.width > img.naturalWidth + 0.5) {
+								cardIssues.push(`${id}: rendered width ${ir.width} > naturalWidth ${img.naturalWidth}`);
+							}
+							if (cappedIds.includes(id) && ir.width > 768.5) {
+								cardIssues.push(`${id}: capped 768px image rendered at ${ir.width}px`);
+							}
+						}
+						const chipIssues = chips
+							.map((chip) => ({ text: chip.textContent?.trim(), height: chip.getBoundingClientRect().height }))
+							.filter((c) => c.height < 44);
+						const bodyHtml = document.documentElement.innerHTML;
+						const forbiddenFound = ['reference-only form', '差し替え予定', 'scripture-cards', 'scripture-card-thumbnails']
+							.filter((needle) => bodyHtml.includes(needle));
+						return {
+							docOverflow,
+							cardCount: cards.length,
+							cardIssues,
+							chipIssues,
+							forbiddenFound,
+						};
+					}, Array.from(capped768Ids));
+
+					assert.ok(audit.docOverflow <= 1, `${route} at ${width}px overflowed by ${audit.docOverflow}px`);
+					assert.equal(audit.cardCount, 12, `${route} at ${width}px expected 12 artwork cards`);
+					assert.deepEqual(audit.cardIssues, [], `${route} at ${width}px card issues`);
+					assert.deepEqual(audit.chipIssues, [], `${route} at ${width}px filter chips < 44px`);
+					assert.deepEqual(audit.forbiddenFound, [], `${route} at ${width}px contained obsolete placeholder/legacy references`);
+
+					await context.close();
+				}
+			}
+
+			for (const [homeRoute, expectedPrefix] of [['/', '/artwork/#'], ['/ja/', '/ja/artwork/#']]) {
+				for (const width of [375, 1280]) {
+					const context = await browser.newContext({ viewport: { width, height: 900 } });
+					await context.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (route) => route.abort());
+					const page = await context.newPage();
+					await page.goto(`${baseUrl}${homeRoute}`, { waitUntil: 'load' });
+					const homeAudit = await page.evaluate(async (prefix) => {
+						const links = Array.from(document.querySelectorAll('.home-artwork-plate__frame'));
+						const issues = [];
+						for (const link of links) {
+							const href = link.getAttribute('href') || '';
+							if (!href.startsWith(prefix)) issues.push(`Unexpected homepage artwork href: ${href}`);
+							const img = link.querySelector('img');
+							if (!img) {
+								issues.push(`Missing img in ${href}`);
+								continue;
+							}
+							img.scrollIntoView({ behavior: 'instant', block: 'center' });
+							if (!img.complete) {
+								await new Promise((resolve) => {
+									img.addEventListener('load', resolve, { once: true });
+									img.addEventListener('error', resolve, { once: true });
+									setTimeout(resolve, 4000);
+								});
+							}
+							if (!img.complete || img.naturalWidth <= 0) issues.push(`Broken image in ${href}`);
+							const ir = img.getBoundingClientRect();
+							if (ir.width > img.naturalWidth + 0.5) issues.push(`Upscaled homepage image in ${href}`);
+						}
+						return {
+							docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+							count: links.length,
+							issues,
+						};
+					}, expectedPrefix);
+
+					assert.equal(homeAudit.count, 3, `Expected 3 featured artwork plates on ${homeRoute}`);
+					assert.ok(homeAudit.docOverflow <= 1, `${homeRoute} overflowed by ${homeAudit.docOverflow}px at ${width}px`);
+					assert.deepEqual(homeAudit.issues, [], `Homepage featured artwork issues on ${homeRoute} at ${width}px`);
+					await context.close();
+				}
+			}
+
+			for (const route of ['/artwork/', '/ja/artwork/']) {
+				for (const width of [375, 1280]) {
+					const context = await browser.newContext({ viewport: { width, height: 844 } });
+					await context.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (route) => route.abort());
+					const page = await context.newPage();
+					await page.goto(`${baseUrl}${route}#eternal-light-10`, { waitUntil: 'load' });
+					await page.waitForFunction(() => {
+						const dlg = document.querySelector('[data-artwork-dialog]');
+						const img = dlg?.querySelector('[data-artwork-dialog-image]');
+						return Boolean(dlg?.open && img?.complete && img?.naturalWidth > 0);
+					});
+
+					const lightboxAudit = await page.evaluate(() => {
+						const vw = document.documentElement.clientWidth;
+						const dlg = document.querySelector('[data-artwork-dialog]');
+						const img = dlg?.querySelector('[data-artwork-dialog-image]');
+						const ref = dlg?.querySelector('[data-artwork-dialog-ref]');
+						const controls = Array.from(dlg?.querySelectorAll('.artwork-lightbox__controls a, .artwork-lightbox__controls button') || []);
+						const controlIssues = controls.map((el) => {
+							const b = el.getBoundingClientRect();
+							const issues = [];
+							if (b.height < 44) issues.push(`height ${b.height} < 44`);
+							if (b.left < -1 || b.right > vw + 1) issues.push(`x=[${b.left},${b.right}] clipped against vw=${vw}`);
+							return issues.length ? `${el.textContent?.trim()}: ${issues.join(', ')}` : null;
+						}).filter(Boolean);
+						const ir = img.getBoundingClientRect();
+						const refColor = ref ? getComputedStyle(ref).color : '';
+						const prevBtnColor = controls[0] ? getComputedStyle(controls[0]).color : '';
+						return {
+							open: Boolean(dlg?.open),
+							hasOnDark: Boolean(dlg?.classList.contains('on-dark')),
+							refColor,
+							prevBtnColor,
+							hasBlockquote: Boolean(dlg?.querySelector('blockquote')),
+							refText: ref?.textContent?.trim() || '',
+							dialogOverflowX: dlg ? dlg.scrollWidth - dlg.clientWidth : 0,
+							imgNaturalWidth: img?.naturalWidth || 0,
+							imgRenderedWidth: ir.width,
+							controlCount: controls.length,
+							controlIssues,
+						};
+					});
+
+					assert.equal(lightboxAudit.open, true, `Expected deep-linked lightbox open on ${route}#eternal-light-10`);
+					assert.equal(lightboxAudit.hasOnDark, true, `Lightbox must carry on-dark stage class on ${route}`);
+					assert.equal(lightboxAudit.prevBtnColor, 'rgb(240, 235, 225)', `Quiet button must use light text on dark lightbox on ${route}`);
+					assert.equal(lightboxAudit.refColor, 'rgb(169, 207, 227)', `Lightbox reference must use light accent text on dark background on ${route}`);
+					assert.equal(lightboxAudit.hasBlockquote, false, `Lightbox must not wrap reference in blockquote on ${route}`);
+					assert.ok(lightboxAudit.refText.length > 0, `Expected non-empty reference in lightbox on ${route}`);
+					assert.ok(lightboxAudit.dialogOverflowX <= 1, `Lightbox horizontal overflow ${lightboxAudit.dialogOverflowX}px on ${route} at ${width}px`);
+					assert.ok(lightboxAudit.imgRenderedWidth <= lightboxAudit.imgNaturalWidth + 0.5, `Lightbox upscaled image on ${route} at ${width}px`);
+					assert.equal(lightboxAudit.controlCount, 4, `Expected 4 lightbox controls on ${route}`);
+					assert.deepEqual(lightboxAudit.controlIssues, [], `Lightbox control issues on ${route} at ${width}px`);
+
+					await page.keyboard.press('ArrowRight');
+					await page.waitForFunction(() => window.location.hash === '#eternal-light-11');
+					await page.click('[data-artwork-close]');
+					await page.waitForFunction(() => {
+						const dlg = document.querySelector('[data-artwork-dialog]');
+						return !dlg?.open && window.location.hash === '';
+					});
+					const afterClose = await page.evaluate(() => ({
+						open: Boolean(document.querySelector('[data-artwork-dialog]')?.open),
+						activeId: document.activeElement?.closest('[data-artwork-card]')?.getAttribute('data-artwork-id') || '',
+						hash: window.location.hash,
+					}));
+					assert.equal(afterClose.open, false, `Expected Close button to dismiss dialog on ${route}`);
+					assert.equal(afterClose.activeId, 'eternal-light-11', `Expected focus return to eternal-light-11 trigger on ${route}`);
+					assert.equal(afterClose.hash, '', `Expected Closing lightbox to clear fragment on ${route}`);
+
+					await page.click('[data-artwork-filter="Little Lights"]');
+					const filteredCount = await page.evaluate(() =>
+						Array.from(document.querySelectorAll('[data-artwork-card]')).filter((el) => !el.hidden).length,
+					);
+					assert.equal(filteredCount, 6, `Expected 6 Little Lights cards on ${route}`);
+					await page.click('[data-artwork-filter="all"]');
+					const resetCount = await page.evaluate(() =>
+						Array.from(document.querySelectorAll('[data-artwork-card]')).filter((el) => !el.hidden).length,
+					);
+					assert.equal(resetCount, 12, `Expected 12 cards after resetting filter on ${route}`);
+
+					await page.goto(`${baseUrl}${route}#nonexistent-piece`, { waitUntil: 'load' });
+					const invalidHashOpen = await page.evaluate(() => Boolean(document.querySelector('[data-artwork-dialog]')?.open));
+					assert.equal(invalidHashOpen, false, `Invalid hash must not open lightbox on ${route}`);
+
+					await context.close();
+				}
+			}
+		});
 	} finally {
 		if (browser) await browser.close();
 		await new Promise((resolve) => server.close(resolve));

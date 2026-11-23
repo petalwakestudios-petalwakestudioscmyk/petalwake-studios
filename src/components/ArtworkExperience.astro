@@ -57,58 +57,54 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 					const localizedRef = item.scriptureReference
 						? (locale === 'ja' ? (item.scriptureReferenceJa ?? item.scriptureReference) : item.scriptureReference)
 						: '';
+					const localizedReflection = locale === 'ja' ? item.reflectionJa : item.reflection;
 					return (
 						<article
+							id={item.id}
 							class="artwork-plate"
 							data-artwork-card
+							data-artwork-id={item.id}
 							data-collection={item.collection}
 							data-collection-label={collectionLabel(item.collection)}
 							data-piece-title={localizedTitle}
 							data-scripture-ref={localizedRef}
+							data-reflection={localizedReflection ?? ''}
 							data-letter-href={letterHref}
 						>
-							<button
-								class="artwork-plate__trigger"
-								type="button"
-								aria-label={`${copy.viewArtwork}: ${localizedTitle}`}
-								data-artwork-open={item.id}
-							>
-								{item.thumbnail ? (
+							<figure class="artwork-plate__figure">
+								<button
+									class="artwork-plate__trigger"
+									type="button"
+									aria-label={`${copy.viewArtwork}: ${localizedTitle}`}
+									data-artwork-open={item.id}
+								>
 									<img
 										src={item.thumbnail}
 										srcset={item.srcset}
-										sizes="(min-width: 1400px) 380px, (min-width: 1200px) 340px, (min-width: 901px) 28vw, (min-width: 601px) 42vw, calc(100vw - 48px)"
+										sizes="(min-width: 1400px) 380px, (min-width: 1200px) 340px, (min-width: 901px) 28vw, (min-width: 601px) 42vw, calc(100vw - 44px)"
 										alt={locale === 'ja' ? item.altJa : item.alt}
 										width={item.imageWidth}
 										height={item.imageHeight}
-										loading="lazy"
+										loading={item.order <= 3 ? 'eager' : 'lazy'}
 										decoding="async"
-										fetchpriority="auto"
+										fetchpriority={item.order === 1 ? 'high' : 'auto'}
 										data-artwork-image
 										data-original-src={item.image}
 										data-original-width={item.imageWidth}
 										data-original-height={item.imageHeight}
 									/>
-								) : (
-									<div class="artwork-plate__placeholder">
-										<p class="eyebrow">{collectionLabel(item.collection)}</p>
-										<p class="artwork-plate__placeholder-title">{localizedTitle}</p>
-										{localizedRef && <p class="artwork-plate__placeholder-ref">{localizedRef}</p>}
-										<p class="artwork-plate__placeholder-note">
-											{locale === 'ja'
-												? '『聖書 新共同訳』準拠版の画像へ差し替え予定です。'
-												: 'Visual plate temporarily in reference-only form pending updated typography.'}
-										</p>
-									</div>
-								)}
-							</button>
-							<div class="artwork-plate__placard">
-								<strong>{localizedTitle}</strong>
-								<span>
-									{collectionLabel(item.collection)}
-									{localizedRef && ` · ${localizedRef}`}
-								</span>
-							</div>
+								</button>
+								<figcaption class="artwork-plate__placard">
+									<strong>{localizedTitle}</strong>
+									{localizedReflection && (
+										<p class="artwork-plate__reflection">{localizedReflection}</p>
+									)}
+									<span class="artwork-plate__meta">
+										{collectionLabel(item.collection)}
+										{localizedRef && ` · ${localizedRef}`}
+									</span>
+								</figcaption>
+							</figure>
 						</article>
 					);
 				})}
@@ -174,36 +170,37 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 	/>
 
 	<dialog
-		class="artwork-lightbox"
+		class="artwork-lightbox on-dark"
 		aria-label={copy.title}
 		data-artwork-dialog
 		data-position-label={copy.position}
 	>
 		<div class="artwork-lightbox__inner">
-			<div class="artwork-lightbox__media" hidden>
-				<img alt="" width="1024" height="1536" data-artwork-dialog-image />
+			<div class="artwork-lightbox__media">
+				<img alt="" width="1024" height="1050" data-artwork-dialog-image />
 			</div>
 			<div class="artwork-lightbox__meta">
 				<p class="eyebrow" data-artwork-counter aria-live="polite"></p>
 				<h2 data-artwork-dialog-title></h2>
-				<p data-artwork-dialog-collection></p>
-				<blockquote data-artwork-dialog-ref hidden></blockquote>
+				<p class="artwork-lightbox__collection" data-artwork-dialog-collection></p>
+				<p class="artwork-lightbox__reflection" data-artwork-dialog-reflection hidden></p>
+				<p class="artwork-lightbox__ref" data-artwork-dialog-ref hidden></p>
 				<div class="artwork-lightbox__controls">
-					<button class="button button--quiet on-dark" type="button" data-artwork-previous aria-label={copy.previous}>
-						← {copy.previous}
+					<button class="button button--quiet" type="button" data-artwork-previous>
+						<span aria-hidden="true">←</span> {copy.previous}
 					</button>
-					<button class="button button--quiet on-dark" type="button" data-artwork-next aria-label={copy.next}>
-						{copy.next} →
+					<button class="button button--quiet" type="button" data-artwork-next>
+						{copy.next} <span aria-hidden="true">→</span>
 					</button>
 					<a
-						class="button button--primary on-dark"
+						class="button button--primary"
 						href={buildLettersHref(locale, { from: 'artwork', type: 'artwork' })}
 						data-artwork-dialog-letter
 					>
-						{writeAboutLabel} ↗
+						{writeAboutLabel} <span aria-hidden="true">↗</span>
 					</a>
-					<button class="button button--quiet on-dark" type="button" data-artwork-close aria-label={copy.close}>
-						× {copy.close}
+					<button class="button button--quiet" type="button" data-artwork-close>
+						<span aria-hidden="true">×</span> {copy.close}
 					</button>
 				</div>
 			</div>
@@ -218,6 +215,7 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 	const dialogImage = dialog?.querySelector<HTMLImageElement>('[data-artwork-dialog-image]');
 	const dialogTitle = dialog?.querySelector<HTMLElement>('[data-artwork-dialog-title]');
 	const dialogCollection = dialog?.querySelector<HTMLElement>('[data-artwork-dialog-collection]');
+	const dialogReflection = dialog?.querySelector<HTMLElement>('[data-artwork-dialog-reflection]');
 	const dialogRef = dialog?.querySelector<HTMLElement>('[data-artwork-dialog-ref]');
 	const dialogLetter = dialog?.querySelector<HTMLAnchorElement>('[data-artwork-dialog-letter]');
 	const counter = dialog?.querySelector<HTMLElement>('[data-artwork-counter]');
@@ -227,38 +225,42 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 	let activeOpener: HTMLButtonElement | null = null;
 	let rootOverflowBeforeDialog = '';
 
+	const applyFilter = (selected: string) => {
+		if (!filters) return;
+		filters.querySelectorAll<HTMLButtonElement>('[data-artwork-filter]').forEach((filter) => {
+			filter.setAttribute('aria-pressed', String((filter.dataset.artworkFilter ?? 'all') === selected));
+		});
+		cards.forEach((card) => {
+			card.hidden = selected !== 'all' && card.dataset.collection !== selected;
+		});
+	};
+
 	filters?.removeAttribute('hidden');
 	filters?.querySelectorAll<HTMLButtonElement>('[data-artwork-filter]').forEach((button) => {
 		button.addEventListener('click', () => {
-			const selected = button.dataset.artworkFilter ?? 'all';
-			filters.querySelectorAll<HTMLButtonElement>('[data-artwork-filter]').forEach((filter) => {
-				filter.setAttribute('aria-pressed', String(filter === button));
-			});
-			cards.forEach((card) => {
-				card.hidden = selected !== 'all' && card.dataset.collection !== selected;
-			});
+			applyFilter(button.dataset.artworkFilter ?? 'all');
 		});
 	});
 
-	const showCard = (card: HTMLElement) => {
+	const showCard = (card: HTMLElement, syncHash = true) => {
 		if (!dialog || !dialogImage) return;
 		activeCard = card;
 		const image = card.querySelector<HTMLImageElement>('[data-artwork-image]');
 		const src = image?.dataset.originalSrc || image?.currentSrc || image?.src || '';
-		const mediaWrap = dialogImage.parentElement;
-		if (src) {
-			dialogImage.src = src;
-			dialogImage.alt = image?.alt ?? '';
-			dialogImage.width = Number(image?.dataset.originalWidth) || 1024;
-			dialogImage.height = Number(image?.dataset.originalHeight) || 1536;
-			if (mediaWrap) mediaWrap.hidden = false;
-		} else {
-			dialogImage.removeAttribute('src');
-			dialogImage.alt = '';
-			if (mediaWrap) mediaWrap.hidden = true;
-		}
+		const nativeWidth = Number(image?.dataset.originalWidth) || 768;
+		const nativeHeight = Number(image?.dataset.originalHeight) || 791;
+		dialogImage.src = src;
+		dialogImage.alt = image?.alt ?? '';
+		dialogImage.width = nativeWidth;
+		dialogImage.height = nativeHeight;
+		dialogImage.style.setProperty('--artwork-native-width', `${nativeWidth}px`);
 		if (dialogTitle) dialogTitle.textContent = card.dataset.pieceTitle ?? '';
 		if (dialogCollection) dialogCollection.textContent = card.dataset.collectionLabel ?? '';
+		const reflection = card.dataset.reflection ?? '';
+		if (dialogReflection) {
+			dialogReflection.textContent = reflection;
+			dialogReflection.hidden = !reflection;
+		}
 		const ref = card.dataset.scriptureRef ?? '';
 		if (dialogRef) {
 			dialogRef.textContent = ref;
@@ -272,18 +274,28 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 			const label = dialog.dataset.positionLabel ? `${dialog.dataset.positionLabel} ` : '';
 			counter.textContent = `${label}${visible.indexOf(card) + 1} / ${visible.length}`;
 		}
+		if (syncHash && card.id && window.location.hash !== `#${card.id}`) {
+			history.replaceState(null, '', `#${card.id}`);
+		}
+	};
+
+	const openCard = (card: HTMLElement, opener: HTMLButtonElement | null, syncHash = true) => {
+		if (!dialog) return;
+		activeOpener = opener ?? card.querySelector<HTMLButtonElement>('[data-artwork-open]');
+		showCard(card, syncHash);
+		if (!dialog.open) {
+			rootOverflowBeforeDialog = document.documentElement.style.overflow;
+			document.documentElement.style.overflow = 'hidden';
+			dialog.showModal();
+			closeButton?.focus({ preventScroll: true });
+		}
 	};
 
 	document.querySelectorAll<HTMLButtonElement>('[data-artwork-open]').forEach((opener) => {
 		opener.addEventListener('click', () => {
 			const card = opener.closest<HTMLElement>('[data-artwork-card]');
-			if (!dialog || !card) return;
-			activeOpener = opener;
-			showCard(card);
-			rootOverflowBeforeDialog = document.documentElement.style.overflow;
-			document.documentElement.style.overflow = 'hidden';
-			dialog.showModal();
-			closeButton?.focus();
+			if (!card) return;
+			openCard(card, opener, true);
 		});
 	});
 
@@ -291,7 +303,9 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 		const visible = visibleCards();
 		if (!activeCard || visible.length < 2) return;
 		const index = visible.indexOf(activeCard);
-		showCard(visible[(index + direction + visible.length) % visible.length]);
+		const nextCard = visible[(index + direction + visible.length) % visible.length];
+		activeOpener = nextCard.querySelector<HTMLButtonElement>('[data-artwork-open]');
+		showCard(nextCard, true);
 	};
 	dialog?.querySelector('[data-artwork-previous]')?.addEventListener('click', () => moveCard(-1));
 	dialog?.querySelector('[data-artwork-next]')?.addEventListener('click', () => moveCard(1));
@@ -299,12 +313,41 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 	dialog?.addEventListener('click', (event) => {
 		if (event.target === dialog) dialog.close();
 	});
-	dialog?.addEventListener('keydown', (event) => {
-		if (event.key === 'ArrowLeft') moveCard(-1);
-		if (event.key === 'ArrowRight') moveCard(1);
+	document.addEventListener('keydown', (event) => {
+		if (!dialog?.open || event.altKey || event.ctrlKey || event.metaKey) return;
+		if (event.key === 'ArrowLeft') {
+			event.preventDefault();
+			moveCard(-1);
+		}
+		if (event.key === 'ArrowRight') {
+			event.preventDefault();
+			moveCard(1);
+		}
 	});
 	dialog?.addEventListener('close', () => {
 		document.documentElement.style.overflow = rootOverflowBeforeDialog;
+		if (activeCard?.id && window.location.hash === `#${activeCard.id}`) {
+			history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+		}
 		activeOpener?.focus();
 	});
+
+	const syncFromHash = () => {
+		const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+		if (!hashId) {
+			if (dialog?.open) dialog.close();
+			return;
+		}
+		const targetCard = cards.find((card) => card.id === hashId);
+		if (!targetCard) return;
+		if (targetCard.hidden) applyFilter('all');
+		openCard(targetCard, targetCard.querySelector<HTMLButtonElement>('[data-artwork-open]'), false);
+	};
+
+	if (document.readyState === 'complete') {
+		syncFromHash();
+	} else {
+		window.addEventListener('load', () => requestAnimationFrame(syncFromHash), { once: true });
+	}
+	window.addEventListener('hashchange', syncFromHash);
 </script>

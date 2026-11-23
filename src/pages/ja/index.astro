@@ -253,25 +253,17 @@ const catalogueStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slu
 						<div class="home-artwork-strip__grid">
 							{FEATURED_ARTWORK.map((item) => (
 								<figure class="home-artwork-plate">
-									<a class="home-artwork-plate__frame" href={localizedPath('/artwork/', 'ja')}>
-										{item.thumbnail ? (
-											<img
-												src={item.thumbnail}
-												srcset={item.srcset}
-												sizes="(min-width: 1000px) 28vw, (min-width: 821px) 30vw, calc(100vw - 48px)"
-												alt={item.altJa}
-												width={item.imageWidth}
-												height={item.imageHeight}
-												loading="lazy"
-												decoding="async"
-											/>
-										) : (
-											<div class="home-artwork-plate__placeholder">
-												<span class="eyebrow">{item.collectionJa}</span>
-												<strong>{item.titleJa}</strong>
-												{item.scriptureReferenceJa && <span>{item.scriptureReferenceJa}</span>}
-											</div>
-										)}
+									<a class="home-artwork-plate__frame" href={`${localizedPath('/artwork/', 'ja')}#${item.id}`}>
+										<img
+											src={item.thumbnail}
+											srcset={item.srcset}
+											sizes="(min-width: 1000px) 28vw, (min-width: 821px) 30vw, calc(100vw - 48px)"
+											alt={item.altJa}
+											width={item.imageWidth}
+											height={item.imageHeight}
+											loading="lazy"
+											decoding="async"
+										/>
 									</a>
 									<figcaption>
 										<strong>{item.titleJa}</strong>

@@ -13,8 +13,40 @@ function existsWithExactCase(filePath) {
 	return true;
 }
 
-test('all artwork entries omit deleted legacy scripture-card images and any present images exist', () => {
+test('all 12 artwork entries use restored WebP assets, approved references, and omit Scripture quote fields', () => {
+	const expectedIds = [
+		'little-lights-01',
+		'eternal-light-02',
+		'little-lights-03',
+		'little-lights-04',
+		'little-lights-05',
+		'little-lights-06',
+		'eternal-light-07',
+		'eternal-light-08',
+		'eternal-light-09',
+		'eternal-light-10',
+		'eternal-light-11',
+		'little-lights-12',
+	];
+	assert.deepEqual(ARTWORK.map((item) => item.id), expectedIds);
+
+	const capped768Ids = new Set(['little-lights-01', 'eternal-light-02', 'eternal-light-07', 'eternal-light-09']);
 	for (const item of ARTWORK) {
+		assert.ok(item.image, `${item.id} is missing image path`);
+		assert.ok(item.thumbnail, `${item.id} is missing thumbnail path`);
+		assert.match(item.image, /^\/images\/artwork\/[a-z0-9-]+\.webp$/);
+		assert.match(item.thumbnail, /^\/images\/artwork\/[a-z0-9-]+-640\.webp$/);
+		assert.ok(Number.isInteger(item.imageWidth) && item.imageWidth > 0, `${item.id} invalid imageWidth`);
+		assert.ok(Number.isInteger(item.imageHeight) && item.imageHeight > 0, `${item.id} invalid imageHeight`);
+		if (capped768Ids.has(item.id)) {
+			assert.ok(item.imageWidth <= 768, `${item.id} must not upscale past 768px native width`);
+		}
+
+		assert.equal('scriptureQuote' in item, false, `${item.id} must not contain scriptureQuote`);
+		assert.equal('scriptureQuoteJa' in item, false, `${item.id} must not contain scriptureQuoteJa`);
+		assert.equal('scriptureTranslation' in item, false, `${item.id} must not contain scriptureTranslation`);
+		assert.equal('scriptureTranslationJa' in item, false, `${item.id} must not contain scriptureTranslationJa`);
+
 		const candidates = [item.image, item.thumbnail, item.mediumThumbnail].filter(Boolean);
 		if (item.srcset) {
 			for (const candidate of item.srcset.split(',')) candidates.push(candidate.trim().split(/\s+/)[0]);
@@ -27,6 +59,16 @@ test('all artwork entries omit deleted legacy scripture-card images and any pres
 			assert.ok(existsWithExactCase(`public${candidate}`), `${item.id} references missing or mis-cased image ${candidate}`);
 		}
 	}
+
+	const byId = new Map(ARTWORK.map((item) => [item.id, item]));
+	assert.equal(byId.get('little-lights-04')?.scriptureReference, 'Lamentations 3:22–24');
+	assert.equal(byId.get('little-lights-04')?.scriptureReferenceJa, '哀歌 3章22–24節');
+	assert.equal(byId.get('eternal-light-07')?.scriptureReference, 'Psalm 46:1');
+	assert.equal(byId.get('eternal-light-07')?.scriptureReferenceJa, '詩編 46編2節');
+	assert.equal(byId.get('eternal-light-09')?.scriptureReference, 'Proverbs 3:5–6');
+	assert.equal(byId.get('eternal-light-09')?.scriptureReferenceJa, '箴言 3章5–6節');
+	assert.equal(byId.get('little-lights-12')?.scriptureReference, 'Philippians 4:6');
+	assert.equal(byId.get('little-lights-12')?.scriptureReferenceJa, 'フィリピの信徒への手紙 4章6節');
 });
 
 test('the ISHI manga record is unique and available with a real release cover', () => {
