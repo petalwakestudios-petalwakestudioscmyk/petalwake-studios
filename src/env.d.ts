@@ -6,6 +6,9 @@ interface ImportMetaEnv {
 
 interface Env {
   CONTACT_RATE_LIMITER: RateLimit;
+  ARTWORK_ENGAGEMENT_RATE_LIMITER?: RateLimit;
+  ARTWORK_ENGAGEMENT_DB?: D1Database;
+  ARTWORK_ENGAGEMENT_SALT?: string;
   ENVIRONMENT: string;
   TURNSTILE_SECRET_KEY?: string;
   RESEND_API_KEY?: string;

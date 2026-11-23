@@ -91,3 +91,20 @@ All items below are flagged **`NEEDS NATIVE REVIEW`**.
 | `src/pages/ja/creative-process.astro` | `物語（Stories）` collection & story title parity fix | `たとえば連作『特集: 恵みの驚き』全6編のうち5編は創設者の原案をもとにAI支援により物語として大幅に発展させた作品であり、『知識から恵みへ』は人間による信仰の手記です。` | NEEDS NATIVE REVIEW |
 | `src/data/socialLinks.ts` | `accessibleLabelByLocale.ja` for Instagram and YouTube | `Petalwake StudiosのInstagram` / `Petalwake StudiosのYouTube` | NEEDS NATIVE REVIEW |
 | `src/pages/ja/letters.astro` | `contact-page__note` social follow note | `Instagram、note、LINE、または YouTubeでご覧いただけます。` | NEEDS NATIVE REVIEW |
+
+---
+
+## 6. Artwork Engagement Phase B Additions
+
+| Location | Field / Context | Japanese String | Status |
+| :--- | :--- | :--- | :--- |
+| `src/components/ArtworkExperience.astro` | Default Appreciate label | `心に留める` | NEEDS NATIVE REVIEW |
+| `src/components/ArtworkExperience.astro` | Selected Appreciate label | `心に留めた` | NEEDS NATIVE REVIEW |
+| `src/components/ArtworkExperience.astro` | Share label | `共有する` | NEEDS NATIVE REVIEW |
+| `src/components/ArtworkExperience.astro` | Share Copy Link fallback | `リンクをコピー` | NEEDS NATIVE REVIEW |
+| `src/components/ArtworkExperience.astro` | Copy Link success announcement | `リンクをコピーしました` | NEEDS NATIVE REVIEW |
+| `src/components/ArtworkExperience.astro` | Manual copy fallback prompt | `コピーできない場合はこちらのURLをご利用ください：` | NEEDS NATIVE REVIEW |
+| `src/components/ArtworkExperience.astro` | Rate limit status message | `少し時間を置いてからもう一度お試しください。` | NEEDS NATIVE REVIEW |
+| `src/components/ArtworkExperience.astro` | Save failure status message | `ただいま保存できませんでした。作品の閲覧には影響ありません。` | NEEDS NATIVE REVIEW |
+| `src/pages/ja/privacy.astro` | Sections 7 & 8 engagement disclosures | `petalwake-artwork-engagement`、Cloudflare D1 匿名集計、IP 非保存、共有計測についての追記 | NEEDS NATIVE REVIEW |
+

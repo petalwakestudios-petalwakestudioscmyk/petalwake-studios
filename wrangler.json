@@ -19,6 +19,21 @@
 				"limit": 5,
 				"period": 60
 			}
+		},
+		{
+			"name": "ARTWORK_ENGAGEMENT_RATE_LIMITER",
+			"namespace_id": "2026112301",
+			"simple": {
+				"limit": 25,
+				"period": 60
+			}
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "ARTWORK_ENGAGEMENT_DB",
+			"database_name": "petalwake-artwork-engagement",
+			"database_id": "83fa3f6c-4c34-4f81-994e-8e8de93e1f53"
 		}
 	],
 	"observability": {

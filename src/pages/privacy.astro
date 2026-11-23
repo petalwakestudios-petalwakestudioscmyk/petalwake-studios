@@ -131,6 +131,7 @@ const privacyJsonLd = {
 				<ul>
 					<li><code>petalwake-language</code> — remembers whether you selected English or Japanese.</li>
 					<li><code>petalwake-appearance</code> — remembers an explicit light or dark appearance preference.</li>
+					<li><code>petalwake-artwork-engagement</code> — remembers artwork pieces you marked as appreciated in your browser along with a randomly generated, non-identifying browser token (<code>crypto.randomUUID()</code>) used to help reduce obvious duplicate counting across toggles. No account is required, and clearing browser storage removes this locally remembered state and token.</li>
 				</ul>
 				<p>
 					Third-party services loaded on specific pages—Cloudflare Turnstile on form pages and
@@ -146,6 +147,9 @@ const privacyJsonLd = {
 				</p>
 				<p>
 					When a visitor clicks an external manga reading link (such as reading <em>ISHI</em> Volume I on pixiv), our privacy-safe telemetry records an aggregate outbound click event (<code>manga_external_read</code> with title, volume, language, destination, and source route). This records only that an outbound link was clicked—not whether a work was finished, who clicked it, or any personal profile—and does not trigger per-click notification emails.
+				</p>
+				<p>
+					In the <a href="/artwork/">artwork gallery</a>, choosing <strong>Appreciate</strong> or <strong>Share</strong> works without an account. Selecting <strong>Appreciate</strong> sends only the artwork identifier, page locale (<code>en</code> or <code>ja</code>), action, and random browser token to <code>/api/artwork-engagement</code>, where the token is cryptographically hashed server-side before storing an anonymous record in <strong>Cloudflare D1</strong> (no public counts are shown). These D1 records intentionally exclude visitor names, email addresses, and visitor IP addresses. Share telemetry (<code>share_initiated</code>) records only that Share or Copy Link was initiated (artwork ID, locale, and method), not confirmed recipient delivery or recipient contact details. Outside the D1 application record, Cloudflare infrastructure may still process normal network/security metadata, including using connecting IP addresses transiently for per-IP rate limiting.
 				</p>
 			</section>
 

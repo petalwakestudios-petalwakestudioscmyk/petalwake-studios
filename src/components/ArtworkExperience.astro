@@ -30,9 +30,44 @@ const collectionLabel = (collection: ArtworkCollection) =>
 		: collection;
 
 const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書く' : 'Write a letter about this piece';
+const engagementLabels = locale === 'ja'
+	? {
+			appreciate: '心に留める',
+			appreciated: '心に留めた',
+			share: '共有する',
+			copyLink: 'リンクをコピー',
+			copySuccess: 'リンクをコピーしました',
+			copyFallbackPrompt: 'コピーできない場合はこちらのURLをご利用ください：',
+			errorRateLimit: '少し時間を置いてからもう一度お試しください。',
+			errorSaveFailed: 'ただいま保存できませんでした。作品の閲覧には影響ありません。',
+	  }
+	: {
+			appreciate: 'Appreciate',
+			appreciated: 'Appreciated',
+			share: 'Share',
+			copyLink: 'Copy link',
+			copySuccess: 'Link copied',
+			copyFallbackPrompt: 'Copy this link:',
+			errorRateLimit: 'Please wait a moment before trying again.',
+			errorSaveFailed: 'Unable to save right now. Viewing is unaffected.',
+	  };
 ---
 
-<main id="main-content" class="artwork-page" tabindex="-1">
+<main
+	id="main-content"
+	class="artwork-page"
+	tabindex="-1"
+	data-artwork-experience
+	data-locale={locale}
+	data-label-appreciate={engagementLabels.appreciate}
+	data-label-appreciated={engagementLabels.appreciated}
+	data-label-share={engagementLabels.share}
+	data-label-copy-link={engagementLabels.copyLink}
+	data-label-copy-success={engagementLabels.copySuccess}
+	data-label-copy-fallback={engagementLabels.copyFallbackPrompt}
+	data-label-error-rate-limit={engagementLabels.errorRateLimit}
+	data-label-error-save={engagementLabels.errorSaveFailed}
+>
 	<div class="artwork-gallery-shell">
 		<header class="artwork-hero" aria-labelledby="artwork-title">
 			<p class="eyebrow">{copy.eyebrow}</p>
@@ -54,6 +89,7 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 						type: 'artwork',
 					});
 					const localizedTitle = locale === 'ja' ? item.titleJa : item.title;
+					const localizedCollection = collectionLabel(item.collection);
 					const localizedRef = item.scriptureReference
 						? (locale === 'ja' ? (item.scriptureReferenceJa ?? item.scriptureReference) : item.scriptureReference)
 						: '';
@@ -65,7 +101,7 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 							data-artwork-card
 							data-artwork-id={item.id}
 							data-collection={item.collection}
-							data-collection-label={collectionLabel(item.collection)}
+							data-collection-label={localizedCollection}
 							data-piece-title={localizedTitle}
 							data-scripture-ref={localizedRef}
 							data-reflection={localizedReflection ?? ''}
@@ -100,9 +136,40 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 										<p class="artwork-plate__reflection">{localizedReflection}</p>
 									)}
 									<span class="artwork-plate__meta">
-										{collectionLabel(item.collection)}
+										{localizedCollection}
 										{localizedRef && ` · ${localizedRef}`}
 									</span>
+									<div class="artwork-plate__actions" data-artwork-actions hidden>
+										<button
+											type="button"
+											class="artwork-action artwork-action--appreciate"
+											aria-pressed="false"
+											aria-label={`${engagementLabels.appreciate}: ${localizedTitle}`}
+											data-artwork-appreciate={item.id}
+										>
+											<span class="artwork-action__heart" aria-hidden="true" data-appreciate-heart>♡</span>
+											<span data-appreciate-label>{engagementLabels.appreciate}</span>
+										</button>
+										<button
+											type="button"
+											class="artwork-action artwork-action--share"
+											aria-label={`${engagementLabels.share}: ${localizedTitle}`}
+											data-artwork-share={item.id}
+										>
+											{engagementLabels.share}
+										</button>
+									</div>
+									<p class="artwork-engagement__status" role="status" aria-live="polite" data-artwork-status hidden></p>
+									<div class="artwork-engagement__fallback" data-artwork-copy-fallback hidden>
+										<span class="artwork-engagement__fallback-label">{engagementLabels.copyFallbackPrompt}</span>
+										<input
+											type="text"
+											readonly
+											value=""
+											aria-label={`${localizedTitle} URL`}
+											data-artwork-copy-input
+										/>
+									</div>
 								</figcaption>
 							</figure>
 						</article>
@@ -185,6 +252,29 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 				<p class="artwork-lightbox__collection" data-artwork-dialog-collection></p>
 				<p class="artwork-lightbox__reflection" data-artwork-dialog-reflection hidden></p>
 				<p class="artwork-lightbox__ref" data-artwork-dialog-ref hidden></p>
+				<div class="artwork-lightbox__utilities" data-artwork-dialog-actions hidden>
+					<button
+						type="button"
+						class="artwork-action artwork-action--appreciate"
+						aria-pressed="false"
+						data-artwork-dialog-appreciate
+					>
+						<span class="artwork-action__heart" aria-hidden="true" data-dialog-appreciate-heart>♡</span>
+						<span data-dialog-appreciate-label>{engagementLabels.appreciate}</span>
+					</button>
+					<button
+						type="button"
+						class="artwork-action artwork-action--share"
+						data-artwork-dialog-share
+					>
+						{engagementLabels.share}
+					</button>
+				</div>
+				<p class="artwork-engagement__status artwork-engagement__status--dialog" role="status" aria-live="polite" data-artwork-dialog-status hidden></p>
+				<div class="artwork-engagement__fallback artwork-engagement__fallback--dialog" data-artwork-dialog-copy-fallback hidden>
+					<span class="artwork-engagement__fallback-label">{engagementLabels.copyFallbackPrompt}</span>
+					<input type="text" readonly value="" data-artwork-dialog-copy-input />
+				</div>
 				<div class="artwork-lightbox__controls">
 					<button class="button button--quiet" type="button" data-artwork-previous>
 						<span aria-hidden="true">←</span> {copy.previous}
@@ -209,6 +299,17 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 </main>
 
 <script>
+	import {
+		buildArtworkShareUrl,
+		isValidArtworkId,
+		readOrCreateLocalEngagementState,
+		saveLocalEngagementState,
+		type ArtworkEngagementLocale,
+		type ArtworkShareMethod,
+		type LocalEngagementState,
+	} from '../lib/artwork-engagement';
+
+	const root = document.querySelector<HTMLElement>('[data-artwork-experience]');
 	const filters = document.querySelector<HTMLElement>('[data-artwork-filters]');
 	const cards = [...document.querySelectorAll<HTMLElement>('[data-artwork-card]')];
 	const dialog = document.querySelector<HTMLDialogElement>('[data-artwork-dialog]');
@@ -218,12 +319,279 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 	const dialogReflection = dialog?.querySelector<HTMLElement>('[data-artwork-dialog-reflection]');
 	const dialogRef = dialog?.querySelector<HTMLElement>('[data-artwork-dialog-ref]');
 	const dialogLetter = dialog?.querySelector<HTMLAnchorElement>('[data-artwork-dialog-letter]');
+	const dialogActions = dialog?.querySelector<HTMLElement>('[data-artwork-dialog-actions]');
+	const dialogAppreciate = dialog?.querySelector<HTMLButtonElement>('[data-artwork-dialog-appreciate]');
+	const dialogAppreciateHeart = dialog?.querySelector<HTMLElement>('[data-dialog-appreciate-heart]');
+	const dialogAppreciateLabel = dialog?.querySelector<HTMLElement>('[data-dialog-appreciate-label]');
+	const dialogShare = dialog?.querySelector<HTMLButtonElement>('[data-artwork-dialog-share]');
+	const dialogStatus = dialog?.querySelector<HTMLElement>('[data-artwork-dialog-status]');
+	const dialogCopyFallback = dialog?.querySelector<HTMLElement>('[data-artwork-dialog-copy-fallback]');
+	const dialogCopyInput = dialog?.querySelector<HTMLInputElement>('[data-artwork-dialog-copy-input]');
 	const counter = dialog?.querySelector<HTMLElement>('[data-artwork-counter]');
 	const closeButton = dialog?.querySelector<HTMLButtonElement>('[data-artwork-close]');
+
+	const locale: ArtworkEngagementLocale = root?.dataset.locale === 'ja' ? 'ja' : 'en';
+	const labels = {
+		appreciate: root?.dataset.labelAppreciate ?? 'Appreciate',
+		appreciated: root?.dataset.labelAppreciated ?? 'Appreciated',
+		share: root?.dataset.labelShare ?? 'Share',
+		copyLink: root?.dataset.labelCopyLink ?? 'Copy link',
+		copySuccess: root?.dataset.labelCopySuccess ?? 'Link copied',
+		copyFallback: root?.dataset.labelCopyFallback ?? 'Copy this link:',
+		errorRateLimit: root?.dataset.labelErrorRateLimit ?? 'Please wait a moment before trying again.',
+		errorSave: root?.dataset.labelErrorSave ?? 'Unable to save right now. Viewing is unaffected.',
+	};
+
+	const safeStorage = (() => {
+		try {
+			return window.localStorage;
+		} catch {
+			return null;
+		}
+	})();
+
+	const engagementInit = readOrCreateLocalEngagementState(safeStorage);
+	const engagementState: LocalEngagementState = engagementInit.state;
+	const inFlightAppreciate = new Set<string>();
+	const supportsNativeShare = typeof navigator.share === 'function';
+
 	const visibleCards = () => cards.filter((card) => !card.hidden);
 	let activeCard: HTMLElement | null = null;
 	let activeOpener: HTMLButtonElement | null = null;
 	let rootOverflowBeforeDialog = '';
+
+	const findCard = (artworkId: string) => cards.find((c) => c.dataset.artworkId === artworkId) ?? null;
+
+	const isAppreciated = (artworkId: string) => engagementState.appreciatedIds.includes(artworkId);
+
+	const setStatus = (el: HTMLElement | null | undefined, message: string, isError = false) => {
+		if (!el) return;
+		if (!message) {
+			el.textContent = '';
+			el.hidden = true;
+			el.removeAttribute('data-state');
+			return;
+		}
+		el.textContent = message;
+		el.hidden = false;
+		if (isError) {
+			el.setAttribute('data-state', 'error');
+		} else {
+			el.removeAttribute('data-state');
+		}
+	};
+
+	const updateAppreciateButton = (
+		button: HTMLButtonElement | null | undefined,
+		heartEl: HTMLElement | null | undefined,
+		textEl: HTMLElement | null | undefined,
+		pieceTitle: string,
+		pressed: boolean,
+	) => {
+		if (!button) return;
+		button.setAttribute('aria-pressed', String(pressed));
+		// Keep a stable accessible name when toggling aria-pressed so screen readers announce state cleanly.
+		button.setAttribute('aria-label', `${labels.appreciate}: ${pieceTitle}`);
+		if (heartEl) heartEl.textContent = pressed ? '♥' : '♡';
+		if (textEl) textEl.textContent = pressed ? labels.appreciated : labels.appreciate;
+	};
+
+	const updateShareButtonLabel = (
+		button: HTMLButtonElement | null | undefined,
+		pieceTitle: string,
+		useCopyMode: boolean,
+	) => {
+		if (!button) return;
+		const text = useCopyMode ? labels.copyLink : labels.share;
+		button.textContent = text;
+		button.setAttribute('aria-label', `${text}: ${pieceTitle}`);
+	};
+
+	const syncPieceUi = (artworkId: string) => {
+		const pressed = isAppreciated(artworkId);
+		const card = findCard(artworkId);
+		if (card) {
+			const title = card.dataset.pieceTitle ?? '';
+			updateAppreciateButton(
+				card.querySelector<HTMLButtonElement>('[data-artwork-appreciate]'),
+				card.querySelector<HTMLElement>('[data-appreciate-heart]'),
+				card.querySelector<HTMLElement>('[data-appreciate-label]'),
+				title,
+				pressed,
+			);
+		}
+		if (activeCard?.dataset.artworkId === artworkId) {
+			const title = activeCard.dataset.pieceTitle ?? '';
+			updateAppreciateButton(
+				dialogAppreciate,
+				dialogAppreciateHeart,
+				dialogAppreciateLabel,
+				title,
+				pressed,
+			);
+		}
+	};
+
+	const setAppreciatedState = (artworkId: string, nextValue: boolean) => {
+		const filtered = engagementState.appreciatedIds.filter((id) => id !== artworkId);
+		if (nextValue) filtered.push(artworkId);
+		engagementState.appreciatedIds = filtered;
+		saveLocalEngagementState(safeStorage, engagementState);
+		syncPieceUi(artworkId);
+	};
+
+	const handleAppreciateToggle = async (artworkId: string, statusTarget: HTMLElement | null | undefined) => {
+		if (!isValidArtworkId(artworkId) || inFlightAppreciate.has(artworkId)) return;
+		inFlightAppreciate.add(artworkId);
+
+		const previous = isAppreciated(artworkId);
+		const next = !previous;
+		setStatus(statusTarget, '');
+		setAppreciatedState(artworkId, next);
+
+		try {
+			const response = await fetch('/api/artwork-engagement', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					action: next ? 'appreciate' : 'unappreciate',
+					artworkId,
+					locale,
+					visitorToken: engagementState.visitorToken,
+				}),
+			});
+			if (!response.ok) {
+				setAppreciatedState(artworkId, previous);
+				setStatus(
+					statusTarget,
+					response.status === 429 ? labels.errorRateLimit : labels.errorSave,
+					true,
+				);
+			}
+		} catch {
+			setAppreciatedState(artworkId, previous);
+			setStatus(statusTarget, labels.errorSave, true);
+		} finally {
+			inFlightAppreciate.delete(artworkId);
+		}
+	};
+
+	const recordShareInitiated = (artworkId: string, method: ArtworkShareMethod) => {
+		fetch('/api/artwork-engagement', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				action: 'share_initiated',
+				artworkId,
+				locale,
+				method,
+			}),
+			keepalive: true,
+		}).catch(() => {
+			// Share UX must never block or surface errors if background analytics cannot be recorded.
+		});
+	};
+
+	const performCopyLink = async (
+		card: HTMLElement,
+		shareButton: HTMLButtonElement | null | undefined,
+		statusEl: HTMLElement | null | undefined,
+		fallbackBox: HTMLElement | null | undefined,
+		fallbackInput: HTMLInputElement | null | undefined,
+	) => {
+		const artworkId = card.dataset.artworkId ?? '';
+		if (!isValidArtworkId(artworkId)) return;
+		const title = card.dataset.pieceTitle ?? '';
+		const shareUrl = buildArtworkShareUrl(window.location.origin, locale, artworkId);
+
+		updateShareButtonLabel(shareButton, title, true);
+		if (fallbackBox) fallbackBox.hidden = true;
+
+		try {
+			if (!navigator.clipboard?.writeText) {
+				throw new Error('Clipboard unavailable');
+			}
+			await navigator.clipboard.writeText(shareUrl);
+			setStatus(statusEl, labels.copySuccess);
+			recordShareInitiated(artworkId, 'copy_link');
+		} catch {
+			if (fallbackInput && fallbackBox) {
+				fallbackInput.value = shareUrl;
+				fallbackBox.hidden = false;
+				fallbackInput.focus();
+				fallbackInput.select();
+			}
+			setStatus(statusEl, labels.copyFallback);
+		}
+	};
+
+	const handleShareClick = async (
+		card: HTMLElement,
+		shareButton: HTMLButtonElement | null | undefined,
+		statusEl: HTMLElement | null | undefined,
+		fallbackBox: HTMLElement | null | undefined,
+		fallbackInput: HTMLInputElement | null | undefined,
+	) => {
+		const artworkId = card.dataset.artworkId ?? '';
+		if (!isValidArtworkId(artworkId)) return;
+		const title = card.dataset.pieceTitle ?? '';
+		const collection = card.dataset.collectionLabel ?? '';
+		const ref = card.dataset.scriptureRef ?? '';
+		const shareUrl = buildArtworkShareUrl(window.location.origin, locale, artworkId);
+		const shareText = locale === 'ja'
+			? `${title} — ${collection}${ref ? `（${ref}）` : ''}｜Petalwake Studios`
+			: `${title} — ${collection}${ref ? ` (${ref})` : ''} | Petalwake Studios`;
+
+		if (supportsNativeShare && shareButton?.dataset.shareFallbackActive !== 'true') {
+			try {
+				await navigator.share({ title, text: shareText, url: shareUrl });
+				recordShareInitiated(artworkId, 'native_share');
+				return;
+			} catch (error) {
+				if (error instanceof DOMException && error.name === 'AbortError') {
+					return;
+				}
+				if (shareButton) shareButton.dataset.shareFallbackActive = 'true';
+			}
+		}
+
+		await performCopyLink(card, shareButton, statusEl, fallbackBox, fallbackInput);
+	};
+
+	// Hydrate progressive engagement UI across all gallery cards
+	cards.forEach((card) => {
+		const artworkId = card.dataset.artworkId ?? '';
+		const title = card.dataset.pieceTitle ?? '';
+		const actions = card.querySelector<HTMLElement>('[data-artwork-actions]');
+		const appreciateBtn = card.querySelector<HTMLButtonElement>('[data-artwork-appreciate]');
+		const shareBtn = card.querySelector<HTMLButtonElement>('[data-artwork-share]');
+		const statusEl = card.querySelector<HTMLElement>('[data-artwork-status]');
+		const fallbackBox = card.querySelector<HTMLElement>('[data-artwork-copy-fallback]');
+		const fallbackInput = card.querySelector<HTMLInputElement>('[data-artwork-copy-input]');
+
+		actions?.removeAttribute('hidden');
+		if (!supportsNativeShare) {
+			updateShareButtonLabel(shareBtn, title, true);
+		}
+		syncPieceUi(artworkId);
+
+		appreciateBtn?.addEventListener('click', () => {
+			handleAppreciateToggle(artworkId, statusEl);
+		});
+		shareBtn?.addEventListener('click', () => {
+			handleShareClick(card, shareBtn, statusEl, fallbackBox, fallbackInput);
+		});
+	});
+
+	dialogActions?.removeAttribute('hidden');
+	dialogAppreciate?.addEventListener('click', () => {
+		const artworkId = activeCard?.dataset.artworkId ?? '';
+		handleAppreciateToggle(artworkId, dialogStatus);
+	});
+	dialogShare?.addEventListener('click', () => {
+		if (!activeCard) return;
+		handleShareClick(activeCard, dialogShare, dialogStatus, dialogCopyFallback, dialogCopyInput);
+	});
 
 	const applyFilter = (selected: string) => {
 		if (!filters) return;
@@ -245,6 +613,8 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 	const showCard = (card: HTMLElement, syncHash = true) => {
 		if (!dialog || !dialogImage) return;
 		activeCard = card;
+		const artworkId = card.dataset.artworkId ?? '';
+		const pieceTitle = card.dataset.pieceTitle ?? '';
 		const image = card.querySelector<HTMLImageElement>('[data-artwork-image]');
 		const src = image?.dataset.originalSrc || image?.currentSrc || image?.src || '';
 		const nativeWidth = Number(image?.dataset.originalWidth) || 768;
@@ -254,7 +624,7 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 		dialogImage.width = nativeWidth;
 		dialogImage.height = nativeHeight;
 		dialogImage.style.setProperty('--artwork-native-width', `${nativeWidth}px`);
-		if (dialogTitle) dialogTitle.textContent = card.dataset.pieceTitle ?? '';
+		if (dialogTitle) dialogTitle.textContent = pieceTitle;
 		if (dialogCollection) dialogCollection.textContent = card.dataset.collectionLabel ?? '';
 		const reflection = card.dataset.reflection ?? '';
 		if (dialogReflection) {
@@ -269,11 +639,20 @@ const writeAboutLabel = locale === 'ja' ? 'この作品について手紙を書�
 		if (dialogLetter && card.dataset.letterHref) {
 			dialogLetter.href = card.dataset.letterHref;
 		}
-		const visible = visibleCards();
 		if (counter) {
+			const visible = visibleCards();
 			const label = dialog.dataset.positionLabel ? `${dialog.dataset.positionLabel} ` : '';
 			counter.textContent = `${label}${visible.indexOf(card) + 1} / ${visible.length}`;
 		}
+		setStatus(dialogStatus, '');
+		if (dialogCopyFallback) dialogCopyFallback.hidden = true;
+		if (dialogCopyInput) {
+			dialogCopyInput.value = '';
+			dialogCopyInput.setAttribute('aria-label', `${pieceTitle} URL`);
+		}
+		updateShareButtonLabel(dialogShare, pieceTitle, !supportsNativeShare);
+		syncPieceUi(artworkId);
+
 		if (syncHash && card.id && window.location.hash !== `#${card.id}`) {
 			history.replaceState(null, '', `#${card.id}`);
 		}

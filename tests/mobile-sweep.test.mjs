@@ -732,6 +732,217 @@ test('Mobile Sweep: Progressive enhancement, visibility, tap targets, menu focus
 				}
 			}
 		});
+
+		await t.test('artwork Phase B engagement UI, synchronization, sharing, degradation, and viewport checks', async () => {
+			// 1. Homepage must never include Appreciate or Share controls
+			for (const homeRoute of ['/', '/ja/']) {
+				const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+				await context.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => r.abort());
+				const page = await context.newPage();
+				await page.goto(`${baseUrl}${homeRoute}`, { waitUntil: 'load' });
+				const count = await page.locator('[data-artwork-appreciate], [data-artwork-share], .artwork-plate__actions').count();
+				assert.equal(count, 0, `Homepage ${homeRoute} must not render engagement controls`);
+				await context.close();
+			}
+
+			// 2. Responsive layout, >=44px target height, and zero image overlap across all 7 widths
+			for (const route of ['/artwork/', '/ja/artwork/']) {
+				for (const width of [320, 375, 390, 430, 768, 1024, 1280]) {
+					const context = await browser.newContext({ viewport: { width, height: 900 } });
+					await context.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => r.abort());
+					const page = await context.newPage();
+					await page.goto(`${baseUrl}${route}`, { waitUntil: 'load' });
+					const check = await page.evaluate(() => {
+						const vw = document.documentElement.clientWidth;
+						const docOverflow = document.documentElement.scrollWidth - vw;
+						const issues = [];
+						for (const card of document.querySelectorAll('[data-artwork-card]')) {
+							const id = card.getAttribute('data-artwork-id');
+							const img = card.querySelector('.artwork-plate__trigger img');
+							const actions = card.querySelector('[data-artwork-actions]');
+							if (!img || !actions) {
+								issues.push(`${id}: missing img or actions`);
+								continue;
+							}
+							const ib = img.getBoundingClientRect();
+							const ab = actions.getBoundingClientRect();
+							if (ab.top < ib.bottom - 1) issues.push(`${id}: actions overlap artwork image`);
+							for (const btn of actions.querySelectorAll('button')) {
+								const bb = btn.getBoundingClientRect();
+								if (bb.height < 44) issues.push(`${id}: button height ${bb.height} < 44`);
+								if (bb.right > vw + 1) issues.push(`${id}: button exceeds viewport width`);
+							}
+						}
+						return { docOverflow, issues };
+					});
+					assert.ok(check.docOverflow <= 1, `${route} at ${width}px overflowed by ${check.docOverflow}px`);
+					assert.deepEqual(check.issues, [], `${route} at ${width}px Phase B action issues`);
+					await context.close();
+				}
+			}
+
+			// 3. EN + JA functional flows: toggle, sync, localStorage recovery, Web Share, Copy Link, unavailable clipboard, error degradation
+			for (const cfg of [
+				{
+					route: '/artwork/',
+					expectedDefault: 'Appreciate',
+					expectedSelected: 'Appreciated',
+					expectedCopyLabel: 'Copy link',
+					expectedShareLabel: 'Share',
+					expectedCopySuccess: 'Link copied',
+					pieceId: 'eternal-light-10',
+					expectedTitle: 'Eternal Light · 10',
+				},
+				{
+					route: '/ja/artwork/',
+					expectedDefault: '心に留める',
+					expectedSelected: '心に留めた',
+					expectedCopyLabel: 'リンクをコピー',
+					expectedShareLabel: '共有する',
+					expectedCopySuccess: 'リンクをコピーしました',
+					pieceId: 'eternal-light-07',
+					expectedTitle: '永遠の光 · 07',
+				},
+			]) {
+				// A. Copy Link fallback (no navigator.share), API persistence, gallery <-> lightbox sync, reload persistence, corrupted recovery
+				const ctxA = await browser.newContext({ viewport: { width: 390, height: 844 } });
+				await ctxA.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => r.abort());
+				const apiCalls = [];
+				let apiMode = 'ok';
+				await ctxA.route('**/api/artwork-engagement', async (route) => {
+					const payload = JSON.parse(route.request().postData() || '{}');
+					apiCalls.push(payload);
+					if (apiMode === 'error_503') {
+						await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'database_unavailable' }) });
+						return;
+					}
+					if (apiMode === 'error_429') {
+						await route.fulfill({ status: 429, contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'rate_limited' }) });
+						return;
+					}
+					await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, code: 'ok', action: payload.action, artworkId: payload.artworkId }) });
+				});
+
+				const pageA = await ctxA.newPage();
+				await pageA.addInitScript(() => {
+					delete window.navigator.share;
+					const copied = [];
+					window.__copiedUrls = copied;
+					Object.defineProperty(navigator, 'clipboard', {
+						configurable: true,
+						value: {
+							writeText: async (text) => {
+								copied.push(text);
+							},
+						},
+					});
+					// Seed corrupted localStorage before first visit to verify recovery
+					localStorage.setItem('petalwake-artwork-engagement', '{broken_json');
+				});
+
+				await pageA.goto(`${baseUrl}${cfg.route}`, { waitUntil: 'load' });
+				const cardSel = `#${cfg.pieceId}`;
+				const cardApp = `${cardSel} [data-artwork-appreciate]`;
+				const cardShare = `${cardSel} [data-artwork-share]`;
+
+				assert.equal(await pageA.getAttribute(cardApp, 'aria-pressed'), 'false');
+				const stableAccName = await pageA.getAttribute(cardApp, 'aria-label');
+				assert.ok(stableAccName?.includes(cfg.expectedTitle), `Accessible name must include title on ${cfg.route}`);
+				assert.equal(await pageA.textContent(`${cardSel} [data-appreciate-heart]`), '♡');
+				assert.equal(await pageA.textContent(`${cardSel} [data-appreciate-label]`), cfg.expectedDefault);
+				assert.equal(await pageA.textContent(cardShare), cfg.expectedCopyLabel);
+
+				// Toggle on in gallery
+				await pageA.click(cardApp);
+				await pageA.waitForFunction((sel) => document.querySelector(sel)?.getAttribute('aria-pressed') === 'true', cardApp);
+				assert.equal(await pageA.getAttribute(cardApp, 'aria-label'), stableAccName, 'Accessible name must stay stable on toggle');
+				assert.equal(await pageA.textContent(`${cardSel} [data-appreciate-heart]`), '♥');
+				assert.equal(await pageA.textContent(`${cardSel} [data-appreciate-label]`), cfg.expectedSelected);
+
+				// Open lightbox and verify synchronized true state, then toggle off inside lightbox
+				await pageA.click(`${cardSel} [data-artwork-open]`);
+				await pageA.waitForFunction(() => document.querySelector('[data-artwork-dialog]')?.open);
+				const dlgApp = '[data-artwork-dialog-appreciate]';
+				assert.equal(await pageA.getAttribute(dlgApp, 'aria-pressed'), 'true');
+				assert.equal(await pageA.textContent('[data-dialog-appreciate-label]'), cfg.expectedSelected);
+
+				await pageA.click(dlgApp);
+				await pageA.waitForFunction((sel) => document.querySelector(sel)?.getAttribute('aria-pressed') === 'false', dlgApp);
+				assert.equal(await pageA.getAttribute(cardApp, 'aria-pressed'), 'false');
+
+				// Toggle back on inside lightbox so reload test can verify persistence
+				await pageA.click(dlgApp);
+				await pageA.waitForFunction((sel) => document.querySelector(sel)?.getAttribute('aria-pressed') === 'true', dlgApp);
+				assert.equal(await pageA.getAttribute(cardApp, 'aria-pressed'), 'true');
+
+				// Copy Link inside lightbox
+				await pageA.click('[data-artwork-dialog-share]');
+				await pageA.waitForFunction((msg) => document.querySelector('[data-artwork-dialog-status]')?.textContent?.includes(msg), cfg.expectedCopySuccess);
+				const copiedUrls = await pageA.evaluate(() => window.__copiedUrls);
+				assert.equal(copiedUrls[0], `${baseUrl}${cfg.route}#${cfg.pieceId}`);
+
+				// Reload without init-script overwrite and verify localStorage persistence
+				await pageA.evaluate(() => {
+					window.__keepStorage = localStorage.getItem('petalwake-artwork-engagement');
+				});
+				const persistedPage = await ctxA.newPage();
+				await persistedPage.goto(`${baseUrl}${cfg.route}`, { waitUntil: 'load' });
+				assert.equal(await persistedPage.getAttribute(cardApp, 'aria-pressed'), 'true', `Appreciated state should restore from localStorage on ${cfg.route}`);
+
+				// Server failure degradation (503) reverts optimistic toggle cleanly and displays restrained message
+				apiMode = 'error_503';
+				await persistedPage.click(cardApp);
+				await persistedPage.waitForFunction((sel) => !document.querySelector(sel)?.hidden, `${cardSel} [data-artwork-status]`);
+				assert.equal(await persistedPage.getAttribute(cardApp, 'aria-pressed'), 'true', 'Failed unappreciate must revert to true');
+				const errText = await persistedPage.textContent(`${cardSel} [data-artwork-status]`);
+				assert.ok(errText && !errText.includes('503') && !errText.includes('D1'), 'Error notice must be restrained without raw codes');
+
+				// Rate limit degradation (429) on another piece
+				apiMode = 'error_429';
+				await persistedPage.click('#little-lights-01 [data-artwork-appreciate]');
+				await persistedPage.waitForFunction(() => !document.querySelector('#little-lights-01 [data-artwork-status]')?.hidden);
+				assert.equal(await persistedPage.getAttribute('#little-lights-01 [data-artwork-appreciate]', 'aria-pressed'), 'false');
+
+				assert.ok(apiCalls.some((c) => c.action === 'share_initiated' && c.method === 'copy_link'));
+				await ctxA.close();
+
+				// B. Native navigator.share path + unavailable clipboard fallback
+				const ctxB = await browser.newContext({ viewport: { width: 390, height: 844 } });
+				await ctxB.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => r.abort());
+				const shareCalls = [];
+				await ctxB.route('**/api/artwork-engagement', async (route) => {
+					const payload = JSON.parse(route.request().postData() || '{}');
+					shareCalls.push(payload);
+					await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, code: 'ok' }) });
+				});
+				const pageB = await ctxB.newPage();
+				await pageB.addInitScript(() => {
+					window.__nativeShares = [];
+					window.navigator.share = async (data) => {
+						window.__nativeShares.push(data);
+					};
+				});
+				await pageB.goto(`${baseUrl}${cfg.route}`, { waitUntil: 'load' });
+				assert.equal((await pageB.textContent(cardShare))?.trim(), cfg.expectedShareLabel);
+				await pageB.click(cardShare);
+				await pageB.waitForFunction(() => window.__nativeShares.length === 1);
+				const shared = await pageB.evaluate(() => window.__nativeShares[0]);
+				assert.equal(shared.url, `${baseUrl}${cfg.route}#${cfg.pieceId}`);
+				assert.ok(shared.title.includes(cfg.expectedTitle));
+				assert.ok(shareCalls.some((c) => c.action === 'share_initiated' && c.method === 'native_share'));
+
+				// Now simulate non-AbortError share failure + unavailable clipboard to verify manual URL input fallback
+				await pageB.evaluate(() => {
+					window.navigator.share = async () => { throw new Error('Share failed'); };
+					Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
+				});
+				await pageB.click(cardShare);
+				await pageB.waitForFunction((sel) => !document.querySelector(sel)?.hidden, `${cardSel} [data-artwork-copy-fallback]`);
+				const fallbackUrl = await pageB.inputValue(`${cardSel} [data-artwork-copy-input]`);
+				assert.equal(fallbackUrl, `${baseUrl}${cfg.route}#${cfg.pieceId}`);
+				await ctxB.close();
+			}
+		});
 	} finally {
 		if (browser) await browser.close();
 		await new Promise((resolve) => server.close(resolve));
