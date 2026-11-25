@@ -5974,16 +5974,27 @@ html[lang="ja"] .story-reading--prose .story-reading__body > p:first-of-type::fi
 
 .about-work__summary {
 	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
 	padding: 16px 0;
 	min-height: 48px;
 	cursor: pointer;
+	list-style: none;
+}
+
+.about-work__summary-eyebrow {
+	font-family: var(--mono-font);
+	font-size: 11px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--color-text-muted);
+}
+
+.about-work__summary-title {
 	font-family: var(--display-font);
 	font-size: 19px;
 	color: var(--color-text-primary);
-	list-style: none;
 }
 
 .about-work__summary::-webkit-details-marker {
@@ -5997,12 +6008,13 @@ html[lang="ja"] .story-reading--prose .story-reading__body > p:first-of-type::fi
 }
 
 .about-work__body {
-	padding: 4px 0 20px;
+	padding: 14px 0 20px;
 	border-top: 1px solid var(--color-border-subtle);
 	display: grid;
 	gap: 16px;
 }
 
+.about-work__meta-grid,
 .about-work__grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
@@ -6010,33 +6022,47 @@ html[lang="ja"] .story-reading--prose .story-reading__body > p:first-of-type::fi
 	margin: 0;
 }
 
+.about-work__meta-item dt,
 .about-work__row dt {
 	font-size: 12px;
 	color: var(--color-text-muted);
 	margin-bottom: 3px;
 }
 
+.about-work__meta-item dd,
 .about-work__row dd {
 	margin: 0;
 	font-size: 14px;
 	color: var(--color-text-primary);
 }
 
+.about-work__notes {
+	display: grid;
+	gap: 12px;
+}
+
+.about-work__note-block h3,
 .about-work__notes h3,
 .about-work__notes h2,
 .about-work__colophon h3 {
-	margin: 0 0 6px;
+	margin: 0 0 4px;
 	font-size: 14px;
 	font-weight: 600;
 	color: var(--color-text-primary);
 }
 
+.about-work__note-block p,
 .about-work__notes p,
 .about-work__colophon p {
-	margin: 0 0 8px;
+	margin: 0;
 	font-size: 14px;
 	line-height: 1.7;
 	color: var(--color-text-secondary);
+}
+
+.about-work__process-link {
+	margin: 4px 0 0;
+	font-size: 14px;
 }
 
 .creative-nav {
@@ -6249,20 +6275,26 @@ html[lang="ja"] .story-reading--prose .story-reading__body > p:first-of-type::fi
 }
 
 .ishi-project-page .about-work__summary,
+.ishi-project-page .about-work__summary-title,
 .ishi-project-page .about-work__row dd,
+.ishi-project-page .about-work__meta-item dd,
 .ishi-project-page .creative-nav__seq-link strong,
 .ishi-project-page .creative-nav__card-body h3,
 .ishi-project-page .about-work__notes h2,
 .ishi-project-page .about-work__notes h3,
+.ishi-project-page .about-work__note-block h3,
 .ishi-project-page .about-work__colophon h3 {
 	color: var(--color-text-on-dark);
 }
 
 .ishi-project-page .about-work__row dt,
+.ishi-project-page .about-work__meta-item dt,
+.ishi-project-page .about-work__summary-eyebrow,
 .ishi-project-page .about-work__meta-inline,
 .ishi-project-page .creative-nav__meta,
 .ishi-project-page .creative-nav__seq-dir,
 .ishi-project-page .about-work__notes p,
+.ishi-project-page .about-work__note-block p,
 .ishi-project-page .about-work__colophon p,
 .ishi-project-page .creative-nav__card-body p {
 	color: var(--color-text-on-dark-muted);

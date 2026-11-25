@@ -128,28 +128,28 @@ const STORY_CURATED_RELATIONS: Record<string, readonly string[]> = {
 		'the-last-winter',
 	],
 	'the-keeper-of-the-green-sprout': [
-		'the-pilgrim-of-the-eighth-station',
 		'the-shoot-beneath-the-frost',
-		'ishi-prologue-01',
+		'the-pilgrim-of-the-eighth-station',
+		'artwork-gallery',
 	],
 	'the-constellation-of-empty-cups': [
-		'the-shoot-beneath-the-frost',
+		'the-pilgrim-of-the-eighth-station',
 		'the-petal-and-the-current',
 		'ishi-prologue-01',
 	],
 	'the-shoot-beneath-the-frost': [
+		'the-keeper-of-the-green-sprout',
 		'the-petal-and-the-current',
-		'the-constellation-of-empty-cups',
 		'the-last-winter',
 	],
 	'the-petal-and-the-current': [
 		'abyss',
+		'the-constellation-of-empty-cups',
 		'artwork-gallery',
-		'the-last-winter',
 	],
 	abyss: [
 		'the-petal-and-the-current',
-		'the-last-winter',
+		'the-shoot-beneath-the-frost',
 		'artwork-gallery',
 	],
 	'from-familiarity-to-grace': [
@@ -281,7 +281,6 @@ for (const film of FILMS) {
 			themes: ['forgiveness', 'memory', 'regret', 'loss'],
 			collection: 'visual-films',
 			sequence: film.order ?? 1,
-			publishedAt: '2026-11-13',
 			revisedAt: VERIFIED_REVISED_AT[film.slug],
 			status: 'published',
 			runtime: isJa ? 'セリフなし・短編映像' : 'Wordless animated short',
@@ -339,7 +338,6 @@ const ishiRecords: WorkRecord[] = (['en', 'ja'] as const).map((locale) => {
 		series: 'ishi',
 		collection: 'ishi',
 		sequence: 1,
-		publishedAt: '2026-11-07',
 		revisedAt: VERIFIED_REVISED_AT['ishi-prologue-01'],
 		status: 'published',
 		runtime: isJa ? '全13ページ（コンセプト版）' : '13-plate concept presentation',
@@ -372,9 +370,12 @@ const ishiRecords: WorkRecord[] = (['en', 'ja'] as const).map((locale) => {
 		searchBody: [
 			ishiProjectMeta.title,
 			ishiProjectMeta.titleJa,
+			isJa ? 'イシ' : '',
 			ishiProjectMeta.description?.[locale] ?? '',
 			ishiDisclosure.expandedDescription?.[locale] ?? '',
-		].join('\n'),
+		]
+			.filter(Boolean)
+			.join('\n'),
 	};
 });
 
@@ -414,7 +415,6 @@ const artworkRecords: WorkRecord[] = (['en', 'ja'] as const).map((locale) => {
 		themes: ['hope', 'home', 'peace', 'light'],
 		collection: 'artwork-light',
 		sequence: 1,
-		publishedAt: '2026-11-07',
 		revisedAt: VERIFIED_REVISED_AT['artwork-gallery'],
 		status: 'published',
 		runtime: isJa ? '全12作品' : '12 visual plates',

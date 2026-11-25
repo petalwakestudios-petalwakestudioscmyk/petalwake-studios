@@ -40,7 +40,7 @@ const filmJsonLd = [
 		image: new URL(film.thumbnail, Astro.site).href,
 		inLanguage: 'en',
 		genre: ['Animated Short Film', 'Drama'],
-		datePublished: work.publishedAt,
+		...(work.publishedAt ? { datePublished: work.publishedAt } : {}),
 		...(work.revisedAt ? { dateModified: work.revisedAt } : {}),
 		creator: { '@id': organizationId },
 		publisher: { '@id': organizationId },
