@@ -109,7 +109,7 @@ const isJa = locale === 'ja';
 	</section>
 
 	<nav class="collection-detail__more" aria-label={isJa ? 'その他の作品集' : 'More collections'}>
-		<p class="eyebrow">{isJa ? 'その他の作品集を見る' : 'Continue Exploring Collections'}</p>
+		<p class="eyebrow">{isJa ? 'その他の作品集' : 'More Collections'}</p>
 		<div class="collection-detail__more-links">
 			{otherCollections.map((other) => (
 				<a class="button button--quiet" href={collectionPath(other.slug, locale)}>

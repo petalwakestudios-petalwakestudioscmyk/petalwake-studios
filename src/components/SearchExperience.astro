@@ -47,36 +47,40 @@ const labels = isJa
 	? {
 			eyebrow: 'サイト内検索 · SEARCH',
 			heading: '物語・映像・漫画・手紙をさがす',
-			lead: '公開された創作作品や思索の言葉から検索できます。未公開の下書きや管理用ファイルは含まれません。',
+			lead: '公開中の物語、映像作品、漫画、アートワーク、思索・手紙から検索できます。',
 			inputLabel: '検索キーワード',
 			placeholder: '作品名、テーマ（赦し、孤独、冬 など）、言葉で検索…',
 			submit: '検索',
 			clear: '検索をクリア',
 			categoryAria: '作品形式で絞り込む',
-			bothLocalesLabel: '英語版の掲載作品も検索結果に含める',
-			initialHint: `${initialItems.length}件の公開作品から検索できます。キーワードを入力するか、形式でお選びください。`,
+			bothLocalesLabel: '英語版の公開作品も検索結果に含める',
+			initialHint: `${initialItems.length}点の公開作品から、言葉や形式でお探しいただけます。`,
 			loading: '検索インデックスを読み込んでいます…',
-			countTemplate: '{count}件が見つかりました',
-			noResults: '条件に合う公開作品は見つかりませんでした。別の言葉をお試しいただくか、すべての公開作品をご覧ください。',
-			resetFilters: 'すべての公開作品を表示',
-			suggestedEyebrow: '入り口から探す',
+			countTemplate: '該当作品 {count}件',
+			countSingleTemplate: '該当作品 1件',
+			noResults: '一致する作品は見つかりませんでした。作品名やテーマ、形式を変えてお試しください。',
+			noResultsQueryTemplate: '「{query}」に一致する作品は見つかりませんでした。作品名やテーマ、形式を変えてお試しください。',
+			resetFilters: 'すべて表示',
+			suggestedEyebrow: '作品一覧から探す',
 			otherLangBadge: 'English',
 		}
 	: {
 			eyebrow: 'Search · Catalog',
 			heading: 'Search works, themes & reflections',
-			lead: 'Find published films, manga, stories, poetry, artwork, and reflective essays across Petalwake Studios. Unpublished drafts are excluded.',
+			lead: 'Search published films, manga, stories, poetry, artwork, and reflective writing across Petalwake Studios.',
 			inputLabel: 'Search keywords',
 			placeholder: 'Search titles, themes (forgiveness, winter, stone…), or phrases…',
 			submit: 'Search',
 			clear: 'Clear',
 			categoryAria: 'Filter results by format',
-			bothLocalesLabel: 'Include Japanese-edition entries in results',
-			initialHint: `Searching ${initialItems.length} published entries. Type a keyword or pick a category.`,
-			loading: 'Loading search index…',
-			countTemplate: '{count} published results',
-			noResults: 'No published works matched your search. Try another word or reset filters below.',
-			resetFilters: 'Show all published works',
+			bothLocalesLabel: 'Include Japanese-edition works in results',
+			initialHint: `Browse ${initialItems.length} published works, or search by keyword or format.`,
+			loading: 'Loading catalog…',
+			countTemplate: '{count} matching works',
+			countSingleTemplate: '1 matching work',
+			noResults: 'No works found matching that search. Try another title, theme, or form.',
+			noResultsQueryTemplate: "No works found for '{query}'. Try another title, theme, or form.",
+			resetFilters: 'Show all works',
 			suggestedEyebrow: 'Browse Directories',
 			otherLangBadge: '日本語版',
 		};
@@ -89,9 +93,11 @@ const labels = isJa
 	data-index-en="/search-index.en.json"
 	data-index-ja="/search-index.ja.json"
 	data-count-template={labels.countTemplate}
+	data-count-single-template={labels.countSingleTemplate}
 	data-initial-hint={labels.initialHint}
 	data-loading-text={labels.loading}
 	data-no-results-text={labels.noResults}
+	data-no-results-query-template={labels.noResultsQueryTemplate}
 	data-other-lang-badge={labels.otherLangBadge}
 >
 	<header class="search-hero" data-reveal>
@@ -168,7 +174,7 @@ const labels = isJa
 	</div>
 
 	<div class="search-empty" data-search-empty hidden>
-		<p>{labels.noResults}</p>
+		<p data-search-empty-message>{labels.noResults}</p>
 		<button type="button" class="button button--quiet" data-search-reset>{labels.resetFilters}</button>
 	</div>
 
@@ -207,9 +213,12 @@ const labels = isJa
 			en: root.dataset.indexEn || '/search-index.en.json',
 			ja: root.dataset.indexJa || '/search-index.ja.json',
 		};
-		const countTemplate = root.dataset.countTemplate || '{count} results';
+		const countTemplate = root.dataset.countTemplate || '{count} matching works';
+		const countSingleTemplate = root.dataset.countSingleTemplate || '1 matching work';
 		const initialHint = root.dataset.initialHint || '';
 		const loadingText = root.dataset.loadingText || 'Loading…';
+		const noResultsText = root.dataset.noResultsText || '';
+		const noResultsQueryTemplate = root.dataset.noResultsQueryTemplate || '';
 		const otherLangBadge = root.dataset.otherLangBadge || '';
 
 		const form = root.querySelector<HTMLFormElement>('[data-search-form]');
@@ -221,6 +230,7 @@ const labels = isJa
 		const statusEl = root.querySelector<HTMLElement>('[data-search-status]');
 		const resultsContainer = root.querySelector<HTMLElement>('[data-search-results]');
 		const emptyBox = root.querySelector<HTMLElement>('[data-search-empty]');
+		const emptyMsg = root.querySelector<HTMLElement>('[data-search-empty-message]');
 
 		const cache: Partial<Record<Locale, SearchIndexItem[]>> = {};
 		let currentQuery = '';
@@ -286,11 +296,19 @@ const labels = isJa
 
 			if (!currentQuery && currentCategory === 'all' && !includeOtherLocale) {
 				statusEl.textContent = initialHint;
+			} else if (results.length === 1) {
+				statusEl.textContent = countSingleTemplate;
 			} else {
 				statusEl.textContent = countTemplate.replace('{count}', String(results.length));
 			}
 
 			if (results.length === 0) {
+				if (emptyMsg) {
+					emptyMsg.textContent =
+						currentQuery && noResultsQueryTemplate
+							? noResultsQueryTemplate.replace('{query}', currentQuery)
+							: noResultsText;
+				}
 				emptyBox.hidden = false;
 				return;
 			}

@@ -73,9 +73,9 @@ const rows: { label: string; value: string; href?: string }[] = [
 <section class="about-work" aria-label={isJa ? 'この作品について' : 'About this work'}>
 	<details class="about-work__disclosure">
 		<summary class="about-work__summary">
-			<span class="about-work__summary-eyebrow">{isJa ? '作品メモ · ABOUT THIS WORK' : 'About This Work · Creative Notes'}</span>
+			<span class="about-work__summary-eyebrow">{isJa ? '作品メモ · 制作情報' : 'About This Work'}</span>
 			<span class="about-work__summary-title">
-				{isJa ? `${work.title} — 制作情報・制作プロセス` : `${work.title} — Provenance & Creative Notes`}
+				{isJa ? `${work.title} — 制作背景・制作プロセス` : `${work.title} — Creative Notes & Provenance`}
 			</span>
 		</summary>
 		<div class="about-work__body">
