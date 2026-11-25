@@ -1,9 +1,14 @@
 ---
+import AboutThisWork from './AboutThisWork.astro';
 import BaseHead from './BaseHead.astro';
+import Breadcrumbs, { type BreadcrumbItem } from './Breadcrumbs.astro';
+import CreativeNavigation from './CreativeNavigation.astro';
+import ReadingProgressBar from './ReadingProgressBar.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import LettersRelatedTopics from './LettersRelatedTopics.astro';
 import CreativeDisclosure from './CreativeDisclosure.astro';
+import WorkShareControl from './WorkShareControl.astro';
 import {
 	LETTERS_TOPIC_META_BY_SLUG,
 	getLettersTopicContent,
@@ -11,6 +16,8 @@ import {
 	lettersTopicPath,
 	type LettersTopicSlug,
 } from '../data/letters-topics';
+import { getWorkByKeyAndLocale } from '../data/works';
+import { estimateProseReadingMinutes, extractLettersTopicReadableText, formatReadingTimeShort } from '../lib/reading-time';
 import { buildLettersHref, localizedPath, type Locale } from '../i18n/routing';
 
 interface Props {
@@ -26,6 +33,12 @@ if (!meta) {
 }
 
 const content = getLettersTopicContent(slug, locale);
+const work = getWorkByKeyAndLocale(`letters-${slug}`, locale);
+if (!work) {
+	throw new Error(`Work metadata missing for letters-${slug} (${locale}).`);
+}
+const readingMinutes = estimateProseReadingMinutes(extractLettersTopicReadableText(content), locale);
+const readingTimeLabel = formatReadingTimeShort(readingMinutes, locale);
 const images = lettersTopicImageSet(slug);
 const title = meta.title[locale];
 const secondaryTitle = locale === 'ja' ? meta.title.en : meta.title.ja;
@@ -52,6 +65,7 @@ const ui = {
 		intentAction: 'この気持ちで手紙を書く',
 		safetyNote:
 			'Petalwake Studiosは、創作と信仰に関する対話の場です。医療、専門的カウンセリング、緊急対応を行う機関ではありません。お急ぎの相談や差し迫った危険がある場合は、お住まいの地域の公的な相談窓口や医療機関にご連絡ください。',
+		breadcrumbHome: 'ホーム',
 		breadcrumbLetters: '手紙',
 		scriptureEyebrow: '聖書の視点',
 		furtherReadingLabel: 'さらに読むための箇所：',
@@ -75,6 +89,7 @@ const ui = {
 		intentAction: 'Begin with this intention',
 		safetyNote:
 			'Petalwake Studios is a conversational, creative, and faith-based studio. It is not professional counseling, medical care, psychiatric treatment, emergency response, or crisis intervention. If you are facing an emergency or acute distress, please reach out to your local healthcare provider or recognized regional support service.',
+		breadcrumbHome: 'Home',
 		breadcrumbLetters: 'Letters',
 		scriptureEyebrow: 'A Biblical Idea',
 		furtherReadingLabel: 'Passages for deeper reading:',
@@ -83,27 +98,45 @@ const ui = {
 
 const lettersBase = localizedPath('/letters/', locale);
 const topicPath = lettersTopicPath(slug, locale);
+const breadcrumbItems: BreadcrumbItem[] = [
+	{ label: ui.breadcrumbHome, href: localizedPath('/', locale) },
+	{ label: ui.breadcrumbLetters, href: lettersBase },
+	{ label: title },
+];
 const organizationId = new URL('/#organization', Astro.site).href;
-const topicJsonLd = {
-	'@context': 'https://schema.org',
-	'@type': 'Article',
-	inLanguage: locale,
-	headline: title,
-	alternativeHeadline: subtitle,
-	description: content.metaDescription,
-	isPartOf: {
-		'@type': 'CollectionPage',
-		'@id': new URL(lettersBase, Astro.site).href,
-		name: locale === 'ja' ? '手紙' : 'Letters',
+const topicJsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Article',
+		inLanguage: locale,
+		headline: title,
+		alternativeHeadline: subtitle,
+		description: content.metaDescription,
+		datePublished: work.publishedAt,
+		...(work.revisedAt ? { dateModified: work.revisedAt } : {}),
+		isPartOf: {
+			'@type': 'CollectionPage',
+			'@id': new URL(lettersBase, Astro.site).href,
+			name: locale === 'ja' ? '手紙' : 'Letters',
+		},
+		mainEntityOfPage: {
+			'@type': 'WebPage',
+			'@id': new URL(topicPath, Astro.site).href,
+		},
+		image: new URL(meta.image.src, Astro.site).href,
+		author: { '@id': organizationId },
+		publisher: { '@id': organizationId },
 	},
-	mainEntityOfPage: {
-		'@type': 'WebPage',
-		'@id': new URL(topicPath, Astro.site).href,
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: ui.breadcrumbHome, item: new URL(localizedPath('/', locale), Astro.site).href },
+			{ '@type': 'ListItem', position: 2, name: ui.breadcrumbLetters, item: new URL(lettersBase, Astro.site).href },
+			{ '@type': 'ListItem', position: 3, name: title, item: new URL(topicPath, Astro.site).href },
+		],
 	},
-	image: new URL(meta.image.src, Astro.site).href,
-	author: { '@id': organizationId },
-	publisher: { '@id': organizationId },
-};
+];
 ---
 
 <!doctype html>
@@ -133,20 +166,18 @@ const topicJsonLd = {
 			data-source-type="letters-topic"
 			data-source-slug={slug}
 		>
+			<ReadingProgressBar
+				workId={work.id}
+				locale={locale}
+				path={topicPath}
+				title={title}
+				contentType={locale === 'ja' ? '手紙 · 思索' : 'Letters · Essay'}
+			/>
+
 			<!-- Topic breadcrumb / return navigation -->
 			<nav class="letters-topic-nav" aria-label={locale === 'ja' ? '手紙のナビゲーション' : 'Letters navigation'}>
 				<div class="letters-topic-nav__inner">
-					<a
-						class="letters-topic-nav__back"
-						href={lettersBase}
-						data-analytics-event="letters_topic_card_opened"
-						data-source-page={topicPath}
-						data-source-slug={slug}
-						data-cta-placement="topic-nav-back"
-					>
-						<span aria-hidden="true">←</span>
-						<span>{ui.parentLink}</span>
-					</a>
+					<Breadcrumbs items={breadcrumbItems} locale={locale} className="letters-topic-nav__breadcrumbs" />
 					<a
 						class="letters-topic-nav__jump"
 						href={`${lettersBase}#letters-topics-directory`}
@@ -175,7 +206,7 @@ const topicJsonLd = {
 				<div class="letters-topic-hero__scrim" aria-hidden="true"></div>
 				<div class="letters-topic-hero__caption">
 					<p class="eyebrow letters-topic-hero__eyebrow">
-						{locale === 'ja' ? 'ことばの場所 · 手紙' : 'A Place for Words · Letters'}
+						{locale === 'ja' ? 'ことばの場所 · 手紙' : 'A Place for Words · Letters'} · {readingTimeLabel}
 					</p>
 					<!-- 2 & 3. Titles: One H1 per page -->
 					<h1 class="letters-topic-hero__title">
@@ -193,7 +224,7 @@ const topicJsonLd = {
 			</header>
 
 			<!-- Core Reading Container -->
-			<article class="letters-topic-article" data-reveal>
+			<article class="letters-topic-article" data-reveal data-reading-region>
 				<!-- 5. Primary Human Question(s) -->
 				<section class="letters-topic-section letters-topic-section--question" aria-label={locale === 'ja' ? '中心の問い' : 'Central question'}>
 					{content.questions.map((question) => (
@@ -370,6 +401,19 @@ const topicJsonLd = {
 					</div>
 				</section>
 			</article>
+
+			<section class="letters-topic-meta-actions" aria-label={locale === 'ja' ? '共有と作品の記録' : 'Share and notes'}>
+				<WorkShareControl
+					title={title}
+					description={subtitle}
+					path={topicPath}
+					locale={locale}
+					workSlug={slug}
+					headingLevel="p"
+				/>
+				<AboutThisWork work={work} locale={locale} headingLevel="h2" />
+				<CreativeNavigation workId={work.id} locale={locale} showRelated={false} showDirectories={false} />
+			</section>
 
 			<!-- 15. Related Topics -->
 			<LettersRelatedTopics

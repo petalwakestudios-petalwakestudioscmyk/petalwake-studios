@@ -1,7 +1,13 @@
 ---
 import AmbientNightAudio from './AmbientNightAudio.astro';
+import Breadcrumbs, { type BreadcrumbItem } from './Breadcrumbs.astro';
+import ReadingProgressBar from './ReadingProgressBar.astro';
+import WorkShareControl from './WorkShareControl.astro';
+import AboutThisWork from './AboutThisWork.astro';
 import { LINE_URL } from '../consts';
 import type { ForTonightEntry } from '../data/for-tonight';
+import { getWorkByKeyAndLocale } from '../data/works';
+import { estimateProseReadingMinutes, extractForTonightReadableText, formatReadingTimeShort } from '../lib/reading-time';
 import { buildLettersHref, localizedPath, type Locale } from '../i18n/routing';
 
 interface Props {
@@ -15,6 +21,10 @@ const content = entry.content?.[locale];
 if (!content) {
 	throw new Error(`Published For Tonight entry "${entry.slug}" is missing ${locale} content.`);
 }
+
+const work = getWorkByKeyAndLocale(`for-tonight-${entry.slug}`, locale);
+const readingMinutes = estimateProseReadingMinutes(extractForTonightReadableText(content), locale);
+const readingTimeLabel = formatReadingTimeShort(readingMinutes, locale);
 
 const labels = {
 	ja: {
@@ -47,63 +57,87 @@ const lettersHref = buildLettersHref(locale, {
 const hopeHref = localizedPath('/discover-hope/', locale);
 const indexHref = localizedPath('/for-tonight/', locale);
 const sourcePage = localizedPath(`/for-tonight/${entry.slug}/`, locale);
+const breadcrumbItems: BreadcrumbItem[] = [
+	{ label: locale === 'ja' ? 'ホーム' : 'Home', href: localizedPath('/', locale) },
+	{ label: locale === 'ja' ? '今夜のために' : 'For Tonight', href: indexHref },
+	{ label: content.title },
+];
 ---
+
+<ReadingProgressBar
+	workId={work?.id ?? `for-tonight-${entry.slug}--${locale}`}
+	locale={locale}
+	path={sourcePage}
+	title={content.title}
+	contentType={locale === 'ja' ? '今夜のために · 思索' : 'For Tonight · Reflection'}
+/>
 
 <!-- Japanese ministry copy marked for final native Japanese Christian review -->
 <article class="for-tonight-article" data-reveal>
 	{showBackToIndex && (
-		<nav class="for-tonight-article__back" aria-label={labels.back}>
-			<a href={indexHref}><span aria-hidden="true">← </span>{labels.back}</a>
-		</nav>
+		<Breadcrumbs items={breadcrumbItems} locale={locale} className="for-tonight-article__breadcrumbs" />
 	)}
 
 	<header class="for-tonight-article__header">
-		<p class="eyebrow">{labels.eyebrow}</p>
+		<p class="eyebrow">{labels.eyebrow} · {readingTimeLabel}</p>
 		<h1>{content.title}</h1>
 		<p class="for-tonight-article__subtitle">{content.subtitle}</p>
 		<AmbientNightAudio locale={locale} />
 	</header>
 
-	<section class="for-tonight-article__section for-tonight-article__section--opening" aria-label={locale === 'ja' ? '導入' : 'Opening'}>
-		{content.empatheticOpening.map((paragraph) => <p>{paragraph}</p>)}
-	</section>
+	<div class="for-tonight-article__reading-body" data-reading-region>
+		<section class="for-tonight-article__section for-tonight-article__section--opening" aria-label={locale === 'ja' ? '導入' : 'Opening'}>
+			{content.empatheticOpening.map((paragraph) => <p>{paragraph}</p>)}
+		</section>
 
-	<section class="for-tonight-article__section" aria-labelledby="for-tonight-reflection-title">
-		<h2 id="for-tonight-reflection-title">{content.reflectionHeading}</h2>
-		{content.reflection.map((paragraph) => <p>{paragraph}</p>)}
-	</section>
+		<section class="for-tonight-article__section" aria-labelledby="for-tonight-reflection-title">
+			<h2 id="for-tonight-reflection-title">{content.reflectionHeading}</h2>
+			{content.reflection.map((paragraph) => <p>{paragraph}</p>)}
+		</section>
 
-	<section class="for-tonight-article__section for-tonight-article__scripture scripture-literary" aria-labelledby="for-tonight-scripture-title">
-		<p class="eyebrow scripture-literary__eyebrow" id="for-tonight-scripture-title">{content.scriptureHeading}</p>
-		{content.scriptureQuote.trim() ? (
-			<blockquote class="scripture-literary__quote">
-				<p class="scripture-literary__text">
-					{content.scriptureQuote.split('\n').map((line, i, arr) => (
-						<>
-							{line}
-							{i < arr.length - 1 && <br />}
-						</>
-					))}
-				</p>
-				<footer class="scripture-literary__footer">
+		<section class="for-tonight-article__section for-tonight-article__scripture scripture-literary" aria-labelledby="for-tonight-scripture-title">
+			<p class="eyebrow scripture-literary__eyebrow" id="for-tonight-scripture-title">{content.scriptureHeading}</p>
+			{content.scriptureQuote.trim() ? (
+				<blockquote class="scripture-literary__quote">
+					<p class="scripture-literary__text">
+						{content.scriptureQuote.split('\n').map((line, i, arr) => (
+							<>
+								{line}
+								{i < arr.length - 1 && <br />}
+							</>
+						))}
+					</p>
+					<footer class="scripture-literary__footer">
+						<cite class="scripture-literary__cite">{content.scriptureReference}</cite>
+					</footer>
+				</blockquote>
+			) : (
+				<p class="scripture-literary__ref-only">
 					<cite class="scripture-literary__cite">{content.scriptureReference}</cite>
-				</footer>
-			</blockquote>
-		) : (
-			<p class="scripture-literary__ref-only">
-				<cite class="scripture-literary__cite">{content.scriptureReference}</cite>
-			</p>
-		)}
-		<p class="for-tonight-article__scripture-note scripture-literary__note">{content.scriptureNote}</p>
-	</section>
+				</p>
+			)}
+			<p class="for-tonight-article__scripture-note scripture-literary__note">{content.scriptureNote}</p>
+		</section>
 
-	<section class="for-tonight-article__section for-tonight-article__prayer" aria-labelledby="for-tonight-prayer-title">
-		<h2 id="for-tonight-prayer-title">{content.prayerHeading}</h2>
-		<p>{content.prayerIntro}</p>
-		<blockquote>
-			<p>{content.prayer}</p>
-		</blockquote>
-	</section>
+		<section class="for-tonight-article__section for-tonight-article__prayer" aria-labelledby="for-tonight-prayer-title">
+			<h2 id="for-tonight-prayer-title">{content.prayerHeading}</h2>
+			<p>{content.prayerIntro}</p>
+			<blockquote>
+				<p>{content.prayer}</p>
+			</blockquote>
+		</section>
+	</div>
+
+	<WorkShareControl
+		title={content.title}
+		description={content.subtitle}
+		path={sourcePage}
+		locale={locale}
+		workSlug={`for-tonight-${entry.slug}`}
+		compact={true}
+	/>
+
+	{work && <AboutThisWork work={work} locale={locale} />}
 
 	<section class="for-tonight-stop" aria-labelledby="for-tonight-article-stop-title">
 		<h2 id="for-tonight-article-stop-title">

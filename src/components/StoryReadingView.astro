@@ -3,11 +3,16 @@ import type { Story } from '../data/stories/types';
 import { getStoryPublishingInfo } from '../data/stories/authors';
 import { STORY_FORMAT_INFOS } from '../data/stories/collections';
 import { LETTERS_TOPIC_META_BY_SLUG } from '../data/letters-topics/meta';
-import { getRelatedStories, storyPath } from '../data/stories';
-import StoryCard from './StoryCard.astro';
+import { getWorkByKeyAndLocale } from '../data/works';
+import { collectionPath, getCollectionBySlug } from '../data/collections';
+import { estimateStoryReadingMinutes, formatReadingTimeShort } from '../lib/reading-time';
+import Breadcrumbs, { type BreadcrumbItem } from './Breadcrumbs.astro';
+import ReadingProgressBar from './ReadingProgressBar.astro';
+import WorkShareControl from './WorkShareControl.astro';
 import CreativeDisclosure from './CreativeDisclosure.astro';
+import CreativeNavigation from './CreativeNavigation.astro';
+import AboutThisWork from './AboutThisWork.astro';
 import { buildLettersHref, localizedPath, type Locale } from '../i18n/routing';
-import { LINE_URL } from '../consts';
 import { SITE_SETTINGS } from '../data/siteSettings';
 
 interface Props {
@@ -19,11 +24,12 @@ const { story, locale } = Astro.props;
 const content = story.content[locale];
 const publishing = getStoryPublishingInfo(story);
 const formatInfo = STORY_FORMAT_INFOS[story.format];
-const relatedStories = getRelatedStories(story.slug, 2);
+const work = getWorkByKeyAndLocale(story.slug, locale);
+const collectionMeta = story.collectionId ? getCollectionBySlug(story.collectionId) : undefined;
 
 const backHref = localizedPath('/stories/', locale);
-const topicMeta = story.letterTopic ? LETTERS_TOPIC_META_BY_SLUG[story.letterTopic] : undefined;
-const creativeProcessHref = localizedPath('/creative-process/', locale);
+const readingMinutes = estimateStoryReadingMinutes(story, locale);
+const minReadLabel = formatReadingTimeShort(readingMinutes, locale);
 
 const letterHref = buildLettersHref(locale, {
 	topic: story.letterTopic,
@@ -33,71 +39,63 @@ const letterHref = buildLettersHref(locale, {
 
 const hopeHref = story.format === 'reflection' ? localizedPath('/discover-hope/', locale) : undefined;
 
+const breadcrumbItems: BreadcrumbItem[] = [
+	{ label: locale === 'ja' ? 'ホーム' : 'Home', href: localizedPath('/', locale) },
+	{ label: locale === 'ja' ? '物語' : 'Stories', href: backHref },
+	...(collectionMeta
+		? [
+				{
+					label: collectionMeta.title[locale],
+					href: collectionPath(collectionMeta.slug, locale),
+				},
+			]
+		: []),
+	{ label: content.title },
+];
+
 const labels = {
 	ja: {
-		back: '物語一覧へ戻る',
-		minRead: `${story.readingTimeMinutes}分で読めます`,
+		minRead: minReadLabel,
 		published: '公開日',
+		revised: '改訂',
 		pauseTitle: '今日はここまででも大丈夫です。',
 		pauseBody: '言葉にならない余韻が残ったなら、急いで答えを出さなくても構いません。このまま少し息をついて、今夜をお過ごしください。',
-		shareEyebrow: '共有する',
-		shareLine: 'LINEで送る',
-		copyLink: 'リンクをコピー',
-		copiedMessage: 'リンクをコピーしました',
-		continueEyebrow: '作品をめぐる',
-		continueStories: '物語一覧へ戻る',
-		continueFilm: '短編映画『The Last Winter』',
-		continueManga: '漫画『ISHI』を読む',
-		continueArtwork: 'アートワークを見る',
 		letterEyebrow: 'もし心に残ったことがあれば',
 		letterTitle: '心に残った思いを、手紙にしてみませんか。',
 		letterBody: '誰にも言えなかったこと、物語を読んでふと思い出した記憶や問い。うまくまとまっていなくても構いません。匿名で、数行から送ることができます。',
 		letterCta: 'この物語について手紙を書く',
 		hopeCta: '希望を見つける（キリスト教の福音とQ&A）',
-		relatedTitle: 'あわせて読みたい作品',
 	},
 	en: {
-		back: 'Back to Stories',
-		minRead: `${story.readingTimeMinutes} min read`,
+		minRead: minReadLabel,
 		published: 'Published',
+		revised: 'Revised',
 		pauseTitle: 'It is okay to pause here.',
 		pauseBody: 'If this story leaves you with lingering thoughts or an unspoken ache, there is no need to rush to conclusions.',
-		shareEyebrow: 'Share',
-		shareLine: 'Share on LINE',
-		copyLink: 'Copy link',
-		copiedMessage: 'Link copied',
-		continueEyebrow: 'Continue Exploring',
-		continueStories: 'Return to Stories',
-		continueFilm: 'Watch The Last Winter',
-		continueManga: 'Read ISHI Manga',
-		continueArtwork: 'Featured Artwork',
 		letterEyebrow: 'Optional Conversation',
 		letterTitle: 'Would you like to share a thought?',
 		letterBody: 'Something this story brought to mind, a memory you carry, or words you have never spoken aloud. You are welcome to write privately, even in a few lines.',
 		letterCta: 'Write a Letter about this story',
 		hopeCta: 'Discover Hope (Christian Faith & Q&A)',
-		relatedTitle: 'Related Stories',
 	},
 }[locale];
 
-const pageUrl = `https://petalwakestudios.com${storyPath(story.slug, locale)}`;
-const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(pageUrl)}`;
+const shareWorkPath = work?.path ?? (locale === 'ja' ? `/ja/stories/${story.slug}/` : `/stories/${story.slug}/`);
 ---
 
-<div class="story-progress" aria-hidden="true">
-	<div class="story-progress__bar" data-story-progress></div>
-</div>
+<ReadingProgressBar
+	workId={work?.id ?? `${story.slug}--${locale}`}
+	locale={locale}
+	path={shareWorkPath}
+	title={content.title}
+	contentType={formatInfo.label[locale]}
+/>
 
 <article class:list={[
 	'story-reading',
 	story.format === 'poetry' ? 'story-reading--poetry' : 'story-reading--prose',
 ]}>
-	<nav class="story-reading__back" aria-label={labels.back}>
-		<a href={backHref}>
-			<span aria-hidden="true">← </span>
-			<span>{labels.back}</span>
-		</a>
-	</nav>
+	<Breadcrumbs items={breadcrumbItems} locale={locale} className="story-reading__breadcrumbs" />
 
 	<header class="story-reading__header">
 		<div class="story-reading__meta-top">
@@ -106,6 +104,14 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 			<span class="story-reading__time">{labels.minRead}</span>
 			<span class="story-reading__separator" aria-hidden="true">·</span>
 			<time datetime={story.publishedDate}>{story.publishedDate}</time>
+			{work?.revisedAt && work.revisedAt !== story.publishedDate && (
+				<>
+					<span class="story-reading__separator" aria-hidden="true">·</span>
+					<span class="story-reading__revised">
+						{labels.revised} <time datetime={work.revisedAt}>{work.revisedAt}</time>
+					</span>
+				</>
+			)}
 		</div>
 
 		<h1 class="story-reading__title">{content.title}</h1>
@@ -141,10 +147,9 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 		</div>
 	</header>
 
-	<div class="story-reading__body">
+	<div class="story-reading__body" data-reading-region>
 		{content.blocks.map((block) => {
 			if (block.type === 'paragraph') {
-				// Handle potential multi-line verses in poetry
 				const hasLineBreaks = block.text.includes('\n');
 				if (hasLineBreaks) {
 					return (
@@ -218,6 +223,7 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 			compactNote={publishing.aiDisclosure.disclosureText[locale]}
 			headingLevel={content.blocks.some((block) => block.type === 'heading') ? 'h3' : 'h2'}
 		/>
+		{work && <AboutThisWork work={work} locale={locale} />}
 	</div>
 
 	<!-- Contemplative Pause -->
@@ -231,68 +237,24 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 		)}
 	</section>
 
-	<!-- Restrained Sharing Bar -->
 	{SITE_SETTINGS.showStoryShareBar && (
-		<section class="story-reading__share" aria-label={labels.shareEyebrow}>
-			<p class="eyebrow">{labels.shareEyebrow}</p>
-			<div class="story-reading__share-buttons">
-				<a
-					href={lineShareUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="button button--quiet story-reading__share-btn"
-					data-analytics-event="story_shared"
-					data-share-target="line"
-				>
-					<span>{labels.shareLine}</span>
-					<span aria-hidden="true">↗</span>
-				</a>
-				<button
-					type="button"
-					class="button button--quiet story-reading__share-btn"
-					data-copy-link-btn
-					data-copied-text={labels.copiedMessage}
-					data-analytics-event="story_shared"
-					data-share-target="copy"
-				>
-					<span data-copy-label>{labels.copyLink}</span>
-				</button>
-			</div>
-			<p
-				class="story-reading__copy-fallback"
-				data-copy-fallback
-				data-fallback-prefix={locale === 'ja' ? 'コピーできない場合はこちらのURLをご利用ください：' : 'Copy link: '}
-				role="status"
-				aria-live="polite"
-				hidden
-			></p>
-		</section>
+		<div class="story-reading__share">
+			<WorkShareControl
+				title={content.title}
+				description={content.lead}
+				path={shareWorkPath}
+				locale={locale}
+				workSlug={story.slug}
+			/>
+		</div>
 	)}
 
 	<!-- Creative Continuation (Primary Post-Reading Path) -->
-	<section class="story-reading__related story-reading__continue" aria-labelledby="story-related-title">
-		{SITE_SETTINGS.showRelatedStories && relatedStories.length > 0 && (
-			<>
-				<div class="section-heading">
-					<p class="eyebrow">{locale === 'ja' ? '次の物語' : 'Next Reading'}</p>
-					<h2 id="story-related-title">{labels.relatedTitle}</h2>
-				</div>
-				<div class="story-reading__related-grid">
-					{relatedStories.map((rel) => (
-						<StoryCard story={rel} locale={locale} compact={true} />
-					))}
-				</div>
-			</>
-		)}
-		<nav class="story-reading__explore-nav" aria-label={labels.continueEyebrow}>
-			<a class="text-link" href={backHref}>{labels.continueStories} <span aria-hidden="true">→</span></a>
-			<a class="text-link" href={localizedPath('/work/the-last-winter/', locale)}>{labels.continueFilm} <span aria-hidden="true">↗</span></a>
-			<a class="text-link" href={localizedPath('/featured-work/ishi/', locale)}>{labels.continueManga} <span aria-hidden="true">↗</span></a>
-			<a class="text-link" href={localizedPath('/artwork/', locale)}>{labels.continueArtwork} <span aria-hidden="true">↗</span></a>
-		</nav>
-	</section>
+	<div class="story-reading__continue">
+		{work && <CreativeNavigation workId={work.id} locale={locale} />}
+	</div>
 
-	<!-- Optional Conversation CTA (no forced Discover Hope funnel on Tier 1 creative works) -->
+	<!-- Optional Conversation CTA (Discover Hope gated strictly on reflection tier) -->
 	<section class="story-reading__bridge-card" aria-labelledby="story-letter-bridge-title">
 		<p class="eyebrow">{labels.letterEyebrow}</p>
 		<h2 id="story-letter-bridge-title">{labels.letterTitle}</h2>
@@ -322,52 +284,3 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 		</div>
 	</section>
 </article>
-
-<script>
-	const progressBar = document.querySelector<HTMLElement>('[data-story-progress]');
-	const readingArticle = document.querySelector<HTMLElement>('.story-reading');
-	if (progressBar && readingArticle) {
-		const updateReadingProgress = () => {
-			const rect = readingArticle.getBoundingClientRect();
-			const total = Math.max(readingArticle.offsetHeight - window.innerHeight * 0.65, 1);
-			const scrolled = Math.min(Math.max(-rect.top, 0), total);
-			const percent = Math.round((scrolled / total) * 100);
-			progressBar.style.width = `${percent}%`;
-		};
-		updateReadingProgress();
-		window.addEventListener('scroll', updateReadingProgress, { passive: true });
-		window.addEventListener('resize', updateReadingProgress, { passive: true });
-	}
-
-	const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-link-btn]');
-	copyButtons.forEach((button) => {
-		button.addEventListener('click', async () => {
-			const labelSpan = button.querySelector<HTMLSpanElement>('[data-copy-label]');
-			const shareSection = button.closest<HTMLElement>('.story-reading__share');
-			const fallbackEl = shareSection?.querySelector<HTMLElement>('[data-copy-fallback]');
-			const originalText = labelSpan?.textContent ?? '';
-			const copiedText = button.dataset.copiedText || 'Link copied';
-
-			try {
-				if (!navigator.clipboard?.writeText) {
-					throw new Error('Clipboard unavailable');
-				}
-				await navigator.clipboard.writeText(window.location.href);
-				if (fallbackEl) fallbackEl.hidden = true;
-				if (labelSpan) {
-					labelSpan.textContent = copiedText;
-					button.setAttribute('aria-live', 'polite');
-					setTimeout(() => {
-						labelSpan.textContent = originalText;
-					}, 2500);
-				}
-			} catch {
-				if (fallbackEl) {
-					const prefix = fallbackEl.dataset.fallbackPrefix ?? '';
-					fallbackEl.textContent = `${prefix}${window.location.href}`;
-					fallbackEl.hidden = false;
-				}
-			}
-		});
-	});
-</script>

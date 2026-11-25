@@ -608,9 +608,11 @@ test('full-site dev sweep: zero broken internal links, exact single H1, valid hr
 });
 
 test('unified QA & declutter integration: grouped navigation, visible crisis info, one-line story byline, and SITE_SETTINGS toggles', async () => {
-	const [footerSource, storyViewSource, trustDisclosureSource, settingsJson] = await Promise.all([
+	const [footerSource, storyViewSource, shareControlSource, creativeNavSource, trustDisclosureSource, settingsJson] = await Promise.all([
 		readFile(new URL('../src/components/SiteFooter.astro', import.meta.url), 'utf8'),
 		readFile(new URL('../src/components/StoryReadingView.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/components/WorkShareControl.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/components/CreativeNavigation.astro', import.meta.url), 'utf8'),
 		readFile(new URL('../src/components/TrustSafetyDisclosure.astro', import.meta.url), 'utf8'),
 		readFile(new URL('../src/data/site-settings.json', import.meta.url), 'utf8'),
 	]);
@@ -638,13 +640,16 @@ test('unified QA & declutter integration: grouped navigation, visible crisis inf
 	assert.match(styles, /html\[data-theme="dark"\] \.about-page__section--closing \.trust-safety-disclosure__card/);
 	assert.match(styles, /html\[data-theme="dark"\] \.about-page__section--closing \.trust-safety-disclosure__summary/);
 
-	// 4. StoryReadingView uses one-line byline, inline copy fallback, creative continuation first, and optional conversation CTA (Discover Hope gated on reflection)
+	// 4. StoryReadingView uses one-line byline, inline copy fallback via WorkShareControl, creative continuation first, and optional conversation CTA (Discover Hope gated on reflection)
 	assert.match(storyViewSource, /story-reading__byline/);
 	assert.doesNotMatch(storyViewSource, /story-reading__imprint-kicker/);
 	assert.doesNotMatch(storyViewSource, /window\.prompt\(/);
-	assert.match(storyViewSource, /data-copy-fallback/);
+	assert.doesNotMatch(shareControlSource, /window\.prompt\(/);
+	assert.match(storyViewSource, /<WorkShareControl/);
+	assert.match(shareControlSource, /data-copy-fallback/);
 	assert.match(storyViewSource, /story-reading__continue/);
-	assert.match(storyViewSource, /story-reading__explore-nav/);
+	assert.match(storyViewSource, /<CreativeNavigation/);
+	assert.match(creativeNavSource, /creative-nav__directories/);
 	assert.match(storyViewSource, /story-reading__bridge-card/);
 	assert.ok(
 		storyViewSource.indexOf('story-reading__continue') < storyViewSource.indexOf('story-reading__bridge-card'),

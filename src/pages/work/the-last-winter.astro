@@ -1,37 +1,62 @@
 ---
 export const prerender = true;
 
+import AboutThisWork from '../../components/AboutThisWork.astro';
 import BaseHead from '../../components/BaseHead.astro';
+import Breadcrumbs, { type BreadcrumbItem } from '../../components/Breadcrumbs.astro';
 import ContextualCollaborationCTA from '../../components/ContextualCollaborationCTA.astro';
+import CreativeNavigation from '../../components/CreativeNavigation.astro';
 import CreativeProcessDisclosure from '../../components/CreativeProcessDisclosure.astro';
 import ProductionNotes from '../../components/ProductionNotes.astro';
 import ReflectionCTA from '../../components/ReflectionCTA.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import WorkShareControl from '../../components/WorkShareControl.astro';
 import { SITE_TITLE, YOUTUBE_CHANNEL } from '../../consts';
 import { FILMS } from '../../data/films';
+import { getWorkByKeyAndLocale } from '../../data/works';
 
 const film = FILMS.find(({ slug }) => slug === 'the-last-winter');
 if (!film) throw new Error('The Last Winter film entry is missing from src/data/films.ts.');
 if (!film.productionSteps) throw new Error('The Last Winter production steps are missing from src/data/films.ts.');
+const work = getWorkByKeyAndLocale('the-last-winter', 'en');
+if (!work) throw new Error('Work metadata missing for the-last-winter (en).');
 
 const description =
 	'Watch The Last Winter, an animated short film by Petalwake Studios: an elderly woman visits her dying former husband, exploring memory and forgiveness.';
 const organizationId = new URL('/#organization', Astro.site).href;
-const filmJsonLd = {
-	'@context': 'https://schema.org',
-	'@type': 'Movie',
-	name: film.title,
-	description,
-	url: new URL('/work/the-last-winter/', Astro.site).href,
-	image: new URL(film.thumbnail, Astro.site).href,
-	inLanguage: 'en',
-	genre: ['Animated Short Film', 'Drama'],
-	creator: { '@id': organizationId },
-	publisher: { '@id': organizationId },
-	productionCompany: { '@id': organizationId },
-	sameAs: [film.youtubeUrl],
-};
+const breadcrumbItems: BreadcrumbItem[] = [
+	{ label: 'Home', href: '/' },
+	{ label: 'Short Films', href: '/work/' },
+	{ label: film.title },
+];
+const filmJsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Movie',
+		name: film.title,
+		description,
+		url: new URL('/work/the-last-winter/', Astro.site).href,
+		image: new URL(film.thumbnail, Astro.site).href,
+		inLanguage: 'en',
+		genre: ['Animated Short Film', 'Drama'],
+		datePublished: work.publishedAt,
+		...(work.revisedAt ? { dateModified: work.revisedAt } : {}),
+		creator: { '@id': organizationId },
+		publisher: { '@id': organizationId },
+		productionCompany: { '@id': organizationId },
+		sameAs: [film.youtubeUrl],
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+			{ '@type': 'ListItem', position: 2, name: 'Short Films', item: new URL('/work/', Astro.site).href },
+			{ '@type': 'ListItem', position: 3, name: film.title, item: new URL('/work/the-last-winter/', Astro.site).href },
+		],
+	},
+];
 ---
 
 <!doctype html>
@@ -54,6 +79,7 @@ const filmJsonLd = {
 		<main id="main-content" tabindex="-1">
 			<section class="film-screening-stage on-dark" aria-labelledby="film-title">
 				<div class="film-screening-stage__inner">
+					<Breadcrumbs items={breadcrumbItems} locale="en" className="film-screening-stage__breadcrumbs" />
 					<header class="film-screening-stage__header" data-hero-enter>
 						<div>
 							<p class="eyebrow">Screening Room · Animated Short Film</p>
@@ -187,16 +213,27 @@ const filmJsonLd = {
 				</div>
 			</section>
 
+			<section class="film-chapter" aria-labelledby="film-about-title" data-reveal>
+				<p class="eyebrow">Work Details</p>
+				<div class="film-chapter__body">
+					<h2 id="film-about-title" class="sr-only">About The Last Winter</h2>
+					<WorkShareControl
+						title={film.title}
+						description={description}
+						path="/work/the-last-winter/"
+						locale="en"
+						workSlug="the-last-winter"
+						headingLevel="h2"
+					/>
+					<AboutThisWork work={work} locale="en" headingLevel="h3" />
+				</div>
+			</section>
+
 			<section class="film-chapter film-continue" aria-labelledby="film-continue-title" data-reveal>
 				<p class="eyebrow">Continue Exploring</p>
 				<div class="film-chapter__body">
-					<h2 id="film-continue-title">More creative work from Petalwake Studios</h2>
-					<div class="film-continue__links">
-						<a class="button button--primary" href="/stories/">Read Stories &amp; Poetry <span aria-hidden="true">→</span></a>
-						<a class="button button--quiet" href="/featured-work/ishi/">Read ISHI Manga <span aria-hidden="true">↗</span></a>
-						<a class="button button--quiet" href="/artwork/">Featured Artwork <span aria-hidden="true">↗</span></a>
-						<a class="button button--quiet" href="/work/">Screening Archive <span aria-hidden="true">↗</span></a>
-					</div>
+					<h2 id="film-continue-title" class="sr-only">Related Creative Works</h2>
+					<CreativeNavigation workId={work.id} locale="en" />
 				</div>
 			</section>
 

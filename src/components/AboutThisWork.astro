@@ -1,0 +1,132 @@
+---
+import type { Locale } from '../i18n/routing';
+import type { WorkRecord } from '../data/works';
+import { getCollectionBySlug, collectionPath } from '../data/collections';
+import { formatReadingTimeShort } from '../lib/reading-time';
+import { localizedPath } from '../i18n/routing';
+
+interface Props {
+	work: WorkRecord;
+	locale: Locale;
+	headingLevel?: 'h2' | 'h3';
+}
+
+const { work, locale, headingLevel = 'h2' } = Astro.props;
+const isJa = locale === 'ja';
+const collectionMeta = work.collection ? getCollectionBySlug(work.collection) : undefined;
+const processHref = localizedPath('/creative-process/', locale);
+const showRevised = Boolean(work.revisedAt && work.revisedAt !== work.publishedAt);
+const HeadingTag = headingLevel;
+
+const rows: { label: string; value: string; href?: string }[] = [
+	{
+		label: isJa ? '形式' : 'Form',
+		value: work.creativeNotes.formLabel,
+	},
+	...(collectionMeta
+		? [
+				{
+					label: isJa ? '作品集・シリーズ' : 'Series / Collection',
+					value: collectionMeta.title[locale],
+					href: collectionPath(collectionMeta.slug, locale),
+				},
+			]
+		: []),
+	...(typeof work.readingMinutes === 'number'
+		? [
+				{
+					label: isJa ? '読了目安' : 'Reading Time',
+					value: formatReadingTimeShort(work.readingMinutes, locale),
+				},
+			]
+		: work.runtime
+			? [
+					{
+						label: isJa ? '規模・仕様' : 'Format Scope',
+						value: work.runtime,
+					},
+				]
+			: []),
+	...(work.publishedAt
+		? [
+				{
+					label: isJa ? '公開日' : 'Published',
+					value: work.publishedAt,
+				},
+			]
+		: []),
+	...(showRevised && work.revisedAt
+		? [
+				{
+					label: isJa ? '改訂日' : 'Revised',
+					value: work.revisedAt,
+				},
+			]
+		: []),
+	{
+		label: isJa ? '言語・版' : 'Edition',
+		value: work.creativeNotes.editionLanguage,
+	},
+];
+---
+
+<section class="about-work" aria-label={isJa ? 'この作品について' : 'About this work'}>
+	<details class="about-work__disclosure">
+		<summary class="about-work__summary">
+			<span class="about-work__summary-eyebrow">{isJa ? '作品メモ · ABOUT THIS WORK' : 'About This Work · Creative Notes'}</span>
+			<span class="about-work__summary-title">
+				{isJa ? `${work.title} — 制作情報・制作プロセス` : `${work.title} — Provenance & Creative Notes`}
+			</span>
+		</summary>
+		<div class="about-work__body">
+			<HeadingTag class="visually-hidden">
+				{isJa ? 'この作品の制作情報' : 'About this work'}
+			</HeadingTag>
+			<dl class="about-work__meta-grid">
+				{rows.map((row) => (
+					<div class="about-work__meta-item">
+						<dt>{row.label}</dt>
+						<dd>
+							{row.href ? (
+								<a class="text-link" href={row.href}>
+									{row.value} <span aria-hidden="true">↗</span>
+								</a>
+							) : (
+								row.value
+							)}
+						</dd>
+					</div>
+				))}
+			</dl>
+
+			<div class="about-work__notes">
+				<div class="about-work__note-block">
+					<h3>{isJa ? '制作者の役割' : 'Human Editorial Direction'}</h3>
+					<p>{work.creativeNotes.humanRole}</p>
+				</div>
+				<div class="about-work__note-block">
+					<h3>{isJa ? '制作ツールとAIの役割' : 'AI & Production Context'}</h3>
+					<p>{work.creativeNotes.aiRole}</p>
+				</div>
+				{work.creativeNotes.influences && (
+					<div class="about-work__note-block">
+						<h3>{isJa ? '初期構想の背景' : 'Early Creative Influences'}</h3>
+						<p>{work.creativeNotes.influences}</p>
+					</div>
+				)}
+				{work.creativeNotes.productionNotes && (
+					<div class="about-work__note-block">
+						<h3>{isJa ? '制作メモ' : 'Production Notes'}</h3>
+						<p>{work.creativeNotes.productionNotes}</p>
+					</div>
+				)}
+			</div>
+
+			<p class="about-work__process-link">
+				<a class="text-link" href={processHref}>
+					{isJa ? '制作プロセスと透明性の詳細を読む' : 'Read full Creative Process & AI Transparency'} <span aria-hidden="true">→</span>
+				</a>
+			</p>
+		</div>
+	</details>
+</section>

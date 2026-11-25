@@ -1,0 +1,91 @@
+---
+import type { Locale } from '../i18n/routing';
+
+interface Props {
+	workId: string;
+	locale: Locale;
+	path: string;
+	title: string;
+	contentType: string;
+}
+
+const { workId, locale, path, title, contentType } = Astro.props;
+---
+
+<div
+	class="story-progress"
+	aria-hidden="true"
+	data-reading-progress-root
+	data-work-id={workId}
+	data-locale={locale}
+	data-work-path={path}
+	data-work-title={title}
+	data-work-type={contentType}
+>
+	<div class="story-progress__bar" data-story-progress></div>
+</div>
+
+<script>
+	import {
+		normalizeReadingRatio,
+		saveReadingProgressEntry,
+	} from '../lib/reading-progress';
+
+	const root = document.querySelector<HTMLElement>('[data-reading-progress-root]');
+	const bar = root?.querySelector<HTMLElement>('[data-story-progress]');
+	const region = document.querySelector<HTMLElement>('[data-reading-region]');
+
+	if (root && bar && region) {
+		const workId = root.dataset.workId || '';
+		const locale = root.dataset.locale === 'ja' ? 'ja' : 'en';
+		const path = root.dataset.workPath || window.location.pathname;
+		const title = root.dataset.workTitle || document.title;
+		const contentType = root.dataset.workType || '';
+
+		const safeStorage = (() => {
+			try {
+				return window.localStorage;
+			} catch {
+				return null;
+			}
+		})();
+
+		let rafId: number | null = null;
+		let lastSavedRatio = -1;
+
+		const update = () => {
+			rafId = null;
+			const rect = region.getBoundingClientRect();
+			const regionTopDoc = rect.top + window.scrollY;
+			const ratio = normalizeReadingRatio(
+				window.scrollY,
+				regionTopDoc,
+				rect.height,
+				window.innerHeight,
+			);
+			const percent = Math.round(ratio * 100);
+			bar.style.width = `${percent}%`;
+
+			if (workId && Math.abs(ratio - lastSavedRatio) >= 0.03 || ratio > 0.95) {
+				lastSavedRatio = ratio;
+				saveReadingProgressEntry(safeStorage, {
+					id: workId,
+					locale,
+					path,
+					title,
+					contentType,
+					progress: ratio,
+				});
+			}
+		};
+
+		const schedule = () => {
+			if (rafId !== null) return;
+			rafId = window.requestAnimationFrame(update);
+		};
+
+		update();
+		window.addEventListener('scroll', schedule, { passive: true });
+		window.addEventListener('resize', schedule, { passive: true });
+	}
+</script>

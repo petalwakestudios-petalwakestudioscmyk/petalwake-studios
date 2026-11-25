@@ -1,0 +1,140 @@
+---
+import type { Locale } from '../i18n/routing';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isJa = locale === 'ja';
+
+const copy = isJa
+	? {
+			eyebrow: '続きを読む · CONTINUE READING',
+			heading: '読みかけの作品に戻る',
+			privacy: '読書の進み具合はこのブラウザ内にのみ保存されます。',
+			clear: '読書履歴を削除',
+			cleared: 'このブラウザ内の読書履歴を削除しました。',
+			resume: '続きから読む',
+			progressSuffix: '% 読了',
+		}
+	: {
+			eyebrow: 'Continue Reading',
+			heading: 'Pick up where you paused',
+			privacy: 'Reading progress is stored only in this browser.',
+			clear: 'Clear reading history',
+			cleared: 'Reading history cleared from this browser.',
+			resume: 'Resume reading',
+			progressSuffix: '% read',
+		};
+---
+
+<section
+	class="continue-reading section-wrap"
+	aria-labelledby="continue-reading-heading"
+	data-continue-reading
+	data-locale={locale}
+	data-resume-label={copy.resume}
+	data-progress-suffix={copy.progressSuffix}
+	data-cleared-text={copy.cleared}
+	hidden
+>
+	<div class="continue-reading__header">
+		<div>
+			<p class="eyebrow">{copy.eyebrow}</p>
+			<h2 id="continue-reading-heading">{copy.heading}</h2>
+			<p class="continue-reading__privacy">{copy.privacy}</p>
+		</div>
+		<button
+			type="button"
+			class="button button--quiet continue-reading__clear"
+			data-clear-reading-history
+		>
+			{copy.clear}
+		</button>
+	</div>
+	<p class="continue-reading__status" role="status" aria-live="polite" data-continue-status hidden></p>
+	<div class="continue-reading__grid" data-continue-list></div>
+</section>
+
+<script>
+	import {
+		clearReadingProgress,
+		getInProgressWorksForLocale,
+	} from '../lib/reading-progress';
+
+	document.querySelectorAll<HTMLElement>('[data-continue-reading]').forEach((section) => {
+		const locale = section.dataset.locale === 'ja' ? 'ja' : 'en';
+		const listEl = section.querySelector<HTMLElement>('[data-continue-list]');
+		const clearBtn = section.querySelector<HTMLButtonElement>('[data-clear-reading-history]');
+		const statusEl = section.querySelector<HTMLElement>('[data-continue-status]');
+		const resumeLabel = section.dataset.resumeLabel || 'Resume reading';
+		const suffix = section.dataset.progressSuffix || '% read';
+		const clearedText = section.dataset.clearedText || 'Cleared.';
+
+		const safeStorage = (() => {
+			try {
+				return window.localStorage;
+			} catch {
+				return null;
+			}
+		})();
+
+		const render = () => {
+			if (!listEl) return;
+			const items = getInProgressWorksForLocale(safeStorage, locale, 3);
+			listEl.replaceChildren();
+
+			if (items.length === 0) {
+				section.hidden = true;
+				return;
+			}
+
+			items.forEach((item) => {
+				const percent = Math.round(item.progress * 100);
+				const card = document.createElement('a');
+				card.href = item.path;
+				card.className = 'continue-reading__card';
+
+				const meta = document.createElement('span');
+				meta.className = 'continue-reading__meta';
+				meta.textContent = `${item.contentType} · ${percent}${suffix}`;
+
+				const titleEl = document.createElement('strong');
+				titleEl.className = 'continue-reading__title';
+				titleEl.textContent = item.title;
+
+				const barTrack = document.createElement('span');
+				barTrack.className = 'continue-reading__track';
+				barTrack.setAttribute('aria-hidden', 'true');
+				const barFill = document.createElement('span');
+				barFill.className = 'continue-reading__fill';
+				barFill.style.width = `${percent}%`;
+				barTrack.appendChild(barFill);
+
+				const cta = document.createElement('span');
+				cta.className = 'text-link continue-reading__cta';
+				cta.textContent = `${resumeLabel} →`;
+
+				card.append(meta, titleEl, barTrack, cta);
+				listEl.appendChild(card);
+			});
+
+			section.hidden = false;
+		};
+
+		render();
+
+		clearBtn?.addEventListener('click', () => {
+			clearReadingProgress(safeStorage);
+			if (listEl) listEl.replaceChildren();
+			if (statusEl) {
+				statusEl.textContent = clearedText;
+				statusEl.hidden = false;
+			}
+			window.setTimeout(() => {
+				section.hidden = true;
+			}, 1600);
+		});
+	});
+</script>

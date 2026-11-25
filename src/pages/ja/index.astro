@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import BaseHead from '../../components/BaseHead.astro';
+import ContinueReadingShelf from '../../components/ContinueReadingShelf.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import InstagramSpotlight from '../../components/InstagramSpotlight.astro';
@@ -193,6 +194,8 @@ const catalogueStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slu
 					)}
 				</div>
 			</section>
+
+			<ContinueReadingShelf locale="ja" />
 
 			<section class="home-stories-showcase" aria-labelledby="home-stories-title" data-reveal>
 				<div class="section-wrap">

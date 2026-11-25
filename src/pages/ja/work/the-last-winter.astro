@@ -1,36 +1,61 @@
 ---
 export const prerender = true;
 
+import AboutThisWork from '../../../components/AboutThisWork.astro';
 import BaseHead from '../../../components/BaseHead.astro';
+import Breadcrumbs, { type BreadcrumbItem } from '../../../components/Breadcrumbs.astro';
 import ContextualCollaborationCTA from '../../../components/ContextualCollaborationCTA.astro';
+import CreativeNavigation from '../../../components/CreativeNavigation.astro';
 import CreativeProcessDisclosure from '../../../components/CreativeProcessDisclosure.astro';
 import ProductionNotes from '../../../components/ProductionNotes.astro';
 import ReflectionCTA from '../../../components/ReflectionCTA.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
+import WorkShareControl from '../../../components/WorkShareControl.astro';
 import { YOUTUBE_CHANNEL } from '../../../consts';
+import { getWorkByKeyAndLocale } from '../../../data/works';
 import { common } from '../../../i18n/common';
 import { ja } from '../../../i18n/ja';
 import { localizedPath } from '../../../i18n/routing';
 
 const t = ja.film;
 const filmUrl = 'https://www.youtube.com/watch?v=jdS6HNKDxRI';
+const work = getWorkByKeyAndLocale('the-last-winter', 'ja');
+if (!work) throw new Error('Work metadata missing for the-last-winter (ja).');
 const organizationId = new URL('/#organization', Astro.site).href;
-const filmJsonLd = {
-	'@context': 'https://schema.org',
-	'@type': 'Movie',
-	name: 'The Last Winter（最後の冬）',
-	alternateName: 'The Last Winter',
-	description: ja.metadata.filmDescription,
-	url: new URL('/ja/work/the-last-winter/', Astro.site).href,
-	image: new URL('/images/the-last-winter-thumbnail.webp', Astro.site).href,
-	inLanguage: 'ja',
-	genre: ['アニメーション短編映画', 'ドラマ'],
-	creator: { '@id': organizationId },
-	publisher: { '@id': organizationId },
-	productionCompany: { '@id': organizationId },
-	sameAs: [filmUrl],
-};
+const breadcrumbItems: BreadcrumbItem[] = [
+	{ label: 'ホーム', href: '/ja/' },
+	{ label: '映像作品', href: '/ja/work/' },
+	{ label: 'The Last Winter' },
+];
+const filmJsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Movie',
+		name: 'The Last Winter（最後の冬）',
+		alternateName: 'The Last Winter',
+		description: ja.metadata.filmDescription,
+		url: new URL('/ja/work/the-last-winter/', Astro.site).href,
+		image: new URL('/images/the-last-winter-thumbnail.webp', Astro.site).href,
+		inLanguage: 'ja',
+		genre: ['アニメーション短編映画', 'ドラマ'],
+		datePublished: work.publishedAt,
+		...(work.revisedAt ? { dateModified: work.revisedAt } : {}),
+		creator: { '@id': organizationId },
+		publisher: { '@id': organizationId },
+		productionCompany: { '@id': organizationId },
+		sameAs: [filmUrl],
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'ホーム', item: new URL('/ja/', Astro.site).href },
+			{ '@type': 'ListItem', position: 2, name: '映像作品', item: new URL('/ja/work/', Astro.site).href },
+			{ '@type': 'ListItem', position: 3, name: 'The Last Winter', item: new URL('/ja/work/the-last-winter/', Astro.site).href },
+		],
+	},
+];
 ---
 
 <!doctype html>
@@ -54,6 +79,7 @@ const filmJsonLd = {
 		<main id="main-content" tabindex="-1">
 			<section class="film-screening-stage on-dark" aria-labelledby="film-title">
 				<div class="film-screening-stage__inner">
+					<Breadcrumbs items={breadcrumbItems} locale="ja" className="film-screening-stage__breadcrumbs" />
 					<header class="film-screening-stage__header" data-hero-enter>
 						<div>
 							<p class="eyebrow">上映室 · {t.type}</p>
@@ -179,16 +205,27 @@ const filmJsonLd = {
 				</div>
 			</section>
 
+			<section class="film-chapter" aria-labelledby="film-about-title" data-reveal>
+				<p class="eyebrow">作品の記録</p>
+				<div class="film-chapter__body">
+					<h2 id="film-about-title" class="sr-only">The Last Winter 作品情報</h2>
+					<WorkShareControl
+						title="The Last Winter（最後の冬）"
+						description={ja.metadata.filmDescription}
+						path="/ja/work/the-last-winter/"
+						locale="ja"
+						workSlug="the-last-winter"
+						headingLevel="h2"
+					/>
+					<AboutThisWork work={work} locale="ja" headingLevel="h3" />
+				</div>
+			</section>
+
 			<section class="film-chapter film-continue" aria-labelledby="film-continue-title" data-reveal>
 				<p class="eyebrow">さらに作品を見る</p>
 				<div class="film-chapter__body">
-					<h2 id="film-continue-title">Petalwake Studiosの他の作品</h2>
-					<div class="film-continue__links">
-						<a class="button button--primary" href={localizedPath('/stories/', 'ja')}>物語・詩を読む <span aria-hidden="true">→</span></a>
-						<a class="button button--quiet" href="/ja/featured-work/ishi/">漫画『ISHI』を読む <span aria-hidden="true">↗</span></a>
-						<a class="button button--quiet" href={localizedPath('/artwork/', 'ja')}>アートワークを見る <span aria-hidden="true">↗</span></a>
-						<a class="button button--quiet" href={localizedPath('/work/', 'ja')}>映像作品一覧へ <span aria-hidden="true">↗</span></a>
-					</div>
+					<h2 id="film-continue-title" class="sr-only">Petalwake Studiosの他の創作作品</h2>
+					<CreativeNavigation workId={work.id} locale="ja" />
 				</div>
 			</section>
 

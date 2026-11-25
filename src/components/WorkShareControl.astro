@@ -1,0 +1,169 @@
+---
+import type { Locale } from '../i18n/routing';
+import { buildEmailShareUrl, buildLineShareUrl } from '../lib/share';
+
+interface Props {
+	title: string;
+	description?: string;
+	path: string;
+	locale: Locale;
+	workSlug: string;
+	headingLevel?: 'h2' | 'p';
+	compact?: boolean;
+}
+
+const { title, description = '', path, locale, workSlug, compact = false } = Astro.props;
+const isJa = locale === 'ja';
+const canonicalUrl = new URL(path.startsWith('/') ? path : `/${path}`, Astro.site ?? 'https://petalwakestudios.com').href;
+const lineUrl = buildLineShareUrl(canonicalUrl);
+const emailUrl = buildEmailShareUrl(title, description, canonicalUrl);
+
+const labels = isJa
+	? {
+			eyebrow: '共有する',
+			sharePrimary: 'この作品を共有',
+			copyLink: 'リンクをコピー',
+			copied: 'リンクをコピーしました',
+			copyFailed: '下のリンクをコピーしてご利用ください。',
+			line: 'LINEで送る',
+			email: 'メールで送る',
+			menuAria: `${title}の共有方法`,
+			urlLabel: `${title}の共有URL`,
+		}
+	: {
+			eyebrow: 'Share',
+			sharePrimary: 'Share this work',
+			copyLink: 'Copy link',
+			copied: 'Link copied',
+			copyFailed: 'Copy the canonical link below:',
+			line: 'Share on LINE',
+			email: 'Share via Email',
+			menuAria: `Share options for ${title}`,
+			urlLabel: `Share URL for ${title}`,
+		};
+---
+
+<section
+	class:list={['pws-share', compact && 'pws-share--compact']}
+	aria-label={labels.eyebrow}
+	data-work-share
+	data-share-url={canonicalUrl}
+	data-share-title={title}
+	data-share-text={description || title}
+	data-work-slug={workSlug}
+	data-copied-text={labels.copied}
+	data-copy-failed-text={labels.copyFailed}
+>
+	<p class="eyebrow">{labels.eyebrow}</p>
+	<div class="pws-share__controls" role="group" aria-label={labels.menuAria}>
+		<button
+			type="button"
+			class="button button--quiet pws-share__native-btn"
+			data-native-share-btn
+			hidden
+		>
+			<span>{labels.sharePrimary}</span>
+			<span aria-hidden="true">↗</span>
+		</button>
+		<button
+			type="button"
+			class="button button--quiet pws-share__copy-btn"
+			data-copy-link-btn
+		>
+			<span data-copy-label>{labels.copyLink}</span>
+		</button>
+		<a
+			href={lineUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="button button--quiet"
+			data-share-target="line"
+		>
+			<span>{labels.line}</span>
+			<span aria-hidden="true">↗</span>
+		</a>
+		<a
+			href={emailUrl}
+			class="button button--quiet"
+			data-share-target="email"
+		>
+			<span>{labels.email}</span>
+		</a>
+	</div>
+	<p class="pws-share__status" role="status" aria-live="polite" data-share-status hidden></p>
+	<div class="pws-share__fallback" data-copy-fallback hidden>
+		<label class="visually-hidden" for={`share-url-${workSlug}`}>{labels.urlLabel}</label>
+		<input
+			id={`share-url-${workSlug}`}
+			type="text"
+			readonly
+			value={canonicalUrl}
+			data-copy-fallback-input
+		/>
+	</div>
+</section>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-work-share]').forEach((root) => {
+		if (root.dataset.shareBound === 'true') return;
+		root.dataset.shareBound = 'true';
+
+		const nativeBtn = root.querySelector<HTMLButtonElement>('[data-native-share-btn]');
+		const copyBtn = root.querySelector<HTMLButtonElement>('[data-copy-link-btn]');
+		const copyLabel = root.querySelector<HTMLElement>('[data-copy-label]');
+		const statusEl = root.querySelector<HTMLElement>('[data-share-status]');
+		const fallbackBox = root.querySelector<HTMLElement>('[data-copy-fallback]');
+		const fallbackInput = root.querySelector<HTMLInputElement>('[data-copy-fallback-input]');
+
+		const shareUrl = root.dataset.shareUrl || window.location.href;
+		const shareTitle = root.dataset.shareTitle || document.title;
+		const shareText = root.dataset.shareText || shareTitle;
+		const copiedText = root.dataset.copiedText || 'Link copied';
+		const copyFailedText = root.dataset.copyFailedText || 'Copy link:';
+		const defaultCopyLabel = copyLabel?.textContent || '';
+
+		const showStatus = (message: string) => {
+			if (!statusEl) return;
+			statusEl.textContent = message;
+			statusEl.hidden = !message;
+		};
+
+		if (nativeBtn && typeof navigator.share === 'function') {
+			nativeBtn.hidden = false;
+			nativeBtn.addEventListener('click', async () => {
+				try {
+					await navigator.share({
+						title: shareTitle,
+						text: shareText,
+						url: shareUrl,
+					});
+				} catch (error) {
+					if (error instanceof DOMException && error.name === 'AbortError') return;
+					if (fallbackBox) fallbackBox.hidden = false;
+					showStatus(copyFailedText);
+				}
+			});
+		}
+
+		copyBtn?.addEventListener('click', async () => {
+			try {
+				if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+				await navigator.clipboard.writeText(shareUrl);
+				if (copyLabel) copyLabel.textContent = copiedText;
+				showStatus(copiedText);
+				if (fallbackBox) fallbackBox.hidden = true;
+				window.setTimeout(() => {
+					if (copyLabel) copyLabel.textContent = defaultCopyLabel;
+				}, 2400);
+			} catch {
+				showStatus(copyFailedText);
+				if (fallbackBox && fallbackInput) {
+					fallbackBox.hidden = false;
+					fallbackInput.value = shareUrl;
+					fallbackInput.focus();
+					fallbackInput.select();
+				}
+			}
+		});
+	});
+</script>

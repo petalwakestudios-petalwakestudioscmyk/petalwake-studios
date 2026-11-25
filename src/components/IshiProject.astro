@@ -1,7 +1,11 @@
 ---
 import { ISHI_PAGE_COUNT, ishiCopy, ISHI_PATH, type IshiLanguage } from '../data/ishi';
 import { getConfiguredPixivUrl, MANGA_PROJECTS } from '../data/manga';
+import { getWorkByKeyAndLocale } from '../data/works';
 import { buildLettersHref, localizedPath } from '../i18n/routing';
+import AboutThisWork from './AboutThisWork.astro';
+import Breadcrumbs, { type BreadcrumbItem } from './Breadcrumbs.astro';
+import CreativeNavigation from './CreativeNavigation.astro';
 import CreativeProcessDisclosure from './CreativeProcessDisclosure.astro';
 import IshiShare from './IshiShare.astro';
 import MangaReader from './MangaReader.astro';
@@ -21,6 +25,13 @@ const project = MANGA_PROJECTS.find((item) => item.id === 'ishi');
 if (!project) throw new Error('The ISHI manga project is missing from src/data/manga.ts.');
 if (!project.coverImage) throw new Error('The ISHI cover image is missing from src/data/manga.ts.');
 if (project.status !== 'available') throw new Error('The ISHI release page requires an available manga project.');
+const ishiWork = getWorkByKeyAndLocale('ishi-prologue-01', language);
+if (!ishiWork) throw new Error(`Work metadata missing for ishi-prologue-01 (${language}).`);
+const breadcrumbItems: BreadcrumbItem[] = [
+	{ label: language === 'ja' ? 'ホーム' : 'Home', href: localizedPath('/', language) },
+	{ label: language === 'ja' ? '漫画' : 'Manga', href: localizedPath('/manga/', language) },
+	{ label: 'ISHI' },
+];
 const releaseStatus = language === 'ja' ? '公開中' : 'Available Now';
 const pixivUrlEn = getConfiguredPixivUrl('ishi', 'en');
 const pixivUrlJa = getConfiguredPixivUrl('ishi', 'ja');
@@ -129,11 +140,8 @@ const readerCopy = {
 >
 	<header class="ishi-hero" aria-labelledby="ishi-title">
 		<div class="ishi-hero__copy">
-			<a class="text-link" href={language === 'ja' ? '/ja/#featured-work' : '/#featured-work'}>
-				<span aria-hidden="true">← </span>
-				<span data-reader-copy-key="back">{copy.backToFeatured}</span>
-			</a>
-			<p class="eyebrow ishi-hero__eyebrow" style="margin-top: 18px;" data-reader-copy-key="studio">
+			<Breadcrumbs items={breadcrumbItems} locale={language} className="ishi-hero__breadcrumbs" />
+			<p class="eyebrow ishi-hero__eyebrow" data-reader-copy-key="studio">
 				{readerCopy[language].studio}
 			</p>
 			<h1 id="ishi-title">ISHI <span lang="ja">石</span></h1>
@@ -311,24 +319,12 @@ const readerCopy = {
 				{readerCopy[language].continueEyebrow}
 			</p>
 			<h2 id="ishi-explore-title" data-reader-copy-key="continueHeading">{readerCopy[language].continueHeading}</h2>
-			<div class="ishi-explore__links">
-				<a class="button button--primary" href={language === 'ja' ? '/ja/manga/' : '/manga/'} data-ishi-explore-link="manga">
-					<span data-reader-copy-key="continueManga">{readerCopy[language].continueManga}</span> <span aria-hidden="true">→</span>
-				</a>
-				<a class="button button--quiet on-dark" href={language === 'ja' ? '/ja/artwork/' : '/artwork/'} data-ishi-explore-link="artwork">
-					<span data-reader-copy-key="continueArtwork">{readerCopy[language].continueArtwork}</span> <span aria-hidden="true">↗</span>
-				</a>
-				<a class="button button--quiet on-dark" href={language === 'ja' ? '/ja/work/the-last-winter/' : '/work/the-last-winter/'} data-ishi-explore-link="film">
-					<span data-reader-copy-key="continueFilm">{readerCopy[language].continueFilm}</span> <span aria-hidden="true">↗</span>
-				</a>
-				<a class="button button--quiet on-dark" href={language === 'ja' ? '/ja/stories/' : '/stories/'} data-ishi-explore-link="stories">
-					<span data-reader-copy-key="continueStories">{readerCopy[language].continueStories}</span> <span aria-hidden="true">↗</span>
-				</a>
-			</div>
 			<details class="ishi-notes-disclosure">
 				<summary data-reader-copy-key="notesSummary">{readerCopy[language].notesSummary}</summary>
 				<p data-reader-copy-key="notesBody">{readerCopy[language].notesBody}</p>
 			</details>
+			<AboutThisWork work={ishiWork} locale={language} headingLevel="h3" />
+			<CreativeNavigation workId={ishiWork.id} locale={language} />
 		</section>
 
 		<CreativeProcessDisclosure

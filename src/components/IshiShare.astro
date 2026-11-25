@@ -32,6 +32,8 @@ const encodedInitialTitle = encodeURIComponent(copy.shareTitle);
 	data-copy-failure-ja={ishiCopy.ja.copyFailure}
 	data-unavailable-en={ishiCopy.en.shareUnavailable}
 	data-unavailable-ja={ishiCopy.ja.shareUnavailable}
+	data-line-label-en="Share on LINE"
+	data-line-label-ja="LINEで送る"
 	data-email-label-en={ishiCopy.en.shareEmail}
 	data-email-label-ja={ishiCopy.ja.shareEmail}
 >
@@ -40,10 +42,11 @@ const encodedInitialTitle = encodeURIComponent(copy.shareTitle);
 	</button>
 	<div id="ishi-share-options" class="ishi-share__menu" data-share-menu hidden role="group" aria-label={copy.shareMenu}>
 		<button type="button" data-copy-link>{copy.copyLink}</button>
-		<a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedInitialUrl}`} data-share-facebook target="_blank" rel="noopener noreferrer">Facebook</a>
-		<a href={`https://twitter.com/intent/tweet?text=${encodedInitialText}&url=${encodedInitialUrl}`} data-share-x target="_blank" rel="noopener noreferrer">X</a>
-		<a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedInitialUrl}`} data-share-linkedin target="_blank" rel="noopener noreferrer">LinkedIn</a>
+		<a href={`https://social-plugins.line.me/lineit/share?url=${encodedInitialUrl}`} data-share-line target="_blank" rel="noopener noreferrer">{language === 'ja' ? 'LINEで送る' : 'Share on LINE'}</a>
 		<a href={`mailto:?subject=${encodedInitialTitle}&body=${encodedInitialText}%0A%0A${encodedInitialUrl}`} data-share-email>{copy.shareEmail}</a>
+		<div class="pws-share__manual" data-share-manual hidden>
+			<input type="text" readonly value={canonicalIshiUrl} aria-label={copy.shareTitle} data-share-manual-input />
+		</div>
 	</div>
 	<p class="ishi-share__status" role="status" aria-live="polite" data-share-status></p>
 </div>
@@ -55,6 +58,9 @@ const encodedInitialTitle = encodeURIComponent(copy.shareTitle);
 		const status = share.querySelector<HTMLElement>('[data-share-status]');
 		const copyButton = share.querySelector<HTMLButtonElement>('[data-copy-link]');
 		const emailLink = share.querySelector<HTMLAnchorElement>('[data-share-email]');
+		const lineLink = share.querySelector<HTMLAnchorElement>('[data-share-line]');
+		const manualWrap = share.querySelector<HTMLElement>('[data-share-manual]');
+		const manualInput = share.querySelector<HTMLInputElement>('[data-share-manual-input]');
 		const language = () => document.documentElement.lang === 'ja' ? 'ja' : 'en';
 		const currentUrl = () => new URL(
 			language() === 'ja' ? '/ja/featured-work/ishi/' : '/featured-work/ishi/',
@@ -68,6 +74,7 @@ const encodedInitialTitle = encodeURIComponent(copy.shareTitle);
 			if (shareLabel) shareLabel.textContent = share.dataset[`shareLabel${suffix}`] ?? '';
 			menu?.setAttribute('aria-label', share.dataset[`menuLabel${suffix}`] ?? '');
 			if (copyButton) copyButton.textContent = share.dataset[`copyLabel${suffix}`] ?? '';
+			if (lineLink) lineLink.textContent = share.dataset[`lineLabel${suffix}`] ?? 'LINE';
 			if (emailLink) emailLink.textContent = share.dataset[`emailLabel${suffix}`] ?? 'Email';
 		};
 		const updateLinks = () => {
@@ -75,14 +82,9 @@ const encodedInitialTitle = encodeURIComponent(copy.shareTitle);
 			const text = shareText();
 			const encodedUrl = encodeURIComponent(url);
 			const encodedText = encodeURIComponent(text);
-			const facebook = share.querySelector<HTMLAnchorElement>('[data-share-facebook]');
-			const x = share.querySelector<HTMLAnchorElement>('[data-share-x]');
-			const linkedin = share.querySelector<HTMLAnchorElement>('[data-share-linkedin]');
-			const email = share.querySelector<HTMLAnchorElement>('[data-share-email]');
-			if (facebook) facebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
-			if (x) x.href = `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`;
-			if (linkedin) linkedin.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
-			if (email) email.href = `mailto:?subject=${encodeURIComponent(shareTitle())}&body=${encodedText}%0A%0A${encodedUrl}`;
+			if (lineLink) lineLink.href = `https://social-plugins.line.me/lineit/share?url=${encodedUrl}`;
+			if (emailLink) emailLink.href = `mailto:?subject=${encodeURIComponent(shareTitle())}&body=${encodedText}%0A%0A${encodedUrl}`;
+			if (manualInput) manualInput.value = url;
 		};
 		const openFallback = () => {
 			if (menu) menu.hidden = false;
@@ -95,6 +97,7 @@ const encodedInitialTitle = encodeURIComponent(copy.shareTitle);
 		updateInterface();
 		window.addEventListener('petalwake:ishilanguagechange', () => {
 			if (status) status.textContent = '';
+			if (manualWrap) manualWrap.hidden = true;
 			updateInterface();
 			updateLinks();
 		});
@@ -121,11 +124,18 @@ const encodedInitialTitle = encodeURIComponent(copy.shareTitle);
 
 		copyButton?.addEventListener('click', async () => {
 			if (!status) return;
+			const url = currentUrl();
 			try {
 				if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-				await navigator.clipboard.writeText(currentUrl());
+				await navigator.clipboard.writeText(url);
+				if (manualWrap) manualWrap.hidden = true;
 				status.textContent = share.dataset[`copySuccess${language() === 'ja' ? 'Ja' : 'En'}`] ?? '';
 			} catch {
+				if (manualWrap && manualInput) {
+					manualInput.value = url;
+					manualWrap.hidden = false;
+					manualInput.select();
+				}
 				status.textContent = share.dataset[`copyFailure${language() === 'ja' ? 'Ja' : 'En'}`] ?? '';
 			}
 		});

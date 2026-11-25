@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import BaseHead from '../components/BaseHead.astro';
+import ContinueReadingShelf from '../components/ContinueReadingShelf.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import InstagramSpotlight from '../components/InstagramSpotlight.astro';
@@ -180,6 +181,8 @@ const ishiText = ishiCopy.en;
 					)}
 				</div>
 			</section>
+
+			<ContinueReadingShelf locale="en" />
 
 			<section class="home-stories-showcase" aria-labelledby="home-stories-title" data-reveal>
 				<div class="section-wrap">

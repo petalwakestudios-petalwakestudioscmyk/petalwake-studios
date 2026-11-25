@@ -7,6 +7,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import StoryReadingView from '../../components/StoryReadingView.astro';
 import { getAllStorySlugs, getStoryBySlug, STORY_FORMAT_INFOS, storyPath } from '../../data/stories';
 import { getStoryPublishingInfo } from '../../data/stories/authors';
+import { getWorkByKeyAndLocale } from '../../data/works';
 
 export function getStaticPaths() {
 	return getAllStorySlugs().map((slug) => ({
@@ -23,44 +24,57 @@ if (!story) {
 const content = story.content.en;
 const currentPath = storyPath(story.slug, 'en');
 const publishing = getStoryPublishingInfo(story);
+const work = getWorkByKeyAndLocale(story.slug, 'en');
 const organizationId = new URL('/#organization', Astro.site).href;
 
-const articleJsonLd = {
-	'@context': 'https://schema.org',
-	'@type': 'Article',
-	inLanguage: 'en',
-	headline: content.title,
-	description: content.metaDescription,
-	genre: STORY_FORMAT_INFOS[story.format].label.en,
-	datePublished: story.publishedDate,
-	isPartOf: {
-		'@type': 'CollectionPage',
-		'@id': new URL('/stories/', Astro.site).href,
+const articleJsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Article',
+		inLanguage: 'en',
+		headline: content.title,
+		description: content.metaDescription,
+		genre: STORY_FORMAT_INFOS[story.format].label.en,
+		datePublished: story.publishedDate,
+		...(work?.revisedAt && work.revisedAt !== story.publishedDate ? { dateModified: work.revisedAt } : {}),
+		isPartOf: {
+			'@type': 'CollectionPage',
+			'@id': new URL('/stories/', Astro.site).href,
+		},
+		mainEntityOfPage: {
+			'@type': 'WebPage',
+			'@id': new URL(currentPath, Astro.site).href,
+		},
+		publisher: {
+			'@type': 'Organization',
+			'@id': organizationId,
+			name: 'Petalwake Studios',
+			url: 'https://petalwakestudios.com/',
+			logo: new URL('/apple-touch-icon.png', Astro.site).href,
+		},
+		author: publishing.hasHumanAuthor && publishing.author
+			? {
+					'@type': 'Person',
+					name: publishing.author.name.en,
+			  }
+			: {
+					'@type': 'Organization',
+					'@id': organizationId,
+					name: 'Petalwake Studios',
+					url: 'https://petalwakestudios.com/',
+			  },
+		...(story.coverImage ? { image: [new URL(story.coverImage.src, Astro.site).href] } : {}),
 	},
-	mainEntityOfPage: {
-		'@type': 'WebPage',
-		'@id': new URL(currentPath, Astro.site).href,
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+			{ '@type': 'ListItem', position: 2, name: 'Stories', item: new URL('/stories/', Astro.site).href },
+			{ '@type': 'ListItem', position: 3, name: content.title, item: new URL(currentPath, Astro.site).href },
+		],
 	},
-	publisher: {
-		'@type': 'Organization',
-		'@id': organizationId,
-		name: 'Petalwake Studios',
-		url: 'https://petalwakestudios.com/',
-		logo: new URL('/apple-touch-icon.png', Astro.site).href,
-	},
-	author: publishing.hasHumanAuthor && publishing.author
-		? {
-				'@type': 'Person',
-				name: publishing.author.name.en,
-		  }
-		: {
-				'@type': 'Organization',
-				'@id': organizationId,
-				name: 'Petalwake Studios',
-				url: 'https://petalwakestudios.com/',
-		  },
-	...(story.coverImage ? { image: [new URL(story.coverImage.src, Astro.site).href] } : {}),
-};
+];
 ---
 
 <!doctype html>

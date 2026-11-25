@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseHead from '../../components/BaseHead.astro';
 import ContextualCollaborationCTA from '../../components/ContextualCollaborationCTA.astro';
+import ContinueReadingShelf from '../../components/ContinueReadingShelf.astro';
 import CreativeDisclosure from '../../components/CreativeDisclosure.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
@@ -75,6 +76,8 @@ const storiesJsonLd = {
 
 			<!-- Editorial Feature: The Wonder of Grace -->
 			{collection && <StoryCollectionBanner collection={collection} locale="en" />}
+
+			<ContinueReadingShelf locale="en" />
 
 			<!-- Explore by Format and Theme -->
 			<section class="stories-catalog section-wrap" aria-labelledby="all-stories-heading" data-reveal>
