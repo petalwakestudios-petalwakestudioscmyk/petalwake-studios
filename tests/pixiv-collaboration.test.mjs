@@ -274,8 +274,10 @@ async function launchChromiumBrowser() {
 	try {
 		return await chromium.launch();
 	} catch {
+		const candidates = ['/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome'].filter((p) => existsSync(p));
+		if (candidates.length === 0) throw new Error('No Chromium/Chrome executable found');
 		return await chromium.launch({
-			executablePath: '/usr/bin/chromium',
+			executablePath: candidates[0],
 			args: ['--no-sandbox'],
 		});
 	}

@@ -208,7 +208,7 @@ main {
 
 @keyframes pws-page-enter {
 	from {
-		opacity: 0.94;
+		opacity: 1;
 		transform: translateY(5px);
 	}
 	to {

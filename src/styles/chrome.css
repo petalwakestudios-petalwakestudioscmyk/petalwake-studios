@@ -613,12 +613,14 @@ html[data-theme="dark"] .appearance-toggle__moon {
 
 @media (max-width: 360px) {
 	.site-header__inner {
-		gap: 4px;
-		padding: 8px;
+		gap: 3px;
+		padding: 8px 6px;
 	}
 
 	.site-header__wordmark {
 		gap: 5px;
+		flex-shrink: 1;
+		min-width: 0;
 	}
 
 	.site-header__seal {
@@ -626,15 +628,15 @@ html[data-theme="dark"] .appearance-toggle__moon {
 		height: 18px;
 	}
 
-	.site-header__controls,
-	.site-header__utility {
-		gap: 4px;
-	}
-
 	.site-header__wordmark-text {
 		font-size: 8.5px;
-		letter-spacing: 0.06em;
-		max-width: 68px;
+		letter-spacing: 0.05em;
+		max-width: 62px;
+	}
+
+	.site-header__controls,
+	.site-header__utility {
+		gap: 3px;
 	}
 
 	.language-switch a {

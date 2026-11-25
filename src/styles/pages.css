@@ -2144,7 +2144,7 @@ html[lang="ja"] .artwork-plate__meta {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	min-height: 44px;
+	min-height: 45px;
 	padding: 0 12px;
 	border: 1px solid var(--color-border-subtle);
 	border-radius: var(--radius-plate);
@@ -2372,9 +2372,8 @@ html[lang="ja"] .artwork-lightbox__ref {
 
 	.artwork-lightbox__controls button,
 	.artwork-lightbox__controls a,
-	.artwork-filters .story-filter-chip,
-	.artwork-action {
-		min-height: 44px;
+	.artwork-filters .story-filter-chip {
+		min-height: 45px;
 	}
 }
 
@@ -6519,10 +6518,13 @@ html[lang="ja"] .story-reading--prose .story-reading__body > p:first-of-type::fi
 	gap: 10px;
 	align-items: center;
 	margin-top: 22px;
+	max-width: 100%;
 }
 
 .not-found-page__search input[type="search"] {
-	flex: 1 1 240px;
+	flex: 1 1 200px;
+	min-width: 0;
+	max-width: 100%;
 	min-height: 46px;
 	padding: 10px 14px;
 	font-family: var(--body-font);
@@ -6531,4 +6533,18 @@ html[lang="ja"] .story-reading--prose .story-reading__body > p:first-of-type::fi
 	background: var(--color-surface);
 	border: 1px solid var(--color-border-subtle);
 	border-radius: var(--radius-plate);
+}
+
+@media (max-width: 420px) {
+	.not-found-page__search,
+	.search-controls__bar {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.not-found-page__search input[type="search"],
+	.search-controls__bar input[type="search"] {
+		flex: 0 0 auto;
+		width: 100%;
+	}
 }

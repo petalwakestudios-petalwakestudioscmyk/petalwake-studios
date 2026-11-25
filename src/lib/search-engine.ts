@@ -67,7 +67,7 @@ export function normalizeSearchText(input: string): string {
 	}
 	return out
 		.replace(/[\u3000\s]+/g, ' ')
-		.replace(/[.,/#!$%^&*;:{}=\-_`~()「」『』、。・？！…“”‘’'"【】\[\]]+/g, ' ')
+		.replace(/[.,/#!$%^&*;:{}=\-_`~()?「」『』、。・？！…“”‘’'"【】\[\]]+/g, ' ')
 		.replace(/\s+/g, ' ')
 		.trim();
 }
