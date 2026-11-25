@@ -1,6 +1,8 @@
 ---
 import type { StoryCollection } from '../data/stories/types';
 import { getStoryBySlug, storyPath } from '../data/stories';
+import { collectionPath } from '../data/collections';
+import { estimateStoryReadingMinutes } from '../lib/reading-time';
 import type { Locale } from '../i18n/routing';
 
 interface Props {
@@ -14,6 +16,7 @@ const stories = collection.storySlugs
 	.filter((s): s is NonNullable<typeof s> => Boolean(s));
 
 const headingEyebrow = locale === 'ja' ? '特集 · EDITORIAL COLLECTION' : 'Editorial Feature · 特集';
+const colHref = collectionPath(collection.id, locale);
 ---
 
 <section class="story-collection" aria-labelledby="collection-title" data-reveal>
@@ -23,17 +26,23 @@ const headingEyebrow = locale === 'ja' ? '特集 · EDITORIAL COLLECTION' : 'Edi
 			<h2 id="collection-title" class="story-collection__title">{collection.title[locale]}</h2>
 			<p class="story-collection__subtitle">{collection.subtitle[locale]}</p>
 			<p class="story-collection__description">{collection.description[locale]}</p>
+			<p class="story-collection__page-link">
+				<a class="text-link" href={colHref}>
+					{locale === 'ja' ? 'この作品集のページを見る' : 'View Collection Page'} <span aria-hidden="true">→</span>
+				</a>
+			</p>
 		</div>
 
 		<div class="story-collection__grid">
 			{stories.map((story) => {
 				const content = story.content[locale];
 				const path = storyPath(story.slug, locale);
+				const readMins = estimateStoryReadingMinutes(story, locale);
 				return (
 					<a href={path} class="story-collection__card">
 						<div class="story-collection__card-meta">
 							<span class="story-collection__time">
-								{locale === 'ja' ? `${story.readingTimeMinutes}分` : `${story.readingTimeMinutes}m`}
+								{locale === 'ja' ? `${readMins}分` : `${readMins} min read`}
 							</span>
 						</div>
 						<h3 class="story-collection__card-title">{content.title}</h3>

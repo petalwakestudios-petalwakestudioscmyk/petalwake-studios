@@ -1,0 +1,76 @@
+---
+import type { Locale } from '../i18n/routing';
+import { getAllCollections, collectionPath } from '../data/collections';
+import { getWorksForCollection } from '../data/works';
+import { formatWorkMetaLine } from '../lib/reading-time';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const collections = getAllCollections();
+const isJa = locale === 'ja';
+---
+
+<section class="collections-hero section-wrap" aria-labelledby="collections-title" data-reveal>
+	<p class="eyebrow">{isJa ? '作品集・シリーズ · COLLECTIONS' : 'Collections & Series'}</p>
+	<h1 id="collections-title">
+		{isJa ? '作品のまとまりとシリーズからたどる。' : 'Curated collections and series.'}
+	</h1>
+	<p class="collections-hero__lead">
+		{isJa
+			? '創作小説集、開発中のオリジナル漫画シリーズ、映像作品、ビジュアルアートをまとまりごとにご覧いただけます。'
+			: 'Explore Petalwake Studios works grouped by book collection, serialized manga project, moving image archive, and visual light studies.'}
+	</p>
+</section>
+
+<section class="collections-directory section-wrap" aria-label={isJa ? '作品集一覧' : 'Collections catalog'} data-reveal>
+	<div class="collections-grid">
+		{collections.map((collection) => {
+			const works = getWorksForCollection(collection.slug, locale);
+			const href = collectionPath(collection.slug, locale);
+			return (
+				<article class="collection-card">
+					<a href={href} class="collection-card__image-link">
+						<img
+							src={collection.coverImage}
+							alt={collection.coverAlt[locale]}
+							width={collection.coverWidth}
+							height={collection.coverHeight}
+							loading="lazy"
+							decoding="async"
+						/>
+					</a>
+					<div class="collection-card__body">
+						<p class="eyebrow">{collection.kindLabel[locale]}</p>
+						<h2>
+							<a href={href}>{collection.title[locale]}</a>
+						</h2>
+						<p class="collection-card__subtitle">{collection.subtitle[locale]}</p>
+						<p class="collection-card__description">{collection.description[locale]}</p>
+						{works.length > 0 && (
+							<ul class="collection-card__preview-list">
+								{works.slice(0, 3).map((work) => (
+									<li>
+										<span>{work.title}</span>
+										<span class="collection-card__preview-meta">
+											{formatWorkMetaLine(work.contentType, locale, {
+												readingMinutes: work.readingMinutes,
+												runtime: work.runtime,
+											})}
+										</span>
+									</li>
+								))}
+							</ul>
+						)}
+						<a href={href} class="button button--quiet">
+							<span>{isJa ? '作品集を開く' : 'Open Collection'}</span>
+							<span aria-hidden="true">→</span>
+						</a>
+					</div>
+				</article>
+			);
+		})}
+	</div>
+</section>

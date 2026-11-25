@@ -5,6 +5,7 @@ import { STORY_FORMAT_INFOS } from '../data/stories/collections';
 import { LETTERS_TOPIC_META_BY_SLUG } from '../data/letters-topics/meta';
 import { storyPath } from '../data/stories';
 import type { Locale } from '../i18n/routing';
+import { estimateStoryReadingMinutes, formatReadingTimeShort } from '../lib/reading-time';
 
 interface Props {
 	story: Story;
@@ -18,9 +19,8 @@ const publishing = getStoryPublishingInfo(story);
 const formatInfo = STORY_FORMAT_INFOS[story.format];
 const path = storyPath(story.slug, locale);
 
-const readTimeLabel = locale === 'ja'
-	? `${story.readingTimeMinutes}分で読めます`
-	: `${story.readingTimeMinutes} min read`;
+const readMinutes = estimateStoryReadingMinutes(story, locale);
+const readTimeLabel = formatReadingTimeShort(readMinutes, locale);
 ---
 
 <article class={`story-card ${compact ? 'story-card--compact' : ''}`} data-reveal>

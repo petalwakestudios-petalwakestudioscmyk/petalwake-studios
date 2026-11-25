@@ -1,0 +1,122 @@
+---
+import type { Locale } from '../i18n/routing';
+import type { EditorialCollection } from '../data/collections';
+import { collectionsIndexPath, collectionPath, getAllCollections } from '../data/collections';
+import { getWorksForCollection } from '../data/works';
+import { formatWorkMetaLine } from '../lib/reading-time';
+
+interface Props {
+	collection: EditorialCollection;
+	locale: Locale;
+}
+
+const { collection, locale } = Astro.props;
+const works = getWorksForCollection(collection.slug, locale);
+const otherCollections = getAllCollections().filter((c) => c.slug !== collection.slug);
+const isJa = locale === 'ja';
+---
+
+<section class="collection-detail section-wrap" aria-labelledby="collection-page-title" data-reveal>
+	<nav class="collection-breadcrumbs" aria-label={isJa ? 'パンくずリスト' : 'Breadcrumb'}>
+		<ol>
+			<li><a href={isJa ? '/ja/' : '/'}>{isJa ? 'ホーム' : 'Home'}</a></li>
+			<li><a href={collectionsIndexPath(locale)}>{isJa ? '作品集' : 'Collections'}</a></li>
+			<li aria-current="page">{collection.title[locale]}</li>
+		</ol>
+	</nav>
+
+	<header class="collection-detail__header">
+		<div class="collection-detail__header-copy">
+			<p class="eyebrow">{collection.kindLabel[locale]}</p>
+			<h1 id="collection-page-title">{collection.title[locale]}</h1>
+			<p class="collection-detail__subtitle">{collection.subtitle[locale]}</p>
+			<p class="collection-detail__description">{collection.description[locale]}</p>
+			<p class="collection-detail__note">{collection.curatorNote[locale]}</p>
+		</div>
+		<div class="collection-detail__hero-media">
+			<img
+				src={collection.coverImage}
+				alt={collection.coverAlt[locale]}
+				width={collection.coverWidth}
+				height={collection.coverHeight}
+				loading="eager"
+				decoding="async"
+			/>
+		</div>
+	</header>
+
+	<section class="collection-detail__works" aria-labelledby="collection-works-heading">
+		<div class="section-heading">
+			<p class="eyebrow">{isJa ? '収録作品' : 'Included Works'}</p>
+			<h2 id="collection-works-heading">
+				{isJa ? `${collection.title.ja} の作品` : `Works in ${collection.title.en}`}
+			</h2>
+		</div>
+
+		<ol class="collection-works-list">
+			{works.map((work, index) => (
+				<li class="collection-work-item">
+					<a href={work.path} class="collection-work-item__card">
+						{work.thumbnailImage && (
+							<div class="collection-work-item__thumb">
+								<img
+									src={work.thumbnailImage}
+									alt={work.imageAlt}
+									width={work.imageWidth}
+									height={work.imageHeight}
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+						)}
+						<div class="collection-work-item__content">
+							<div class="collection-work-item__meta">
+								<span class="collection-work-item__index">
+									{String(work.sequence ?? index + 1).padStart(2, '0')}
+								</span>
+								<span>
+									{formatWorkMetaLine(work.contentType, locale, {
+										readingMinutes: work.readingMinutes,
+										runtime: work.runtime,
+									})}
+								</span>
+							</div>
+							<h3>{work.title}</h3>
+							{work.subtitle && <p class="collection-work-item__sub">{work.subtitle}</p>}
+							<p class="collection-work-item__synopsis">{work.synopsis}</p>
+							<span class="text-link">
+								{isJa ? '作品を開く' : 'Open Work'} <span aria-hidden="true">→</span>
+							</span>
+						</div>
+					</a>
+				</li>
+			))}
+		</ol>
+
+		{collection.upcomingItems && collection.upcomingItems.length > 0 && (
+			<div class="collection-detail__upcoming">
+				<h3>{isJa ? '今後の制作予定' : 'Upcoming in Development'}</h3>
+				<ul>
+					{collection.upcomingItems.map((item) => (
+						<li>
+							<strong>{item.title[locale]}</strong>
+							<span>{item.note[locale]}</span>
+						</li>
+					))}
+				</ul>
+			</div>
+		)}
+	</section>
+
+	<nav class="collection-detail__more" aria-label={isJa ? 'その他の作品集' : 'More collections'}>
+		<p class="eyebrow">{isJa ? 'その他の作品集を見る' : 'Continue Exploring Collections'}</p>
+		<div class="collection-detail__more-links">
+			{otherCollections.map((other) => (
+				<a class="button button--quiet" href={collectionPath(other.slug, locale)}>
+					<span>{other.title[locale]}</span>
+					<span aria-hidden="true">↗</span>
+				</a>
+			))}
+		</div>
+	</nav>
+</section>

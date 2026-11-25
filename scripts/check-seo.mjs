@@ -72,7 +72,18 @@ const localizedRoutePairs = {
 	'ja/letters/home/index.html': { en: '/letters/home/', ja: '/ja/letters/home/' },
 	'stories/index.html': { en: '/stories/', ja: '/ja/stories/' },
 	'ja/stories/index.html': { en: '/stories/', ja: '/ja/stories/' },
+	'collections/index.html': { en: '/collections/', ja: '/ja/collections/' },
+	'ja/collections/index.html': { en: '/collections/', ja: '/ja/collections/' },
 };
+
+for (const collectionSlug of ['the-wonder-of-grace', 'ishi', 'visual-films', 'artwork-light']) {
+	const pair = {
+		en: `/collections/${collectionSlug}/`,
+		ja: `/ja/collections/${collectionSlug}/`,
+	};
+	localizedRoutePairs[`collections/${collectionSlug}/index.html`] = pair;
+	localizedRoutePairs[`ja/collections/${collectionSlug}/index.html`] = pair;
+}
 
 const storiesDirectory = path.resolve('content', 'stories');
 const storyFiles = (await readdir(storiesDirectory)).filter((file) => file.endsWith('.json')).sort();

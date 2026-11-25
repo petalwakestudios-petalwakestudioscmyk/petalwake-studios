@@ -1,4 +1,5 @@
 import { getAllStorySlugs } from '../data/stories/index.ts';
+import { EDITORIAL_COLLECTIONS } from '../data/collections.ts';
 
 export type Locale = 'en' | 'ja';
 
@@ -13,6 +14,7 @@ const englishRoutes = new Set([
 	'/films/',
 	'/manga/',
 	'/artwork/',
+	'/collections/',
 	'/featured-work/ishi/',
 	'/work/the-last-winter/',
 	'/about/',
@@ -38,7 +40,19 @@ const englishRoutes = new Set([
 	'/letters/home/',
 	'/stories/',
 	...getAllStorySlugs().map((slug) => `/stories/${slug}/`),
+	...EDITORIAL_COLLECTIONS.map((col) => `/collections/${col.slug}/`),
 ]);
+
+const directoryFallbacks: readonly [string, string][] = [
+	['/stories/', '/stories/'],
+	['/collections/', '/collections/'],
+	['/letters/', '/letters/'],
+	['/for-tonight/', '/for-tonight/'],
+	['/work/', '/work/'],
+	['/featured-work/', '/manga/'],
+	['/manga/', '/manga/'],
+	['/films/', '/work/'],
+];
 
 export function localeFromPath(pathname: string): Locale {
 	return pathname === '/ja' || pathname.startsWith('/ja/') ? 'ja' : 'en';
@@ -48,11 +62,21 @@ export function localizedPath(pathname: string, locale: Locale): string {
 	const rawEnglishPath = localeFromPath(pathname) === 'ja'
 		? pathname.replace(/^\/ja(?=\/|$)/, '') || '/'
 		: pathname;
-	const englishPath = legacyRouteAliases[rawEnglishPath] ?? rawEnglishPath;
+	const normalizedEnglishPath =
+		rawEnglishPath !== '/' && !rawEnglishPath.endsWith('/')
+			? `${rawEnglishPath}/`
+			: rawEnglishPath;
+	const englishPath = legacyRouteAliases[normalizedEnglishPath] ?? normalizedEnglishPath;
 
-	if (!englishRoutes.has(englishPath)) return locale === 'ja' ? '/ja/' : '/';
-	if (locale === 'en') return englishPath;
-	return englishPath === '/' ? '/ja/' : `/ja${englishPath}`;
+	if (englishRoutes.has(englishPath)) {
+		if (locale === 'en') return englishPath;
+		return englishPath === '/' ? '/ja/' : `/ja${englishPath}`;
+	}
+
+	const directoryMatch = directoryFallbacks.find(([prefix]) => englishPath.startsWith(prefix));
+	const fallbackEn = directoryMatch ? directoryMatch[1] : '/';
+	if (locale === 'en') return fallbackEn;
+	return fallbackEn === '/' ? '/ja/' : `/ja${fallbackEn}`;
 }
 
 export const pairedEnglishRoutes = [...englishRoutes].filter(

@@ -1,0 +1,38 @@
+---
+export const prerender = true;
+
+import BaseHead from '../../../components/BaseHead.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import CollectionsDirectoryView from '../../../components/CollectionsDirectoryView.astro';
+import { SITE_TITLE } from '../../../consts';
+
+const title = `作品集・シリーズ | ${SITE_TITLE}`;
+const description =
+	'Petalwake Studiosの創作小説集『恵みの驚き』、オリジナル漫画『ISHI』、短編映像、アートワーク連作をシリーズ・作品集ごとにご覧いただけます。';
+const organizationId = new URL('/#organization', Astro.site).href;
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: title,
+	description,
+	url: new URL('/ja/collections/', Astro.site).href,
+	inLanguage: 'ja',
+	publisher: { '@id': organizationId },
+};
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead language="ja" title={title} description={description} jsonLd={jsonLd} />
+	</head>
+	<body class="collections-page" lang="ja">
+		<a class="skip-link" href="#main-content">本文へ移動</a>
+		<SiteHeader />
+		<main id="main-content" tabindex="-1">
+			<CollectionsDirectoryView locale="ja" />
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

@@ -1,0 +1,68 @@
+---
+export const prerender = true;
+
+import BaseHead from '../../components/BaseHead.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import CollectionPageView from '../../components/CollectionPageView.astro';
+import { EDITORIAL_COLLECTIONS, getCollectionBySlug, collectionPath } from '../../data/collections';
+import { SITE_TITLE } from '../../consts';
+
+export function getStaticPaths() {
+	return EDITORIAL_COLLECTIONS.map((col) => ({
+		params: { slug: col.slug },
+	}));
+}
+
+const { slug } = Astro.params;
+const collection = slug ? getCollectionBySlug(slug) : undefined;
+if (!collection) {
+	throw new Error(`Collection "${slug}" not found.`);
+}
+
+const currentPath = collectionPath(collection.slug, 'en');
+const organizationId = new URL('/#organization', Astro.site).href;
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: `${collection.title.en} | ${SITE_TITLE}`,
+		description: collection.description.en,
+		url: new URL(currentPath, Astro.site).href,
+		inLanguage: 'en',
+		publisher: { '@id': organizationId },
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+			{ '@type': 'ListItem', position: 2, name: 'Collections', item: new URL('/collections/', Astro.site).href },
+			{ '@type': 'ListItem', position: 3, name: collection.title.en, item: new URL(currentPath, Astro.site).href },
+		],
+	},
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`${collection.title.en} | Collections | ${SITE_TITLE}`}
+			description={collection.description.en}
+			image={collection.coverImage}
+			imageAlt={collection.coverAlt.en}
+			imageWidth={collection.coverWidth}
+			imageHeight={collection.coverHeight}
+			jsonLd={jsonLd}
+		/>
+	</head>
+	<body class="collections-page collection-detail-page">
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<SiteHeader />
+		<main id="main-content" tabindex="-1">
+			<CollectionPageView collection={collection} locale="en" />
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>
