@@ -23,11 +23,29 @@ import { SITE_TITLE } from '../consts';
 		<SiteHeader />
 		<main id="main-content" tabindex="-1">
 			<p class="eyebrow">404 · Page not found</p>
-			<h1>This story hasn't found its page.</h1>
-			<p>The page may have moved. Return home or explore the films at Petalwake Studios.</p>
+			<h1>This page could not be found.</h1>
+			<p>The link may be outdated or the page may have moved. You can search our published works or browse a discipline below.</p>
+
+			<form class="not-found-page__search" role="search" action="/search/" method="get">
+				<label class="visually-hidden" for="not-found-search-en">Search works</label>
+				<input
+					id="not-found-search-en"
+					type="search"
+					name="q"
+					placeholder="Search works, themes, or essays…"
+					autocomplete="off"
+					enterkeyhint="search"
+				/>
+				<button type="submit" class="button button--primary">Search</button>
+			</form>
+
 			<nav aria-label="Page not found links">
-				<a class="button button--primary" href="/">Home</a>
-				<a class="button button--quiet" href="/work/">Explore Petalwake Films</a>
+				<a class="button button--quiet" href="/">Home</a>
+				<a class="button button--quiet" href="/stories/">Stories &amp; Poetry</a>
+				<a class="button button--quiet" href="/featured-work/ishi/">ISHI Manga</a>
+				<a class="button button--quiet" href="/work/">Short Films</a>
+				<a class="button button--quiet" href="/artwork/">Featured Artwork</a>
+				<a class="button button--quiet" href="/collections/">Collections</a>
 			</nav>
 		</main>
 		<SiteFooter showNewsletter={false} />

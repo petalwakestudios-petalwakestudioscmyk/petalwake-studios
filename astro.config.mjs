@@ -42,6 +42,8 @@ function normalizePathEncoding() {
 }
 
 const excludedSitemapPaths = new Set([
+	"/404/",
+	"/ja/404/",
 	"/contact/",
 	"/ja/contact/",
 	"/gospel/",

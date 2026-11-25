@@ -30,9 +30,27 @@ Astro.response.status = 404;
 			<p class="eyebrow">{ja.notFound.eyebrow}</p>
 			<h1>{ja.notFound.heading}</h1>
 			<p>{ja.notFound.body}</p>
+
+			<form class="not-found-page__search" role="search" action={localizedPath('/search/', 'ja')} method="get">
+				<label class="visually-hidden" for="not-found-search-ja-catch">サイト内検索</label>
+				<input
+					id="not-found-search-ja-catch"
+					type="search"
+					name="q"
+					placeholder="タイトルや言葉でさがす…"
+					autocomplete="off"
+					enterkeyhint="search"
+				/>
+				<button type="submit" class="button button--primary">検索する</button>
+			</form>
+
 			<nav aria-label="ページが見つからない場合のリンク">
-				<a class="button button--primary" href={localizedPath('/', 'ja')}>{ja.notFound.home}</a>
+				<a class="button button--quiet" href={localizedPath('/', 'ja')}>{ja.notFound.home}</a>
+				<a class="button button--quiet" href={localizedPath('/stories/', 'ja')}>物語・詩を読む</a>
+				<a class="button button--quiet" href="/ja/featured-work/ishi/">漫画『ISHI』</a>
 				<a class="button button--quiet" href={localizedPath('/work/', 'ja')}>{ja.notFound.films}</a>
+				<a class="button button--quiet" href={localizedPath('/artwork/', 'ja')}>アートワーク</a>
+				<a class="button button--quiet" href={localizedPath('/collections/', 'ja')}>作品集・シリーズ</a>
 			</nav>
 		</main>
 		<SiteFooter showNewsletter={false} />

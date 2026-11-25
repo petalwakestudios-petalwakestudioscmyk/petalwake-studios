@@ -78,9 +78,21 @@ const websiteSchema = isHomepage
 			url: canonicalURL.href,
 			inLanguage: language,
 			publisher: { '@id': organizationId },
+			potentialAction: {
+				'@type': 'SearchAction',
+				target: {
+					'@type': 'EntryPoint',
+					urlTemplate: `${new URL(language === 'ja' ? '/ja/search/' : '/search/', Astro.site).href}?q={search_term_string}`,
+				},
+				'query-input': 'required name=search_term_string',
+			},
 	  }
 	: undefined;
 const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const primaryRssUrl = new URL(language === 'ja' ? '/ja/rss.xml' : '/rss.xml', Astro.site).href;
+const primaryRssTitle = language === 'ja' ? 'Petalwake Studios（日本語版）RSS' : 'Petalwake Studios (English) RSS';
+const secondaryRssUrl = new URL(language === 'ja' ? '/rss.xml' : '/ja/rss.xml', Astro.site).href;
+const secondaryRssTitle = language === 'ja' ? 'Petalwake Studios (English) RSS' : 'Petalwake Studios（日本語版）RSS';
 ---
 
 <meta charset="utf-8" />
@@ -150,6 +162,8 @@ const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 )}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="alternate" type="application/rss+xml" title={primaryRssTitle} href={primaryRssUrl} />
+<link rel="alternate" type="application/rss+xml" title={secondaryRssTitle} href={secondaryRssUrl} />
 <meta name="generator" content={Astro.generator} />
 <link rel="preload" href="/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin />
 {isHomepage && (

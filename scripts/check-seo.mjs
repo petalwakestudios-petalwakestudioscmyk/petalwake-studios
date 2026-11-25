@@ -198,7 +198,7 @@ for (const relativePath of htmlPaths) {
 		/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/gi,
 	);
 	const robotTags = tags(html, /<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi);
-	const alternateTags = tags(html, /<link\b(?=[^>]*\brel=["']alternate["'])[^>]*>/gi);
+	const alternateTags = tags(html, /<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=)[^>]*>/gi);
 	const languageChoiceLinks = tags(
 		html,
 		/<a\b(?=[^>]*\bdata-language-choice=["'](?:en|ja)["'])[^>]*>/gi,

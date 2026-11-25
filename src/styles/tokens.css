@@ -203,6 +203,22 @@ body {
 
 main {
 	flex: 1 0 auto;
+	animation: pws-page-enter 180ms var(--ease-petal);
+}
+
+@keyframes pws-page-enter {
+	from {
+		opacity: 0.94;
+		transform: translateY(5px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+:where(main, section, h1, h2, h3, h4)[id] {
+	scroll-margin-top: 84px;
 }
 
 html[lang="ja"] body {
@@ -265,6 +281,10 @@ html.has-reveal [data-reveal].is-visible {
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
+	}
+
+	main {
+		animation: none !important;
 	}
 
 	*,

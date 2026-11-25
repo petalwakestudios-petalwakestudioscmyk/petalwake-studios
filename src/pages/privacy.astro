@@ -126,11 +126,12 @@ const privacyJsonLd = {
 				<h2>7. Cookies and local storage</h2>
 				<p>
 					Petalwake Studios does not set first-party tracking cookies or use <code>sessionStorage</code>. Your
-					browser's <code>localStorage</code> is used only for two functional preferences:
+					browser's <code>localStorage</code> is used only for browser-side reading convenience and functional preferences:
 				</p>
 				<ul>
 					<li><code>petalwake-language</code> — remembers whether you selected English or Japanese.</li>
 					<li><code>petalwake-appearance</code> — remembers an explicit light or dark appearance preference.</li>
+					<li><code>petalwake-reading-progress</code> — stores in-progress scroll percentages locally in your browser so returning readers can resume where they paused or clear their reading history at any time. This reading progress never leaves your browser or uploads to our servers.</li>
 					<li><code>petalwake-artwork-engagement</code> — remembers artwork pieces you marked as appreciated in your browser along with a randomly generated, non-identifying browser token (<code>crypto.randomUUID()</code>) used to help reduce obvious duplicate counting across toggles. No account is required, and clearing browser storage removes this locally remembered state and token.</li>
 				</ul>
 				<p>

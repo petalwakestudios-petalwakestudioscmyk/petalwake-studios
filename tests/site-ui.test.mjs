@@ -557,8 +557,10 @@ test('full-site dev sweep: zero broken internal links, exact single H1, valid hr
 		const h1Matches = content.match(/<h1[\s>]/g) || [];
 		assert.equal(h1Matches.length, 1, `Page ${file} must have exactly one <h1>, found ${h1Matches.length}`);
 
+		const isNotFound = /(?:^|[\\/])404(?:\.html|[\\/]index\.html)$/.test(file);
+
 		// 2. hreflang alternates (skip 404)
-		if (!file.includes('404.html')) {
+		if (!isNotFound) {
 			const enAlternate = content.match(/<link[^>]*rel="alternate"[^>]*hreflang="en"[^>]*href="([^"]+)"/);
 			const jaAlternate = content.match(/<link[^>]*rel="alternate"[^>]*hreflang="ja"[^>]*href="([^"]+)"/);
 			assert.ok(enAlternate, `Page ${file} missing en hreflang`);
@@ -579,7 +581,7 @@ test('full-site dev sweep: zero broken internal links, exact single H1, valid hr
 		}
 
 		// 4. OG image present and points to existing local asset (skip 404)
-		if (!file.includes('404.html')) {
+		if (!isNotFound) {
 			const ogImageMatch = content.match(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"/);
 			assert.ok(ogImageMatch, `Page ${file} missing og:image meta tag`);
 			const ogUrlPath = ogImageMatch[1].replace(/^https?:\/\/[^/]+/, '');

@@ -966,12 +966,12 @@ html[lang="ja"] .site-footer__motto {
 		min-width: 0;
 		min-height: 44px;
 		padding: 8px 12px;
-		font-family: var(--sans-font);
+		font-family: var(--body-font);
 		font-size: 16px;
 		color: inherit;
 		background: color-mix(in srgb, currentColor 6%, transparent);
 		border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
-		border-radius: var(--radius-control);
+		border-radius: var(--radius-plate);
 	}
 
 	.site-nav__search button {
@@ -983,7 +983,7 @@ html[lang="ja"] .site-footer__motto {
 		color: inherit;
 		background: transparent;
 		border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
-		border-radius: var(--radius-control);
+		border-radius: var(--radius-plate);
 		cursor: pointer;
 	}
 

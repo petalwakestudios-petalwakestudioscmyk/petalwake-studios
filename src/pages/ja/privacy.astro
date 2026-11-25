@@ -117,11 +117,12 @@ const privacyJsonLd = {
 			<section>
 				<h2>7. Cookieとローカルストレージ</h2>
 				<p>
-					当サイトは独自のトラッキングCookieや <code>sessionStorage</code> を使用していません。ブラウザの <code>localStorage</code> は、以下の2つの表示設定を記憶するためにのみ使用されます。
+					当サイトは独自のトラッキングCookieや <code>sessionStorage</code> を使用していません。ブラウザの <code>localStorage</code> は、ブラウザ内の快適な閲覧・読書体験および表示設定の記憶のためにのみ使用されます。
 				</p>
 				<ul>
 					<li><code>petalwake-language</code> — 選択された言語（日本語または英語）</li>
 					<li><code>petalwake-appearance</code> — 明示的に選択されたライト／ダーク表示モード</li>
+					<li><code>petalwake-reading-progress</code> — 読みかけの物語や手紙エッセイの読書位置をこのブラウザ内にのみ一時保存し、「続きから読む」表示および「読書履歴を削除」操作に用います。読書履歴がサーバーへ送信されることはありません。</li>
 					<li><code>petalwake-artwork-engagement</code> — ブラウザ上で「心に留めた」作品を記憶するとともに、明らかな重複集計を抑える目的で生成された個人を特定しないランダムなブラウザトークン（<code>crypto.randomUUID()</code>）を保持します。アカウント登録は不要であり、ブラウザのストレージを削除すると記憶された状態およびトークンも消去されます。</li>
 				</ul>
 				<p>
