@@ -986,4 +986,10 @@ html[lang="ja"] .site-footer__motto {
 		border-radius: var(--radius-control);
 		cursor: pointer;
 	}
+
+	.site-nav[data-open="true"] .site-nav__group-panel a span,
+	.site-nav[data-open="true"] .site-nav__group-panel a small {
+		overflow-wrap: anywhere;
+		max-width: 100%;
+	}
 }

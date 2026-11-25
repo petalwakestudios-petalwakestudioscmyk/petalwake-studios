@@ -313,9 +313,9 @@ const navMeta = locale === 'ja'
 		}
 	};
 
-	const getVisibleNavLinks = () =>
-		Array.from(navigationLinks?.querySelectorAll<HTMLAnchorElement>('a') ?? []).filter(
-			(link) => link.getClientRects().length > 0,
+	const getVisibleNavFocusables = () =>
+		Array.from(navigationLinks?.querySelectorAll<HTMLElement>('a, button, input') ?? []).filter(
+			(element) => element.getClientRects().length > 0 && !element.hasAttribute('disabled'),
 		);
 
 	const setGroupOpen = (group: HTMLElement, open: boolean) => {
@@ -367,8 +367,8 @@ const navMeta = locale === 'ja'
 			setBackgroundInert(true);
 			if (navigationLinks) navigationLinks.scrollTop = 0;
 			requestAnimationFrame(() => {
-				const firstLink = getVisibleNavLinks()[0];
-				firstLink?.focus({ preventScroll: true });
+				const firstFocusable = getVisibleNavFocusables()[0];
+				firstFocusable?.focus({ preventScroll: true });
 			});
 		} else if (!open && wasOpen) {
 			document.documentElement.classList.remove('menu-open');
@@ -389,6 +389,18 @@ const navMeta = locale === 'ja'
 	});
 
 	window.addEventListener('resize', syncHeaderOffset, { passive: true });
+	window.addEventListener('orientationchange', () => {
+		requestAnimationFrame(syncHeaderOffset);
+	});
+	window.addEventListener('pageshow', (event) => {
+		if (event.persisted || navigation?.dataset.open === 'true' || document.documentElement.classList.contains('menu-open')) {
+			setNavigationOpen(false);
+			document.documentElement.classList.remove('menu-open');
+			document.body.classList.remove('menu-open');
+			setBackgroundInert(false);
+		}
+		syncHeaderOffset();
+	});
 	window.visualViewport?.addEventListener('resize', syncHeaderOffset, { passive: true });
 
 	menuButton?.addEventListener('click', () => {
@@ -423,7 +435,7 @@ const navMeta = locale === 'ja'
 		}
 		if (navigation?.dataset.open !== 'true') return;
 		if (event.key === 'Tab' && navigationLinks && menuButton) {
-			const focusables = [menuButton, ...getVisibleNavLinks()];
+			const focusables = [menuButton, ...getVisibleNavFocusables()];
 			const first = focusables[0];
 			const last = focusables[focusables.length - 1];
 			if (event.shiftKey && document.activeElement === first) {

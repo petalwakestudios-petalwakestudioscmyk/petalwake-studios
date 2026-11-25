@@ -116,8 +116,6 @@ const engagementLabels = locale === 'ja'
 								>
 									<img
 										src={item.thumbnail}
-										srcset={item.srcset}
-										sizes="(min-width: 1400px) 380px, (min-width: 1200px) 340px, (min-width: 901px) 28vw, (min-width: 601px) 42vw, calc(100vw - 44px)"
 										alt={locale === 'ja' ? item.altJa : item.alt}
 										width={item.imageWidth}
 										height={item.imageHeight}
@@ -695,6 +693,37 @@ const engagementLabels = locale === 'ja'
 	dialog?.addEventListener('click', (event) => {
 		if (event.target === dialog) dialog.close();
 	});
+
+	let touchStartX = 0;
+	let touchStartY = 0;
+	let trackingSwipe = false;
+	dialog?.addEventListener(
+		'touchstart',
+		(event) => {
+			if (event.touches.length !== 1) {
+				trackingSwipe = false;
+				return;
+			}
+			touchStartX = event.touches[0].clientX;
+			touchStartY = event.touches[0].clientY;
+			trackingSwipe = true;
+		},
+		{ passive: true },
+	);
+	dialog?.addEventListener(
+		'touchend',
+		(event) => {
+			if (!trackingSwipe || !dialog?.open || event.changedTouches.length !== 1) return;
+			trackingSwipe = false;
+			const dx = event.changedTouches[0].clientX - touchStartX;
+			const dy = event.changedTouches[0].clientY - touchStartY;
+			if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+				moveCard(dx < 0 ? 1 : -1);
+			}
+		},
+		{ passive: true },
+	);
+
 	document.addEventListener('keydown', (event) => {
 		if (!dialog?.open || event.altKey || event.ctrlKey || event.metaKey) return;
 		if (event.key === 'ArrowLeft') {
@@ -712,6 +741,13 @@ const engagementLabels = locale === 'ja'
 			history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
 		}
 		activeOpener?.focus();
+	});
+	window.addEventListener('pageshow', (event) => {
+		if (event.persisted && dialog?.open) {
+			dialog.close();
+		} else if (!dialog?.open) {
+			document.documentElement.style.overflow = rootOverflowBeforeDialog;
+		}
 	});
 
 	const syncFromHash = () => {

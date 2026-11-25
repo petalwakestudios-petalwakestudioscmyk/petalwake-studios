@@ -2369,6 +2369,13 @@ html[lang="ja"] .artwork-lightbox__ref {
 	.artwork-lightbox__meta h2 {
 		font-size: 24px;
 	}
+
+	.artwork-lightbox__controls button,
+	.artwork-lightbox__controls a,
+	.artwork-filters .story-filter-chip,
+	.artwork-action {
+		min-height: 44px;
+	}
 }
 
 /* --------------------------------------------------------------------------

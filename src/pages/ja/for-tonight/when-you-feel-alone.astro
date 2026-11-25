@@ -13,6 +13,8 @@ if (!entry?.content?.ja) {
 	throw new Error('Published For Tonight article "when-you-feel-alone" is missing.');
 }
 
+const heroImage = '/images/for-tonight/quiet-apartment-night-1440.webp';
+const heroImageAlt = '夜、バルコニーの窓越しに雨が降り、熱いお茶と柔らかな卓上ランプが灯る日本の部屋。';
 const organizationId = new URL('/#organization', Astro.site).href;
 const articleJsonLd = {
 	'@context': 'https://schema.org',
@@ -20,6 +22,7 @@ const articleJsonLd = {
 	inLanguage: 'ja',
 	headline: entry.titles.ja,
 	description: entry.content.ja.metaDescription,
+	image: new URL(heroImage, Astro.site).href,
 	mainEntityOfPage: {
 		'@type': 'WebPage',
 		'@id': new URL('/ja/for-tonight/when-you-feel-alone/', Astro.site).href,
@@ -36,6 +39,10 @@ const articleJsonLd = {
 			language="ja"
 			title={entry.content.ja.metaTitle}
 			description={entry.content.ja.metaDescription}
+			image={heroImage}
+			imageAlt={heroImageAlt}
+			imageWidth={1440}
+			imageHeight={810}
 			jsonLd={articleJsonLd}
 		/>
 	</head>

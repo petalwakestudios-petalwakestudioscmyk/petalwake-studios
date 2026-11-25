@@ -10,8 +10,8 @@ import { common } from '../../i18n/common';
 import { ja } from '../../i18n/ja';
 
 const description = ja.artwork.metadataDescription;
-const socialImage = '/images/petalwake-social.jpg';
-const socialImageAlt = 'Petalwake Studios — アートワークと聖書の言葉ギャラリー';
+const socialImage = '/images/artwork/eternal-light-08.webp';
+const socialImageAlt = '幾重にも連なる山並みの上に昇る金色の朝日を見つめ、高い尾根に立つ旅人 — Petalwake Studiosのアートワーク。';
 const organizationId = new URL('/#organization', Astro.site).href;
 const galleryJsonLd = {
 	'@context': 'https://schema.org',
@@ -43,8 +43,8 @@ const galleryJsonLd = {
 			description={description}
 			image={socialImage}
 			imageAlt={socialImageAlt}
-			imageWidth={1200}
-			imageHeight={630}
+			imageWidth={1024}
+			imageHeight={1050}
 			jsonLd={galleryJsonLd}
 		/>
 	</head>

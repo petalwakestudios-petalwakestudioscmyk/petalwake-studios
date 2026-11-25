@@ -9,8 +9,8 @@ import { ARTWORK } from '../data/artwork';
 import { SITE_TITLE } from '../consts';
 
 const description = 'Visual art and Scripture-inspired light studies from Petalwake Studios, created with AI tools under studio direction to explore light, rest, and hope.';
-const socialImage = '/images/petalwake-social.jpg';
-const socialImageAlt = 'Petalwake Studios — Featured Artwork and visual light studies.';
+const socialImage = '/images/artwork/eternal-light-08.webp';
+const socialImageAlt = 'A traveler stands on a high ridge facing a golden sunrise above layered mountains — Featured Artwork by Petalwake Studios.';
 const organizationId = new URL('/#organization', Astro.site).href;
 const galleryJsonLd = {
 	'@context': 'https://schema.org',
@@ -41,8 +41,8 @@ const galleryJsonLd = {
 			description={description}
 			image={socialImage}
 			imageAlt={socialImageAlt}
-			imageWidth={1200}
-			imageHeight={630}
+			imageWidth={1024}
+			imageHeight={1050}
 			jsonLd={galleryJsonLd}
 		/>
 	</head>
