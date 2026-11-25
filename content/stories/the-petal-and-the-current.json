@@ -36,11 +36,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "In mid-January, the Kiyotaki River in the hills northwest of Kyoto runs so cold that a wooden ladle left in the shallows gathers a rim of clear ice within an hour. Naoji had stood in these waters every winter since his apprenticeship began in the late Shōwa years. His work was the cold cleansing of mulberry bark, rinsing the softened kozo (mulberry) fibers until all tannins washed away, leaving only translucent white threads destined for handmade paper."
+          "text": "In mid-January, the Kiyotaki River runs cold enough northwest of Kyoto that a cedar ladle left in an eddy collects a clear ice rim within an hour. Naoji had waded these gravel shallows every winter since his apprenticeship began at the end of Showa. His morning work was kanzarashi—anchoring bundled kozo bark in bamboo river crates so glacial mountain current and winter light bleached away brown bark ash, leaving clean ivory mulberry fiber."
         },
         {
           "type": "paragraph",
-          "text": "Since his wife died four years ago and his daughter settled with her family in Hokkaido, the workshop had grown very quiet. Naoji did not mind the solitude during the day when the mallet rhythmically beat the soaked bark against the granite stone. But in the evenings, when the timber stove burned low, an unspoken dread would settle in the corners of the room: the feeling that his life had become an unremembered backwater, forgotten while the great currents of the modern world swept forward without him."
+          "text": "In the four winters since his wife died and their daughter moved with her husband to Hokkaido, only his hardwood mallet echoed off the plaster walls when he beat soaked fiber on the granite slab. Daylight went quickly beside the beating stone. Dusk was harder, when embers slumped inside the cast-iron stove and the workshop felt like a side pool left untouched while the rest of Kyoto rushed south."
         },
         {
           "type": "pullquote",
@@ -49,49 +49,41 @@
         },
         {
           "type": "paragraph",
-          "text": "On a Tuesday morning after a dusting of dry snow, Naoji rested his wooden frame against the riverbank. Floating down from the overhanging maple branches came a single scarlet leaf. It had clung to its twig through two months of gale and frost, but the morning sun had finally loosened its stem."
+          "text": "On a clear Tuesday dusted with dry powder snow, Naoji paused on the granite boulders beside his bamboo cages. From a crooked maple leaning out above the upstream weir, one tattered scarlet leaf let go. It had hung through November gales and New Year frost before nine o'clock sun thawed its stem."
         },
         {
           "type": "paragraph",
-          "text": "He expected the rapids to tear it against the black boulders. Instead, the leaf settled flat upon the skin of the water. It entered the violent white froth of the narrows, dipped under a rolling crest, and re-emerged intact on the calm pool below, turning slowly with the eddy."
-        },
-        {
-          "type": "heading",
-          "text": "The Ant and the Mountain"
+          "text": "He braced to watch the black rapids shred it against midstream basalt. Instead, the leaf settled flat onto the green water skin, ducked whole beneath a breaking crest in the narrows, and spun back up intact across the tail-pool below."
         },
         {
           "type": "paragraph",
-          "text": "Naoji thought of how human beings live. We spend our decades paddling desperately against the river, convinced that if our grip slips for five seconds, everything we love will be smashed against the stones. We construct elaborate embankments of savings, reputation, and quiet self-control, wearing down our shoulders to govern what was never ours to command."
+          "text": "Across the channel, a lone wood ant followed a seam of moss up an old cryptomeria trunk. Higher up the ridge, wind shook a loose fan of scree gravel down into the ravine. The ridge shifted; the ant kept tracking the bark grain; neither asked the stream for leave."
         },
         {
           "type": "paragraph",
-          "text": "Across the bank, on the trunk of an ancient cryptomeria, a solitary wood ant crept along the bark. Higher up, the winter wind shook the ridge, dislodging a cascade of wet gravel into the gorge. A mountain shifts; an ant keeps walking along the grain. Neither is asking the river for permission to exist."
+          "text": "Naoji looked down at his red, lime-split knuckles. Four winters he had clenched his jaw over every folded ream of paper, half-convinced that if he relaxed his wrists for five minutes, forty years of marriage would wash past the sluice with everything else."
         },
         {
           "type": "paragraph",
-          "text": "He looked back down at his own scarred knuckles, raw from forty winters of icy water, and thought of how tightly he had gripped his grief since his wife's funeral—as though loosening his fingers even slightly would erase the forty years they had built together."
-        },
-        {
-          "type": "paragraph",
-          "text": "Stepping once more into the shallows, Naoji dipped his wooden deckle into the vat of suspended fiber and lifted it evenly from the surface. Across the fine bamboo mesh, pale kozo threads interlocked of their own accord into a single sheet of damp, unbroken white paper. Downstream, the red maple leaf caught the low winter sunlight where the gorge opened toward the bend and drifted quietly out of sight."
+          "text": "Lifting his drained bamboo basket onto one shoulder, he climbed the stone steps back into the earthen chill of his workshop. Beside the icy wooden vat filled with clean well-water and slippery root mucilage, Naoji sank his brass-hinged bamboo screen, rocked it twice without forcing the slurry, and lifted an unbroken sheet of wet white kozo fiber while downstream the red leaf caught the bend sun and disappeared around the rock."
         }
       ]
     },
     "ja": {
       "title": "ひとひらの行方",
       "subtitle": "清滝川の紙漉き職人、冬の寒ざらしと手放す静けさ",
-      "lead": "京都北西の山里、氷のように澄んだ清滝川に膝まで浸かりながら、六十六歳の直次は、激流をすり抜けて下流へと流れていく一枚の紅葉を見つめ、張り詰めていた手の力をふっと緩めます。",
+      "lead": "京都北西の山里、氷のように澄んだ清滝川に膝まで浸かりながら、六十六歳の直次は、激流をすり抜けて下流へと流れていく一枚の紅葉を見つめ、張り詰めていた手の力をふっと緩める。",
       "metaTitle": "ひとひらの行方 | 短編小説 | Petalwake Studios",
       "metaDescription": "京都の山里を舞台に、老紙漉き職人の直次が冬の清流に浮かぶ紅葉を見つめ、抱え込んできた緊張を静かに手放す短編小説。",
       "contemplationPrompt": "自分の力だけで支え続けなければと肩に力を入れすぎて、疲れ果ててしまっている事柄はありませんか。",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "一月半ばの清滝川は、浅瀬に木杓を浸しておけば一時間もしないうちに縁が薄氷で白く縁取られるほどに澄み、冷え込みます。直次は昭和の終わりの年季奉公の時代から、冬が巡り来るたびにこの冷たい流れの中に長靴で立ち続けてきました。彼の生業は、楮の寒ざらしでした。冬の清流に晒して灰汁を抜き、繊維を純白に洗い上げることで、やがて透き通るような手漉き和紙の素地が生み出されるのです。"
+          "text": "一月半ばの清滝川は、浅瀬に木の柄杓を浮かせたまま一時間おけば縁に薄氷が張るほど冷え込む。昭和の終わりの修業時代から、六十六になる直次は冬が来るたび胴長靴で川底を踏んできた。朝の務めは寒ざらしだ。煮熟した楮の皮を竹籠に張って冷たい流れに晒し、残った灰汁と雑味を洗い流して、和紙の素になる白い繊維だけを残す。"
         },
         {
           "type": "paragraph",
-          "text": "四年前、長年連れ添った妻が世を去り、一人娘が北海道の釧路へ嫁いでからというもの、作業場はすっかり静まり返っていました。日中、石臼の上で蒸した楮を樫の木槌でリズミカルに叩いている間は、孤独を感じる暇もありません。しかし夕暮れになり、鋳鉄の薪ストーブの火が細くなると、部屋の四隅から名状しがたい不安が立ち込めてくるのでした。自らの営んできた小さな手仕事が、時代の巨大な奔流の片隅で、誰にも省みられることなく置き去りにされていくような虚しさが、胸を重く締め付けるのです。"
+          "text": "四年前に妻を見送り、一人娘が北海道の釧路へ嫁いでから、土間の奥はめっきり音を失った。日中は濡れた御影石の打盤の上で、楮を樫の木槌で打ちほぐす音だけが乾いて響く。夕暮れになり薪ストーブの火が痩せてくると、自分とこの小さな仕事だけが時代の流れから外れた淀みに取り残されたような気がした。"
         },
         {
           "type": "pullquote",
@@ -100,31 +92,23 @@
         },
         {
           "type": "paragraph",
-          "text": "薄雪が山肌を白く撫でた火曜日の朝、直次は川辺の丸太に腰を下ろして息を整えていました。上流の張り出した紅葉の古枝から、一枚の深紅の葉が風に誘われて舞い落ちてきました。二ヶ月ものあいだ木枯らしに耐え抜いてきた最後の葉でしたが、冬の朝日の暖かさに触れ、静かに枝を離れたのでした。"
+          "text": "山肌に薄い雪が残った火曜の朝、直次は晒し籠の縁に腰掛けて冷えた指先をこすった。上流の堰に張り出した古紅葉の枝先から、ひとひらの紅葉が離れて落ちてくる。師走の木枯らしをやり過ごし、正月の霜を凌いで残っていた最後の一枚が、朝の光に茎を緩めたのだった。"
         },
         {
           "type": "paragraph",
-          "text": "直次は、その葉が川底の尖った岩に叩きつけられて無惨に千切れてしまうのではないかと目を細めました。しかし、葉は薄い皮膚のように水面にしなやかに乗り、白く泡立つ瀬の波頭に呑み込まれながらも、破れることなく軽やかに浮き上がって、下流の穏やかな淀みへと滑り込んでいきました。"
-        },
-        {
-          "type": "heading",
-          "text": "蟻と山と"
+          "text": "瀬の尖った岩に当たって千切れるかと思いながら目を凝らしたが、紅葉は水面に薄く乗ったまま白い泡の中へ潜り込み、やがて少し先の深い碧の淀みに無傷のまま浮かび上がって、渦に合わせてゆっくり回った。"
         },
         {
           "type": "paragraph",
-          "text": "直次は、人間の生き方について思いを巡らせました。私たちは人生という川のなかで、一秒でも舵から手を離せばすべてが岩に激突して壊れてしまうと思い込み、必死になって逆流を漕ぎ続けようとします。貯蓄や体面、頑なな自己防衛の堤防を築き上げ、自分には決して支配できない明日を何とか握りしめようと、肩をすり減らしているのです。"
+          "text": "対岸の太い杉の幹では、一匹の黒山蟻が木肌を這い上がっていた。そのずっと上で尾根風が鳴り、小石が乾いた音を立てて斜面を転がり落ちる。山が動いても蟻は幹を歩き続け、どちらも川に許しを請うてはいない。"
         },
         {
           "type": "paragraph",
-          "text": "対岸の古い杉の幹を、一匹の黒山蟻が静かに這い上がっていきました。その遥か頭上では、冬の尾根風が山肌を揺らし、崩れた小石が乾いた音を立てて谷へと落ちていきました。山が動くほどの揺らぎの傍らで、小さな蟻はただ幹の木目をたどっています。どちらも、流れる川に許可を求めることなどしていません。"
+          "text": "直次は四十年の冬に晒されて節立った自分の手の甲を見おろした。妻の葬儀からこっち、少しでも手の力を抜けば二人で暮らした歳月まで水と一緒に流れてしまいそうで、肩を固めたまま毎日をやり過ごしてきたように思えた。"
         },
         {
           "type": "paragraph",
-          "text": "直次は四十年の冬に晒され、赤く節立った自分の手の甲を見おろしました。妻を見送ってからというもの、少しでも力を抜けば二人で重ねた歳月まで流されてしまうかのように、悲しみごと胸の内に握りしめ続けてきたことに気づきました。"
-        },
-        {
-          "type": "paragraph",
-          "text": "再び川辺の漉き舟に戻り、直次は細かな繊維が舞う冷たい水のなかへ桁を静かに沈め、水平に掬い上げました。竹簾の上で、柔らかな楮の繊維は無理に押し固められることもなく、おのずと絡み合って一枚の破れのない白紙の形を結んでいきました。目を上げると、あの深紅の葉は谷の開けた先の低い冬日を浴びながら、川面の光に紛れて静かに見えなくなるところでした。"
+          "text": "川から晒し終えた竹籠を担ぎ上げ、石段を登って冷えた土間へ戻る。とろろあおいを溶いた冷たい漉き舟の前で、直次は無理に力を込めず竹簾の桁を二度だけ揺らし、白い楮の繊維をひと枚の薄い紙へと掬い上げた。障子越しの渓谷の先では、あの紅葉が低い冬日を受けて川角の向こうへ消えていくところだった。"
         }
       ]
     }
