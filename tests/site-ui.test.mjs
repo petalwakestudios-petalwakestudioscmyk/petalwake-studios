@@ -198,6 +198,49 @@ test('For Tonight and Discover Hope include atmospheric visuals, optional non-au
 	}
 });
 
+test('Discover Hope locale integrity: /discover-hope/ is English-only and /ja/discover-hope/ preserves Japanese content', async () => {
+	const fs = await import('node:fs');
+	const path = await import('node:path');
+	const [enDiscoverHope, jaDiscoverHope] = await Promise.all([
+		readFile(new URL('../src/pages/discover-hope.astro', import.meta.url), 'utf8'),
+		readFile(new URL('../src/pages/ja/discover-hope.astro', import.meta.url), 'utf8'),
+	]);
+
+	const japaneseCharRegex = /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/;
+
+	// English Discover Hope source must not contain Japanese characters or bilingual echo markup
+	assert.doesNotMatch(enDiscoverHope, japaneseCharRegex);
+	assert.doesNotMatch(enDiscoverHope, /discover-hope__jp-echo|discover-hope-faq__jp|scripture-literary__subtext/);
+	assert.doesNotMatch(enDiscoverHope, /item\.ja\./);
+	assert.match(enDiscoverHope, /Psalm 139:1–2 \(CSB\)/);
+	assert.match(enDiscoverHope, /Romans 5:8 \(CSB\)/);
+	assert.match(enDiscoverHope, /1 Peter 1:3 \(CSB\)/);
+
+	// Japanese Discover Hope source must preserve Japanese copy and Scripture
+	assert.match(jaDiscoverHope, /あなたは、一人ではありません。/);
+	assert.match(jaDiscoverHope, /イエスは、あなたの痛みや恥から目をそらしません。/);
+	assert.match(jaDiscoverHope, /イエスと共に、新しく歩み始めることができます。/);
+	assert.match(jaDiscoverHope, /詩編 139編1–2節（『聖書 新共同訳』）/);
+	assert.match(jaDiscoverHope, /ローマの信徒への手紙 5章8節（『聖書 新共同訳』）/);
+	assert.match(jaDiscoverHope, /ペトロの手紙一 1章3節（『聖書 新共同訳』）/);
+
+	// Built HTML verification when dist/ exists
+	const enDistPath = path.resolve(process.cwd(), 'dist', 'discover-hope', 'index.html');
+	const jaDistPath = path.resolve(process.cwd(), 'dist', 'ja', 'discover-hope', 'index.html');
+	if (fs.existsSync(enDistPath) && fs.existsSync(jaDistPath)) {
+		const enHtml = fs.readFileSync(enDistPath, 'utf8');
+		const enMain = enHtml.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? '';
+		const enMainText = enMain.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ');
+		assert.doesNotMatch(enMainText, japaneseCharRegex, 'Rendered /discover-hope/ main content must contain no Japanese characters');
+
+		const jaHtml = fs.readFileSync(jaDistPath, 'utf8');
+		const jaMain = jaHtml.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? '';
+		assert.match(jaMain, /詩編 139編1–2節（『聖書 新共同訳』）/);
+		assert.match(jaMain, /ローマの信徒への手紙 5章8節（『聖書 新共同訳』）/);
+		assert.match(jaMain, /ペトロの手紙一 1章3節（『聖書 新共同訳』）/);
+	}
+});
+
 test('CreativeProcessDisclosure, TrustSafetyDisclosure, and /creative-process/ routes provide accurate AI, production history, and trust disclosures without a creator submission portal', async () => {
 	const [
 		creativeDisclosure,
