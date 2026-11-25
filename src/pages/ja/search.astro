@@ -1,0 +1,32 @@
+---
+export const prerender = true;
+
+import BaseHead from '../../components/BaseHead.astro';
+import SearchExperience from '../../components/SearchExperience.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { SITE_TITLE } from '../../consts';
+import { common } from '../../i18n/common';
+
+const description =
+	'Petalwake Studiosの公開された映像作品、漫画『ISHI』、短編小説、詩、アートワーク、手紙・思索のエッセイを検索します。';
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead
+			language="ja"
+			title={`検索 | ${SITE_TITLE}`}
+			description={description}
+		/>
+	</head>
+	<body class="search-page" lang="ja">
+		<a class="skip-link" href="#main-content">{common.ja.skipToContent}</a>
+		<SiteHeader />
+		<main id="main-content" tabindex="-1">
+			<SearchExperience locale="ja" />
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

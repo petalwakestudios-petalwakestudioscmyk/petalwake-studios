@@ -5,6 +5,7 @@ import BaseHead from '../../components/BaseHead.astro';
 import ContextualCollaborationCTA from '../../components/ContextualCollaborationCTA.astro';
 import ContinueReadingShelf from '../../components/ContinueReadingShelf.astro';
 import CreativeDisclosure from '../../components/CreativeDisclosure.astro';
+import RecentWorksShelf from '../../components/RecentWorksShelf.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import StoryFeatured from '../../components/StoryFeatured.astro';
@@ -129,6 +130,8 @@ const storiesJsonLd = {
 					compactNote="Stories begin from founder concepts, poems, and testimony, with AI assisting drafting, cover artwork, and Japanese translation; each work carries its own note."
 				/>
 			</section>
+
+			<RecentWorksShelf locale="en" />
 
 			<!-- Bridge to Letters -->
 			<section class="stories-letters-doorway" aria-labelledby="stories-doorway-heading" data-reveal>

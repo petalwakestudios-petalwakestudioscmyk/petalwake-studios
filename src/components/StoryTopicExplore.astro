@@ -84,16 +84,19 @@ const labels = {
 	const resetButton = document.querySelector<HTMLButtonElement>('[data-stories-reset]');
 	const allTab = document.querySelector<HTMLButtonElement>('[data-format-tab="all"]');
 
-	const applyFilter = (targetFormat: string) => {
+	const validFormats = new Set(Array.from(formatTabs).map((tab) => tab.dataset.formatTab ?? 'all'));
+
+	const applyFilter = (targetFormat: string, syncUrl = true) => {
+		const resolvedFormat = validFormats.has(targetFormat) ? targetFormat : 'all';
 		formatTabs.forEach((tab) => {
-			const isMatch = tab.dataset.formatTab === targetFormat;
+			const isMatch = tab.dataset.formatTab === resolvedFormat;
 			tab.classList.toggle('is-active', isMatch);
 			tab.setAttribute('aria-pressed', String(isMatch));
 		});
 
 		let visibleCount = 0;
 		storyCards.forEach((card) => {
-			const matches = targetFormat === 'all' || card.dataset.storyFormat === targetFormat;
+			const matches = resolvedFormat === 'all' || card.dataset.storyFormat === resolvedFormat;
 			card.hidden = !matches;
 			card.style.display = matches ? '' : 'none';
 			if (matches) visibleCount += 1;
@@ -102,7 +105,29 @@ const labels = {
 		if (emptyNotice) {
 			emptyNotice.hidden = visibleCount > 0;
 		}
+
+		if (syncUrl) {
+			const url = new URL(window.location.href);
+			if (resolvedFormat === 'all') {
+				url.searchParams.delete('format');
+			} else {
+				url.searchParams.set('format', resolvedFormat);
+			}
+			window.history.replaceState({}, '', url);
+		}
 	};
+
+	const initFromUrl = () => {
+		const params = new URLSearchParams(window.location.search);
+		const fmt = params.get('format') ?? 'all';
+		if (fmt !== 'all') {
+			applyFilter(fmt, false);
+		} else {
+			applyFilter('all', false);
+		}
+	};
+
+	initFromUrl();
 
 	formatTabs.forEach((tab) => {
 		tab.addEventListener('click', () => {
@@ -114,4 +139,6 @@ const labels = {
 		applyFilter('all');
 		allTab?.focus();
 	});
+
+	window.addEventListener('popstate', initFromUrl);
 </script>

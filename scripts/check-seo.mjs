@@ -74,6 +74,8 @@ const localizedRoutePairs = {
 	'ja/stories/index.html': { en: '/stories/', ja: '/ja/stories/' },
 	'collections/index.html': { en: '/collections/', ja: '/ja/collections/' },
 	'ja/collections/index.html': { en: '/collections/', ja: '/ja/collections/' },
+	'search/index.html': { en: '/search/', ja: '/ja/search/' },
+	'ja/search/index.html': { en: '/search/', ja: '/ja/search/' },
 };
 
 for (const collectionSlug of ['the-wonder-of-grace', 'ishi', 'visual-films', 'artwork-light']) {

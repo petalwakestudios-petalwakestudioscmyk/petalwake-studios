@@ -1,0 +1,30 @@
+---
+export const prerender = true;
+
+import BaseHead from '../components/BaseHead.astro';
+import SearchExperience from '../components/SearchExperience.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE_TITLE } from '../consts';
+
+const description =
+	'Search published films, ISHI manga, short fiction, poetry, artwork, and reflective essays across Petalwake Studios.';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Search | ${SITE_TITLE}`}
+			description={description}
+		/>
+	</head>
+	<body class="search-page">
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<SiteHeader />
+		<main id="main-content" tabindex="-1">
+			<SearchExperience locale="en" />
+		</main>
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

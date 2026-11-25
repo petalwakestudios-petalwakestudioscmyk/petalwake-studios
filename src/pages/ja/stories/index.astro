@@ -5,6 +5,7 @@ import BaseHead from '../../../components/BaseHead.astro';
 import ContextualCollaborationCTA from '../../../components/ContextualCollaborationCTA.astro';
 import ContinueReadingShelf from '../../../components/ContinueReadingShelf.astro';
 import CreativeDisclosure from '../../../components/CreativeDisclosure.astro';
+import RecentWorksShelf from '../../../components/RecentWorksShelf.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import StoryFeatured from '../../../components/StoryFeatured.astro';
@@ -129,6 +130,8 @@ const storiesJsonLd = {
 					compactNote="各物語は創設者の原案や手記をもとに、草稿の展開や表紙イラスト、日本語訳にAI支援を取り入れて制作しています。詳細は各作品ページに記しています。"
 				/>
 			</section>
+
+			<RecentWorksShelf locale="ja" />
 
 			<!-- 手紙の部屋への扉 -->
 			<section class="stories-letters-doorway" aria-labelledby="stories-doorway-heading" data-reveal>

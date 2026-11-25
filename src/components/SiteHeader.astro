@@ -16,6 +16,7 @@ const collaborateHref = localizedPath('/collaborate/', locale);
 const discoverHopeHref = localizedPath('/discover-hope/', locale);
 const forTonightHref = localizedPath('/for-tonight/', locale);
 const lettersHref = localizedPath('/letters/', locale);
+const searchHref = localizedPath('/search/', locale);
 const englishHref = localizedPath(Astro.url.pathname, 'en');
 const japaneseHref = localizedPath(Astro.url.pathname, 'ja');
 const isIshiActive = Astro.url.pathname.startsWith('/featured-work/ishi')
@@ -89,6 +90,18 @@ const navMeta = locale === 'ja'
 				</button>
 
 				<div id="site-navigation" class="site-nav__links">
+					<form class="site-nav__search" role="search" action={searchHref} method="get">
+						<label class="visually-hidden" for="mobile-nav-search">{labels.search}</label>
+						<input
+							id="mobile-nav-search"
+							type="search"
+							name="q"
+							placeholder={labels.searchPlaceholder}
+							autocomplete="off"
+							enterkeyhint="search"
+						/>
+						<button type="submit">{labels.search}</button>
+					</form>
 					<div class="site-nav__group" data-nav-group>
 						<button type="button" class="site-nav__group-trigger" aria-expanded="false" data-nav-group-trigger>
 							<span>{navMeta.creationsSummary}</span>
@@ -180,6 +193,18 @@ const navMeta = locale === 'ja'
 			</nav>
 
 			<div class="site-header__utility">
+				<a
+					class="site-header__search"
+					href={searchHref}
+					aria-label={labels.search}
+					title={labels.search}
+					aria-current={Astro.url.pathname.startsWith(searchHref) ? 'page' : undefined}
+				>
+					<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+						<circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.75" />
+						<path d="M16 16l4.2 4.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+					</svg>
+				</a>
 				<nav class="language-switch" aria-label={labels.languageLabel}>
 					<a
 						href={englishHref}

@@ -38,6 +38,7 @@ const englishRoutes = new Set([
 	'/letters/wounds/',
 	'/letters/memory/',
 	'/letters/home/',
+	'/search/',
 	'/stories/',
 	...getAllStorySlugs().map((slug) => `/stories/${slug}/`),
 	...EDITORIAL_COLLECTIONS.map((col) => `/collections/${col.slug}/`),

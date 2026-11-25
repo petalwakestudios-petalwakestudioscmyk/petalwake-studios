@@ -1,0 +1,430 @@
+---
+import type { Locale } from '../i18n/routing';
+import { localizedPath } from '../i18n/routing';
+import { getWorksByLocale } from '../data/works';
+import {
+	buildSearchIndexItems,
+	SEARCH_FILTER_CATEGORIES,
+	type WorkFilterCategory,
+} from '../lib/search-engine';
+import { formatWorkMetaLine } from '../lib/reading-time';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isJa = locale === 'ja';
+const localeWorks = getWorksByLocale(locale);
+const initialItems = buildSearchIndexItems(localeWorks);
+const categoryCounts = new Map<WorkFilterCategory, number>();
+for (const item of initialItems) {
+	categoryCounts.set(item.filterCategory, (categoryCounts.get(item.filterCategory) ?? 0) + 1);
+}
+const activeCategories = SEARCH_FILTER_CATEGORIES.filter((cat) => (categoryCounts.get(cat) ?? 0) > 0);
+
+const categoryLabels: Record<WorkFilterCategory | 'all', string> = isJa
+	? {
+			all: 'すべて',
+			film: '映像作品',
+			manga: '漫画',
+			stories: '物語',
+			poetry: '詩',
+			reflections: '思索・手紙',
+			artwork: 'アートワーク',
+		}
+	: {
+			all: 'All',
+			film: 'Film',
+			manga: 'Manga',
+			stories: 'Stories',
+			poetry: 'Poetry',
+			reflections: 'Reflections',
+			artwork: 'Artwork',
+		};
+
+const labels = isJa
+	? {
+			eyebrow: 'サイト内検索 · SEARCH',
+			heading: '物語・映像・漫画・手紙をさがす',
+			lead: '公開された創作作品や思索の言葉から検索できます。未公開の下書きや管理用ファイルは含まれません。',
+			inputLabel: '検索キーワード',
+			placeholder: '作品名、テーマ（赦し、孤独、冬 など）、言葉で検索…',
+			submit: '検索',
+			clear: '検索をクリア',
+			categoryAria: '作品形式で絞り込む',
+			bothLocalesLabel: '英語版の掲載作品も検索結果に含める',
+			initialHint: `${initialItems.length}件の公開作品から検索できます。キーワードを入力するか、形式でお選びください。`,
+			loading: '検索インデックスを読み込んでいます…',
+			countTemplate: '{count}件が見つかりました',
+			noResults: '条件に合う公開作品は見つかりませんでした。別の言葉をお試しいただくか、すべての公開作品をご覧ください。',
+			resetFilters: 'すべての公開作品を表示',
+			suggestedEyebrow: '入り口から探す',
+			otherLangBadge: 'English',
+		}
+	: {
+			eyebrow: 'Search · Catalog',
+			heading: 'Search works, themes & reflections',
+			lead: 'Find published films, manga, stories, poetry, artwork, and reflective essays across Petalwake Studios. Unpublished drafts are excluded.',
+			inputLabel: 'Search keywords',
+			placeholder: 'Search titles, themes (forgiveness, winter, stone…), or phrases…',
+			submit: 'Search',
+			clear: 'Clear',
+			categoryAria: 'Filter results by format',
+			bothLocalesLabel: 'Include Japanese-edition entries in results',
+			initialHint: `Searching ${initialItems.length} published entries. Type a keyword or pick a category.`,
+			loading: 'Loading search index…',
+			countTemplate: '{count} published results',
+			noResults: 'No published works matched your search. Try another word or reset filters below.',
+			resetFilters: 'Show all published works',
+			suggestedEyebrow: 'Browse Directories',
+			otherLangBadge: '日本語版',
+		};
+---
+
+<section
+	class="search-experience section-wrap"
+	data-search-root
+	data-locale={locale}
+	data-index-en="/search-index.en.json"
+	data-index-ja="/search-index.ja.json"
+	data-count-template={labels.countTemplate}
+	data-initial-hint={labels.initialHint}
+	data-loading-text={labels.loading}
+	data-no-results-text={labels.noResults}
+	data-other-lang-badge={labels.otherLangBadge}
+>
+	<header class="search-hero" data-reveal>
+		<p class="eyebrow">{labels.eyebrow}</p>
+		<h1>{labels.heading}</h1>
+		<p class="search-hero__lead">{labels.lead}</p>
+	</header>
+
+	<form class="search-controls" role="search" action={localizedPath('/search/', locale)} method="get" data-search-form>
+		<div class="search-controls__bar">
+			<label class="visually-hidden" for="pws-search-input">{labels.inputLabel}</label>
+			<input
+				id="pws-search-input"
+				type="search"
+				name="q"
+				placeholder={labels.placeholder}
+				autocomplete="off"
+				enterkeyhint="search"
+				data-search-input
+			/>
+			<button type="button" class="button button--quiet search-controls__clear" data-search-clear hidden>
+				{labels.clear}
+			</button>
+			<button type="submit" class="button button--primary search-controls__submit">
+				{labels.submit}
+			</button>
+		</div>
+
+		<div class="search-controls__filters" role="group" aria-label={labels.categoryAria}>
+			<button
+				type="button"
+				class="search-filter-tab is-active"
+				data-search-category="all"
+				aria-pressed="true"
+			>
+				{categoryLabels.all} ({initialItems.length})
+			</button>
+			{activeCategories.map((cat) => (
+				<button
+					type="button"
+					class="search-filter-tab"
+					data-search-category={cat}
+					aria-pressed="false"
+				>
+					{categoryLabels[cat]} ({categoryCounts.get(cat)})
+				</button>
+			))}
+		</div>
+
+		<label class="search-controls__scope">
+			<input type="checkbox" name="all" value="1" data-search-all-locales />
+			<span>{labels.bothLocalesLabel}</span>
+		</label>
+	</form>
+
+	<p class="search-status" role="status" aria-live="polite" data-search-status>
+		{labels.initialHint}
+	</p>
+
+	<div class="search-results" data-search-results>
+		{initialItems.map((item) => (
+			<a href={item.path} class="search-result-card" data-static-result>
+				<span class="search-result-card__meta">
+					{formatWorkMetaLine(item.contentType, locale, {
+						readingMinutes: item.readingMinutes,
+						runtime: item.runtime,
+					})}
+				</span>
+				<h2>{item.title}</h2>
+				{item.subtitle && <p class="search-result-card__subtitle">{item.subtitle}</p>}
+				<p class="search-result-card__excerpt">{item.synopsis}</p>
+			</a>
+		))}
+	</div>
+
+	<div class="search-empty" data-search-empty hidden>
+		<p>{labels.noResults}</p>
+		<button type="button" class="button button--quiet" data-search-reset>{labels.resetFilters}</button>
+	</div>
+
+	<nav class="search-directories" aria-label={labels.suggestedEyebrow}>
+		<a class="text-link" href={localizedPath('/collections/', locale)}>
+			{isJa ? '作品集・シリーズ' : 'Collections & Series'} <span aria-hidden="true">↗</span>
+		</a>
+		<a class="text-link" href={localizedPath('/stories/', locale)}>
+			{isJa ? '物語・詩一覧' : 'Stories & Poetry'} <span aria-hidden="true">↗</span>
+		</a>
+		<a class="text-link" href={localizedPath('/work/', locale)}>
+			{isJa ? '映像作品' : 'Short Films'} <span aria-hidden="true">↗</span>
+		</a>
+		<a class="text-link" href={localizedPath('/featured-work/ishi/', locale)}>
+			{isJa ? '漫画『ISHI』' : 'ISHI Manga'} <span aria-hidden="true">↗</span>
+		</a>
+		<a class="text-link" href={localizedPath('/letters/', locale)}>
+			{isJa ? '手紙（十二の問い）' : 'Letters (Twelve Questions)'} <span aria-hidden="true">↗</span>
+		</a>
+	</nav>
+</section>
+
+<script>
+	import {
+		searchWorks,
+		type SearchIndexItem,
+		type SearchResult,
+		type WorkFilterCategory,
+	} from '../lib/search-engine';
+	import type { Locale } from '../i18n/routing';
+
+	const root = document.querySelector<HTMLElement>('[data-search-root]');
+	if (root) {
+		const pageLocale = (root.dataset.locale === 'ja' ? 'ja' : 'en') as Locale;
+		const indexUrls: Record<Locale, string> = {
+			en: root.dataset.indexEn || '/search-index.en.json',
+			ja: root.dataset.indexJa || '/search-index.ja.json',
+		};
+		const countTemplate = root.dataset.countTemplate || '{count} results';
+		const initialHint = root.dataset.initialHint || '';
+		const loadingText = root.dataset.loadingText || 'Loading…';
+		const otherLangBadge = root.dataset.otherLangBadge || '';
+
+		const form = root.querySelector<HTMLFormElement>('[data-search-form]');
+		const input = root.querySelector<HTMLInputElement>('[data-search-input]');
+		const clearBtn = root.querySelector<HTMLButtonElement>('[data-search-clear]');
+		const resetBtn = root.querySelector<HTMLButtonElement>('[data-search-reset]');
+		const scopeCheckbox = root.querySelector<HTMLInputElement>('[data-search-all-locales]');
+		const categoryTabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-search-category]'));
+		const statusEl = root.querySelector<HTMLElement>('[data-search-status]');
+		const resultsContainer = root.querySelector<HTMLElement>('[data-search-results]');
+		const emptyBox = root.querySelector<HTMLElement>('[data-search-empty]');
+
+		const cache: Partial<Record<Locale, SearchIndexItem[]>> = {};
+		let currentQuery = '';
+		let currentCategory: WorkFilterCategory | 'all' = 'all';
+		let includeOtherLocale = false;
+
+		const readStateFromUrl = () => {
+			const params = new URLSearchParams(window.location.search);
+			currentQuery = (params.get('q') ?? '').trim();
+			const cat = params.get('category') ?? 'all';
+			currentCategory = (
+				categoryTabs.some((tab) => tab.dataset.searchCategory === cat) ? cat : 'all'
+			) as WorkFilterCategory | 'all';
+			includeOtherLocale = params.get('all') === '1';
+
+			if (input) input.value = currentQuery;
+			if (scopeCheckbox) scopeCheckbox.checked = includeOtherLocale;
+			if (clearBtn) clearBtn.hidden = currentQuery.length === 0;
+			categoryTabs.forEach((tab) => {
+				const active = tab.dataset.searchCategory === currentCategory;
+				tab.classList.toggle('is-active', active);
+				tab.setAttribute('aria-pressed', String(active));
+			});
+		};
+
+		const syncUrl = () => {
+			const url = new URL(window.location.href);
+			if (currentQuery) url.searchParams.set('q', currentQuery);
+			else url.searchParams.delete('q');
+			if (currentCategory !== 'all') url.searchParams.set('category', currentCategory);
+			else url.searchParams.delete('category');
+			if (includeOtherLocale) url.searchParams.set('all', '1');
+			else url.searchParams.delete('all');
+			window.history.replaceState({}, '', url);
+		};
+
+		const loadIndex = async (targetLocale: Locale): Promise<SearchIndexItem[]> => {
+			if (cache[targetLocale]) return cache[targetLocale]!;
+			const res = await fetch(indexUrls[targetLocale]);
+			if (!res.ok) return [];
+			const data = (await res.json()) as { items?: SearchIndexItem[] };
+			const list = Array.isArray(data.items) ? data.items : [];
+			cache[targetLocale] = list;
+			return list;
+		};
+
+		const formatMeta = (item: SearchIndexItem): string => {
+			const parts = [item.contentType];
+			if (typeof item.readingMinutes === 'number') {
+				parts.push(item.locale === 'ja' ? `約${item.readingMinutes}分` : `${item.readingMinutes} min read`);
+			} else if (item.runtime) {
+				parts.push(item.runtime);
+			}
+			if (item.locale !== pageLocale && otherLangBadge) {
+				parts.push(otherLangBadge);
+			}
+			return parts.join(' · ');
+		};
+
+		const renderResults = (results: SearchResult[]) => {
+			if (!resultsContainer || !emptyBox || !statusEl) return;
+			resultsContainer.replaceChildren();
+
+			if (!currentQuery && currentCategory === 'all' && !includeOtherLocale) {
+				statusEl.textContent = initialHint;
+			} else {
+				statusEl.textContent = countTemplate.replace('{count}', String(results.length));
+			}
+
+			if (results.length === 0) {
+				emptyBox.hidden = false;
+				return;
+			}
+			emptyBox.hidden = true;
+
+			const fragment = document.createDocumentFragment();
+			for (const res of results) {
+				const card = document.createElement('a');
+				card.href = res.item.path;
+				card.className = 'search-result-card';
+
+				const meta = document.createElement('span');
+				meta.className = 'search-result-card__meta';
+				meta.textContent = formatMeta(res.item);
+
+				const heading = document.createElement('h2');
+				heading.textContent = res.item.title;
+
+				card.append(meta, heading);
+
+				if (res.item.subtitle) {
+					const sub = document.createElement('p');
+					sub.className = 'search-result-card__subtitle';
+					sub.textContent = res.item.subtitle;
+					card.append(sub);
+				}
+
+				const excerpt = document.createElement('p');
+				excerpt.className = 'search-result-card__excerpt';
+				for (const seg of res.excerptSegments) {
+					if (seg.highlighted) {
+						const mark = document.createElement('mark');
+						mark.textContent = seg.text;
+						excerpt.append(mark);
+					} else {
+						excerpt.append(document.createTextNode(seg.text));
+					}
+				}
+				card.append(excerpt);
+
+				fragment.append(card);
+			}
+			resultsContainer.append(fragment);
+		};
+
+		const runSearch = async () => {
+			if (clearBtn) clearBtn.hidden = currentQuery.length === 0;
+			if (statusEl && !cache[pageLocale]) {
+				statusEl.textContent = loadingText;
+			}
+
+			const primaryItems = await loadIndex(pageLocale);
+			let pool = primaryItems;
+			if (includeOtherLocale) {
+				const otherLocale: Locale = pageLocale === 'ja' ? 'en' : 'ja';
+				const secondaryItems = await loadIndex(otherLocale);
+				pool = [...primaryItems, ...secondaryItems];
+			}
+
+			const results = searchWorks(pool, currentQuery, {
+				locale: includeOtherLocale ? 'all' : pageLocale,
+				category: currentCategory,
+			});
+			renderResults(results);
+		};
+
+		readStateFromUrl();
+		void runSearch();
+
+		let debounceId: number | undefined;
+		input?.addEventListener('input', () => {
+			currentQuery = input.value.trim();
+			syncUrl();
+			if (debounceId) window.clearTimeout(debounceId);
+			debounceId = window.setTimeout(() => {
+				void runSearch();
+			}, 90);
+		});
+
+		form?.addEventListener('submit', (event) => {
+			event.preventDefault();
+			currentQuery = input?.value.trim() ?? '';
+			syncUrl();
+			void runSearch();
+		});
+
+		clearBtn?.addEventListener('click', () => {
+			currentQuery = '';
+			if (input) {
+				input.value = '';
+				input.focus();
+			}
+			syncUrl();
+			void runSearch();
+		});
+
+		categoryTabs.forEach((tab) => {
+			tab.addEventListener('click', () => {
+				currentCategory = (tab.dataset.searchCategory ?? 'all') as WorkFilterCategory | 'all';
+				categoryTabs.forEach((candidate) => {
+					const active = candidate === tab;
+					candidate.classList.toggle('is-active', active);
+					candidate.setAttribute('aria-pressed', String(active));
+				});
+				syncUrl();
+				void runSearch();
+			});
+		});
+
+		scopeCheckbox?.addEventListener('change', () => {
+			includeOtherLocale = Boolean(scopeCheckbox.checked);
+			syncUrl();
+			void runSearch();
+		});
+
+		resetBtn?.addEventListener('click', () => {
+			currentQuery = '';
+			currentCategory = 'all';
+			includeOtherLocale = false;
+			if (input) input.value = '';
+			if (scopeCheckbox) scopeCheckbox.checked = false;
+			categoryTabs.forEach((tab) => {
+				const active = tab.dataset.searchCategory === 'all';
+				tab.classList.toggle('is-active', active);
+				tab.setAttribute('aria-pressed', String(active));
+			});
+			syncUrl();
+			void runSearch();
+			input?.focus();
+		});
+
+		window.addEventListener('popstate', () => {
+			readStateFromUrl();
+			void runSearch();
+		});
+	}
+</script>

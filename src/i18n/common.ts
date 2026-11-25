@@ -41,6 +41,10 @@ export const common = {
 		navGroupCreative: 'Creative Work',
 		navGroupStudio: 'The Studio',
 		navGroupReflection: 'Reflection & Hope',
+		search: 'Search',
+		searchPlaceholder: 'Search works…',
+		collections: 'Collections',
+		rssFeed: 'RSS Feed',
 	},
 	ja: {
 		skipToContent: '本文へ移動',
@@ -82,5 +86,9 @@ export const common = {
 		navGroupCreative: '作品',
 		navGroupStudio: 'スタジオについて',
 		navGroupReflection: '対話と希望',
+		search: '検索',
+		searchPlaceholder: '作品を検索…',
+		collections: '作品集・シリーズ',
+		rssFeed: 'RSSフィード',
 	},
 } satisfies Record<Locale, Record<string, string>>;
