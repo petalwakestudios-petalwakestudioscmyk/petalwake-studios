@@ -3,7 +3,7 @@ export const ja = {
 		homeTitle: 'Petalwake Studios（ペタルウェイク・スタジオ）｜オリジナル漫画・短編アニメ・物語',
 		homeDescription:
 			'Petalwake Studiosは、キリスト教の世界観を土台に、オリジナル漫画・短編アニメ・物語・アートを日英で届ける独立系スタジオです。',
-		aboutTitle: 'スタジオについて | Petalwake Studios',
+		aboutTitle: 'スタジオについて｜Petalwake Studios',
 		aboutDescription:
 			'キリスト教の世界観を土台に、物語・映像・漫画・アートを日英で制作する独立系スタジオPetalwake Studiosの理念と創作姿勢をご紹介します。',
 		storiesTitle: '短編小説・詩・エッセイ｜Petalwake Studios',
@@ -24,19 +24,19 @@ export const ja = {
 		gospelTitle: 'キリスト教が語る希望とは｜Petalwake Studios',
 		gospelDescription:
 			'なぜ人の命に価値があるのか、聖書が語る罪と恵み、イエス・キリストの十字架と復活による赦しと新しい歩みまで。Petalwake Studiosが信じるキリスト教の希望を、よくある疑問とともにご紹介します。',
-		lettersTitle: '手紙 | Petalwake Studios',
+		lettersTitle: '手紙｜Petalwake Studios',
 		lettersDescription:
 			'作品の感想、人生や孤独、信仰についての問い、祈りのリクエスト、制作のご相談まで。LINEまたはフォームからPetalwake Studiosへ手紙を送ることができます。',
-		contactTitle: '手紙 | Petalwake Studios',
+		contactTitle: '手紙｜Petalwake Studios',
 		contactDescription:
 			'作品の感想、人生や孤独、信仰についての問い、祈りのリクエスト、制作のご相談まで。LINEまたはフォームからPetalwake Studiosへ手紙を送ることができます。',
 		forTonightTitle: '今夜のために｜孤独や不安を感じる夜のことば｜Petalwake Studios',
 		forTonightDescription:
 			'孤独や不安で眠れない夜、心が重く感じる方のための場所。今の気持ちに寄り添う短い言葉、聖書の一節、祈りをお届けします。',
-		privacyTitle: 'プライバシーポリシー | Petalwake Studios',
+		privacyTitle: 'プライバシーポリシー｜Petalwake Studios',
 		privacyDescription:
 			'手紙フォーム（ニックネーム・返信不要での送信を含む）、制作協働フォーム、外部読書リンク、計測、ローカルストレージ、外部サービスに関するPetalwake Studiosのプライバシーポリシーです。',
-		creativeProcessTitle: '制作について | Petalwake Studios',
+		creativeProcessTitle: '制作について｜Petalwake Studios',
 		creativeProcessDescription:
 			'Petalwake Studiosの制作プロセス、現代のクリエイティブツールとAIの活用状況、独立系クリエイターとの協働の方向性をご紹介します。',
 		collaborateTitle: 'Petalwakeとつくる・創作の協働｜Petalwake Studios',
@@ -45,7 +45,7 @@ export const ja = {
 		filmTitle: 'The Last Winter（最後の冬）｜オリジナル短編アニメ｜Petalwake Studios',
 		filmDescription:
 			'幾十年もの別離を経て、人生の終わりに近づいた元夫を訪ねる女性。記憶や後悔、取り戻せない過去と赦しを描く、Petalwake Studiosのオリジナル短編アニメ『The Last Winter（最後の冬）』作品ページ。',
-		filmImageAlt: '冬の光に包まれた「The Last Winter」の一場面。',
+		filmImageAlt: '冬の光に包まれた『The Last Winter』の一場面。',
 	},
 	notFound: {
 		title: 'ページが見つかりません。',
@@ -61,15 +61,15 @@ export const ja = {
 		tagline: '心に残る物語を、ひとつずつ。',
 		subtagline: '心に残る物語を、ひとつずつ。',
 		heroImageAlt: '花びらが舞う、夕暮れの山あいの湖。',
-		featuredImageAria: '「The Last Winter」の物語を見る',
+		featuredImageAria: '『The Last Winter』の物語を見る',
 		filmType: 'アニメーション短編映画',
 		watchFilm: '映画を見る',
 		artworkHeading: '光を描く、小さな物語。',
-		artworkCopy: '聖書に着想を得たビジュアルアートと、Petalwake Studiosのビジュアルストーリーテリングをご覧ください。',
+		artworkCopy: '聖書のことばや祈りの情景に着想を得た、Petalwake Studiosのビジュアルアートをご覧ください。',
 		artworkLink: 'コレクションを見る',
 		studioHeading: '独立した創作と、<br /><em>いつでも開かれた扉。</em>',
 		studioLead:
-			'Petalwake Studiosは、キリスト教の信仰を土台に日英で制作を続ける独立系スタジオです。短編映画、漫画、物語、アートは、それぞれが一つの作品として独立して立ち上がっています。',
+			'Petalwake Studiosは、キリスト教の信仰を土台に日英で制作を続ける独立系スタジオです。短編映画、漫画、物語、アートは、それぞれが一つの作品として独立しています。',
 		studioCopy:
 			'作品そのものを味わう場と並んで、夜の短い読み物や手紙のやり取り、キリスト教の希望について直接たずねられる別々の部屋を常にひらいています。',
 		meetStudio: 'スタジオについて',
@@ -102,7 +102,7 @@ export const ja = {
 		position: '作品',
 	},
 	manga: {
-		eyebrow: 'MANGA ・ 漫画',
+		eyebrow: '漫画 · MANGA',
 		title: 'オリジナル漫画',
 		intro: 'Petalwake StudiosのオリジナルSF漫画『ISHI 石』。現在開発中の作品として、物語とビジュアルの方向性を伝えるプロローグ01「静寂」（AI支援によるコンセプト版）を日英で公開しています。',
 		galleryLabel: '公開中のオリジナル漫画',
@@ -237,24 +237,24 @@ export const ja = {
 		eyebrow: 'Petalwake Studios',
 		title: '映画と映像の物語',
 		intro:
-			'Petalwake Studiosの映像作品をご紹介します。アニメーション短編映画「The Last Winter」は、記憶、責任、赦しを描きます。',
+			'Petalwake Studiosの映像作品をご紹介します。アニメーション短編映画『The Last Winter』は、記憶、責任、赦しを描きます。',
 		featuredEyebrow: 'Petalwake Studiosの作品',
 		featuredHeading: '注目作品',
-		featuredAria: '作品「The Last Winter」の物語を見る',
+		featuredAria: '作品『The Last Winter』の物語を見る',
 		watch: '映画を見る',
 		explore: '作品の詳細',
 	},
 	film: {
 		type: 'アニメーション短編映画',
-		heroAlt: '冬の光に包まれた「The Last Winter」の一場面。',
+		heroAlt: '冬の光に包まれた『The Last Winter』の一場面。',
 		heroCaption: 'Petalwake Studios制作のアニメーション短編映画',
 		watch: '映画を見る',
 		openYouTube: 'YouTubeで開く',
 		storyEyebrow: '物語',
 		synopsisTitle: '長い年月を経た再会',
 		completeFilmEyebrow: '短編映画全編',
-		watchHeading: '「The Last Winter」を見る',
-		playAria: '「The Last Winter」を再生',
+		watchHeading: '『The Last Winter』を見る',
+		playAria: '『The Last Winter』を再生',
 		playFilm: '映画を再生',
 		preferYouTube: 'YouTubeでご覧になりますか？',
 		watchThere: 'YouTubeで見る',
@@ -287,11 +287,11 @@ export const ja = {
 		visitYouTube: 'YouTubeチャンネルを見る',
 		projectNav: '作品ナビゲーション',
 		backToWork: '映像作品一覧へ戻る',
-		noscriptWatch: 'YouTubeで「The Last Winter」を見る',
+		noscriptWatch: 'YouTubeで『The Last Winter』を見る',
 		videoTitle: 'The Last Winter 動画プレーヤー',
 		storyTitle: 'The Last Winter：記憶と赦しの物語',
 		storyDescription:
-			'「The Last Winter」は、責任、赦し、希望を描くアニメーション短編映画です。',
+			'『The Last Winter』は、責任、赦し、希望を描くアニメーション短編映画です。',
 		shortDescription:
 			'幾十年もの別離を経て、人生の終わりに近づいた元夫を訪ねる女性。取り戻せない過去と向き合い、最後の和解と赦し、そして平安を見いだしていきます。',
 		logline:
@@ -328,7 +328,7 @@ export const ja = {
 		],
 		reflectionQuestion: 'あなた自身の歩みのなかで、取り戻すことのできない過去と、どのように向き合っていますか。',
 		visualLanguage:
-			'「The Last Winter」は、絵画的な背景と自然な体つきのキャラクターを用いた、映画的でアニメーションに影響を受けた映像表現を採用しています。抑制された表情の動きや丁寧に制御された動きが、間を生みます。余白を生かした構図も、物語の一部です。青みを帯びた冬の色調に控えめな琥珀色の室内光を重ね、季節が春へ向かうにつれて色彩も変化します。手、雪、窓、戸口、手元に残された結婚指輪、そして墓の足元に咲くクロッカスが、画面に繰り返し現れます。クロッカスは冬を消しません。冬の残る土から伸びていきます。こうした表現は、表情だけでなく、人と人との距離にも目を向けさせます。部屋や境界、小さな仕草が場面の意味を担い、沈黙と季節の移ろいが心に届くよう、映像世界を整えています。',
+			'『The Last Winter』は、絵画的な背景と自然な人物描写を軸にした、映画的なアニメーション表現を用いています。控えめな表情の変化と丁寧に抑えた仕草が、静かな間（ま）を生み出します。余白を生かした構図も、物語の一部です。青みを帯びた冬の色調に控えめな琥珀色の室内光を重ね、季節が春へ向かうにつれて色彩も変化します。手、雪、窓、戸口、手元に残された結婚指輪、そして墓の足元に咲くクロッカスが、画面に繰り返し現れます。クロッカスは冬を消しません。冬の残る土から伸びていきます。こうした表現は、表情だけでなく、人と人との距離にも目を向けさせます。部屋や境界、小さな仕草が場面の意味を担い、沈黙と季節の移ろいが心に届くよう、映像世界を整えています。',
 		credits: [{ role: '映画', name: 'Petalwake Studios' }],
 		productionSteps: [
 			{ title: '物語と構成', description: '制作者が物語を考案し、場面の流れを組み立てました。' },

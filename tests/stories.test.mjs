@@ -160,7 +160,7 @@ test('stories attribution is studio-owned with transparent AI disclosure and no 
 		assert.equal(pub.byline.en, 'Petalwake Studios');
 		assert.equal(pub.byline.ja, 'Petalwake Studios');
 		assert.equal(pub.credit.en, 'A story from Petalwake Studios');
-		assert.equal(pub.credit.ja, 'Petalwake Studios による物語');
+		assert.equal(pub.credit.ja, 'Petalwake Studiosによる物語');
 
 		assert.equal(pub.aiDisclosure.hasAiInvolvement, true);
 		if (story.slug === 'from-familiarity-to-grace') {

@@ -22,7 +22,7 @@ export const DEFAULT_STUDIO_AUTHOR: StoryAuthor = {
 	},
 	bio: {
 		en: 'Original stories published by Petalwake Studios.',
-		ja: 'Petalwake Studios による物語。',
+		ja: 'Petalwake Studiosによる物語。',
 	},
 };
 
@@ -110,7 +110,7 @@ export function getStoryPublishingInfo(story: StoryMeta): StoryPublishingInfo {
 		},
 		credit: {
 			en: hasHumanAuthor && humanAuthor ? `By ${humanAuthor.name.en}` : 'A story from Petalwake Studios',
-			ja: hasHumanAuthor && humanAuthor ? `${humanAuthor.name.ja} 作` : 'Petalwake Studios による物語',
+			ja: hasHumanAuthor && humanAuthor ? `${humanAuthor.name.ja} 作` : 'Petalwake Studiosによる物語',
 		},
 		isStudioOriginal: !hasHumanAuthor,
 		hasHumanAuthor,

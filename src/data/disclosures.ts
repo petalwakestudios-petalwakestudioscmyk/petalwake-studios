@@ -22,7 +22,7 @@ export const DISCLOSURE_LABEL_TEXT: Record<DisclosureLabel, { en: string; ja: st
 	},
 	'human-directed-ai-produced': {
 		en: 'Human-directed, AI-produced',
-		ja: '人間の企画・演出によるAI制作',
+		ja: '人の企画・演出によるAI制作',
 	},
 	'personal-testimony': {
 		en: 'Personal testimony',
@@ -107,11 +107,11 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 		},
 		expandedDescription: {
 			en: 'The Last Winter was developed under human creative direction by Petalwake Studios. Petalwake directed the narrative concept, emotional pacing, selection, revision, and final presentation, while generative AI tools assisted with visual and musical score elements.',
-			ja: '『The Last Winter』は、Petalwake Studiosによるクリエイティブディレクションのもとで制作されました。物語のコンセプト、感情の歩み、場面の選定と修正、そして最終的な仕上げはPetalwakeが担い、ビジュアルや音楽などの制作工程に生成AIツールを使用しています。',
+			ja: '『The Last Winter』は、Petalwake Studiosによるクリエイティブディレクションのもとで制作されました。物語のコンセプト、感情の流れ、場面の選定と修正、そして最終的な仕上げはPetalwakeが担い、ビジュアルや音楽などの制作工程に生成AIツールを使用しています。',
 		},
 		creativeOrigin: {
 			en: 'Human-originated: The general story and visual concepts originated with the human creator.',
-			ja: '人間による発案：物語の全体構想、映像コンセプト、感情の歩みは人間の制作者が生み出しました。',
+			ja: '人間による発案：物語の全体構想、映像コンセプト、感情の流れは人間の制作者が生み出しました。',
 		},
 		humanAuthorshipAndDirection: {
 			en: 'The creator imagined the shots and their composition before production.',
@@ -138,7 +138,7 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 			],
 			ja: [
 				'人が生み出した原案・物語のコンセプトと構成（Petalwake Studios）',
-				'人によるクリエイティブディレクションと感情の歩みの設計',
+				'人によるクリエイティブディレクションと感情の流れの設計',
 				'人による選定・修正およびiMovieでの映像・音響編集',
 				'Petalwakeによる最終マスタリングと最終判断',
 			],
