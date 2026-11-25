@@ -2,14 +2,11 @@
 import { SITE_TITLE } from '../consts';
 import SocialLinks from './SocialLinks.astro';
 import GlobalConversationCTA from './GlobalConversationCTA.astro';
-import NewsletterSubscription from './NewsletterSubscription.astro';
-import { SITE_SETTINGS } from '../data/siteSettings';
 import { common } from '../i18n/common';
 import { localeFromPath, localizedPath } from '../i18n/routing';
 
 interface Props {
 	showConversationCta?: boolean;
-	showNewsletter?: boolean;
 }
 
 const year = new Date().getFullYear();
@@ -19,13 +16,8 @@ const labels = common[locale];
 
 const defaultShowCta = false;
 
-const isNotFoundPage = pathname.includes('/404');
-const isReaderPage = pathname.includes('/featured-work/ishi/read');
-const defaultShowNewsletter = SITE_SETTINGS.showNewsletter && !isNotFoundPage && !isReaderPage;
-
 const {
 	showConversationCta = defaultShowCta,
-	showNewsletter = defaultShowNewsletter,
 } = Astro.props;
 
 const closingNote = locale === 'ja'
@@ -38,7 +30,6 @@ const studioIdentityNote = locale === 'ja'
 ---
 
 {showConversationCta && <GlobalConversationCTA locale={locale} sourcePath={pathname} />}
-{showNewsletter && <NewsletterSubscription locale={locale} />}
 
 <footer class="site-footer">
 	<div class="site-footer__inner">

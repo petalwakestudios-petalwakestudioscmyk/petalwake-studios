@@ -1,49 +1,124 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
 import test from 'node:test';
+import { readFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
 import { readBundledStyles } from './helpers/styles.mjs';
 
 const head = await readFile(new URL('../src/components/BaseHead.astro', import.meta.url), 'utf8');
 const footer = await readFile(new URL('../src/components/SiteFooter.astro', import.meta.url), 'utf8');
-const newsletter = await readFile(new URL('../src/components/NewsletterSubscription.astro', import.meta.url), 'utf8');
-const notFoundEn = await readFile(new URL('../src/pages/404.astro', import.meta.url), 'utf8');
-const notFoundJa = await readFile(new URL('../src/pages/ja/[...path].astro', import.meta.url), 'utf8');
+const privacyEn = await readFile(new URL('../src/pages/privacy.astro', import.meta.url), 'utf8');
+const privacyJa = await readFile(new URL('../src/pages/ja/privacy.astro', import.meta.url), 'utf8');
 const styles = await readBundledStyles();
 
-test('MailerLite Universal script is embedded exactly once in BaseHead with account 2791324', () => {
-	const scriptMatches = head.match(/https:\/\/assets\.mailerlite\.com\/js\/universal\.js/g);
-	assert.equal(scriptMatches?.length, 1, 'universal.js should be included exactly once in BaseHead');
-	assert.match(head, /ml\(['"]account['"],\s*['"]2791324['"]\)/, 'should register account 2791324');
-	assert.match(head, /<script is:inline>[\s\S]*?universal\.js[\s\S]*?<\/script>/, 'should use script is:inline');
+test('obsolete MailerLite ljpsGB integration and global universal.js script are completely removed from source', () => {
+	assert.doesNotMatch(head, /assets\.mailerlite\.com|universal\.js|2791324|ljpsGB/, 'BaseHead must not load obsolete MailerLite script or account');
+	assert.doesNotMatch(footer, /NewsletterSubscription|showNewsletter|ml-embedded|ljpsGB/, 'SiteFooter must not instantiate dead newsletter component');
+	assert.equal(fs.existsSync(path.resolve('src/components/NewsletterSubscription.astro')), false, 'NewsletterSubscription.astro dead component must be removed');
+	assert.doesNotMatch(styles, /\.newsletter-subscription|\.ml-form-embed/, 'Bundled styles must not retain dead MailerLite overrides');
 });
 
-test('NewsletterSubscription component provides the canonical ljpsGB embed container', () => {
-	assert.match(newsletter, /<div class="ml-embedded" data-form="ljpsGB"><\/div>/, 'must use the data-form="ljpsGB" embed container');
-	assert.match(newsletter, /aria-label=\{sectionLabel\}/, 'must provide accessible landmark label');
-	assert.doesNotMatch(newsletter, /48481627/, 'must not reference the legacy form id directly in template');
+test('EN and JA privacy pages accurately reflect absence of active MailerLite scripts', () => {
+	assert.doesNotMatch(privacyEn, /MailerLite|assets\.mailerlite\.com/i, 'EN privacy page must not claim MailerLite scripts operate');
+	assert.doesNotMatch(privacyJa, /MailerLite|assets\.mailerlite\.com/i, 'JA privacy page must not claim MailerLite scripts operate');
 });
 
-test('SiteFooter renders NewsletterSubscription before footer and respects showNewsletter prop', () => {
-	assert.match(footer, /import NewsletterSubscription from '\.\/NewsletterSubscription\.astro';/, 'should import NewsletterSubscription');
-	assert.match(footer, /showNewsletter\?: boolean;/, 'should declare showNewsletter in Props');
-	assert.match(footer, /\{showNewsletter && <NewsletterSubscription locale=\{locale\} \/>\}/, 'should conditionally render NewsletterSubscription');
-	const newsletterIndex = footer.indexOf('<NewsletterSubscription');
-	const footerTagIndex = footer.indexOf('<footer class="site-footer">');
-	assert.ok(newsletterIndex > 0 && footerTagIndex > 0, 'both elements should exist');
-	assert.ok(newsletterIndex < footerTagIndex, 'NewsletterSubscription must appear before footer element');
-	assert.match(footer, /const isNotFoundPage = pathname\.includes\('\/404'\);/, 'should identify 404 pages');
-});
+test('built pages emit zero MailerLite markup and make zero requests to assets.mailerlite.com at runtime', async () => {
+	const distDir = path.resolve('dist');
+	const representativeRoutes = [
+		'/',
+		'/stories/',
+		'/stories/the-pilgrim-of-the-eighth-station/',
+		'/featured-work/ishi/',
+		'/artwork/',
+		'/search/',
+		'/collections/',
+		'/discover-hope/',
+		'/about/',
+		'/privacy/',
+		'/ja/',
+		'/ja/stories/',
+		'/ja/privacy/',
+	];
 
-test('404 pages explicitly suppress the newsletter subscription', () => {
-	assert.match(notFoundEn, /<SiteFooter showNewsletter=\{false\} \/>/, 'English 404 should disable newsletter');
-	assert.match(notFoundJa, /<SiteFooter showNewsletter=\{false\} \/>/, 'Japanese 404 should disable newsletter');
-});
+	for (const route of representativeRoutes) {
+		const htmlPath = route === '/'
+			? path.join(distDir, 'index.html')
+			: path.join(distDir, route.slice(1), 'index.html');
+		const html = fs.readFileSync(htmlPath, 'utf8');
+		assert.doesNotMatch(html, /assets\.mailerlite\.com|ml-embedded|ljpsGB/, `Built HTML for ${route} must not include MailerLite script or markup`);
+	}
 
-test('bundled studio styles cover the newsletter section, MailerLite overrides, and dark mode', () => {
-	assert.match(styles, /\.newsletter-subscription\s*\{/, 'should define .newsletter-subscription section styles');
-	assert.match(styles, /\.newsletter-subscription \.ml-form-embedWrapper\s*\{/, 'should style .ml-form-embedWrapper');
-	assert.match(styles, /\.newsletter-subscription \.ml-form-embedSubmit button\s*\{/, 'should style submit button');
-	assert.match(styles, /html\[data-theme="dark"\] \.newsletter-subscription/, 'should include dark theme overrides');
-	assert.match(styles, /html:not\(\[data-theme\]\) \.newsletter-subscription/, 'should include system dark theme fallback');
-	assert.match(styles, /@media \(max-width: 480px\)\s*\{\s*\.newsletter-subscription/, 'should include mobile responsive styles');
+	const chromePath = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p));
+	if (!chromePath) return;
+
+	const mime = {
+		'.html': 'text/html; charset=utf-8',
+		'.js': 'application/javascript',
+		'.css': 'text/css',
+		'.svg': 'image/svg+xml',
+		'.webp': 'image/webp',
+		'.jpg': 'image/jpeg',
+		'.png': 'image/png',
+		'.woff': 'font/woff',
+		'.woff2': 'font/woff2',
+		'.json': 'application/json',
+	};
+
+	const server = http.createServer((req, res) => {
+		const urlPath = (req.url || '/').split('?')[0];
+		let filePath = path.join(distDir, urlPath);
+		if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+			filePath = path.join(filePath, 'index.html');
+		}
+		if (!fs.existsSync(filePath)) {
+			filePath = path.join(distDir, '404.html');
+		}
+		res.writeHead(fs.existsSync(filePath) ? 200 : 404, {
+			'Content-Type': mime[path.extname(filePath)] || 'application/octet-stream',
+		});
+		fs.createReadStream(filePath).pipe(res);
+	});
+
+	await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+	const base = `http://127.0.0.1:${server.address().port}`;
+	const browser = await chromium.launch({
+		executablePath: chromePath,
+		headless: true,
+		args: ['--no-sandbox'],
+	});
+
+	try {
+		const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+		const page = await ctx.newPage();
+		const mailerLiteRequests = [];
+		const pageErrors = [];
+		const failedLocalResponses = [];
+
+		page.on('request', (req) => {
+			if (req.url().includes('mailerlite.com')) mailerLiteRequests.push(req.url());
+		});
+		page.on('pageerror', (err) => pageErrors.push(String(err)));
+		page.on('response', (res) => {
+			if (res.url().startsWith(base) && res.status() >= 400) {
+				failedLocalResponses.push({ url: res.url(), status: res.status() });
+			}
+		});
+
+		for (const route of representativeRoutes) {
+			await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
+			const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+			assert.equal(overflow, 0, `Mobile 390px overflow on ${route}`);
+		}
+
+		assert.deepEqual(mailerLiteRequests, [], 'Zero requests to assets.mailerlite.com should occur on any route');
+		assert.deepEqual(pageErrors, [], 'Zero uncaught page errors should occur');
+		assert.deepEqual(failedLocalResponses, [], 'Zero failed first-party HTTP responses should occur');
+		await ctx.close();
+	} finally {
+		await browser.close();
+		server.close();
+	}
 });

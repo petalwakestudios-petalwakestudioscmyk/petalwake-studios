@@ -105,7 +105,6 @@ test('locale selectors only adjust typography or theme-token accents without ove
 
 	assert.match(styles, /@media \(prefers-color-scheme: dark\)[\s\S]*html:not\(\[data-theme\]\) \.appearance-toggle__sun/);
 	assert.match(styles, /@media \(prefers-color-scheme: dark\)[\s\S]*html:not\(\[data-theme\]\) \.appearance-toggle__moon/);
-	assert.match(styles, /@media \(prefers-color-scheme: dark\)[\s\S]*html:not\(\[data-theme\]\) \.newsletter-subscription \.ml-form-embedSubmit button:hover/);
 
 	assert.match(head, /localStorage\.getItem\('petalwake-appearance'\)/);
 	assert.match(head, /localStorage\.setItem\('petalwake-appearance',\s*nextPreference\)/);

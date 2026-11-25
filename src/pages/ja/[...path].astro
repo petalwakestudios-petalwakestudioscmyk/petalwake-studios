@@ -20,7 +20,6 @@ Astro.response.status = 404;
 			description={ja.notFound.description}
 			robots="noindex, follow"
 			includeHreflang={false}
-			includeNewsletterScript={false}
 		/>
 	</head>
 	<body class="not-found-page" lang="ja">
@@ -53,6 +52,6 @@ Astro.response.status = 404;
 				<a class="button button--quiet" href={localizedPath('/collections/', 'ja')}>作品集・シリーズ</a>
 			</nav>
 		</main>
-		<SiteFooter showNewsletter={false} />
+		<SiteFooter />
 	</body>
 </html>

@@ -1,6 +1,5 @@
 ---
 import '../styles/studio.css';
-import { SITE_SETTINGS } from '../data/siteSettings';
 import type { Locale } from '../i18n/routing';
 import { pairedEnglishRoutes, localizedPath } from '../i18n/routing';
 
@@ -15,7 +14,6 @@ interface Props {
 	robots?: string;
 	language?: Locale;
 	includeHreflang?: boolean;
-	includeNewsletterScript?: boolean;
 	canonical?: string;
 	jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
@@ -33,9 +31,6 @@ const {
 	ogType = 'website',
 	robots = 'index, follow',
 	includeHreflang = true,
-	includeNewsletterScript = SITE_SETTINGS.showNewsletter
-		&& !Astro.url.pathname.includes('/404')
-		&& !Astro.url.pathname.includes('/featured-work/ishi/read'),
 	canonical,
 	jsonLd,
 } = Astro.props;
@@ -151,15 +146,6 @@ const secondaryRssTitle = language === 'ja' ? 'Petalwake Studios (English) RSS' 
 		});
 	})();
 </script>
-{includeNewsletterScript && (
-	<script is:inline>
-		(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
-		.push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
-		n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
-		(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
-		ml('account', '2791324');
-	</script>
-)}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="alternate" type="application/rss+xml" title={primaryRssTitle} href={primaryRssUrl} />

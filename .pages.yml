@@ -579,10 +579,6 @@ content:
         label: Show Story Share Bar
         type: boolean
         default: true
-      - name: showNewsletter
-        label: Show Newsletter Signup Section
-        type: boolean
-        default: true
       - name: showHomeArtworkStrip
         label: Show Homepage Artwork Strip
         type: boolean

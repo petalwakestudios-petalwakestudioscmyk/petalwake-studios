@@ -19,7 +19,6 @@ import { localizedPath } from '../../i18n/routing';
 			description={ja.notFound.description}
 			robots="noindex, follow"
 			includeHreflang={false}
-			includeNewsletterScript={false}
 		/>
 	</head>
 	<body class="not-found-page" lang="ja">
@@ -52,6 +51,6 @@ import { localizedPath } from '../../i18n/routing';
 				<a class="button button--quiet" href={localizedPath('/collections/', 'ja')}>作品集・シリーズ</a>
 			</nav>
 		</main>
-		<SiteFooter showNewsletter={false} />
+		<SiteFooter />
 	</body>
 </html>

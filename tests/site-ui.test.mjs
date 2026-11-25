@@ -670,7 +670,6 @@ test('unified QA & declutter integration: grouped navigation, visible crisis inf
 		showInstagramSpotlight: false,
 		showRelatedStories: true,
 		showStoryShareBar: true,
-		showNewsletter: true,
 		showHomeArtworkStrip: true,
 	});
 });
