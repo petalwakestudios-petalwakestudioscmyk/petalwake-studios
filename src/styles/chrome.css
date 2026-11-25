@@ -244,6 +244,15 @@ html[data-theme="dark"] .site-nav__group-panel {
 	padding-left: 8px;
 }
 
+@media (min-width: 1021px) {
+	.site-nav__group-panel a.site-nav__collection-link {
+		margin-top: 6px;
+		padding-top: 10px;
+		border-top: 1px solid var(--color-border-subtle);
+		border-radius: 0;
+	}
+}
+
 .home-page .site-header:not([data-header-over="light"]) .site-nav__group-panel a:hover,
 .home-page .site-header:not([data-header-over="light"]) .site-nav__group-panel a[aria-current="page"],
 .for-tonight-page .site-nav__group-panel a:hover,
@@ -483,13 +492,13 @@ html[data-theme="dark"] .appearance-toggle__moon {
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
-		gap: 20px;
+		gap: 14px;
 		overflow-x: hidden;
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		-webkit-overflow-scrolling: touch;
 		touch-action: pan-y;
-		padding: 28px calc(var(--gutter) + env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) calc(var(--gutter) + env(safe-area-inset-left, 0px));
+		padding: 14px calc(var(--gutter) + env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) calc(var(--gutter) + env(safe-area-inset-left, 0px));
 		background: var(--color-page);
 		color: var(--color-text-primary);
 		border-top: 1px solid var(--color-border-subtle);
@@ -508,14 +517,14 @@ html[data-theme="dark"] .appearance-toggle__moon {
 		border-top-color: rgb(240 235 225 / 14%);
 	}
 
+	.home-page .site-header:not([data-header-over="light"]) .site-nav[data-open="true"] .site-nav__search,
+	.for-tonight-page .site-nav[data-open="true"] .site-nav__search,
+	.discover-hope-page .site-header:not([data-header-over="light"]) .site-nav[data-open="true"] .site-nav__search,
+	.ishi-project-page .site-nav[data-open="true"] .site-nav__search,
 	.home-page .site-header:not([data-header-over="light"]) .site-nav[data-open="true"] .site-nav__group-panel a,
-	.home-page .site-header:not([data-header-over="light"]) .site-nav[data-open="true"] .site-nav__direct-link,
 	.for-tonight-page .site-nav[data-open="true"] .site-nav__group-panel a,
-	.for-tonight-page .site-nav[data-open="true"] .site-nav__direct-link,
 	.discover-hope-page .site-header:not([data-header-over="light"]) .site-nav[data-open="true"] .site-nav__group-panel a,
-	.discover-hope-page .site-header:not([data-header-over="light"]) .site-nav[data-open="true"] .site-nav__direct-link,
-	.ishi-project-page .site-nav[data-open="true"] .site-nav__group-panel a,
-	.ishi-project-page .site-nav[data-open="true"] .site-nav__direct-link {
+	.ishi-project-page .site-nav[data-open="true"] .site-nav__group-panel a {
 		border-bottom-color: rgb(240 235 225 / 14%);
 	}
 
@@ -538,28 +547,78 @@ html[data-theme="dark"] .appearance-toggle__moon {
 		color: inherit;
 	}
 
+	.site-nav[data-open="true"] .site-nav__group-label {
+		margin: 0 0 2px;
+		padding-bottom: 4px;
+		font-size: 10.5px;
+		letter-spacing: 0.14em;
+	}
+
 	.site-nav[data-open="true"] .site-nav__group-panel a {
-		flex-wrap: wrap;
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		flex-wrap: nowrap;
 		gap: 4px 12px;
 		min-height: 44px;
-		padding: 10px 0;
+		padding: 8px 0;
 		font-family: var(--display-font);
-		font-size: clamp(17px, 4.6vw, 20px);
+		font-size: clamp(17px, 4.1vw, 18.5px);
+		line-height: 1.25;
 		border-bottom: 1px solid var(--color-border-subtle);
+	}
+
+	.site-nav[data-open="true"] .site-nav__group-panel a span {
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+
+	.site-nav[data-open="true"] .site-nav__group-panel a small {
+		font-family: var(--body-font);
+		font-size: 11.5px;
+		line-height: 1.3;
+		letter-spacing: 0.01em;
+		opacity: 0.88;
+		text-align: right;
+		flex-shrink: 0;
+		white-space: nowrap;
+	}
+
+	@media (max-width: 345px) {
+		.site-nav[data-open="true"] .site-nav__group-panel a {
+			flex-wrap: wrap;
+		}
+
+		.site-nav[data-open="true"] .site-nav__group-panel a small {
+			text-align: left;
+			white-space: normal;
+		}
+	}
+
+	/* Hide desktop top-bar For Tonight shortcut inside the expanded mobile drawer to avoid duplication */
+	.site-nav__direct-link {
+		display: none;
 	}
 
 	.site-nav[data-open="true"] .site-nav__cta {
+		align-self: flex-start;
 		justify-content: center;
-		min-height: 48px;
-		margin-top: 8px;
-		font-size: 14px;
+		min-height: 44px;
+		min-width: min(100%, 220px);
+		padding: 0 22px;
+		margin-top: 4px;
+		font-size: 13px;
+		letter-spacing: 0.06em;
+		border-color: var(--color-accent);
+		color: var(--color-accent);
 	}
 
-	.site-nav[data-open="true"] .site-nav__direct-link {
-		min-height: 44px;
-		padding: 8px 0;
-		font-size: 16px;
-		border-bottom: 1px solid var(--color-border-subtle);
+	.home-page .site-header:not([data-header-over="light"]) .site-nav[data-open="true"] .site-nav__cta,
+	.for-tonight-page .site-nav[data-open="true"] .site-nav__cta,
+	.discover-hope-page .site-header:not([data-header-over="light"]) .site-nav[data-open="true"] .site-nav__cta,
+	.ishi-project-page .site-nav[data-open="true"] .site-nav__cta {
+		border-color: var(--color-accent-amber);
+		color: var(--color-accent-amber);
 	}
 }
 
@@ -961,30 +1020,32 @@ html[lang="ja"] .site-footer__motto {
 		display: flex;
 		gap: 8px;
 		align-items: center;
+		padding-bottom: 12px;
+		border-bottom: 1px solid var(--color-border-subtle);
 	}
 
 	.site-nav__search input[type="search"] {
 		flex: 1 1 auto;
 		min-width: 0;
 		min-height: 44px;
-		padding: 8px 12px;
+		padding: 6px 12px;
 		font-family: var(--body-font);
 		font-size: 16px;
 		color: inherit;
-		background: color-mix(in srgb, currentColor 6%, transparent);
-		border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+		background: color-mix(in srgb, currentColor 5%, transparent);
+		border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 		border-radius: var(--radius-plate);
 	}
 
 	.site-nav__search button {
 		min-height: 44px;
 		padding: 0 14px;
-		font-family: inherit;
-		font-size: 13px;
+		font-family: var(--body-font);
+		font-size: 12.5px;
 		font-weight: 700;
 		color: inherit;
 		background: transparent;
-		border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+		border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
 		border-radius: var(--radius-plate);
 		cursor: pointer;
 	}

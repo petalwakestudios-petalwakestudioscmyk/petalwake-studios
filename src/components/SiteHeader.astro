@@ -10,6 +10,7 @@ const storiesHref = localizedPath('/stories/', locale);
 const workHref = localizedPath('/work/', locale);
 const mangaHref = localizedPath('/manga/', locale);
 const artworkHref = localizedPath('/artwork/', locale);
+const collectionsHref = localizedPath('/collections/', locale);
 const aboutHref = localizedPath('/about/', locale);
 const creativeProcessHref = localizedPath('/creative-process/', locale);
 const collaborateHref = localizedPath('/collaborate/', locale);
@@ -32,13 +33,14 @@ const navMeta = locale === 'ja'
 			filmsSub: '映像',
 			mangaSub: '『ISHI』',
 			artworkSub: 'ギャラリー',
+			collectionsSub: '全4シリーズ',
 			forTonightSub: '眠れない夜に',
 			placeForWords: 'ことばの場所',
 			placeForWordsSub: '12の問いと手紙',
-			discoverHopeSub: 'キリスト教の希望と問い',
+			discoverHopeSub: 'キリスト教とQ&A',
 			aboutSub: '理念と信仰',
 			processSub: '制作プロセス',
-			collaborateSub: '創作の協働について',
+			collaborateSub: '創作での協働',
 	  }
 	: {
 			wordmarkSub: 'Independent Creative Studio',
@@ -49,6 +51,7 @@ const navMeta = locale === 'ja'
 			filmsSub: 'Cinema',
 			mangaSub: 'ISHI · 13 Plates',
 			artworkSub: 'Light Plates',
+			collectionsSub: 'Curated Series',
 			forTonightSub: 'For Late Nights',
 			placeForWords: 'A Place for Words',
 			placeForWordsSub: '12 Questions & Letters',
@@ -127,6 +130,14 @@ const navMeta = locale === 'ja'
 								<span>{labels.artwork}</span>
 								<small>{navMeta.artworkSub}</small>
 							</a>
+							<a
+								class="site-nav__collection-link"
+								href={collectionsHref}
+								aria-current={Astro.url.pathname.startsWith(collectionsHref) ? 'page' : undefined}
+							>
+								<span>{labels.collections}</span>
+								<small>{navMeta.collectionsSub}</small>
+							</a>
 						</div>
 					</div>
 
@@ -181,6 +192,7 @@ const navMeta = locale === 'ja'
 					<a
 						class="site-nav__direct-link"
 						href={forTonightHref}
+						data-desktop-shortcut
 						aria-current={Astro.url.pathname.startsWith(forTonightHref) ? 'page' : undefined}
 					>{labels.forTonight}</a>
 

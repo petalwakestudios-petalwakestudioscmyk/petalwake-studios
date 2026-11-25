@@ -619,13 +619,18 @@ test('unified QA & declutter integration: grouped navigation, visible crisis inf
 		readFile(new URL('../src/data/site-settings.json', import.meta.url), 'utf8'),
 	]);
 
-	// 1. Primary header wordmark serves as Home; dropdown contains 3 groups (10 links) + direct For Tonight link + Write a Letter CTA = 12 links
+	// 1. Primary header wordmark serves as Home; dropdown contains 3 groups (11 links including Collections) + desktop-only For Tonight shortcut + Write a Letter CTA = 13 links
 	assert.match(headerSource, /class="site-header__wordmark" href=\{homeHref\}/);
 	const navBlock = headerSource.match(/<div id="site-navigation" class="site-nav__links">([\s\S]*?)<\/div>\s*<\/nav>/)?.[1] ?? '';
 	const groups = navBlock.match(/class="site-nav__group"/g) ?? [];
 	const navLinks = navBlock.match(/<a\b/g) ?? [];
 	assert.equal(groups.length, 3, 'Header navigation must organize destinations into 3 groups');
-	assert.equal(navLinks.length, 12, 'Header navigation must expose 10 grouped links + 1 For Tonight link + 1 Write a Letter CTA (12 total)');
+	assert.equal(navLinks.length, 13, 'Header navigation must expose 11 grouped links (incl. Collections) + 1 desktop-only For Tonight shortcut + 1 Write a Letter CTA (13 total)');
+	assert.match(navBlock, /href=\{collectionsHref\}/, 'Collections must be discoverable inside Creative Work navigation');
+	assert.match(navBlock, /class="site-nav__direct-link"[^>]*data-desktop-shortcut/s, 'Direct For Tonight shortcut must be explicitly desktop-only');
+	const forTonightMentionsInGroups = (navBlock.match(/href=\{forTonightHref\}/g) ?? []).length;
+	assert.equal(forTonightMentionsInGroups, 2, 'For Tonight appears once inside Reflection & Hope and once as desktop-only shortcut hidden on mobile');
+	assert.match(styles, /@media\s*\(max-width:\s*1020px\)[\s\S]*?\.site-nav__direct-link\s*\{\s*display:\s*none;/, 'Mobile layout must hide .site-nav__direct-link to eliminate duplicate For Tonight');
 	assert.doesNotMatch(navBlock, /href=\{homeHref\}/, 'Home must live on the wordmark rather than duplicating inside the dropdown');
 	assert.match(navBlock, /class="site-nav__cta"/);
 

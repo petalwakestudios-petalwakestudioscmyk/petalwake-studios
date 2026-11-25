@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
 import {
 	PUBLISHED_WORKS,
 	getWorkById,
@@ -361,4 +363,167 @@ test('RSS feeds, SearchAction JSON-LD, BreadcrumbList JSON-LD, custom 404s, Priv
 	assert.match(ftArticle, /quiet-apartment-night-1440\.webp/);
 	const artworkHtml = fs.readFileSync(path.join(distDir, 'artwork', 'index.html'), 'utf8');
 	assert.match(artworkHtml, /eternal-light-08\.webp/);
+});
+
+test('refined EN/JA navigation eliminates duplicate For Tonight, exposes Collections & Search cleanly, preserves accessibility, and fits mobile viewports compactly', async () => {
+	const distDir = path.resolve('dist');
+	const chromePath = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p));
+	if (!chromePath) return;
+
+	const mime = {
+		'.html': 'text/html; charset=utf-8',
+		'.js': 'application/javascript',
+		'.css': 'text/css',
+		'.svg': 'image/svg+xml',
+		'.webp': 'image/webp',
+		'.jpg': 'image/jpeg',
+		'.png': 'image/png',
+		'.woff': 'font/woff',
+		'.woff2': 'font/woff2',
+		'.json': 'application/json',
+	};
+
+	const server = http.createServer((req, res) => {
+		const urlPath = (req.url || '/').split('?')[0];
+		let filePath = path.join(distDir, urlPath);
+		if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+			filePath = path.join(filePath, 'index.html');
+		}
+		if (!fs.existsSync(filePath)) {
+			filePath = path.join(distDir, '404.html');
+		}
+		res.writeHead(fs.existsSync(filePath) ? 200 : 404, {
+			'Content-Type': mime[path.extname(filePath)] || 'application/octet-stream',
+		});
+		fs.createReadStream(filePath).pipe(res);
+	});
+
+	await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+	const base = `http://127.0.0.1:${server.address().port}`;
+	const browser = await chromium.launch({
+		executablePath: chromePath,
+		headless: true,
+		args: ['--no-sandbox'],
+	});
+
+	try {
+		const expectedPaths = [
+			'/work/',
+			'/manga/',
+			'/stories/',
+			'/artwork/',
+			'/collections/',
+			'/for-tonight/',
+			'/letters/#a-place-for-words',
+			'/discover-hope/',
+			'/about/',
+			'/creative-process/',
+			'/collaborate/',
+			'/letters/',
+		];
+
+		for (const locale of ['en', 'ja']) {
+			const prefix = locale === 'ja' ? '/ja' : '';
+			const route = `${prefix}/`;
+
+			for (const vp of [
+				{ width: 320, height: 568 },
+				{ width: 360, height: 800 },
+				{ width: 390, height: 844 },
+				{ width: 412, height: 915 },
+			]) {
+				const ctx = await browser.newContext({ viewport: vp });
+				const page = await ctx.newPage();
+				await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
+				await page.locator('[data-menu-toggle]').click();
+				await page.waitForTimeout(80);
+
+				const metrics = await page.evaluate(() => {
+					const nav = document.getElementById('site-navigation');
+					const visibleLinks = Array.from(nav.querySelectorAll('a')).filter((a) => a.getClientRects().length > 0);
+					const hrefs = visibleLinks.map((a) => a.getAttribute('href'));
+					const dupHrefs = hrefs.filter((href, idx) => hrefs.indexOf(href) !== idx);
+					const firstRowSpan = nav.querySelector('.site-nav__group-panel a span');
+					const firstSmall = nav.querySelector('.site-nav__group-panel a small');
+					const searchInput = nav.querySelector('.site-nav__search input[type="search"]');
+					const cta = nav.querySelector('.site-nav__cta');
+					const searchRect = searchInput?.getBoundingClientRect();
+					return {
+						overflow: document.documentElement.scrollWidth - window.innerWidth,
+						hrefs,
+						dupHrefs,
+						scrollHeight: nav.scrollHeight,
+						clientHeight: nav.clientHeight,
+						linkFontSize: firstRowSpan ? parseFloat(getComputedStyle(firstRowSpan).fontSize) : 0,
+						smallFontSize: firstSmall ? parseFloat(getComputedStyle(firstSmall).fontSize) : 0,
+						minRowHeight: Math.min(...visibleLinks.map((a) => a.getBoundingClientRect().height)),
+						searchVisible: Boolean(searchRect && searchRect.height >= 44 && searchRect.width > 120),
+						ctaHeight: cta ? cta.getBoundingClientRect().height : 0,
+					};
+				});
+
+				assert.equal(metrics.overflow, 0, `Overflow at ${locale} ${vp.width}x${vp.height}`);
+				assert.deepEqual(metrics.dupHrefs, [], `Duplicate mobile nav hrefs in ${locale} at ${vp.width}x${vp.height}`);
+				for (const suffix of expectedPaths) {
+					const expectedHref = `${prefix}${suffix}`;
+					const matches = metrics.hrefs.filter((h) => h === expectedHref);
+					assert.equal(matches.length, 1, `Expected ${expectedHref} once in ${locale} mobile nav, got ${matches.length}`);
+				}
+				assert.equal(metrics.searchVisible, true, `Search bar must be visible in ${locale} mobile nav`);
+				assert.ok(metrics.minRowHeight >= 44, `Interactive mobile nav rows must stay >= 44px (${metrics.minRowHeight})`);
+				assert.ok(metrics.ctaHeight >= 44, `Write a Letter CTA must stay >= 44px (${metrics.ctaHeight})`);
+				assert.ok(metrics.linkFontSize >= 17 && metrics.linkFontSize <= 19, `Primary label size ${metrics.linkFontSize} outside 17-19px range`);
+				assert.ok(metrics.smallFontSize >= 11 && metrics.smallFontSize <= 12.5, `Descriptor size ${metrics.smallFontSize} outside 11-12.5px range`);
+				assert.ok(metrics.scrollHeight <= 860, `Mobile drawer scrollHeight ${metrics.scrollHeight} should remain compact`);
+
+				if (vp.width === 320) {
+					// Short viewport remains scrollable to Write a Letter CTA and Escape restores focus
+					await page.evaluate(() => {
+						const nav = document.getElementById('site-navigation');
+						nav.scrollTop = nav.scrollHeight;
+					});
+					const ctaBox = await page.locator('#site-navigation .site-nav__cta').boundingBox();
+					assert.ok(ctaBox && ctaBox.y + ctaBox.height <= vp.height + 2, 'Scrolled CTA must be reachable inside 320x568 viewport');
+
+					// Test Shift+Tab wrap inside drawer back to menu toggle
+					await page.locator('#site-navigation .site-nav__cta').focus();
+					await page.keyboard.press('Tab');
+					const wrappedToToggle = await page.evaluate(() => document.activeElement?.hasAttribute('data-menu-toggle'));
+					assert.ok(wrappedToToggle, 'Tab from last item must wrap to menu toggle button');
+
+					await page.keyboard.press('Escape');
+					assert.equal(await page.locator('[data-menu-toggle]').getAttribute('aria-expanded'), 'false');
+					const restored = await page.evaluate(() => document.activeElement?.hasAttribute('data-menu-toggle'));
+					assert.ok(restored, 'Escape must restore focus to menu toggle button');
+				}
+
+				await ctx.close();
+			}
+
+			// Desktop check: Creations dropdown reveals Collections, direct For Tonight link is visible, Search/Lang/Appearance work
+			const dCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+			const dPage = await dCtx.newPage();
+			await dPage.goto(`${base}${route}`, { waitUntil: 'networkidle' });
+			const creationsTrigger = dPage.locator('[data-nav-group-trigger]').first();
+			await creationsTrigger.click();
+			const collectionsVisible = await dPage.locator(`.site-nav__collection-link[href="${prefix}/collections/"]`).isVisible();
+			assert.equal(collectionsVisible, true, `Collections must appear in desktop Creations dropdown for ${locale}`);
+			const shortcutVisible = await dPage.locator('[data-desktop-shortcut]').isVisible();
+			assert.equal(shortcutVisible, true, `Desktop For Tonight shortcut must be visible for ${locale}`);
+
+			// Language switch & Appearance toggle work cleanly
+			const initialTheme = await dPage.evaluate(() => document.documentElement.dataset.theme ?? 'light');
+			await dPage.locator('[data-appearance-toggle]').click();
+			const toggledTheme = await dPage.evaluate(() => document.documentElement.dataset.theme);
+			assert.notEqual(toggledTheme, initialTheme, `Appearance toggle must change active theme on ${locale}`);
+
+			const targetLang = locale === 'en' ? 'ja' : 'en';
+			const switchHref = await dPage.locator(`[data-language-choice="${targetLang}"]`).getAttribute('href');
+			assert.equal(switchHref, locale === 'en' ? '/ja/' : '/', 'Language switch must target counterpart route');
+			await dCtx.close();
+		}
+	} finally {
+		await browser.close();
+		server.close();
+	}
 });
