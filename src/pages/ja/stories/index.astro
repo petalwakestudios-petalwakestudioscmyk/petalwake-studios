@@ -15,6 +15,8 @@ import { ja } from '../../../i18n/ja';
 import { localizedPath } from '../../../i18n/routing';
 
 const featuredStory = getFeaturedStory();
+const creativeStories = STORIES_LIST.filter((s) => s.format !== 'reflection');
+const reflectionStories = STORIES_LIST.filter((s) => s.format === 'reflection');
 const collection = STORY_COLLECTIONS['the-wonder-of-grace'];
 const lettersHref = localizedPath('/letters/', 'ja');
 const organizationId = new URL('/#organization', Astro.site).href;
@@ -63,7 +65,7 @@ const storiesJsonLd = {
 				<p class="stories-hero__ja-sub">日常の片隅で、あるいは誰もが寝静まった夜のために。</p>
 				<div class="stories-hero__welcome">
 					<p>
-						短編小説、詩、随筆、そして個人的な語りの記録。喪失や孤独、言えなかった言葉、赦しと希望をめぐる物語を綴っています。
+						物語として独立して読める創作小説と詩、そして別に分類された個人の信仰の証し・手記を掲載しています。
 					</p>
 				</div>
 			</header>
@@ -71,25 +73,44 @@ const storiesJsonLd = {
 			<!-- 注目作品 -->
 			<StoryFeatured story={featuredStory} locale="ja" />
 
-			<!-- 特集: 夜の向こう -->
+			<!-- 特集: 恵みの驚き -->
 			{collection && <StoryCollectionBanner collection={collection} locale="ja" />}
 
 			<!-- 形式・テーマ別一覧 -->
 			<section class="stories-catalog section-wrap" aria-labelledby="all-stories-heading" data-reveal>
 				<div class="section-heading">
-					<p class="eyebrow">物語の目録</p>
-					<h2 id="all-stories-heading">最近の作品と思索</h2>
+					<p class="eyebrow">創作の目録</p>
+					<h2 id="all-stories-heading">小説と詩</h2>
 				</div>
 
 				<StoryTopicExplore locale="ja" stories={STORIES_LIST} />
 
-				<div class="stories-grid" id="stories-grid" aria-label="作品一覧">
-					{STORIES_LIST.map((story) => (
+				<div class="stories-grid" id="stories-grid" aria-label="創作物語・詩の一覧">
+					{creativeStories.map((story) => (
 						<div data-story-format={story.format} class="stories-grid__item">
 							<StoryCard story={story} locale="ja" />
 						</div>
 					))}
 				</div>
+
+				{reflectionStories.length > 0 && (
+					<div class="stories-reflections" id="personal-reflections" aria-labelledby="reflection-stories-heading">
+						<div class="section-heading">
+							<p class="eyebrow">ノンフィクション · 個人の信仰の証し</p>
+							<h3 id="reflection-stories-heading">個人の信仰の証し・手記</h3>
+							<p class="stories-reflections__lead">
+								架空の物語や詩とは別に掲載している、実際の歩みに基づくノンフィクションの手記です。
+							</p>
+						</div>
+						<div class="stories-grid" aria-label="個人の信仰の証し・手記の一覧">
+							{reflectionStories.map((story) => (
+								<div data-story-format={story.format} class="stories-grid__item">
+									<StoryCard story={story} locale="ja" />
+								</div>
+							))}
+						</div>
+					</div>
+				)}
 
 				<div id="stories-empty" class="stories-grid__empty" data-stories-empty hidden>
 					<p>現在、この形式に該当する作品はありません。</p>
@@ -102,7 +123,7 @@ const storiesJsonLd = {
 					sourceSlug="stories"
 					compact={true}
 					headingLevel="h2"
-					compactNote="各物語は創設者の原案や手記をもとに、展開や表紙イラスト、日本語訳にAI支援を取り入れて制作しています。詳細は各作品ページに記しています。"
+					compactNote="各物語は創設者の原案や手記をもとに、草稿の展開や表紙イラスト、日本語訳にAI支援を取り入れて制作しています。詳細は各作品ページに記しています。"
 				/>
 			</section>
 

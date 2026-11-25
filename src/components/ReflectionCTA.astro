@@ -11,6 +11,11 @@ interface Props {
 	heading?: string;
 	body?: string[];
 	dynamicIshiLanguage?: boolean;
+	includeDiscoverHope?: boolean;
+	secondaryHref?: string;
+	secondaryLabel?: string;
+	secondaryHrefByLocale?: Record<Locale, string>;
+	secondaryLabelByLocale?: Record<Locale, string>;
 }
 
 const {
@@ -23,6 +28,11 @@ const {
 	heading,
 	body,
 	dynamicIshiLanguage = false,
+	includeDiscoverHope = false,
+	secondaryHref,
+	secondaryLabel,
+	secondaryHrefByLocale,
+	secondaryLabelByLocale,
 } = Astro.props;
 
 const defaultCopy = {
@@ -34,7 +44,7 @@ const defaultCopy = {
 			'心に残ったことや気づきがあれば、短い一言でもお寄せいただけます。',
 		],
 		primary: '手紙を書く',
-		secondary: '希望を見つける',
+		secondary: '希望を見つける（キリスト教の希望）',
 		ariaLabel: '感想や心に残ったことを分かち合う',
 	},
 	en: {
@@ -45,8 +55,8 @@ const defaultCopy = {
 			'If something stayed with you, you are welcome to share it with us.',
 		],
 		primary: 'Write a Letter',
-		secondary: 'Discover Hope',
-		ariaLabel: 'Share your reflection or discover hope',
+		secondary: 'Discover Hope (Christian Faith & Q&A)',
+		ariaLabel: 'Share thoughts or continue exploring',
 	},
 };
 
@@ -67,20 +77,29 @@ const lettersHrefJa = buildLettersHref('ja', {
 const hopeHrefEn = localizedPath('/discover-hope/', 'en');
 const hopeHrefJa = localizedPath('/discover-hope/', 'ja');
 
+const resolvedSecondaryHrefEn = secondaryHrefByLocale?.en ?? (locale === 'en' ? secondaryHref : undefined) ?? (includeDiscoverHope ? hopeHrefEn : undefined);
+const resolvedSecondaryHrefJa = secondaryHrefByLocale?.ja ?? (locale === 'ja' ? secondaryHref : undefined) ?? (includeDiscoverHope ? hopeHrefJa : undefined);
+const resolvedSecondaryLabelEn = secondaryLabelByLocale?.en ?? (locale === 'en' ? secondaryLabel : undefined) ?? (includeDiscoverHope ? defaultCopy.en.secondary : undefined);
+const resolvedSecondaryLabelJa = secondaryLabelByLocale?.ja ?? (locale === 'ja' ? secondaryLabel : undefined) ?? (includeDiscoverHope ? defaultCopy.ja.secondary : undefined);
+
 const lettersHref = locale === 'ja' ? lettersHrefJa : lettersHrefEn;
-const hopeHref = locale === 'ja' ? hopeHrefJa : hopeHrefEn;
+const activeSecondaryHref = locale === 'ja' ? resolvedSecondaryHrefJa : resolvedSecondaryHrefEn;
+const activeSecondaryLabel = locale === 'ja' ? resolvedSecondaryLabelJa : resolvedSecondaryLabelEn;
+const showSecondary = Boolean(activeSecondaryHref && activeSecondaryLabel);
 
 const clientCopyPayload = dynamicIshiLanguage
 	? JSON.stringify({
 			en: {
 				...defaultCopy.en,
 				lettersHref: lettersHrefEn,
-				hopeHref: hopeHrefEn,
+				secondaryHref: resolvedSecondaryHrefEn ?? '',
+				secondary: resolvedSecondaryLabelEn ?? '',
 			},
 			ja: {
 				...defaultCopy.ja,
 				lettersHref: lettersHrefJa,
-				hopeHref: hopeHrefJa,
+				secondaryHref: resolvedSecondaryHrefJa ?? '',
+				secondary: resolvedSecondaryLabelJa ?? '',
 			},
 		})
 	: undefined;
@@ -117,19 +136,21 @@ const clientCopyPayload = dynamicIshiLanguage
 					<span data-reflection-primary-label>{activeCopy.primary}</span>
 					<span aria-hidden="true">↗</span>
 				</a>
-				<a
-					class="button button--quiet"
-					href={hopeHref}
-					data-reflection-secondary
-					data-analytics-event="reflection_cta_click"
-					data-source-page={sourcePath}
-					data-source-type={contentType}
-					data-source-slug={sourceSlug}
-					data-cta-placement="reflection-discover-hope"
-				>
-					<span data-reflection-secondary-label>{activeCopy.secondary}</span>
-					<span aria-hidden="true">↗</span>
-				</a>
+				{showSecondary && activeSecondaryHref && activeSecondaryLabel && (
+					<a
+						class="button button--quiet"
+						href={activeSecondaryHref}
+						data-reflection-secondary
+						data-analytics-event="reflection_cta_click"
+						data-source-page={sourcePath}
+						data-source-type={contentType}
+						data-source-slug={sourceSlug}
+						data-cta-placement={includeDiscoverHope ? 'reflection-discover-hope' : 'reflection-continue-exploring'}
+					>
+						<span data-reflection-secondary-label>{activeSecondaryLabel}</span>
+						<span aria-hidden="true">↗</span>
+					</a>
+				)}
 			</div>
 		</div>
 	</div>
@@ -151,7 +172,7 @@ const clientCopyPayload = dynamicIshiLanguage
 					secondary: string;
 					ariaLabel: string;
 					lettersHref: string;
-					hopeHref: string;
+					secondaryHref: string;
 				}>;
 				const next = parsed[language];
 				if (!next) return;
@@ -176,8 +197,8 @@ const clientCopyPayload = dynamicIshiLanguage
 				}
 				if (primaryLink) primaryLink.href = next.lettersHref;
 				if (primaryLabel) primaryLabel.textContent = next.primary;
-				if (secondaryLink) secondaryLink.href = next.hopeHref;
-				if (secondaryLabel) secondaryLabel.textContent = next.secondary;
+				if (secondaryLink && next.secondaryHref) secondaryLink.href = next.secondaryHref;
+				if (secondaryLabel && next.secondary) secondaryLabel.textContent = next.secondary;
 			});
 		});
 	</script>

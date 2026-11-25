@@ -16,7 +16,6 @@
     "love"
   ],
   "letterTopic": "hope",
-  "discoverHopeId": "why-jesus",
   "coverImage": {
     "src": "/images/stories/the-keeper-of-the-green-sprout-anime.png",
     "alt_en": "A warmly lit Japanese home entryway at dusk with several pairs of shoes resting on the wooden threshold.",
@@ -29,36 +28,36 @@
   "content": {
     "en": {
       "title": "The Keeper of the Green Sprout",
-      "subtitle": "A woodland tale of an acorn, a blue-tailed skink, and the winter mountain",
-      "lead": "Beneath the ancient Mizunara oak (Japanese water oak) in the Valley of the Silent Stream, a tiny acorn named Koro wondered why the forest feared the coming frost, until a cold wind showed him the cost of love.",
+      "subtitle": "A woodland tale of an acorn, a blue-tailed skink, and the coming winter",
+      "lead": "Beneath the ancient white oak in the Valley of the Silent Stream, a tiny acorn named Bram wondered why the forest feared the coming frost—until an early storm showed him the quiet cost of courage.",
       "metaTitle": "The Keeper of the Green Sprout | Children’s Fantasy | Petalwake Studios",
-      "metaDescription": "A gentle woodland adventure exploring sacrificial friendship, true courage, and the arrival of winter hope.",
-      "contemplationPrompt": "Have you ever tried to control something you feared, only to discover that love and trust were stronger than fear?",
+      "metaDescription": "In a deep white-oak hollow, an anxious young acorn named Bram learns what winter snow—and a friend's quiet courage—really cost.",
+      "contemplationPrompt": "Have you ever tried to hold back something you feared by your own strength, only to be sheltered by a kindness you could not earn?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "High on the northern slopes of the Ou Mountains, where beech and Mizunara oak (Japanese water oak) roots weave together like old knuckles, the autumn was turning colder than anyone remembered. Koro had tumbled from the oak canopy in early October, landing soft side down in a bed of star moss. His wooden cap was slightly askew, giving him an inquisitive expression that worried his elders."
+          "text": "High on the northern ridge, where beech and ancient white oak roots weave together like old knuckles, the autumn was turning colder than anyone remembered. Bram had tumbled from the oak canopy in early October, landing soft side down in a bed of star moss. His wooden cap was slightly tilted, giving him an inquisitive expression that worried his elders."
         },
         {
           "type": "paragraph",
-          "text": "Every acorn knows its duty is simple: lie quiet, drink the autumn rain, and wait for the snow to tuck you in. But Koro could not stay quiet. He watched the carpenter ants marching double-time along the mossy logs, hauling dried thistle seeds into their deep galleries. He watched Tsumugi, a solitary bagworm caterpillar who swung from twig to twig, weaving silken coats out of dried fern fronds and occasionally snatching pine nuts from the ants when their guards looked away."
+          "text": "Every acorn knows its duty is simple: lie quiet, drink the autumn rain, and wait for the snow to tuck you in. But Bram could not stay quiet. He watched the carpenter ants marching double-time along the mossy logs, hauling dried thistle seeds into their deep galleries. He watched Thistle, a solitary bagworm weaver who swung from twig to twig, spinning silken coats out of dried fern fronds and occasionally snatching pine nuts from the ants when their guards looked away."
         },
         {
           "type": "pullquote",
           "text": "To fear the winter is natural for small things. To imagine you can hold back the cold by your own power is where the forest loses its way.",
-          "attribution": "Kagachi the Skink"
+          "attribution": "Sable the Skink"
         },
         {
           "type": "paragraph",
-          "text": "One evening, a rumor spread through the underbrush. A sharp northern gale had swept over the ridge, turning the mountain stream into brittle white glass weeks before its appointed hour. In the hollow beneath an overturned boulder lived Kagachi, a five-lined Japanese skink whose tail gleamed with deep ultramarine blue. Kagachi was quiet, slow to speak, and moved only when necessary, warming his slate-grey belly on flat river stones."
+          "text": "One evening, a rumor spread through the underbrush. A sharp northern gale had swept over the ridge, turning the woodland stream into brittle white glass weeks before its appointed hour. In the hollow beneath an overturned boulder lived Sable, a five-lined skink whose tail gleamed with deep ultramarine blue. Sable was quiet, slow to speak, and moved only when necessary, warming his slate-grey belly on flat river stones."
         },
         {
           "type": "paragraph",
-          "text": "\"The elders say the Frost Queen has dropped her clover in the upper ravine,\" Koro whispered, rolling close to Kagachi's warm slate stone. \"They say if anyone finds the Frost Clover, its chill can stop time itself. If time stops, the cold cannot freeze our roots, and nobody has to sleep in the dark earth.\""
+          "text": "\"The elders say the Frost Queen has dropped her clover in the upper ravine,\" Bram whispered, rolling close to Sable's warm slate stone. \"They say if anyone finds the Frost Clover, its chill can stop time itself. If time stops, the cold cannot freeze our roots, and nobody has to sleep in the dark earth.\""
         },
         {
           "type": "paragraph",
-          "text": "Kagachi blinked his golden-rimmed eyes. \"Little seed, the earth must sleep so the green life can be gathered. If you freeze the mountain in time, spring will never find a door to enter.\""
+          "text": "Sable blinked his golden-rimmed eyes. \"Little seed, the earth must sleep so the green life can be gathered. If you freeze the mountain in time, spring will never find a door to enter.\""
         },
         {
           "type": "heading",
@@ -66,24 +65,19 @@
         },
         {
           "type": "paragraph",
-          "text": "Koro did not listen. Driven by the fear that his friends would starve or freeze, he slipped away while the forest slept, rolling along the frost-rimmed deer path toward the high cliffs. But the mountain path was steeper and crueler than an acorn could fathom. Halfway up the granite pass, the gale returned, roaring through the stunted pines. Ice pellets hammered the rocks. Koro wedged himself into a narrow crack, his wooden cap trembling, his thin outer shell numbing beneath the frost."
+          "text": "Bram did not listen. Driven by the fear that his friends would starve or freeze, he slipped away while the forest slept, rolling along the frost-rimmed deer path toward the high cliffs. But the mountain path was steeper and crueler than an acorn could fathom. Halfway up the granite pass, the gale returned, roaring through the stunted pines. Ice pellets hammered the rocks. Bram wedged himself into a narrow crack, his wooden cap trembling, his thin outer shell numbing beneath the frost."
         },
         {
           "type": "paragraph",
-          "text": "A shadow flickered through the pelting sleet. It was Tsumugi, struggling against the wind, clutching a strand of her strongest golden silk. \"Foolish seed!\" she called out, coughing through the freezing gale. \"The ants discovered you were missing, and Kagachi ran after you before his blood was warm!\""
+          "text": "A shadow flickered through the pelting sleet. It was Thistle, struggling against the wind, clutching a strand of her strongest golden silk. \"Foolish seed!\" she called out, coughing through the freezing gale. \"The ants discovered you were missing, and Sable ran after you before his blood was warm!\""
         },
         {
           "type": "paragraph",
-          "text": "Around the bend came Kagachi. A lizard does not run in freezing sleet; cold stiffens reptile limbs like dry pine twigs. Yet Kagachi dragged himself over the frozen shale, ignoring his own slowing heartbeat. When he reached the rock crevice where Koro lay shuddering, the skink curled his entire body over the small acorn, pressing his warm underbelly tight against Koro's shell to shield him from the killing frost."
-        },
-        {
-          "type": "pullquote",
-          "text": "No one has greater love than this: to lay down his life for his friends.",
-          "attribution": "John 15:13 (CSB)"
+          "text": "Around the bend came Sable. A lizard does not run in freezing sleet; cold stiffens reptile limbs like dry pine twigs. Yet Sable dragged himself over the frozen shale, ignoring his own slowing heartbeat. When he reached the rock crevice where Bram lay shuddering, the skink curled his entire body over the small acorn, pressing his warm underbelly tight against Bram's shell to shield him from the killing frost."
         },
         {
           "type": "paragraph",
-          "text": "Hour after hour the gale screamed across the ridge. Beneath Kagachi's fading warmth, Koro felt the tiny green germ at the center of his heart awaken, not with cold magic, but with tears. Kagachi was growing still and cold. His brilliant blue tail had turned pale as winter twilight. Koro realized that trying to save the forest with a stolen magic clover had only brought his dearest friend to the edge of death."
+          "text": "Hour after hour the gale screamed across the ridge. Beneath Sable's fading warmth, Bram felt the tiny green germ at the center of his heart stir—not with cold magic, but with aching gratitude and tears. Sable was growing still and cold. His brilliant blue tail had turned pale as winter twilight. Bram realized that trying to save the forest with a stolen charm had only brought his dearest friend to the edge of death."
         },
         {
           "type": "heading",
@@ -91,34 +85,34 @@
         },
         {
           "type": "paragraph",
-          "text": "Tsumugi worked without pause. Drawing on every drop of silk she had hoarded for her winter cocoon, she spun thick, lustrous bands around Kagachi and Koro, binding them together in a cocoon of fleece and dried cedar moss. Just as the storm reached its height, a column of carpenter ants arrived, carrying resin lamps and pine sap to clear the ice."
+          "text": "Thistle worked without pause. Drawing on every drop of silk she had hoarded for her winter cocoon, she spun thick, lustrous bands around Sable and Bram, binding them together in a cocoon of fleece and dried cedar moss. Just as the storm reached its height, a column of carpenter ants arrived, carrying resin lamps and pine sap to clear the ice."
         },
         {
           "type": "paragraph",
-          "text": "Together, using Tsumugi's silk as towlines, the ant colony hauled the stiffened lizard and the repentant acorn down the mountain slope, into the deep, warm subterranean storehouses beneath the ancient oak. They placed Kagachi near the subterranean spring where geothermal vapor rose gently through the roots."
+          "text": "Together, using Thistle's silk as towlines, the ant colony hauled the stiffened lizard and the quieted acorn down the mountain slope, into the deep, warm subterranean storehouses beneath the ancient oak. They placed Sable near the subterranean spring where geothermal vapor rose gently through the roots."
         },
         {
           "type": "paragraph",
-          "text": "For two days Koro did not leave Kagachi's side. On the third morning, as soft flakes of regular snow began to carpet the forest floor outside, Kagachi's golden eye slowly opened. His blue tail flickered with life."
+          "text": "For two days Bram did not leave Sable's side. On the third morning, as soft flakes of real snow began to carpet the forest floor outside, Sable's golden eye slowly opened. His blue tail flickered with life."
         },
         {
           "type": "paragraph",
-          "text": "\"You are awake,\" Koro whispered, resting his cap against the lizard's flank."
+          "text": "\"You are awake,\" Bram whispered, resting his cap against the lizard's flank."
         },
         {
           "type": "paragraph",
-          "text": "\"The snow has come,\" Kagachi murmured softly. \"The real snow. Not the bitter frost of fear, but the blanket God sends to keep the seeds warm while they wait.\""
+          "text": "\"The snow has come,\" Sable murmured softly. \"The real snow. Not the bitter frost of fear, but the quiet blanket that keeps the seeds warm while they wait.\""
         },
         {
           "type": "paragraph",
-          "text": "Koro nestled deep into the humus between the oak roots, alongside Tsumugi and the ant builders. For the first time, he was not afraid of the winter darkness. He knew that the one who created the seasons would not forget a single sprout when the morning of spring arrived."
+          "text": "Bram nestled deep into the leaf-mold between the oak roots, alongside Thistle and the ant builders. For the first time, he was not afraid of the dark months ahead. Even the cold earth, he saw now, could be a place of shelter—waiting quietly until spring found its way back to the roots."
         }
       ]
     },
     "ja": {
       "title": "緑の芽の守り手",
       "subtitle": "どんぐりとニホントカゲ、そして冬の森の小さな冒険",
-      "lead": "奥羽の山並みに抱かれた静流の谷。古木ミズナラの根元で、小さなどんぐりのころは、なぜ森の生き物たちが冬の霜を恐れるのか不思議に思っていました。しかし、思いがけない早霜が吹き荒れたとき、ころは本当の勇気と自己犠牲の温もりを知ることになります。",
+      "lead": "奥羽の山並みに抱かれた静流の谷。古木ミズナラの根元で、小さなどんぐりのころは、なぜ森の生き物たちが冬の霜を恐れるのか不思議に思っていました。しかし、思いがけない早霜が吹き荒れたとき、ころは本当の勇気と無償の温もりを知ることになります。",
       "metaTitle": "緑の芽の守り手 | 児童文学 | Petalwake Studios",
       "metaDescription": "ブナとミズナラの深い森を舞台に、どんぐりとトカゲの自己犠牲的な友情、真の勇気、そして春を待つ希望を描く児童文学。",
       "contemplationPrompt": "恐れからすべてを自分の力でコントロールしようとして、かえって大切なものを見失いそうになったことはありませんか。",
@@ -165,11 +159,6 @@
           "text": "岩陰から現れたのは、カガチでした。変温動物であるトカゲにとって、氷点下の風のなかを走ることは死を意味します。冷え切った手足は枯れ枝のように強張り、心臓の鼓動は今にも止まりそうでした。それでもカガチは凍った岩肌を這い、ころのいる裂け目へと辿り着きました。そして、凍えそうな小さなどんぐりの体の上に、自らの冷えゆく体をすっぽりと被せ、凍てつく突風からころの殻をかばい続けたのです。"
         },
         {
-          "type": "pullquote",
-          "text": "友のために自分の命を捨てること、これ以上に大きな愛はない。",
-          "attribution": "ヨハネによる福音書 15章13節（『聖書 新共同訳』）"
-        },
-        {
           "type": "paragraph",
           "text": "風は夜通し叫び声をあげて尾根を越えていきました。カガチの体温が次第に失われていくのを感じながら、ころの心の真ん中にある小さな命の核が、魔法の力ではなく、熱い涙によって震えました。カガチの美しい青い尾は、冬の夕暮れのように白く褪せていました。恐れから森の季節を操ろうとした自分の幼さが、もっとも優しい友を命の危機に晒してしまったのだと、ころは初めて悟りました。"
         },
@@ -195,11 +184,11 @@
         },
         {
           "type": "paragraph",
-          "text": "「ああ、雪が降ったんだね」カガチは静かに呟きました。「恐れの霜ではない、本当の雪だ。神様が、土の中で待つ命を凍えさせないように届けてくださる、温かな白い毛布だよ。」"
+          "text": "「ああ、雪が降ったんだね」カガチは静かに呟きました。「恐れの霜ではない、本当の雪だ。土の中で待つ命が凍えないように、静かに包んでくれる温かな白い毛布だよ。」"
         },
         {
           "type": "paragraph",
-          "text": "ころは、ツムギやアリの仲間たちとともに、深い腐葉土のなかに静かに身を沈めました。もはや冬の暗闇を恐れる心はありませんでした。季節を定められた創造主が、春の朝が来るとき、どんな小さな芽のことも決して見落としはしないのだと知っていたからです。"
+          "text": "ころは、ツムギやアリの仲間たちとともに、深い腐葉土のなかに静かに身を沈めました。もはや冬の暗闇を恐れる心はありませんでした。暗い土の下もまた、春を待つあいだの確かな守りなのだと、今は知っていたからです。"
         }
       ]
     }

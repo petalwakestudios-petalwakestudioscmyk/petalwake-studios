@@ -175,8 +175,8 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 			ja: 'ISHIは、Petalwake Studiosが生み出したオリジナルの寓話的なコンセプトから始まりました。現在公開中のプロローグ01は、今後の本制作において独立系のアーティストやクリエイターとの協働を目指しながら、物語や空気感、ビジュアルの方向性を伝えるためのAI支援コンセプト版です。初期開発の過程では、対話表現の検討、物語をSFの世界観へ発展させる過程、そして開発ビジュアルの制作に生成AIツールを使用しています。制作はAIに任せた自動的なものではなく、物語、テーマ、登場人物、トーン、世界観の整合性、ビジュアル表現について、Petalwakeが繰り返し方向性を示し、生成された内容を選び、却下し、修正しながら進めています。AIは対話表現の発展に大きく関わり、現在の開発ビジュアルはAIによって生成されていますが、作品全体のクリエイティブディレクションと最終的な判断はPetalwakeが行っています。',
 		},
 		creativeOrigin: {
-			en: 'Human-originated: The biblical motif (David and Goliath) and science-fiction concept originated with the human creator.',
-			ja: '人間による発案：聖書のモチーフ（ダビデとゴリアテ）とSFコンセプトは人間の制作者が生み出しました。',
+			en: 'Human-originated: An original allegorical science-fiction concept created by Petalwake, with early themes echoing the biblical motif of David and Goliath.',
+			ja: '人間による発案：Petalwakeによるオリジナルの寓話的SFコンセプトから生まれ、初期構想にはダビデとゴリアテの聖書的モチーフの響きを含んでいます。',
 		},
 		writingScriptProcess: {
 			en: 'Substantially AI-assisted script creation during early development, subsequently modified by the creator.',
@@ -236,20 +236,20 @@ export const WORK_DISCLOSURES: Record<string, WorkDisclosure> = {
 		},
 		labels: ['ai-assisted'],
 		summary: {
-			en: "Based on original stories and concepts by the studio founder, substantially adapted with generative AI to fit the collection's narrative arc; cover art and Japanese editions are also AI-assisted.",
-			ja: 'スタジオ創設者の原案をもとに生成AIを用いて作品集の構成に合わせて大幅に脚色・展開した作品です（表紙イラストおよび日本語版にもAI支援を使用・日本語は独立校閲前）。',
+			en: 'Based on original stories and concepts by the studio founder, substantially developed with AI assistance and edited so each story stands on its own; cover art and Japanese editions are also AI-assisted.',
+			ja: 'スタジオ創設者の原案をもとにAI支援で物語を展開し、それぞれが独立した文学作品として読めるよう編集しています（表紙イラストおよび日本語版にもAI支援を使用・日本語は独立校閲前）。',
 		},
 		expandedDescription: {
-			en: "These literary works originated from original stories and poems written by the studio founder. The founder provided AI with the source material and requested adaptations to develop their presentation and fit the collection's broader narrative. The adaptations were not extensively supervised or individually rewritten line-by-line by hand, and the Japanese editions were prepared with AI-assisted translation awaiting independent native review.",
-			ja: 'これらの文学作品は、スタジオ創設者が書き留めたオリジナルの物語や詩から始まりました。創設者が原案をAIに提供し、作品集全体の文脈に合わせて表現を発展・調和させる脚色を依頼しています。細部の表現を一行ずつ手作業で書き直したものではなく、日本語版もAI翻訳支援を用いて作成されており、日本語話者による独立した校閲はまだ経ていません。',
+			en: 'These fictional works originated from original stories and poems written by the studio founder. Generative AI tools assisted in drafting the prose from the founder’s source material, followed by editorial revision for narrative independence. Japanese editions were prepared with AI-assisted translation awaiting independent native review.',
+			ja: 'これらの創作物語は、スタジオ創設者が書き留めたオリジナルの物語や詩から始まりました。創設者の原案をもとにAI支援を用いて草稿を起こし、各作品が独立した物語として立つように編集を加えています。日本語版もAI翻訳支援を用いて作成されており、日本語話者による独立した校閲はまだ経ていません。',
 		},
 		creativeOrigin: {
 			en: 'Human-originated: Original story concepts and source material written by the studio founder.',
 			ja: '人間による発案：スタジオ創設者によるオリジナルの物語構想および着想原案。',
 		},
 		writingScriptProcess: {
-			en: "AI-assisted literary adaptation to fit Petalwake's broader collection narrative.",
-			ja: '作品集全体の文脈に合わせたAI支援による脚色と展開。',
+			en: 'AI-assisted drafting from founder source material, refined editorially so each story speaks through narrative.',
+			ja: '創設者の原案をもとにAI支援で起稿し、物語そのものが語る形へと編集。',
 		},
 		visualProduction: {
 			en: 'AI-generated cover illustrations under human creative direction.',

@@ -268,7 +268,20 @@ test('editorial catalog matches content/stories/*.json and preserves required pu
 
 	// 3. Beyond the Night collection is removed from public collections
 	assert.equal(STORY_COLLECTIONS['beyond-the-night'], undefined, 'beyond-the-night must not be in public collections');
-	assert.ok(STORY_COLLECTIONS['the-wonder-of-grace'], 'the-wonder-of-grace must be the active collection');
+	assert.ok(
+		STORY_COLLECTIONS['the-wonder-of-grace'],
+		'the-wonder-of-grace must be the active collection',
+	);
+	assert.deepEqual(
+		STORY_COLLECTIONS['the-wonder-of-grace'].storySlugs,
+		[
+			'the-pilgrim-of-the-eighth-station',
+			'the-keeper-of-the-green-sprout',
+			'the-constellation-of-empty-cups',
+			'the-shoot-beneath-the-frost',
+			'the-petal-and-the-current',
+		],
+	);
 
 	// 4. Draft/archived stories are not in STORIES_LIST or getAllStorySlugs
 	for (const slug of archivedSlugs) {
@@ -280,6 +293,27 @@ test('editorial catalog matches content/stories/*.json and preserves required pu
 		assert.ok(archived, `archived story ${slug} must be readable`);
 		assert.ok(archived.content.en.title.length > 0);
 		assert.ok(archived.content.ja.title.length > 0);
+	}
+});
+
+test('Tier 1 published fiction/poetry stand independently without Discover Hope funneling or pasted CSB/新共同訳 sermon pullquotes', () => {
+	for (const story of STORIES_LIST) {
+		if (story.format === 'reflection') {
+			assert.equal(story.collectionId, undefined, 'Non-fiction reflection must be classified outside fiction collections');
+			continue;
+		}
+		assert.equal(story.discoverHopeId, undefined, `${story.slug} (${story.format}) must not declare discoverHopeId`);
+		for (const loc of ['en', 'ja']) {
+			const pullquotes = story.content[loc].blocks.filter((b) => b.type === 'pullquote');
+			for (const pq of pullquotes) {
+				const attr = pq.attribution ?? '';
+				assert.doesNotMatch(
+					attr,
+					/\((?:CSB|『聖書 新共同訳』)\)/,
+					`${story.slug} (${loc}) must not attach CSB/新共同訳 Bible pullquote sermon blocks`,
+				);
+			}
+		}
 	}
 });
 

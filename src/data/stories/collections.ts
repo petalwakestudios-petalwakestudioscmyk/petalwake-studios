@@ -8,12 +8,12 @@ export const STORY_COLLECTIONS: Record<string, StoryCollection> = {
 			ja: '特集: 恵みの驚き',
 		},
 		subtitle: {
-			en: 'Stories of surrender, unearned rest, and new life',
-			ja: '自力への執着を手放し、思いがけない恵みに出会う物語',
+			en: 'Stories of quiet endurance, unearned kindness, and unexpected light',
+			ja: '手放すこと、惜しみない親切、そして静かな光に出会う物語',
 		},
 		description: {
-			en: 'From mountain pilgrim trails and Tokyo alleys to deep cedar forests, these original stories explore what happens when human striving ends and Christ’s grace meets us in our weakness.',
-			ja: '山深い巡礼路から東京の街角、そして深い原生林まで。人間の力みが尽きた場所で、キリストの恵みが弱さを包み込む瞬間を描く作品集。',
+			en: 'From northern snow country and mountain trails to restless cities, these stories trace ordinary people learning to release control and receive unmerited kindness.',
+			ja: '雪深い山里から雨の街角、冬の森まで。力みを手放した先で、思いがけない親切や静かな光に出会う物語を収めた作品集。',
 		},
 		leadStorySlug: 'the-pilgrim-of-the-eighth-station',
 		storySlugs: [
@@ -22,7 +22,6 @@ export const STORY_COLLECTIONS: Record<string, StoryCollection> = {
 			'the-constellation-of-empty-cups',
 			'the-shoot-beneath-the-frost',
 			'the-petal-and-the-current',
-			'from-familiarity-to-grace',
 		],
 	},
 };
@@ -35,7 +34,7 @@ export const STORY_FORMAT_INFOS: Record<StoryFormat, StoryFormatInfo> = {
 			ja: '短編小説',
 		},
 		description: {
-			en: 'Imaginative literary fiction exploring memory, longing, and grace.',
+			en: 'Literary fiction exploring memory, longing, endurance, and human quietness.',
 			ja: '心の機微と日常の情景を描く短編小説。',
 		},
 	},
@@ -46,7 +45,7 @@ export const STORY_FORMAT_INFOS: Record<StoryFormat, StoryFormatInfo> = {
 			ja: '随筆',
 		},
 		description: {
-			en: 'Reflective prose on memory, coastlines, and faith in ordinary hours.',
+			en: 'Reflective prose on memory, coastlines, and ordinary hours.',
 			ja: '記憶や場所、日々の思索を綴るエッセイ。',
 		},
 	},
@@ -57,7 +56,7 @@ export const STORY_FORMAT_INFOS: Record<StoryFormat, StoryFormatInfo> = {
 			ja: '詩',
 		},
 		description: {
-			en: 'Verse for contemplation, unspoken grief, and rest.',
+			en: 'Verse for contemplation, unspoken grief, and quiet persistence.',
 			ja: '沈黙と祈りのあいだにある言葉。',
 		},
 	},
@@ -68,19 +67,19 @@ export const STORY_FORMAT_INFOS: Record<StoryFormat, StoryFormatInfo> = {
 			ja: '語り',
 		},
 		description: {
-			en: 'Personal recollections of vulnerability, ordinary mercy, and hope.',
-			ja: '迷いと出会いを率直に分かち合う個人的な記録。',
+			en: 'Character-driven narratives of vulnerability and ordinary kindness.',
+			ja: '迷いと出会いを静かに描く語りの記録。',
 		},
 	},
 	novella: {
 		id: 'novella',
 		label: {
-			en: 'Historical Fiction',
-			ja: '歴史物語',
+			en: 'Novella',
+			ja: '中編小説',
 		},
 		description: {
-			en: 'Reimagined encounters exploring the warmth and gravity of Jesus.',
-			ja: '歴史の情景とイエスの温もりに迫る物語。',
+			en: 'Longer fiction lingering with grief, moral tension, and hard-won mercy.',
+			ja: '人物の歩みと再生を丁寧にたどる中編小説。',
 		},
 	},
 	'childrens-fantasy': {
@@ -90,19 +89,19 @@ export const STORY_FORMAT_INFOS: Record<StoryFormat, StoryFormatInfo> = {
 			ja: '児童文学',
 		},
 		description: {
-			en: 'Woodland wonders, sacrificial friendship, and adventure for young readers and families.',
-			ja: '豊かな自然のなかで紡がれる、自己犠牲と友情、冒険の物語。',
+			en: 'Woodland wonders, loyal friendship, and quiet courage for young readers and families.',
+			ja: '豊かな自然のなかで紡がれる、友情と勇気、冒険の物語。',
 		},
 	},
 	reflection: {
 		id: 'reflection',
 		label: {
-			en: 'Reflection & Memoir',
-			ja: '手記・証し',
+			en: 'Personal Testimony & Reflection',
+			ja: '個人の信仰の証し・手記',
 		},
 		description: {
-			en: 'Honest personal testimonies and spiritual reflections on grace and repentance.',
-			ja: '信仰と恵みの実感を率直に綴る個人的な手記と思索。',
+			en: 'Transparent non-fiction personal testimonies and spiritual reflections.',
+			ja: '実際の人生経験と信仰の歩みに基づく非フィクションの手記・随想。',
 		},
 	},
 };

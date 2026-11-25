@@ -434,73 +434,65 @@ test('The Last Winter (EN/JA) and ISHI implement the Story -> Reflection -> Chri
 	assert.match(film.aboutStory, /Forgiveness does not undo the past\. It changes what we carry forward from it\./);
 	assert.equal(film.reflectionQuestion, 'What do you do with the parts of your own story that cannot be undone?');
 
-	// English section ordering: Story -> Watch -> Themes -> Threads -> Beyond the story -> Reflection -> ReflectionCTA -> Visual -> Behind the film
-	const enChristianIndex = enLastWinter.indexOf('class="film-chapter project-christian"');
-	const enReflectionIndex = enLastWinter.indexOf('class="film-chapter project-reflection"');
-	const enCtaIndex = enLastWinter.indexOf('<ReflectionCTA');
+	// English section ordering: Visual -> Behind the film -> Reflection -> Continue exploring -> ReflectionCTA
 	const enVisualIndex = enLastWinter.indexOf('class="film-chapter project-visual"');
 	const enProductionIndex = enLastWinter.indexOf('class="film-chapter project-production"');
+	const enReflectionIndex = enLastWinter.indexOf('class="film-chapter project-reflection"');
+	const enContinueIndex = enLastWinter.indexOf('class="film-chapter film-continue"');
+	const enCtaIndex = enLastWinter.indexOf('<ReflectionCTA');
 	assert.ok(
-		enChristianIndex > 0 &&
-			enChristianIndex < enReflectionIndex &&
-			enReflectionIndex < enCtaIndex &&
-			enCtaIndex < enVisualIndex &&
-			enVisualIndex < enProductionIndex,
-		'Expected English The Last Winter sections to follow Beyond the story -> Reflection -> ReflectionCTA -> Visual -> Behind the film',
+		enVisualIndex > 0 &&
+			enVisualIndex < enProductionIndex &&
+			enProductionIndex < enReflectionIndex &&
+			enReflectionIndex < enContinueIndex &&
+			enContinueIndex < enCtaIndex,
+		'Expected English The Last Winter sections to follow Visual -> Behind the film -> Reflection -> Continue exploring -> ReflectionCTA',
 	);
-	assert.match(enLastWinter, /<em>The Last Winter<\/em> is a story about something deeply human: living with what cannot be\s+undone\./);
-	assert.doesNotMatch(enLastWinter, /not a direct biblical allegory/i);
-	assert.match(enLastWinter, /Romans 5:8 \(CSB\)/);
-	assert.match(enLastWinter, /Ephesians 4:32; Colossians 3:13/);
-	assert.match(enLastWinter, /Psalm 103:10–12/);
-	assert.match(enLastWinter, /Discover the hope found in Jesus Christ/);
-	assert.match(enLastWinter, /Did something in this story stay with you\?/);
+	assert.equal(enLastWinter.includes('class="film-chapter project-christian"'), false, 'EN film page must not render post-film Christian exposition sermon');
+	assert.match(enLastWinter, /includeDiscoverHope=\{false\}/);
+	assert.match(enLastWinter, /Did something in this film stay with you\?/);
 
-	// Japanese narrative chronology, editorial Christian bridge, and section ordering
+	// Japanese narrative chronology and clean section ordering
 	assert.match(ja.film.logline, /召集令状が引き裂いた日々、裏切りの告白/);
 	assert.doesNotMatch(ja.film.logline, /新しい妻/);
 	assert.equal(ja.film.synopsis.length, 5);
 	assert.match(ja.film.synopsis.join('\n'), /結婚指輪を手元に残し/);
 	assert.match(ja.film.synopsis.join('\n'), /墓の足元の土から、小さなクロッカスの花が芽吹きます/);
-	assert.equal(ja.film.faithEyebrow, '物語のその先へ');
-	assert.equal(ja.film.faithHeading, '赦し、責任、そして恵み');
-	assert.doesNotMatch(ja.film.faithOne, /聖書の出来事を直接なぞる寓話ではありません/);
-	assert.match(ja.film.faithBeforeScripture.join('\n'), /水に流す/);
-	assert.match(ja.film.faithBeforeScripture.join('\n'), /聖書が語る「罪」とは/);
-	assert.match(ja.film.faithBeforeScripture.join('\n'), /神からの「恵み」/);
-	assert.match(ja.film.faithTwo, /「悔い改め」/);
-	assert.match(ja.film.faithAfterScripture.join('\n'), /輪廻転生や自然への回帰、あるいは故人が「記憶のなかに生き続ける」といった慰めにとどまるものでもありません/);
-	assert.match(ja.film.faithAfterScripture.join('\n'), /死から身体をもってよみがえられたイエス・キリストの「復活」/);
+	assert.equal('faithHeading' in ja.film, false, 'Archived Beyond the story copy must not remain active on ja.film');
 
-	const jaChristianIndex = jaLastWinter.indexOf('class="film-chapter project-christian"');
-	const jaReflectionIndex = jaLastWinter.indexOf('class="film-chapter project-reflection"');
-	const jaCtaIndex = jaLastWinter.indexOf('<ReflectionCTA');
 	const jaVisualIndex = jaLastWinter.indexOf('class="film-chapter project-visual"');
 	const jaProductionIndex = jaLastWinter.indexOf('class="film-chapter project-production"');
+	const jaReflectionIndex = jaLastWinter.indexOf('class="film-chapter project-reflection"');
+	const jaContinueIndex = jaLastWinter.indexOf('class="film-chapter film-continue"');
+	const jaCtaIndex = jaLastWinter.indexOf('<ReflectionCTA');
 	assert.ok(
-		jaChristianIndex > 0 &&
-			jaChristianIndex < jaReflectionIndex &&
-			jaReflectionIndex < jaCtaIndex &&
-			jaCtaIndex < jaVisualIndex &&
-			jaVisualIndex < jaProductionIndex,
-		'Expected Japanese The Last Winter sections to follow Beyond the story -> Reflection -> ReflectionCTA -> Visual -> Behind the film',
+		jaVisualIndex > 0 &&
+			jaVisualIndex < jaProductionIndex &&
+			jaProductionIndex < jaReflectionIndex &&
+			jaReflectionIndex < jaContinueIndex &&
+			jaContinueIndex < jaCtaIndex,
+		'Expected Japanese The Last Winter sections to follow Visual -> Behind the film -> Reflection -> Continue exploring -> ReflectionCTA',
 	);
+	assert.equal(jaLastWinter.includes('class="film-chapter project-christian"'), false, 'JA film page must not render post-film Christian exposition sermon');
+	assert.match(jaLastWinter, /includeDiscoverHope=\{false\}/);
 
-	// ISHI Beneath the story / 物語の奥にあるもの bridge
+	// Removed post-film reflection essay is safely archived off public film routes
+	const filmArchive = await readFile(new URL('../src/data/film-reflections-archive.ts', import.meta.url), 'utf8');
+	assert.match(filmArchive, /Forgiveness, responsibility, and grace/);
+	assert.match(filmArchive, /Romans 5:8 \(CSB\)/);
+	assert.match(filmArchive, /ローマの信徒への手紙 5章8節/);
+
+	// ISHI creative navigation + optional collapsed Creative Notes (no preachy David & Goliath bridge)
 	const ishiEndIndex = ishiProject.search(/class="ishi-project__end\b/);
-	const ishiBridgeIndex = ishiProject.search(/class="ishi-project__bridge\b/);
+	const ishiExploreIndex = ishiProject.search(/class="ishi-explore\b/);
 	const ishiDisclosureIndex = ishiProject.indexOf('<CreativeProcessDisclosure');
 	assert.ok(
-		ishiEndIndex > 0 && ishiEndIndex < ishiBridgeIndex && ishiBridgeIndex < ishiDisclosureIndex,
-		'Expected ISHI bridge to appear after the manga end section and before disclosures',
+		ishiEndIndex > 0 && ishiEndIndex < ishiExploreIndex && ishiExploreIndex < ishiDisclosureIndex,
+		'Expected ISHI creative exploration section to appear after the manga end section and before disclosures',
 	);
-	assert.match(ishiProject, /Beneath the story/);
-	assert.match(ishiProject, /Courage, faith, and a greater hope/);
-	assert.match(ishiProject, /early echoes of the biblical account of David and Goliath/);
-	assert.match(ishiProject, /物語の奥にあるもの/);
-	assert.match(ishiProject, /小さな者、恐れ、そして大いなる希望/);
-	assert.match(ishiProject, /ダビデとゴリアテ/);
-	assert.match(ishiProject, /自己啓発のメッセージへと向かうのではありません/);
+	assert.equal(ishiProject.includes('class="ishi-project__bridge'), false, 'ISHI must not render the post-manga David & Goliath sermonette');
+	assert.match(ishiProject, /class="ishi-notes-disclosure"/);
+	assert.match(ishiProject, /includeDiscoverHope=\{false\}/);
 });
 
 test('full-site dev sweep: zero broken internal links, exact single H1, valid hreflang, and safe 404 across dist', async () => {
@@ -646,13 +638,19 @@ test('unified QA & declutter integration: grouped navigation, visible crisis inf
 	assert.match(styles, /html\[data-theme="dark"\] \.about-page__section--closing \.trust-safety-disclosure__card/);
 	assert.match(styles, /html\[data-theme="dark"\] \.about-page__section--closing \.trust-safety-disclosure__summary/);
 
-	// 4. StoryReadingView uses one-line byline, inline copy fallback, single primary Write to us CTA, and subordinate related stories
+	// 4. StoryReadingView uses one-line byline, inline copy fallback, creative continuation first, and optional conversation CTA (Discover Hope gated on reflection)
 	assert.match(storyViewSource, /story-reading__byline/);
 	assert.doesNotMatch(storyViewSource, /story-reading__imprint-kicker/);
 	assert.doesNotMatch(storyViewSource, /window\.prompt\(/);
 	assert.match(storyViewSource, /data-copy-fallback/);
-	assert.match(storyViewSource, /story-reading__bridge-card--primary/);
-	assert.match(storyViewSource, /story-reading__related--subordinate/);
+	assert.match(storyViewSource, /story-reading__continue/);
+	assert.match(storyViewSource, /story-reading__explore-nav/);
+	assert.match(storyViewSource, /story-reading__bridge-card/);
+	assert.ok(
+		storyViewSource.indexOf('story-reading__continue') < storyViewSource.indexOf('story-reading__bridge-card'),
+		'Creative continuation must precede the optional conversation card on StoryReadingView',
+	);
+	assert.match(storyViewSource, /story\.format === 'reflection'/);
 
 	// 5. SITE_SETTINGS defaults match approved toggles
 	const settings = JSON.parse(settingsJson);

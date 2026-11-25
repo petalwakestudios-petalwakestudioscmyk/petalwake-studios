@@ -60,17 +60,15 @@ const readerCopy = {
 		readerLabel: 'ISHI manga',
 		progressLabel: 'Reading progress',
 		endLabel: 'End of story',
-		bridgeEyebrow: 'Beneath the story',
-		bridgeHeading: 'Courage, faith, and a greater hope',
-		bridgeBody1:
-			'ISHI begins with an ancient kind of question: what happens when someone small, overlooked, and afraid has to stand before overwhelming power?',
-		bridgeBody2:
-			'Beneath its science-fiction setting, the prologue carries early echoes of the biblical account of David and Goliath—a story in which apparent weakness confronts impossible strength, and where the deeper question is not merely who is strongest, but what one trusts when fear is real. Because this is only the prologue, those themes are only beginning to emerge and will unfold more fully as ISHI continues.',
-		bridgeBody3:
-			'In Christian faith, that question ultimately points beyond human strength or self-belief. The deeper message of Scripture is not simply that we must find hidden power within ourselves to defeat every giant, but that God sees those the world overlooks and meets human weakness with His own faithfulness, mercy, and saving power—most fully revealed in Jesus Christ.',
-		bridgeBody4:
-			'If you would like to explore the Christian hope beneath Petalwake’s stories, you can visit Discover Hope whenever you are ready.',
-		bridgeCta: 'Discover the hope found in Jesus Christ',
+		continueEyebrow: 'Continue Exploring',
+		continueHeading: 'More from Petalwake Studios',
+		continueManga: 'Manga Directory',
+		continueArtwork: 'Featured Artwork',
+		continueFilm: 'Watch The Last Winter',
+		continueStories: 'Read Stories & Poetry',
+		notesSummary: 'Creative Notes · Early Influences',
+		notesBody:
+			'Prologue 01 focuses on atmosphere, tension, and character perspective. In early conceptual development, themes of courage and standing before overwhelming strength—including echoes of the biblical David and Goliath motif alongside classic science-fiction isolation—helped inspire the premise, while the series stands on its own as a developing sci-fi work.',
 	},
 	ja: {
 		back: ishiCopy.ja.backToFeatured,
@@ -101,17 +99,15 @@ const readerCopy = {
 		readerLabel: 'ISHI 漫画',
 		progressLabel: '読書位置',
 		endLabel: '物語の終わり',
-		bridgeEyebrow: '物語の奥にあるもの',
-		bridgeHeading: '小さな者、恐れ、そして大いなる希望',
-		bridgeBody1:
-			'『ISHI』のプロローグは、古くから繰り返されてきたひとつの問いから始まります。小さく、誰にも顧みられず、恐れを抱えた存在が、圧倒的な力の前に立たされたとき、いったい何が起こるのかという問いです。',
-		bridgeBody2:
-			'SFという世界観の奥には、旧約聖書に記された「ダビデとゴリアテ」の物語――誰もが恐れる巨人の前に、まだ若い羊飼いのダビデが立ち向かった出来事――の初期の響きが重ねられています。そこで問われているのは、単にどちらが強いかということではなく、逃れようのない恐れを前にしたとき、人は何をよりどころとして立つのかということです。このプロローグはまだ物語の入り口にすぎず、その奥にあるテーマは『ISHI』がこれから進むにつれて、少しずつ姿を現していきます。',
-		bridgeBody3:
-			'キリスト教の信仰において、この問いは最終的に「自分の内なる力を信じればどんな巨人にも勝てる」といった自己啓発のメッセージへと向かうのではありません。聖書が語る希望は、世の中で見過ごされている小さな者に目を留め、人間の弱さや恐れのただ中にご自身の誠実さと救いの力をもって関わってくださる神――そしてイエス・キリストにおいて最も深く現された神の愛と希望――へと向けられています。',
-		bridgeBody4:
-			'もしPetalwakeの物語の根底にあるキリスト教の希望について知ってみたいと思われたときは、いつでも「希望を見つける」のページをご覧ください。',
-		bridgeCta: 'イエス・キリストが与える希望について知る',
+		continueEyebrow: 'さらに作品を見る',
+		continueHeading: 'Petalwake Studiosの他の作品',
+		continueManga: '漫画一覧へ',
+		continueArtwork: 'アートワークを見る',
+		continueFilm: '短編映画『The Last Winter』',
+		continueStories: '物語・詩を読む',
+		notesSummary: '制作ノート · 着想の背景',
+		notesBody:
+			'プロローグ01は、SF世界の空気感や登場人物の視点そのものを味わう入り口として構成しています。初期構想の段階では、SF的な孤独感とあわせて、圧倒的な力の前に立つ勇気という視点から旧約聖書「ダビデとゴリアテ」のモチーフも着想の参考のひとつとなりましたが、物語は一つのSF作品として独立して展開していきます。',
 	},
 };
 ---
@@ -310,25 +306,29 @@ const readerCopy = {
 			</div>
 		</section>
 
-		<section class="ishi-project__bridge ishi-beneath" aria-labelledby="ishi-bridge-title" data-reveal>
-			<p class="eyebrow" style="color: var(--color-accent-amber);" data-reader-copy-key="bridgeEyebrow">
-				{readerCopy[language].bridgeEyebrow}
+		<section class="ishi-explore" aria-labelledby="ishi-explore-title" data-reveal>
+			<p class="eyebrow" style="color: var(--color-accent-amber);" data-reader-copy-key="continueEyebrow">
+				{readerCopy[language].continueEyebrow}
 			</p>
-			<div class="ishi-project__bridge-content">
-				<h2 id="ishi-bridge-title" data-reader-copy-key="bridgeHeading">{readerCopy[language].bridgeHeading}</h2>
-				<p data-reader-copy-key="bridgeBody1">{readerCopy[language].bridgeBody1}</p>
-				<p data-reader-copy-key="bridgeBody2">{readerCopy[language].bridgeBody2}</p>
-				<p data-reader-copy-key="bridgeBody3">{readerCopy[language].bridgeBody3}</p>
-				<p data-reader-copy-key="bridgeBody4">{readerCopy[language].bridgeBody4}</p>
-				<a
-					class="button button--primary"
-					style="margin-top: 16px;"
-					href={language === 'ja' ? '/ja/discover-hope/' : '/discover-hope/'}
-					data-ishi-discover-hope-link
-				>
-					<span data-reader-copy-key="bridgeCta">{readerCopy[language].bridgeCta}</span> <span aria-hidden="true">↗</span>
+			<h2 id="ishi-explore-title" data-reader-copy-key="continueHeading">{readerCopy[language].continueHeading}</h2>
+			<div class="ishi-explore__links">
+				<a class="button button--primary" href={language === 'ja' ? '/ja/manga/' : '/manga/'} data-ishi-explore-link="manga">
+					<span data-reader-copy-key="continueManga">{readerCopy[language].continueManga}</span> <span aria-hidden="true">→</span>
+				</a>
+				<a class="button button--quiet on-dark" href={language === 'ja' ? '/ja/artwork/' : '/artwork/'} data-ishi-explore-link="artwork">
+					<span data-reader-copy-key="continueArtwork">{readerCopy[language].continueArtwork}</span> <span aria-hidden="true">↗</span>
+				</a>
+				<a class="button button--quiet on-dark" href={language === 'ja' ? '/ja/work/the-last-winter/' : '/work/the-last-winter/'} data-ishi-explore-link="film">
+					<span data-reader-copy-key="continueFilm">{readerCopy[language].continueFilm}</span> <span aria-hidden="true">↗</span>
+				</a>
+				<a class="button button--quiet on-dark" href={language === 'ja' ? '/ja/stories/' : '/stories/'} data-ishi-explore-link="stories">
+					<span data-reader-copy-key="continueStories">{readerCopy[language].continueStories}</span> <span aria-hidden="true">↗</span>
 				</a>
 			</div>
+			<details class="ishi-notes-disclosure">
+				<summary data-reader-copy-key="notesSummary">{readerCopy[language].notesSummary}</summary>
+				<p data-reader-copy-key="notesBody">{readerCopy[language].notesBody}</p>
+			</details>
 		</section>
 
 		<CreativeProcessDisclosure
@@ -387,23 +387,36 @@ const readerCopy = {
 			sourcePath={language === 'ja' ? '/ja/featured-work/ishi/' : ISHI_PATH}
 			sourceSlug="ishi"
 			dynamicIshiLanguage={true}
+			includeDiscoverHope={false}
+			secondaryHrefByLocale={{ en: '/manga/', ja: '/ja/manga/' }}
+			secondaryLabelByLocale={{ en: 'Browse Manga Directory', ja: '漫画一覧へ戻る' }}
 		/>
 	</div>
 </main>
 
 <script>
 	const root = document.querySelector<HTMLElement>('.ishi-project');
-	const bridgeLink = document.querySelector<HTMLAnchorElement>('[data-ishi-discover-hope-link]');
 	const lettersLink = document.querySelector<HTMLAnchorElement>('[data-ishi-letters-link]');
 	const featuredLink = document.querySelector<HTMLAnchorElement>('[data-ishi-featured-link]');
 	const collaborateLink = document.querySelector<HTMLAnchorElement>('[data-ishi-collaborate-link]');
+	const exploreLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-ishi-explore-link]')];
 	const pixivLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-pixiv-external-link]')];
 	const copyData = root?.dataset.readerCopy ? JSON.parse(root.dataset.readerCopy) as Record<'en' | 'ja', Record<string, string>> : undefined;
 
+	const exploreRoutes: Record<string, Record<'en' | 'ja', string>> = {
+		manga: { en: '/manga/', ja: '/ja/manga/' },
+		artwork: { en: '/artwork/', ja: '/ja/artwork/' },
+		film: { en: '/work/the-last-winter/', ja: '/ja/work/the-last-winter/' },
+		stories: { en: '/stories/', ja: '/ja/stories/' },
+	};
+
 	const syncBridgeLocale = (lang: 'en' | 'ja') => {
 		const ishiSourcePage = lang === 'ja' ? '/ja/featured-work/ishi/' : '/featured-work/ishi/';
-		if (bridgeLink) {
-			bridgeLink.setAttribute('href', lang === 'ja' ? '/ja/discover-hope/' : '/discover-hope/');
+		for (const link of exploreLinks) {
+			const target = link.dataset.ishiExploreLink;
+			if (target && exploreRoutes[target]) {
+				link.setAttribute('href', exploreRoutes[target][lang]);
+			}
 		}
 		if (lettersLink) {
 			lettersLink.setAttribute(

@@ -61,10 +61,10 @@ test('all 12 artwork entries use restored WebP assets, approved references, and 
 	}
 
 	const byId = new Map(ARTWORK.map((item) => [item.id, item]));
-	assert.equal(byId.get('little-lights-04')?.scriptureReference, 'Lamentations 3:22–24');
-	assert.equal(byId.get('little-lights-04')?.scriptureReferenceJa, '哀歌 3章22–24節');
-	assert.equal(byId.get('eternal-light-07')?.scriptureReference, 'Psalm 46:1');
-	assert.equal(byId.get('eternal-light-07')?.scriptureReferenceJa, '詩編 46編2節');
+	assert.equal(byId.get('little-lights-04')?.scriptureReference, undefined);
+	assert.equal(byId.get('little-lights-04')?.scriptureReferenceJa, undefined);
+	assert.equal(byId.get('eternal-light-07')?.scriptureReference, undefined);
+	assert.equal(byId.get('eternal-light-07')?.scriptureReferenceJa, undefined);
 	assert.equal(byId.get('eternal-light-09')?.scriptureReference, 'Proverbs 3:5–6');
 	assert.equal(byId.get('eternal-light-09')?.scriptureReferenceJa, '箴言 3章5–6節');
 	assert.equal(byId.get('little-lights-12')?.scriptureReference, 'Philippians 4:6');

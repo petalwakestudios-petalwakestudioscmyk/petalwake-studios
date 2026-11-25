@@ -15,10 +15,11 @@ import { SITE_TITLE } from '../../consts';
 import { localizedPath } from '../../i18n/routing';
 
 const featuredStory = getFeaturedStory();
-const remainingStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slug);
+const creativeStories = STORIES_LIST.filter((s) => s.format !== 'reflection');
+const reflectionStories = STORIES_LIST.filter((s) => s.format === 'reflection');
 const collection = STORY_COLLECTIONS['the-wonder-of-grace'];
 const lettersHref = localizedPath('/letters/', 'en');
-const description = 'Original short stories, poems, and essays from Petalwake Studios on memory, loneliness, forgiveness, and Christian hope.';
+const description = 'Original short stories, poetry, and separately labeled personal reflections from Petalwake Studios.';
 const organizationId = new URL('/#organization', Astro.site).href;
 const storiesJsonLd = {
 	'@context': 'https://schema.org',
@@ -64,7 +65,7 @@ const storiesJsonLd = {
 				<p class="stories-hero__ja-sub" lang="ja">心に小さな灯りをともす物語、詩、随筆の記録。</p>
 				<div class="stories-hero__welcome">
 					<p>
-						Short fiction, poetry, and personal essays on memory, grief, forgiveness, and grace.
+						Short fiction and poetry standing on their own terms, alongside separately marked personal testimony and reflections.
 					</p>
 				</div>
 			</header>
@@ -72,25 +73,44 @@ const storiesJsonLd = {
 			<!-- Featured Story -->
 			<StoryFeatured story={featuredStory} locale="en" />
 
-			<!-- Editorial Feature: Beyond the Night -->
+			<!-- Editorial Feature: The Wonder of Grace -->
 			{collection && <StoryCollectionBanner collection={collection} locale="en" />}
 
 			<!-- Explore by Format and Theme -->
 			<section class="stories-catalog section-wrap" aria-labelledby="all-stories-heading" data-reveal>
 				<div class="section-heading">
-					<p class="eyebrow">Stories Directory</p>
-					<h2 id="all-stories-heading">Recent Works &amp; Reflections</h2>
+					<p class="eyebrow">Creative Catalog</p>
+					<h2 id="all-stories-heading">Fiction &amp; Poetry</h2>
 				</div>
 
 				<StoryTopicExplore locale="en" stories={STORIES_LIST} />
 
-				<div class="stories-grid" id="stories-grid" aria-label="Stories catalog">
-					{STORIES_LIST.map((story) => (
+				<div class="stories-grid" id="stories-grid" aria-label="Fiction and poetry catalog">
+					{creativeStories.map((story) => (
 						<div data-story-format={story.format} class="stories-grid__item">
 							<StoryCard story={story} locale="en" />
 						</div>
 					))}
 				</div>
+
+				{reflectionStories.length > 0 && (
+					<div class="stories-reflections" id="personal-reflections" aria-labelledby="reflection-stories-heading">
+						<div class="section-heading">
+							<p class="eyebrow">Non-Fiction · Christian Testimony &amp; Reflection</p>
+							<h3 id="reflection-stories-heading">Personal Testimony &amp; Reflections</h3>
+							<p class="stories-reflections__lead">
+								Lived spiritual testimony and non-fiction reflection—distinct from the fictional stories and poetry above.
+							</p>
+						</div>
+						<div class="stories-grid" aria-label="Personal testimony and reflection catalog">
+							{reflectionStories.map((story) => (
+								<div data-story-format={story.format} class="stories-grid__item">
+									<StoryCard story={story} locale="en" />
+								</div>
+							))}
+						</div>
+					</div>
+				)}
 
 				<div id="stories-empty" class="stories-grid__empty" data-stories-empty hidden>
 					<p>No stories match this format right now.</p>
@@ -103,7 +123,7 @@ const storiesJsonLd = {
 					sourceSlug="stories"
 					compact={true}
 					headingLevel="h2"
-					compactNote="Stories begin from founder concepts, poems, and testimony, with AI assisting adaptation, cover artwork, and Japanese translation; each work carries its own note."
+					compactNote="Stories begin from founder concepts, poems, and testimony, with AI assisting drafting, cover artwork, and Japanese translation; each work carries its own note."
 				/>
 			</section>
 

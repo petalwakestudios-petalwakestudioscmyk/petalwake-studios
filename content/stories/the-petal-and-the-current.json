@@ -16,7 +16,6 @@
     "home"
   ],
   "letterTopic": "loneliness",
-  "discoverHopeId": "why-jesus",
   "coverImage": {
     "src": "/images/stories/the-petal-and-the-current-anime.png",
     "alt_en": "A quiet residential street at night after rain, illuminated by warm entryway lanterns beside parked bicycles.",
@@ -30,9 +29,9 @@
     "en": {
       "title": "The Petal and the Current",
       "subtitle": "A Kyoto papermaker, winter mulberry fibers, and the peace of letting go",
-      "lead": "Standing knee-deep in the freezing Kiyotaki River outside Kyoto, sixty-six-year-old Naoji watched a single red leaf drift through the rapids without breaking—and learned what happens when we stop fighting God’s care.",
+      "lead": "Standing knee-deep in the freezing Kiyotaki River outside Kyoto, sixty-six-year-old Naoji watches a single red leaf drift through the rapids without breaking—and wonders what might happen if he finally loosened his grip.",
       "metaTitle": "The Petal and the Current | Short Story | Petalwake Studios",
-      "metaDescription": "A quiet Kyoto story about God's sovereignty over mountains and fallen leaves, and the deep peace found in surrendering our constant need for control.",
+      "metaDescription": "On the freezing Kiyotaki River outside Kyoto, aging papermaker Naoji watches a winter leaf survive the rapids and loosens his grip on control.",
       "contemplationPrompt": "What current in your life are you exhausting yourself trying to fight or steer?",
       "blocks": [
         {
@@ -62,34 +61,29 @@
         },
         {
           "type": "paragraph",
-          "text": "Naoji thought of how human beings live. We spend our decades paddling desperately against the river, convinced that if our grip slips for five seconds, everything we love will be smashed against the stones. We construct elaborate embankments of wealth, reputation, and emotional control, exhausting our souls to steer what was never ours to govern."
+          "text": "Naoji thought of how human beings live. We spend our decades paddling desperately against the river, convinced that if our grip slips for five seconds, everything we love will be smashed against the stones. We construct elaborate embankments of savings, reputation, and quiet self-control, wearing down our shoulders to govern what was never ours to command."
         },
         {
           "type": "paragraph",
-          "text": "Across the bank, on the trunk of an ancient cryptomeria, a solitary wood ant crept along the bark. Higher up, the winter wind shook the high ridge, dislodging a cascade of wet gravel into the gorge. A mountain moves; an ant walks. In the eyes of the Creator, neither is forgotten."
-        },
-        {
-          "type": "pullquote",
-          "text": "Aren’t two sparrows sold for a penny? Yet not one of them falls to the ground without your Father’s consent. But even the hairs of your head have all been counted. So don’t be afraid; you are worth more than many sparrows.",
-          "attribution": "Matthew 10:29–31 (CSB)"
+          "text": "Across the bank, on the trunk of an ancient cryptomeria, a solitary wood ant crept along the bark. Higher up, the winter wind shook the ridge, dislodging a cascade of wet gravel into the gorge. A mountain shifts; an ant keeps walking along the grain. Neither is asking the river for permission to exist."
         },
         {
           "type": "paragraph",
-          "text": "Scripture does not tell us that the river of life will always be shallow or tranquil. It tells us that the river belongs to God. The same sovereign hand that commands the mountains and directs the path of the storm also upholds the tiniest petal that rests upon the surface of the stream."
+          "text": "He looked back down at his own scarred knuckles, raw from forty winters of icy water, and thought of how tightly he had gripped his grief since his wife's funeral—as though loosening his fingers even slightly would erase the forty years they had built together."
         },
         {
           "type": "paragraph",
-          "text": "Naoji lifted his wooden screen from the water, watching the pale fibers interlock across the bamboo mesh into a sheet of immaculate white paper. He took a long breath of the clean mountain air. He was sixty-six, living alone in a valley where winter came early. But as he watched the leaf glide into the sunlight downstream, he knew he was not lost. Surrendering our life to Christ is not drowning; it is discovering, at long last, that the water holding us is pure mercy."
+          "text": "Stepping once more into the shallows, Naoji dipped his wooden deckle into the vat of suspended fiber and lifted it evenly from the surface. Across the fine bamboo mesh, pale kozo threads interlocked of their own accord into a single sheet of damp, unbroken white paper. Downstream, the red maple leaf caught the low winter sunlight where the gorge opened toward the bend and drifted quietly out of sight."
         }
       ]
     },
     "ja": {
       "title": "ひとひらの行方",
-      "subtitle": "清滝川の紙漉き職人、冬の寒ざらしと委ねる平安",
-      "lead": "京都北西の山里、氷のように澄んだ清滝川に膝まで浸かりながら、六十六歳の直次は、激流に揉まれながらも決して砕けることなく流れていく一枚の紅葉を見つめていました。神の摂理の川に身を委ねることの静けさを、直次は冬の水辺で学び直します。",
+      "subtitle": "清滝川の紙漉き職人、冬の寒ざらしと手放す静けさ",
+      "lead": "京都北西の山里、氷のように澄んだ清滝川に膝まで浸かりながら、六十六歳の直次は、激流をすり抜けて下流へと流れていく一枚の紅葉を見つめ、張り詰めていた手の力をふっと緩めます。",
       "metaTitle": "ひとひらの行方 | 短編小説 | Petalwake Studios",
-      "metaDescription": "京都の山里を舞台に、流されることへの恐れを手放し、山も小さな蟻も等しく掌に包まれる創造主の慈しみに魂を憩わせる静かな短編小説。",
-      "contemplationPrompt": "人生の状況を力ずくでコントロールしようとして、心身をすり減らしてしまっている事柄はありませんか。",
+      "metaDescription": "京都の山里を舞台に、老紙漉き職人の直次が冬の清流に浮かぶ紅葉を見つめ、抱え込んできた緊張を静かに手放す短編小説。",
+      "contemplationPrompt": "自分の力だけで支え続けなければと肩に力を入れすぎて、疲れ果ててしまっている事柄はありませんか。",
       "blocks": [
         {
           "type": "paragraph",
@@ -114,28 +108,23 @@
         },
         {
           "type": "heading",
-          "text": "蟻と山を包む御手"
+          "text": "蟻と山と"
         },
         {
           "type": "paragraph",
-          "text": "直次は、人間の生き方について思いを巡らせました。私たちは人生という川のなかで、一秒でも舵から手を離せばすべてが岩に激突して破滅してしまうと思い込み、必死になって逆流を漕ぎ続けようとします。財産や世間体、頑なな自己防衛の堤防を築き上げ、自分には決して支配できない明日を何とかコントロールしようと、魂をすり減らしているのです。"
+          "text": "直次は、人間の生き方について思いを巡らせました。私たちは人生という川のなかで、一秒でも舵から手を離せばすべてが岩に激突して壊れてしまうと思い込み、必死になって逆流を漕ぎ続けようとします。貯蓄や体面、頑なな自己防衛の堤防を築き上げ、自分には決して支配できない明日を何とか握りしめようと、肩をすり減らしているのです。"
         },
         {
           "type": "paragraph",
-          "text": "対岸の古い杉の幹を、一匹の黒山蟻が静かに這い上がっていきました。その遥か頭上では、冬の尾根風が山肌を揺らし、崩れた小石が乾いた音を立てて谷へと落ちていきました。山が動くほどの激動も、蟻の小さな一歩も、天地を造られた創造主の眼差しからは何一つ零れ落ちてはいません。"
-        },
-        {
-          "type": "pullquote",
-          "text": "二羽の雀が一アサリオンで売られているではないか。だが、その一羽さえ、あなたがたの父のお許しがなければ、地に落ちることはない。あなたがたの髪の毛までも一本残らず数えられている。だから、恐れるな。あなたがたは、たくさんの雀よりもはるかにまさっている。",
-          "attribution": "マタイによる福音書 10章29–31節（『聖書 新共同訳』）"
+          "text": "対岸の古い杉の幹を、一匹の黒山蟻が静かに這い上がっていきました。その遥か頭上では、冬の尾根風が山肌を揺らし、崩れた小石が乾いた音を立てて谷へと落ちていきました。山が動くほどの揺らぎの傍らで、小さな蟻はただ幹の木目をたどっています。どちらも、流れる川に許可を求めることなどしていません。"
         },
         {
           "type": "paragraph",
-          "text": "聖書は、人生の川が常に浅瀬のように穏やかであるとは語っていません。しかし、その川の流れのすべてが神の主権の中にあることを告げています。嵐の進路を定め、山々を秤にかけるのと同じ慈愛の御手が、冷たい水面に浮かぶひとひらの葉をも、優しく支え続けておられるのです。"
+          "text": "直次は四十年の冬に晒され、赤く節立った自分の手の甲を見おろしました。妻を見送ってからというもの、少しでも力を抜けば二人で重ねた歳月まで流されてしまうかのように、悲しみごと胸の内に握りしめ続けてきたことに気づきました。"
         },
         {
           "type": "paragraph",
-          "text": "直次は漉き桁を水から引き上げました。細やかな繊維が竹簾の上で美しく絡み合い、一枚の清らかな白紙の姿を現していました。直次は澄んだ冬の空気を胸いっぱいに吸い込みました。六十六歳、冬の訪れが早い山里の一人暮らし。けれど、朝の光を浴びながら下流へと静かに滑っていく落ち葉を見つめながら、直次は自分が決して見捨てられてはいないことを知っていました。人生をキリストに明け渡すことは、激流に沈むことではなく、自らを支える水が純粋な恵みであったことに気づくことなのです。"
+          "text": "再び川辺の漉き舟に戻り、直次は細かな繊維が舞う冷たい水のなかへ桁を静かに沈め、水平に掬い上げました。竹簾の上で、柔らかな楮の繊維は無理に押し固められることもなく、おのずと絡み合って一枚の破れのない白紙の形を結んでいきました。目を上げると、あの深紅の葉は谷の開けた先の低い冬日を浴びながら、川面の光に紛れて静かに見えなくなるところでした。"
         }
       ]
     }

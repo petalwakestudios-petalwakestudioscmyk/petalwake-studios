@@ -31,7 +31,7 @@ const letterHref = buildLettersHref(locale, {
 	type: 'story',
 });
 
-const hopeHref = localizedPath('/discover-hope/', locale);
+const hopeHref = story.format === 'reflection' ? localizedPath('/discover-hope/', locale) : undefined;
 
 const labels = {
 	ja: {
@@ -44,14 +44,16 @@ const labels = {
 		shareLine: 'LINEで送る',
 		copyLink: 'リンクをコピー',
 		copiedMessage: 'リンクをコピーしました',
-		letterEyebrow: '言葉にならない思いを、文字にしてみる',
+		continueEyebrow: '作品をめぐる',
+		continueStories: '物語一覧へ戻る',
+		continueFilm: '短編映画『The Last Winter』',
+		continueManga: '漫画『ISHI』を読む',
+		continueArtwork: 'アートワークを見る',
+		letterEyebrow: 'もし心に残ったことがあれば',
 		letterTitle: '心に残った思いを、手紙にしてみませんか。',
-		letterBody: '誰にも言えなかったこと、物語を読んでふと思い出した記憶や迷い。うまくまとまっていなくても構いません。匿名で、数行から送ることができます。',
-		letterCta: 'このテーマで手紙を書く',
-		hopeEyebrow: '信仰と希望の問い',
-		hopeTitle: '物語の根底にある希望を探す。',
-		hopeBody: '苦しみや孤独のただ中にあっても、キリスト教の信仰が語る希望について、よくある疑問とともに読むことができます。',
-		hopeCta: '希望についての問いを読む',
+		letterBody: '誰にも言えなかったこと、物語を読んでふと思い出した記憶や問い。うまくまとまっていなくても構いません。匿名で、数行から送ることができます。',
+		letterCta: 'この物語について手紙を書く',
+		hopeCta: '希望を見つける（キリスト教の福音とQ&A）',
 		relatedTitle: 'あわせて読みたい作品',
 	},
 	en: {
@@ -64,15 +66,17 @@ const labels = {
 		shareLine: 'Share on LINE',
 		copyLink: 'Copy link',
 		copiedMessage: 'Link copied',
-		letterEyebrow: 'When you are ready to write',
-		letterTitle: 'Would you like to write to us?',
-		letterBody: 'Something this story brought to mind, a memory you carry, or words you have never spoken aloud. Your words do not need to be polished. You are welcome to write privately, even in just a few lines.',
-		letterCta: 'Write a Letter on this Theme',
-		hopeEyebrow: 'Exploring Faith & Hope',
-		hopeTitle: 'Seeking the hope beneath the story.',
-		hopeBody: 'Explore the Christian worldview behind our work—honest reflections on suffering, grace, and hope.',
-		hopeCta: 'Explore Reflections on Hope',
-		relatedTitle: 'Related Stories & Reflections',
+		continueEyebrow: 'Continue Exploring',
+		continueStories: 'Return to Stories',
+		continueFilm: 'Watch The Last Winter',
+		continueManga: 'Read ISHI Manga',
+		continueArtwork: 'Featured Artwork',
+		letterEyebrow: 'Optional Conversation',
+		letterTitle: 'Would you like to share a thought?',
+		letterBody: 'Something this story brought to mind, a memory you carry, or words you have never spoken aloud. You are welcome to write privately, even in a few lines.',
+		letterCta: 'Write a Letter about this story',
+		hopeCta: 'Discover Hope (Christian Faith & Q&A)',
+		relatedTitle: 'Related Stories',
 	},
 }[locale];
 
@@ -265,48 +269,58 @@ const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeUR
 		</section>
 	)}
 
-	<!-- Primary CTA: Write to us (with quiet secondary Discover Hope text link) -->
-	<section class="story-reading__bridge-card story-reading__bridge-card--primary" aria-labelledby="story-letter-bridge-title">
+	<!-- Creative Continuation (Primary Post-Reading Path) -->
+	<section class="story-reading__related story-reading__continue" aria-labelledby="story-related-title">
+		{SITE_SETTINGS.showRelatedStories && relatedStories.length > 0 && (
+			<>
+				<div class="section-heading">
+					<p class="eyebrow">{locale === 'ja' ? '次の物語' : 'Next Reading'}</p>
+					<h2 id="story-related-title">{labels.relatedTitle}</h2>
+				</div>
+				<div class="story-reading__related-grid">
+					{relatedStories.map((rel) => (
+						<StoryCard story={rel} locale={locale} compact={true} />
+					))}
+				</div>
+			</>
+		)}
+		<nav class="story-reading__explore-nav" aria-label={labels.continueEyebrow}>
+			<a class="text-link" href={backHref}>{labels.continueStories} <span aria-hidden="true">→</span></a>
+			<a class="text-link" href={localizedPath('/work/the-last-winter/', locale)}>{labels.continueFilm} <span aria-hidden="true">↗</span></a>
+			<a class="text-link" href={localizedPath('/featured-work/ishi/', locale)}>{labels.continueManga} <span aria-hidden="true">↗</span></a>
+			<a class="text-link" href={localizedPath('/artwork/', locale)}>{labels.continueArtwork} <span aria-hidden="true">↗</span></a>
+		</nav>
+	</section>
+
+	<!-- Optional Conversation CTA (no forced Discover Hope funnel on Tier 1 creative works) -->
+	<section class="story-reading__bridge-card" aria-labelledby="story-letter-bridge-title">
 		<p class="eyebrow">{labels.letterEyebrow}</p>
 		<h2 id="story-letter-bridge-title">{labels.letterTitle}</h2>
 		<p>{labels.letterBody}</p>
 		<div class="story-reading__bridge-action">
 			<a
 				href={letterHref}
-				class="button button--primary"
+				class="button button--quiet"
 				data-analytics-event="story_letter_bridge_clicked"
 				data-source-slug={story.slug}
 				data-topic={story.letterTopic}
 			>
-				<span>{locale === 'ja' ? '手紙を書く' : 'Write to us'}</span>
+				<span>{labels.letterCta}</span>
 				<span aria-hidden="true">→</span>
 			</a>
-			<a
-				href={hopeHref}
-				class="text-link story-reading__hope-link"
-				data-analytics-event="story_hope_bridge_clicked"
-				data-source-slug={story.slug}
-			>
-				<span>{labels.hopeCta}</span>
-				<span aria-hidden="true">↗</span>
-			</a>
+			{hopeHref && (
+				<a
+					href={hopeHref}
+					class="text-link story-reading__hope-link"
+					data-analytics-event="story_hope_bridge_clicked"
+					data-source-slug={story.slug}
+				>
+					<span>{labels.hopeCta}</span>
+					<span aria-hidden="true">↗</span>
+				</a>
+			)}
 		</div>
 	</section>
-
-	<!-- Related Stories (visually subordinate to Write to us) -->
-	{SITE_SETTINGS.showRelatedStories && relatedStories.length > 0 && (
-		<section class="story-reading__related story-reading__related--subordinate" aria-labelledby="story-related-title">
-			<div class="section-heading">
-				<p class="eyebrow">{locale === 'ja' ? '次の物語' : 'Next Reading'}</p>
-				<h2 id="story-related-title">{labels.relatedTitle}</h2>
-			</div>
-			<div class="story-reading__related-grid">
-				{relatedStories.map((rel) => (
-					<StoryCard story={rel} locale={locale} compact={true} />
-				))}
-			</div>
-		</section>
-	)}
 </article>
 
 <script>

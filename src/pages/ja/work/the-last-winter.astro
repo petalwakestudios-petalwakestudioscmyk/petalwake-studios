@@ -128,62 +128,8 @@ const filmJsonLd = {
 				</div>
 			</section>
 
-			<section class="film-chapter project-christian" aria-labelledby="christian-perspective-title" data-reveal>
-				<p class="eyebrow">04 · {t.faithEyebrow}</p>
-				<div class="film-chapter__body">
-					<h2 id="christian-perspective-title">{t.faithHeading}</h2>
-					<p set:html={t.faithOne} />
-					{t.faithBeforeScripture.map((paragraph) => <p>{paragraph}</p>)}
-					<div class="scripture-literary">
-						{t.scriptureQuote.trim() ? (
-							<blockquote class="scripture-literary__quote">
-								<p class="scripture-literary__text">
-									{t.scriptureQuote.split('\n').map((line, i, arr) => (
-										<>
-											{line}
-											{i < arr.length - 1 && <br />}
-										</>
-									))}
-								</p>
-								<footer class="scripture-literary__footer">
-									<cite class="scripture-literary__cite">{t.scriptureCitation}</cite>
-								</footer>
-							</blockquote>
-						) : (
-							<p class="scripture-literary__ref-only">
-								<cite class="scripture-literary__cite">{t.scriptureCitation}</cite>
-							</p>
-						)}
-					</div>
-					<p>{t.faithTwo}</p>
-					{t.faithAfterScripture.map((paragraph) => <p>{paragraph}</p>)}
-					<a class="text-link" href={localizedPath('/discover-hope/', 'ja')}>{t.exploreGospel} <span aria-hidden="true">↗</span></a>
-				</div>
-			</section>
-
-			<section class="film-chapter project-reflection" aria-labelledby="reflection-title" data-reveal>
-				<p class="eyebrow">05 · {t.reflectionEyebrow}</p>
-				<div class="film-chapter__body">
-					<h2 id="reflection-title">{t.reflectionQuestion}</h2>
-					<details class="project-reflection__more">
-						<summary>{t.moreQuestions}</summary>
-						<ul>{t.questions.map((question) => <li>{question}</li>)}</ul>
-					</details>
-				</div>
-			</section>
-
-			<ReflectionCTA
-				locale="ja"
-				contentType="film"
-				title="The Last Winter"
-				sourcePath="/ja/work/the-last-winter/"
-				sourceSlug="the-last-winter"
-				heading={t.furtherHeading}
-				body={t.furtherBody}
-			/>
-
 			<section class="film-chapter project-visual" aria-labelledby="visual-language-title" data-reveal>
-				<p class="eyebrow">06 · {t.visualEyebrow}</p>
+				<p class="eyebrow">04 · {t.visualEyebrow}</p>
 				<div class="film-chapter__body">
 					<h2 id="visual-language-title">{t.visualHeading}</h2>
 					<p>{t.visualLanguage}</p>
@@ -191,7 +137,7 @@ const filmJsonLd = {
 			</section>
 
 			<section class="film-chapter project-production" aria-labelledby="production-title" data-reveal>
-				<p class="eyebrow">07 · {t.productionEyebrow}</p>
+				<p class="eyebrow">05 · {t.productionEyebrow}</p>
 				<div class="film-chapter__body">
 					<h2 id="production-title">{t.productionHeading}</h2>
 					<p>{t.productionIntro}</p>
@@ -218,6 +164,44 @@ const filmJsonLd = {
 					/>
 				</div>
 			</section>
+
+			<section class="film-chapter project-reflection" aria-labelledby="reflection-title" data-reveal>
+				<p class="eyebrow">06 · {t.reflectionEyebrow}</p>
+				<div class="film-chapter__body">
+					<h2 id="reflection-title">{t.reflectionQuestion}</h2>
+					<details class="project-reflection__more">
+						<summary>{t.moreQuestions}</summary>
+						<ul>{t.questions.map((question) => <li>{question}</li>)}</ul>
+					</details>
+					<p class="project-reflection__tier-note">
+						「赦し」や「後悔」についての聖書とキリスト教の視点からの思索をお読みになりたい方は、こちらをご覧ください：<a class="text-link" href={localizedPath('/letters/forgiveness/', 'ja')}>手紙の部屋：赦しについて考える <span aria-hidden="true">↗</span></a>
+					</p>
+				</div>
+			</section>
+
+			<section class="film-chapter film-continue" aria-labelledby="film-continue-title" data-reveal>
+				<p class="eyebrow">さらに作品を見る</p>
+				<div class="film-chapter__body">
+					<h2 id="film-continue-title">Petalwake Studiosの他の作品</h2>
+					<div class="film-continue__links">
+						<a class="button button--primary" href={localizedPath('/stories/', 'ja')}>物語・詩を読む <span aria-hidden="true">→</span></a>
+						<a class="button button--quiet" href="/ja/featured-work/ishi/">漫画『ISHI』を読む <span aria-hidden="true">↗</span></a>
+						<a class="button button--quiet" href={localizedPath('/artwork/', 'ja')}>アートワークを見る <span aria-hidden="true">↗</span></a>
+						<a class="button button--quiet" href={localizedPath('/work/', 'ja')}>映像作品一覧へ <span aria-hidden="true">↗</span></a>
+					</div>
+				</div>
+			</section>
+
+			<ReflectionCTA
+				locale="ja"
+				contentType="film"
+				title="The Last Winter"
+				sourcePath="/ja/work/the-last-winter/"
+				sourceSlug="the-last-winter"
+				includeDiscoverHope={false}
+				heading={t.furtherHeading}
+				body={t.furtherBody}
+			/>
 
 			<ContextualCollaborationCTA
 				locale="ja"

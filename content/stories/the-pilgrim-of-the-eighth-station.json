@@ -16,7 +16,6 @@
     "loss"
   ],
   "letterTopic": "forgiveness",
-  "discoverHopeId": "why-jesus",
   "coverImage": {
     "src": "/images/stories/the-pilgrim-of-the-eighth-station-anime.png",
     "alt_en": "A mended ceramic cup resting between two place settings at a wooden table beside a window.",
@@ -29,11 +28,11 @@
   "content": {
     "en": {
       "title": "The Pilgrim of the Eighth Station",
-      "subtitle": "A mountain trail in Yoshino, a mother’s unfinished temple ledger, and a rest he could not earn",
-      "lead": "Coughing through late autumn sleet on the steep ridge of Mount Omine, twenty-four-year-old Ren believed that only by pushing his body to the limit could he pay for the words he had spoken before his mother died. He did not know that grace meets us where our strength gives out.",
+      "subtitle": "A mountain trail in Yoshino, a mother’s unfinished temple ledger, and a shelter he could not buy",
+      "lead": "Coughing through late autumn sleet on the steep ridge of Mount Omine, twenty-four-year-old Ren believed only physical endurance could answer the bitter words left before his mother died—until a storm forced him through an open door.",
       "metaTitle": "The Pilgrim of the Eighth Station | Novella | Petalwake Studios",
-      "metaDescription": "A drama on a Japanese mountain pilgrim path exploring the weight of guilt, the futility of self-atonement, and the true rest found in Christ's grace.",
-      "contemplationPrompt": "Have you ever carried a guilt so heavy that you thought you had to punish yourself before you could be allowed to rest?",
+      "metaDescription": "Collapsing on a Yoshino ridge with his mother's unfinished temple ledger, Ren meets an elderly refuge keeper who refuses to let him pay in suffering.",
+      "contemplationPrompt": "Have you ever carried guilt so heavy that accepting simple kindness felt harder than continuing to punish yourself?",
       "blocks": [
         {
           "type": "paragraph",
@@ -82,54 +81,49 @@
         },
         {
           "type": "paragraph",
-          "text": "Chiyo set the cleaned ledger on a wooden tray beside his pillow. She looked at the crumpled bills in his outstretched hand, then looked directly into his bloodshot eyes with an expression of unhurried sadness."
+          "text": "Chiyo set the cleaned ledger on a wooden tray beside his pillow. She looked at the crumpled bills in his outstretched hand, then looked directly into his bloodshot eyes with an expression of unhurried sorrow."
         },
         {
           "type": "paragraph",
-          "text": "\"Put that away,\" she said quietly. \"Nothing here is for sale. A bowl of hot rice and a roof over your head in a storm are gifts, Ren-san. Do you think you can purchase your safety from God?\""
+          "text": "\"Put that away,\" she said quietly. \"Nothing here is for sale. A bowl of hot rice and a roof over your head in a storm do not have a price tag, Ren-san.\""
         },
         {
           "type": "heading",
-          "text": "The Balance That Cannot Be Struck"
+          "text": "What Cannot Be Paid Back"
         },
         {
           "type": "paragraph",
-          "text": "The words broke something in him that had remained rigid for months. Ren buried his face in the coarse wool blanket and began to sob. He told her about the ward in Osaka. He told her about the words he had screamed at his mother when the rent was past due, the excuses he had rehearsed, and the terror that had kept him away from her funeral. He explained his theory of the mountain: the thirty-three mountain temples, hundreds of miles across the ridges of Kansai and Kii, weeks of blisters and cold porridge to balance the scales of what he had destroyed."
+          "text": "The words undid something in him that had stayed knotted for months. Ren buried his face in the coarse wool blanket and began to sob. He told her about the ward in Osaka. He told her about the words he had shouted at his mother when the rent fell behind, the excuses he kept rehearsing, and the shame that had kept him out in the rain during her funeral. He explained his bargain with the mountain: thirty-three mountain temples, weeks of raw heels and thin porridge to force the scales even for what he could no longer undo."
         },
         {
           "type": "paragraph",
-          "text": "Chiyo listened without interrupting. The wind threw handfuls of gravel against the timber shutters. When he had finished, she rose, took a worn Japanese Bible from a shelf near the window, and sat beside the futon."
-        },
-        {
-          "type": "pullquote",
-          "text": "Come to me, all of you who are weary and burdened, and I will give you rest. Take my yoke upon you and learn from me, because I am lowly and humble in heart, and you will find rest for your souls.",
-          "attribution": "Matthew 11:28–29 (CSB)"
+          "text": "Chiyo listened without interrupting while wind rattled pebbles against the shutters. When he went quiet, she ladled a mug of warm barley tea and set it beside the wooden tray."
         },
         {
           "type": "paragraph",
-          "text": "\"You are carrying a ledger that no human being can balance,\" Chiyo said gently. \"You imagine God as an auditor sitting at the top of the pass, waiting for you to prove you have suffered enough to earn his forgiveness. But the Gospel is the opposite of your mountain, Ren. God did not wait at the peak for the righteous to climb up to him. In Jesus Christ, he came down into the mud and the blood of the valley to find the ones who had fallen.\""
+          "text": "\"You are treating sorrow like an invoice,\" Chiyo said gently, glancing briefly toward the small worn cross carved by the old nurse into the cedar lintel above the door. \"You act as though if you walk far enough and punish your ribs hard enough, somebody keeping score will stamp your page settled.\""
         },
         {
           "type": "paragraph",
-          "text": "She pointed to the cross carved into the cedar lintel above the doorway. \"Your mother does not need you to destroy yourself on these rocks. Christ paid the debt you cannot pay. The price of your peace was settled on a different hill, outside Jerusalem, two thousand years before you were born. You do not have to purchase your life with your own ruin.\""
+          "text": "She rested a lined hand over the damp indigo silk cover of the ledger. \"Your mother did not put twenty-two seals in this book so you would freeze on a ridge for her. I have kept this fire burning thirty winters for people who came off the pass empty-handed. A meal you cannot repay is not an insult, Ren. Sometimes letting another hand mend what you dropped is the only honest step left.\""
         },
         {
           "type": "paragraph",
-          "text": "Ren stared at his scarred hands. For the first time in his life, he understood that trying to atone for his sins through self-inflicted misery was not holiness; it was pride, the desperate refusal to admit that he was helpless without a Savior. Right there, in the glow of the kerosene heater, Ren prayed for the first time, asking Jesus Christ to forgive his pride, receive his broken heart, and heal what he could never mend."
+          "text": "Ren stared at his blistered knuckles in the warm orange glow of the stove. For months he had convinced himself that suffering alone proved he loved his mother; sitting beneath that soot-darkened roof, it struck him for the first time how much cruelty he had heaped on himself in her name."
         },
         {
           "type": "paragraph",
-          "text": "Two days later, the sky cleared to an arch of brilliant winter blue over the Yoshino peaks. Ren did not continue climbing into the freezing heights. He walked down into the valley, holding his mother’s clean ledger in his hands, no longer as a currency of punishment, but as a memorial of love. He was going home to Osaka, not as a condemned debtor, but as a forgiven son."
+          "text": "Two days later, the sky cleared to an arch of crisp winter blue over the Yoshino peaks. Ren zipped his jacket, picked up his dry canvas bag, and stepped out under the cedar lintel into the morning sun. He did not turn upward toward the freezing pass. Holding his mother’s clean indigo ledger in his coat pocket—no longer as penance currency, simply as something she had loved—he walked steadily down the switchbacks toward the train station and home to Osaka."
         }
       ]
     },
     "ja": {
       "title": "八合目の巡礼",
-      "subtitle": "吉野の尾根道、母の遺した納経帳と自力救済の終わり",
-      "lead": "晩秋の冷たいみぞれが叩きつける大峰の山道で、二十四歳の蓮は、自らの命を削り尽くすことだけが母への償いになると信じ込んでいました。しかし八合目の避難小屋で力尽きたとき、蓮は自力では決して辿り着けない、無償の恵みの温もりに出会うことになります。",
+      "subtitle": "吉野の尾根道、母の遺した納経帳とほどける歩み",
+      "lead": "晩秋の冷たいみぞれが叩きつける大峰の山道で、二十四歳の蓮は、自らの身体を追い詰めることだけが母への償いになると信じ込んでいました。しかし八合目の避難小屋で倒れたとき、蓮は売り物ではない温もりに初めて出会います。",
       "metaTitle": "八合目の巡礼 | 中編小説 | Petalwake Studios",
-      "metaDescription": "日本の山岳巡礼路を舞台に、罪悪感と自己処罰の重荷、そしてキリストの十字架がもたらす無償の赦しと真の安息を描く文学作品。",
-      "contemplationPrompt": "過去の過ちを許すことができず、自らを罰し続けることでしか安心できないような重荷を抱えてはいませんか。",
+      "metaDescription": "吉野の山岳路を舞台に、母への後悔から自らを罰し続けてきた青年・蓮が、無償の避難小屋での出会いを通して山を下りてゆく中編小説。",
+      "contemplationPrompt": "自分の過ちを償おうと心を追い詰めすぎて、誰かのさりげない親切さえ受け取れなくなっているときはありませんか。",
       "blocks": [
         {
           "type": "paragraph",
@@ -170,7 +164,7 @@
         },
         {
           "type": "paragraph",
-          "text": "彼女の名は千代といいました。七十一歳でした。この小さな木造の避難小屋は、五十年前に神戸からやってきた一人のキリスト教の女性看護師が、山で働く木こりや貧しい結核患者のために私財を投じて建てた診療所兼休息所でした。看護師が天に召された後も、千代はこの小屋を守り続け、山で嵐に行き逢った旅人に無償で粥と温もりを提供してきたのでした。"
+          "text": "彼女の名は千代といいました。七十一歳でした。この小さな木造の避難小屋は、五十年前に神戸からやってきた一人のキリスト教の女性看護師が、山で働く木こりや貧しい結核患者のために私財を投じて建てた診療所兼休息所でした。看護師が亡くなった後も、千代はこの小屋を守り続け、山で嵐に行き逢った旅人に無償で粥と温もりを提供してきたのでした。"
         },
         {
           "type": "paragraph",
@@ -182,40 +176,35 @@
         },
         {
           "type": "paragraph",
-          "text": "「そのお金をしまいなさい」千代は静かに、しかしきっぱりと言いました。「ここには売り物は何一つありません。嵐の晩に差し出す温かいご飯も、雨露をしのぐ屋根も、すべては神様からの贈り物です。蓮さん、あなたは神様からの恵みをお金で買い取れると思っているのですか。」"
+          "text": "「そのお金をしまいなさい」千代は静かに、しかしきっぱりと言いました。「ここには売り物は何一つありません。嵐の晩に差し出す温かいご飯も、雨露をしのぐ屋根も、値札をつけて売るものではないのですよ、蓮さん。」"
         },
         {
           "type": "heading",
-          "text": "人間には決して合わない計算書"
+          "text": "勘定を合わせられないもの"
         },
         {
           "type": "paragraph",
-          "text": "その言葉は、何ヶ月ものあいだ蓮の胸を氷のように締め付けていたものを粉々に砕きました。蓮は毛布に顔を埋め、子どものように泣き崩れました。大阪の病院でのこと、家賃の督促状を前に母へ怒鳴り散らしてしまった日のこと、そして葬儀の場から逃げ出してしまった自責の念を、吐き出すように語りました。西国三十三所の険しい峰々を歩き通し、母の遺した納経帳の空白を埋めることでしか、自らの犯した罪の計算を合わせる方法はないと思い詰めていたのだと告白しました。"
+          "text": "その言葉は、何ヶ月ものあいだ蓮の胸を氷のように締め付けていたものをほどきました。蓮は毛布に顔を埋め、子どものように泣き崩れました。大阪の病院でのこと、家賃の督促状を前に母へ怒鳴り散らしてしまった日のこと、そして葬儀の場から逃げ出してしまった自責の念を、吐き出すように語りました。西国三十三所の険しい峰々を歩き通し、母の遺した納経帳の空白を埋めることでしか、取り返しのつかない言動の計算を合わせる道はないと思い詰めていたのだと打ち明けました。"
         },
         {
           "type": "paragraph",
-          "text": "千代は口を挟むことなく、風が雨戸を揺らす音のなかで耳を傾け続けました。やがて千代は立ち上がり、窓際の棚から使い込まれた聖書を一冊取ってきて、布団の傍らに腰を下ろしました。"
-        },
-        {
-          "type": "pullquote",
-          "text": "疲れた者、重荷を負う者は、だれでもわたしのもとに来なさい。休ませてあげよう。わたしは柔和で謙遜な者だから、わたしの軛を負い、わたしに学びなさい。そうすれば、あなたがたは安らぎを得られる。",
-          "attribution": "マタイによる福音書 11章28–29節（『聖書 新共同訳』）"
+          "text": "千代は口を挟むことなく、風が雨戸を揺らす音のなかで耳を傾け続けました。やがて蓮の肩の震えが静まると、千代は湯呑みに温かい麦茶を注ぎ、木の盆の脇にそっと置きました。"
         },
         {
           "type": "paragraph",
-          "text": "「あなたはね、人間には決して帳尻を合わせられない計算書を一人で背負い込んでいるのです」千代は蓮の冷たい手を包み込むように握りました。「神様を、山の上で冷たく腕組みをして、人間が十分に苦しんで代価を支払うのを待っている厳格な取り立て人のように思い違いをしていませんか。けれど、福音とはその反対です。神様は、人間が自力で山を登ってくるのを待っておられたのではありません。イエス・キリストとなって、泥と血にまみれた谷底へ、倒れ伏した私たちを抱き起こすために降りてきてくださったのです。」"
+          "text": "「あなたはね、悲しみを借金の請求書みたいに抱え込んでいるのです」千代は入口の杉の鴨居に、昔の看護師が小さく彫り残した木彫りの十字架へふと目をやりながら言いました。「十分苦しんで血を流せば、誰かが台帳に済の印を押してくれるとでも思っているように。」"
         },
         {
           "type": "paragraph",
-          "text": "千代は小屋の梁に刻まれた小さな十字架を指差しました。「お母さんはね、あなたがこの山で命をすり減らすことを決して望んでいませんよ。あなたが支払えない罪の負債は、二千年前、別の丘の上でキリストが命を捨てて、すでに帳消しにしてくださったのです。自分の破滅によって、自分の赦しを買い取ろうとするのをもうおやめなさい。」"
+          "text": "千代は乾いた納経帳の藍色の表紙に、皺の寄った手を静かに重ねました。「お母さんは、あなたがこの尾根で凍えてしまうために二十二の朱印を重ねたわけではないでしょう。私は三十年、手ぶらで山を降りてくる人のためにここで火を焚き続けてきました。返せないものをただ受け取るのは、恥ではないのですよ。時には、落として泥にまみれたものを他の誰かに拭いてもらうしかないときもあるものです。」"
         },
         {
           "type": "paragraph",
-          "text": "蓮は傷だらけの自分の掌を見つめました。苦行によって自らを赦そうとする試みが、神の恵みを拒絶する痛ましいプライドにすぎなかったことを、蓮は初めて理解しました。ストーブのオレンジ色の光のなかで、蓮は生まれて初めて頭を垂れ、イエス・キリストの前に自らの弱さと罪を認め、差し出された無償の救いを受け入れる祈りを捧げました。"
+          "text": "蓮はストーブのオレンジ色の光のなかで、水ぶくれの潰れた自分の手の甲を見つめました。これまでずっと、自分を痛めつけることだけが母への誠実さの証だと信じ込んでいたことが、ひどく遠回りで寂しい意地だったように思えてきました。"
         },
         {
           "type": "paragraph",
-          "text": "二日後、吉野の連峰の上には、抜けるような冬の青空が広がっていました。蓮はもはや凍てつく山頂を目指して登ることはしませんでした。母の納経帳を大切に胸に抱き、自分を罰するための巡礼者としてではなく、愛され赦された神の子として、大阪の街へと静かに坂道を下っていきました。"
+          "text": "二日後、吉野の連峰の上には、抜けるような冬の青空が広がっていました。蓮は上着の前を合わせ、乾いた帆布の鞄を肩に掛けて、古い十字架の彫られた鴨居の下から朝の光のなかへ踏み出しました。凍てつく山頂へ続く上り道には、もう向かいませんでした。母のきれいな納経帳を内ポケットに納め――罰の代価としてではなく、ただ母が大切にしていた一冊の思い出として――蓮は駅のある谷へ向かって、一歩ずつ確かな足取りで坂道を下りていきました。"
         }
       ]
     }

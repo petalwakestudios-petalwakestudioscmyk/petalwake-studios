@@ -8,9 +8,9 @@ import ArtworkExperience from '../components/ArtworkExperience.astro';
 import { ARTWORK } from '../data/artwork';
 import { SITE_TITLE } from '../consts';
 
-const description = 'Scripture-inspired visual artwork from Petalwake Studios, created with AI tools under studio direction to explore light, rest, and hope.';
+const description = 'Visual art and Scripture-inspired light studies from Petalwake Studios, created with AI tools under studio direction to explore light, rest, and hope.';
 const socialImage = '/images/petalwake-social.jpg';
-const socialImageAlt = 'Petalwake Studios — Featured Artwork and Scripture-inspired visual plates.';
+const socialImageAlt = 'Petalwake Studios — Featured Artwork and visual light studies.';
 const organizationId = new URL('/#organization', Astro.site).href;
 const galleryJsonLd = {
 	'@context': 'https://schema.org',
@@ -52,7 +52,7 @@ const galleryJsonLd = {
 		<ArtworkExperience
 			locale="en"
 			copy={{
-				eyebrow: 'Visual Art · Scripture',
+				eyebrow: 'Visual Art · Light Studies',
 				title: 'Featured Artwork',
 				intro: description,
 				all: 'All',
