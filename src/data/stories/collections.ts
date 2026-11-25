@@ -8,12 +8,12 @@ export const STORY_COLLECTIONS: Record<string, StoryCollection> = {
 			ja: '特集: 恵みの驚き',
 		},
 		subtitle: {
-			en: 'Stories of quiet endurance, unearned kindness, and unexpected light',
-			ja: '手放すこと、惜しみない親切、そして静かな光に出会う物語',
+			en: 'Five independent stories of endurance, unearned kindness, and released control',
+			ja: '手放すこと、惜しみない親切、そして冬を越す根に出会う5編の物語',
 		},
 		description: {
-			en: 'From northern snow country and mountain trails to restless cities, these stories trace ordinary people learning to release control and receive unmerited kindness.',
-			ja: '雪深い山里から雨の街角、冬の森まで。力みを手放した先で、思いがけない親切や静かな光に出会う物語を収めた作品集。',
+			en: 'From northern snow country and mountain trails to city rain and ancient oak woods, these self-contained fictional works follow ordinary people and small creatures learning what mercy looks like when self-reliance runs out.',
+			ja: '大峰の尾根道、越後魚沼の雪蔵、お茶の水の雨夜、奥羽の森、京都の清流まで。力みを手放した先で出会う惜しみない親切や再生の兆しを描く、独立した5つの創作物語です。',
 		},
 		leadStorySlug: 'the-pilgrim-of-the-eighth-station',
 		storySlugs: [

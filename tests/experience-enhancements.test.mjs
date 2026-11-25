@@ -527,3 +527,78 @@ test('refined EN/JA navigation eliminates duplicate For Tonight, exposes Collect
 		server.close();
 	}
 });
+
+test('Editorial Pass A: canonical story settings, EN/JA divergences, non-funnel homepage framing, ISHI alignment, OG/RSS/Search consistency', async () => {
+	const distDir = path.resolve('dist');
+	const enHomeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+	const jaHomeHtml = fs.readFileSync(path.join(distDir, 'ja', 'index.html'), 'utf8');
+	const enIshiHtml = fs.readFileSync(path.join(distDir, 'featured-work', 'ishi', 'index.html'), 'utf8');
+	const jaIshiHtml = fs.readFileSync(path.join(distDir, 'ja', 'featured-work', 'ishi', 'index.html'), 'utf8');
+	const enSearch = JSON.parse(fs.readFileSync(path.join(distDir, 'search-index.en.json'), 'utf8'));
+	const jaSearch = JSON.parse(fs.readFileSync(path.join(distDir, 'search-index.ja.json'), 'utf8'));
+	const enRss = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');
+	const jaRss = fs.readFileSync(path.join(distDir, 'ja', 'rss.xml'), 'utf8');
+
+	// 1. Canonical EN story settings diverge cleanly from JA settings without stale leakage
+	const greenEn = getWorkById('the-keeper-of-the-green-sprout--en');
+	const greenJa = getWorkById('the-keeper-of-the-green-sprout--ja');
+	assert.match(greenEn?.synopsis ?? '', /Bram/);
+	assert.doesNotMatch(greenEn?.synopsis ?? '', /Ou|Koro|ミズナラ/);
+	assert.match(greenJa?.synopsis ?? '', /ころ|奥羽|ミズナラ/);
+
+	const frostEn = getWorkById('the-shoot-beneath-the-frost--en');
+	const frostJa = getWorkById('the-shoot-beneath-the-frost--ja');
+	assert.match(frostEn?.synopsis ?? '', /Claire/);
+	assert.doesNotMatch(frostEn?.synopsis ?? '', /Niigata|Uonuma|Mio/i);
+	assert.match(frostJa?.synopsis ?? '', /澪|豪雪/);
+
+	const cupsEn = getWorkById('the-constellation-of-empty-cups--en');
+	const cupsJa = getWorkById('the-constellation-of-empty-cups--ja');
+	assert.match(cupsEn?.synopsis ?? '', /Nathan/);
+	assert.doesNotMatch(cupsEn?.synopsis ?? '', /Ochanomizu|Tokyo|Sota/i);
+	assert.match(cupsJa?.synopsis ?? '', /草太|東京/);
+
+	const petalEn = getWorkById('the-petal-and-the-current--en');
+	const pilgrimEn = getWorkById('the-pilgrim-of-the-eighth-station--en');
+	assert.match(petalEn?.synopsis ?? '', /Kyoto/);
+	assert.match(pilgrimEn?.synopsis ?? '', /Mount Omine/);
+
+	// 2. ISHI and Featured disclosures contain zero outdated David/Goliath or misattributed Ren copy
+	const [ishiSrc, mangaSrc, disclosuresSrc] = await Promise.all([
+		readFile('src/components/IshiProject.astro', 'utf8'),
+		readFile('src/data/manga.ts', 'utf8'),
+		readFile('src/data/disclosures.ts', 'utf8'),
+	]);
+	for (const text of [ishiSrc, mangaSrc, disclosuresSrc, enIshiHtml, jaIshiHtml]) {
+		assert.doesNotMatch(text, /David and Goliath|ダビデとゴリアテ|biblical science-fiction/i);
+	}
+	assert.doesNotMatch(mangaSrc, /responds to Ren|レンに反応/);
+
+	// 3. Homepage expresses Parallel Open Doors without sequential funnel labels, preserves Christian transparency, and links Collections
+	assert.doesNotMatch(enHomeHtml, /Beyond the Work|Experience first\./);
+	assert.doesNotMatch(jaHomeHtml, /まずは作品から。|作品のその先へ/);
+	assert.match(enHomeHtml, /Parallel Open Doors/);
+	assert.match(enHomeHtml, /CHRISTIAN FAITH &amp; Q&amp;A/);
+	assert.match(enHomeHtml, /href="\/collections\/"/);
+	assert.match(jaHomeHtml, /それぞれの開かれた扉/);
+	assert.match(jaHomeHtml, /キリスト教の信仰とQ&amp;A/);
+	assert.match(jaHomeHtml, /href="\/ja\/collections\/"/);
+
+	// 4. Collections only reference valid published works
+	for (const col of EDITORIAL_COLLECTIONS) {
+		const enWorks = getWorksForCollection(col.slug, 'en');
+		const jaWorks = getWorksForCollection(col.slug, 'ja');
+		assert.equal(enWorks.length, col.workKeys.length);
+		assert.equal(jaWorks.length, col.workKeys.length);
+	}
+
+	// 5. Search index, OG metadata, and RSS share aligned canonical work metadata
+	const enFrostSearch = enSearch.items.find((i) => i.id === 'the-shoot-beneath-the-frost--en');
+	assert.match(enFrostSearch?.synopsis ?? '', /Claire/);
+	assert.match(enRss, /Claire/);
+	assert.match(jaRss, /草太/);
+	assert.ok(jaSearch.items.some((i) => i.id === 'ishi-prologue-01--ja' && /ただ一人/.test(i.synopsis)));
+
+	const enFrostHtml = fs.readFileSync(path.join(distDir, 'stories', 'the-shoot-beneath-the-frost', 'index.html'), 'utf8');
+	assert.match(enFrostHtml, /<meta property="og:description" content="[^"]*Claire/);
+});

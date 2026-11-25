@@ -360,8 +360,8 @@ const ishiRecords: WorkRecord[] = (['en', 'ja'] as const).map((locale) => {
 				: 'Human-originated allegorical sci-fi concept, character direction, sequencing, and final edits.',
 			aiRole: ishiDisclosure.summary[locale],
 			influences: isJa
-				? '初期着想には、大きな存在に向き合う小さな者としての「ダビデとゴリアテ」のモチーフが含まれています（任意公開ノート）。'
-				: 'Early imaginative seeds carry faint echoes of David and Goliath regarding smallness before overwhelming scale.',
+				? '孤独や記憶、圧倒的な状況のなかに立つ勇気をテーマにしたオリジナルのSF寓話構想から始まりました。'
+				: 'Developed from an original allegorical sci-fi concept about isolation, memory, and standing firm when outnumbered.',
 			productionNotes: ishiDisclosure.visualProduction?.[locale] ?? '',
 		},
 		featured: true,
@@ -411,7 +411,9 @@ const artworkRecords: WorkRecord[] = (['en', 'ja'] as const).map((locale) => {
 		editorialTier: 'creative',
 		format: 'artwork',
 		filterCategory: 'artwork',
-		synopsis: isJa ? ja.artwork.intro : 'Atmospheric light studies across residential lanes, harbors, bridges, and quiet thresholds.',
+		synopsis: isJa
+			? ja.artwork.intro
+			: 'Twelve atmospheric plates across residential lanes, harbors, bridges, and mountain paths—pairing Little Lights imagery with Scripture-paired Eternal Light studies.',
 		themes: ['hope', 'home', 'peace', 'light'],
 		collection: 'artwork-light',
 		sequence: 1,
@@ -527,6 +529,12 @@ for (let idx = 0; idx < LETTERS_TOPIC_META.length; idx++) {
 		const prevMeta = idx > 0 ? LETTERS_TOPIC_META[idx - 1] : undefined;
 		const nextMeta = idx < LETTERS_TOPIC_META.length - 1 ? LETTERS_TOPIC_META[idx + 1] : undefined;
 
+		const rawSub = meta.subtitle[locale].trim();
+		const strippedSynopsis = c.metaDescription.startsWith(rawSub)
+			? c.metaDescription.slice(rawSub.length).replace(/^[.\s　]+/, '').trim()
+			: c.metaDescription;
+		const synopsis = strippedSynopsis || c.metaDescription;
+
 		lettersTopicRecords.push({
 			id: makeWorkId(key, locale),
 			locale,
@@ -541,7 +549,7 @@ for (let idx = 0; idx < LETTERS_TOPIC_META.length; idx++) {
 			editorialTier: 'reflection',
 			format: 'letters-topic',
 			filterCategory: 'reflections',
-			synopsis: c.metaDescription,
+			synopsis,
 			themes: [meta.slug, ...meta.related],
 			sequence: idx + 1,
 			publishedAt: '2026-11-12',

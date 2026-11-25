@@ -35,16 +35,16 @@ export const EDITORIAL_COLLECTIONS: readonly EditorialCollection[] = [
 			ja: '特集: 恵みの驚き',
 		},
 		subtitle: {
-			en: 'Five stories of quiet endurance, unearned kindness, and released control',
-			ja: '手放すこと、惜しみない親切、そして静かな光に出会う5つの物語',
+			en: 'Five independent stories tracing endurance, unmerited kindness, and released control',
+			ja: '手放すこと、惜しみない親切、そして冬を越す根に出会う5編の創作小説集',
 		},
 		description: {
-			en: 'From northern snow country and mountain trails to restless cities and winter woodlands, these five self-contained fictional works follow ordinary people and small creatures learning what remains when self-reliance runs out.',
-			ja: '雪深い山里や大峰の尾根道、お茶の水の雨夜や奥羽の森まで。力の限りを尽くして握りしめていたものをふと手放した先に訪れる、惜しみない親切や静かな光を描く創作作品集です。',
+			en: 'Gathered from northern snow country, mountain passes, misty river gorges, city rain, and ancient oak woods, these five self-contained fictional works follow ordinary people and small creatures learning what mercy looks like when pride or self-reliance gives out.',
+			ja: '大峰の尾根道、奥羽の森、お茶の水の雨夜、越後魚沼の雪蔵、京都・清滝川。異なる風土と世代を舞台に、自らの力だけで抱え込むのをやめたときに出会う無償の親切と再生の兆しをたどる、独立した5つの創作物語です。',
 		},
 		curatorNote: {
-			en: 'Each story in this collection stands independently as creative fiction.',
-			ja: '収録されている各作品は、それぞれ独立した創作物語としてお読みいただけます。',
+			en: 'Grouped together by shared thematic roots in Petalwake’s imagination, though each work stands independently as creative fiction.',
+			ja: '共通のテーマと創作の想像力から編まれた作品集であり、収録作はいずれも独立したフィクションとしてお読みいただけます。',
 		},
 		coverImage: '/images/stories/the-pilgrim-of-the-eighth-station-anime.png',
 		coverAlt: {
@@ -78,12 +78,12 @@ export const EDITORIAL_COLLECTIONS: readonly EditorialCollection[] = [
 			ja: '孤独、記憶、そしてただ一人に反応する忘れられた石の物語',
 		},
 		description: {
-			en: 'An original science-fiction mystery currently introduced through Prologue 01: Silence, an AI-assisted 13-plate concept presentation while Petalwake seeks future collaborators for ongoing serialized chapters.',
-			ja: '現在公開中のプロローグ01「静寂」（全13ページ）を入口として展開するオリジナルSFミステリー。今後の本編連載は独立系クリエイターとの協働を目指しています。',
+			en: 'Built as a serialized home for ISHI, uniting Prologue 01: Silence (13 concept plates produced with AI assistance) alongside planned future chapters as Petalwake seeks collaborators for full-scale production.',
+			ja: '現在公開中のプロローグ01「静寂」（AI支援による全13ページ）を入口として、今後協働クリエイターとともに制作を進める本編各話へとつながる『ISHI』のシリーズまとめページです。',
 		},
 		curatorNote: {
-			en: 'Prologue 01 is currently published in both English and Japanese; additional chapters are in early development.',
-			ja: '現在、英日両言語でプロローグ01「静寂」を公開しており、続編は開発準備段階にあります。',
+			en: 'Prologue 01 is published in both English and Japanese; additional chapters are planned for future collaboration.',
+			ja: '現在、英日両言語でプロローグ01「静寂」を公開しており、続編は独立系クリエイターとの協働に向けて準備中です。',
 		},
 		coverImage: '/images/releases/ishi/ishi-bilingual-release.png',
 		coverAlt: {
@@ -117,12 +117,12 @@ export const EDITORIAL_COLLECTIONS: readonly EditorialCollection[] = [
 			ja: '短編映画・映像作品集',
 		},
 		subtitle: {
-			en: 'Wordless visual stories shaped by winter light, restraint, and silence',
-			ja: '言葉を持たない映像、冬の光、沈黙が語る短編シネマ',
+			en: 'Wordless cinema told through winter light, restraint, and visual rhythm',
+			ja: 'セリフに頼らず、冬の光と間（ま）で語る短編シネマ',
 		},
 		description: {
-			en: 'Petalwake’s moving-image catalog begins with The Last Winter, a wordless animated short exploring decades of separation, moral responsibility, and late reconciliation.',
-			ja: 'Petalwake Studiosの映像作品は、長年の隔たりと責任、遅れて訪れた和解を描くセリフのない短編アニメーション『The Last Winter』から始まります。',
+			en: 'Gathers Petalwake’s dialogue-free visual films designed to carry emotion through pacing, image, and score—opening with The Last Winter, a portrait of separation, moral responsibility, and late reconciliation.',
+			ja: '言葉ではなく映像のリズムと音楽、情景の余白によって感情を伝えるPetalwakeの短編映像アーカイブ。長年離れていた二人の和解を描く『The Last Winter』から始まります。',
 		},
 		curatorNote: {
 			en: 'Each film page pairs the complete screening with visual language and production provenance notes.',
@@ -150,12 +150,12 @@ export const EDITORIAL_COLLECTIONS: readonly EditorialCollection[] = [
 			ja: '光の情景（Little Lights / Eternal Light）',
 		},
 		subtitle: {
-			en: 'Architectural dusk, thresholds, lanterns, and quiet visual plates',
-			ja: '夕暮れの街並み、軒先の灯り、光の静けさを描くビジュアル連作',
+			en: 'Pairing everyday Little Lights scenes with Scripture-paired Eternal Light plates',
+			ja: '日々の灯りを描く「小さな光」と聖書のことばを添えた「永遠の光」の連作',
 		},
 		description: {
-			en: 'Twelve visual studies pairing atmospheric scenery—quiet residential lanes, harbors, bridges, mountain passes, shrines, and snowy evenings—with restrained reflection or Scripture where fitting.',
-			ja: '住宅街の夕暮れ、港、橋、山道、雪の夜など、日々の情景を光と影で描いた12点のビジュアル作品集。作品の世界観に応じた思索や聖書参照を添えています。',
+			en: 'Twelve visual studies united around how warm light alters an ordinary dusk or winter night—spanning residential lanes, harbors, bridges, and mountain paths, with reflection or Scripture alongside fitting plates.',
+			ja: '夕暮れの住宅街、港、橋、山道、雪の夜——日々の情景に差し込む光のありかを一つの連作として編み、作品に応じた思索や聖書参照を添えた全12点のビジュアルコレクションです。',
 		},
 		curatorNote: {
 			en: 'All twelve plates can be inspected at full proportion in the accessible gallery lightbox.',
