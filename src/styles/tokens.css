@@ -85,7 +85,12 @@
 	--measure-reading: 64ch;
 	--gutter: clamp(20px, 5vw, 88px);
 	--radius-plate: 2px;
-	--ease-petal: cubic-bezier(0.22, 0.65, 0.3, 1);
+	--motion-duration-fast: 160ms;
+	--motion-duration-standard: 250ms;
+	--motion-duration-reveal: 420ms;
+	--motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--motion-distance-small: 6px;
+	--ease-petal: var(--motion-ease-out);
 
 	color-scheme: light;
 	font-synthesis: none;
@@ -198,23 +203,98 @@ body {
 	line-height: 1.75;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
-	transition: background-color 220ms var(--ease-petal), color 220ms var(--ease-petal);
+	transition:
+		background-color var(--motion-duration-standard) var(--motion-ease-out),
+		color var(--motion-duration-standard) var(--motion-ease-out);
 }
 
 main {
 	flex: 1 0 auto;
-	animation: pws-page-enter 180ms var(--ease-petal);
+	animation: pws-page-enter var(--motion-duration-standard) var(--motion-ease-out);
+}
+
+.home-page main,
+.film-page main,
+.for-tonight-page main {
+	animation: none;
 }
 
 @keyframes pws-page-enter {
 	from {
 		opacity: 1;
-		transform: translateY(5px);
+		transform: translateY(var(--motion-distance-small));
 	}
 	to {
 		opacity: 1;
 		transform: none;
 	}
+}
+
+@keyframes pws-content-enter {
+	from {
+		opacity: 0;
+		transform: translateY(var(--motion-distance-small));
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes pws-fade-enter {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+[data-hero-enter] {
+	animation: pws-content-enter var(--motion-duration-standard) var(--motion-ease-out) both;
+}
+
+.film-page__player[data-hero-enter] {
+	animation: pws-page-enter var(--motion-duration-standard) var(--motion-ease-out) both;
+}
+
+.home-stage__title[data-hero-enter] {
+	animation-delay: 40ms;
+}
+
+.home-stage__lead[data-hero-enter] {
+	animation-delay: 80ms;
+}
+
+.home-stage__actions[data-hero-enter] {
+	animation-delay: 110ms;
+}
+
+.home-stage__aside[data-hero-enter] {
+	animation-delay: 130ms;
+}
+
+.film-screening-stage__bar[data-hero-enter] {
+	animation-delay: 80ms;
+}
+
+:is(
+	.work-hero__inner,
+	.stories-hero,
+	.artwork-hero,
+	.letters-hero,
+	.about-page__intro,
+	.collections-hero,
+	.collaborate-hero,
+	.search-hero,
+	.for-tonight-hero__copy,
+	.discover-hope-hero,
+	.ishi-hero__copy,
+	.story-reading__header,
+	.for-tonight-article__header,
+	.letters-topic-hero__caption
+) {
+	animation: pws-fade-enter var(--motion-duration-standard) var(--motion-ease-out) both;
 }
 
 :where(main, section, h1, h2, h3, h4)[id] {
@@ -266,11 +346,13 @@ a {
 	transform: translateY(0);
 }
 
-/* Progressive Reveal — never traps content invisible when JS fails or reduced motion */
+/* Progressive Reveal — never traps content invisible when JS fails, reduced motion, or print */
 html.has-reveal [data-reveal] {
 	opacity: 0;
-	transform: translateY(14px);
-	transition: opacity 560ms var(--ease-petal), transform 560ms var(--ease-petal);
+	transform: translateY(var(--motion-distance-small));
+	transition:
+		opacity var(--motion-duration-reveal) var(--motion-ease-out),
+		transform var(--motion-duration-reveal) var(--motion-ease-out);
 }
 
 html.has-reveal [data-reveal].is-visible {
@@ -278,13 +360,68 @@ html.has-reveal [data-reveal].is-visible {
 	transform: none;
 }
 
+/* Deliberate, capped micro-stagger for structured section slots (total sequence <= 480ms) */
+html.has-reveal [data-reveal]:not(.is-visible) :is(
+	.home-manifesto__body,
+	.film-chapter__body,
+	.section-heading + *,
+	.exhibition-plate + .exhibition-plate,
+	.home-sanctuary__card:nth-child(n + 2),
+	.home-artwork-plate:nth-child(n + 2),
+	.for-tonight-card:nth-child(n + 2),
+	.collection-card:nth-child(n + 2)
+) {
+	opacity: 0;
+}
+
+html.has-reveal [data-reveal] :is(
+	.home-manifesto__body,
+	.film-chapter__body,
+	.section-heading + *,
+	.exhibition-plate + .exhibition-plate,
+	.home-sanctuary__card:nth-child(n + 2),
+	.home-artwork-plate:nth-child(n + 2),
+	.for-tonight-card:nth-child(n + 2),
+	.collection-card:nth-child(n + 2)
+) {
+	transition: opacity 360ms var(--motion-ease-out) 70ms;
+}
+
+html.has-reveal [data-reveal] :is(
+	.home-sanctuary__card:nth-child(n + 3),
+	.home-artwork-plate:nth-child(n + 3),
+	.for-tonight-card:nth-child(n + 3),
+	.collection-card:nth-child(n + 3)
+) {
+	transition-delay: 120ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
 	}
 
-	main {
+	main,
+	[data-hero-enter],
+	:is(
+		.work-hero__inner,
+		.stories-hero,
+		.artwork-hero,
+		.letters-hero,
+		.about-page__intro,
+		.collections-hero,
+		.collaborate-hero,
+		.search-hero,
+		.for-tonight-hero__copy,
+		.discover-hope-hero,
+		.ishi-hero__copy,
+		.story-reading__header,
+		.for-tonight-article__header,
+		.letters-topic-hero__caption
+	) {
 		animation: none !important;
+		opacity: 1 !important;
+		transform: none !important;
 	}
 
 	*,
@@ -295,8 +432,18 @@ html.has-reveal [data-reveal].is-visible {
 		transition-duration: 0.01ms !important;
 	}
 
-	html.has-reveal [data-reveal] {
-		opacity: 1;
-		transform: none;
+	html.has-reveal [data-reveal],
+	html.has-reveal [data-reveal] * {
+		opacity: 1 !important;
+		transform: none !important;
+		transition-delay: 0ms !important;
+	}
+}
+
+@media print {
+	html.has-reveal [data-reveal],
+	html.has-reveal [data-reveal] * {
+		opacity: 1 !important;
+		transform: none !important;
 	}
 }

@@ -223,58 +223,48 @@ const secondaryRssTitle = language === 'ja' ? 'Petalwake Studios (English) RSS' 
 		const revealElements = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
 		const isVisibleNow = (element: HTMLElement) => {
 			const rect = element.getBoundingClientRect();
-			return rect.top < window.innerHeight + 50;
+			return rect.top < window.innerHeight + 24;
 		};
-		const revealIfNeeded = (element: HTMLElement) => {
-			if (element.classList.contains('is-visible')) return true;
-			if (isVisibleNow(element)) {
-				element.classList.add('is-visible');
-				revealObserver?.unobserve(element);
-				return true;
+		const revealElement = (element: HTMLElement) => {
+			if (element.classList.contains('is-visible')) return;
+			element.classList.add('is-visible');
+			revealObserver?.unobserve(element);
+		};
+		const revealVisibleNow = () => {
+			for (const element of revealElements) {
+				if (!element.classList.contains('is-visible') && isVisibleNow(element)) {
+					revealElement(element);
+				}
 			}
-			return false;
 		};
+
 		const observer = new IntersectionObserver(
 			(entries, obs) => {
 				for (const entry of entries) {
-					if (entry.isIntersecting || entry.intersectionRatio > 0) {
+					if (entry.isIntersecting || entry.intersectionRatio > 0 || entry.boundingClientRect.top < window.innerHeight) {
 						entry.target.classList.add('is-visible');
 						obs.unobserve(entry.target);
 					}
 				}
 			},
-			{ rootMargin: '0px 0px 50px 0px', threshold: 0 },
+			{ rootMargin: '0px 0px -24px 0px', threshold: 0 },
 		);
 		revealObserver = observer;
 
+		revealVisibleNow();
 		document.documentElement.classList.add('has-reveal');
 		revealElements.forEach((element) => {
-			if (!revealIfNeeded(element)) {
+			if (!element.classList.contains('is-visible')) {
 				observer.observe(element);
 			}
 		});
 
-		const sweepReveal = () => {
-			let remaining = false;
-			for (const element of revealElements) {
-				if (!revealIfNeeded(element)) remaining = true;
-			}
-			if (!remaining) {
-				window.removeEventListener('scroll', sweepReveal);
-				window.removeEventListener('hashchange', sweepReveal);
-			}
-		};
-		window.addEventListener('scroll', sweepReveal, { passive: true });
-		window.addEventListener('hashchange', sweepReveal);
-
-		setTimeout(() => {
-			revealElements.forEach((element) => {
-				element.classList.add('is-visible');
-				observer.unobserve(element);
-			});
-			window.removeEventListener('scroll', sweepReveal);
-			window.removeEventListener('hashchange', sweepReveal);
-		}, 450);
+		window.addEventListener('hashchange', () => {
+			requestAnimationFrame(revealVisibleNow);
+		});
+		window.addEventListener('pageshow', () => {
+			requestAnimationFrame(revealVisibleNow);
+		});
 	}
 
 	motionPreference.addEventListener('change', (event) => {

@@ -63,8 +63,8 @@ const { workId, locale, path, title, contentType } = Astro.props;
 				rect.height,
 				window.innerHeight,
 			);
-			const percent = Math.round(ratio * 100);
-			bar.style.width = `${percent}%`;
+			const scale = Math.min(1, Math.max(0, ratio));
+			bar.style.transform = `scaleX(${scale.toFixed(4)})`;
 
 			if (workId && Math.abs(ratio - lastSavedRatio) >= 0.03 || ratio > 0.95) {
 				lastSavedRatio = ratio;

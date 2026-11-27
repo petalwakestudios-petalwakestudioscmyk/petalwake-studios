@@ -356,10 +356,27 @@ const engagementLabels = locale === 'ja'
 	const inFlightAppreciate = new Set<string>();
 	const supportsNativeShare = typeof navigator.share === 'function';
 
+	const dialogInner = dialog?.querySelector<HTMLElement>('.artwork-lightbox__inner');
+	const dialogMedia = dialog?.querySelector<HTMLElement>('.artwork-lightbox__media');
+	const dialogMeta = dialog?.querySelector<HTMLElement>('.artwork-lightbox__meta');
+	const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 	const visibleCards = () => cards.filter((card) => !card.hidden);
 	let activeCard: HTMLElement | null = null;
 	let activeOpener: HTMLButtonElement | null = null;
 	let rootOverflowBeforeDialog = '';
+
+	const clearSwitchAnimation = () => {
+		dialogMedia?.classList.remove('is-switching');
+		dialogMeta?.classList.remove('is-switching');
+	};
+
+	const triggerSwitchAnimation = () => {
+		clearSwitchAnimation();
+		if (motionPreference.matches || !dialogInner) return;
+		void dialogInner.offsetWidth;
+		dialogMedia?.classList.add('is-switching');
+		dialogMeta?.classList.add('is-switching');
+	};
 
 	const findCard = (artworkId: string) => cards.find((c) => c.dataset.artworkId === artworkId) ?? null;
 
@@ -611,7 +628,7 @@ const engagementLabels = locale === 'ja'
 		});
 	});
 
-	const showCard = (card: HTMLElement, syncHash = true) => {
+	const showCard = (card: HTMLElement, syncHash = true, animateSwitch = false) => {
 		if (!dialog || !dialogImage) return;
 		activeCard = card;
 		const artworkId = card.dataset.artworkId ?? '';
@@ -654,6 +671,12 @@ const engagementLabels = locale === 'ja'
 		updateShareButtonLabel(dialogShare, pieceTitle, !supportsNativeShare);
 		syncPieceUi(artworkId);
 
+		if (animateSwitch) {
+			triggerSwitchAnimation();
+		} else {
+			clearSwitchAnimation();
+		}
+
 		if (syncHash && card.id && window.location.hash !== `#${card.id}`) {
 			history.replaceState(null, '', `#${card.id}`);
 		}
@@ -661,9 +684,10 @@ const engagementLabels = locale === 'ja'
 
 	const openCard = (card: HTMLElement, opener: HTMLButtonElement | null, syncHash = true) => {
 		if (!dialog) return;
+		const alreadyOpen = dialog.open;
 		activeOpener = opener ?? card.querySelector<HTMLButtonElement>('[data-artwork-open]');
-		showCard(card, syncHash);
-		if (!dialog.open) {
+		showCard(card, syncHash, alreadyOpen);
+		if (!alreadyOpen) {
 			rootOverflowBeforeDialog = document.documentElement.style.overflow;
 			document.documentElement.style.overflow = 'hidden';
 			dialog.showModal();
@@ -685,7 +709,7 @@ const engagementLabels = locale === 'ja'
 		const index = visible.indexOf(activeCard);
 		const nextCard = visible[(index + direction + visible.length) % visible.length];
 		activeOpener = nextCard.querySelector<HTMLButtonElement>('[data-artwork-open]');
-		showCard(nextCard, true);
+		showCard(nextCard, true, dialog?.open ?? false);
 	};
 	dialog?.querySelector('[data-artwork-previous]')?.addEventListener('click', () => moveCard(-1));
 	dialog?.querySelector('[data-artwork-next]')?.addEventListener('click', () => moveCard(1));
@@ -736,11 +760,18 @@ const engagementLabels = locale === 'ja'
 		}
 	});
 	dialog?.addEventListener('close', () => {
+		clearSwitchAnimation();
 		document.documentElement.style.overflow = rootOverflowBeforeDialog;
 		if (activeCard?.id && window.location.hash === `#${activeCard.id}`) {
 			history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
 		}
 		activeOpener?.focus();
+	});
+	dialogMedia?.addEventListener('animationend', () => {
+		clearSwitchAnimation();
+	});
+	motionPreference.addEventListener('change', (event) => {
+		if (event.matches) clearSwitchAnimation();
 	});
 	window.addEventListener('pageshow', (event) => {
 		if (event.persisted && dialog?.open) {

@@ -23,7 +23,7 @@ const readMinutes = estimateStoryReadingMinutes(story, locale);
 const readTimeLabel = formatReadingTimeShort(readMinutes, locale);
 ---
 
-<article class={`story-card ${compact ? 'story-card--compact' : ''}`} data-reveal>
+<article class={`story-card ${compact ? 'story-card--compact' : ''}`}>
 	<a href={path} class="story-card__link" aria-label={`${content.title} - ${publishing.byline[locale]}`}>
 		{story.coverImage && (
 			<div class="story-card__image-wrap">

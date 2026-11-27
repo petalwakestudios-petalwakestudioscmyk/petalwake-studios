@@ -263,8 +263,9 @@ const filmJsonLd = [
 </html>
 
 <script>
+	const stage = document.querySelector<HTMLElement>('.film-screening-stage');
 	const player = document.querySelector<HTMLElement>('[data-youtube-player]');
-	const playButton = player?.querySelector('button');
+	const playButton = player?.querySelector<HTMLButtonElement>('button');
 
 	playButton?.addEventListener('click', () => {
 		if (!player) return;
@@ -286,7 +287,18 @@ const filmJsonLd = [
 		iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 		iframe.allowFullscreen = true;
 		iframe.tabIndex = 0;
+		player.dataset.playerState = 'active';
+		stage?.setAttribute('data-screening-active', 'true');
 		player.replaceChildren(iframe);
 		iframe.focus();
+	});
+
+	window.addEventListener('pageshow', (event) => {
+		if (!event.persisted || !player || !playButton) return;
+		stage?.removeAttribute('data-screening-active');
+		delete player.dataset.playerState;
+		if (!player.contains(playButton)) {
+			player.replaceChildren(playButton);
+		}
 	});
 </script>

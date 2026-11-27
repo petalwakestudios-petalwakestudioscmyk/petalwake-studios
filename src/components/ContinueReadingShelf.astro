@@ -114,7 +114,10 @@ const copy = isJa
 
 				const cta = document.createElement('span');
 				cta.className = 'text-link continue-reading__cta';
-				cta.textContent = `${resumeLabel} →`;
+				const ctaArrow = document.createElement('span');
+				ctaArrow.setAttribute('aria-hidden', 'true');
+				ctaArrow.textContent = '→';
+				cta.append(document.createTextNode(`${resumeLabel} `), ctaArrow);
 
 				card.append(meta, titleEl, barTrack, cta);
 				listEl.appendChild(card);

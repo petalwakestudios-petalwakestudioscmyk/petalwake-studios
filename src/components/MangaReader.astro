@@ -106,10 +106,28 @@ const pageError = (page: number) => language === 'ja'
 	const project = document.querySelector<HTMLElement>('.ishi-project');
 	const copy = project?.dataset.readerCopy ? JSON.parse(project.dataset.readerCopy) as Record<'en' | 'ja', Record<string, string>> : undefined;
 	const manifests = reader?.dataset.pages ? JSON.parse(reader.dataset.pages) as Record<'en' | 'ja', string[]> : undefined;
+	const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 	let activePlate = 1;
 
-	const updateProgress = (page: number) => {
-		activePlate = Math.min(Math.max(page, 1), pages.length);
+	const clearPlateAnimation = () => {
+		pages.forEach((p) => p.classList.remove('is-plate-switching'));
+		singleCounter?.classList.remove('is-plate-switching');
+		reader?.classList.remove('is-mode-switching');
+	};
+
+	const triggerPlateAnimation = (targetPage: HTMLElement | undefined) => {
+		pages.forEach((p) => p.classList.remove('is-plate-switching'));
+		singleCounter?.classList.remove('is-plate-switching');
+		if (motionPreference.matches || !targetPage || !reader) return;
+		void reader.offsetWidth;
+		targetPage.classList.add('is-plate-switching');
+		singleCounter?.classList.add('is-plate-switching');
+	};
+
+	const updateProgress = (page: number, animateSingle = false) => {
+		const nextPlate = Math.min(Math.max(page, 1), pages.length);
+		const changed = nextPlate !== activePlate;
+		activePlate = nextPlate;
 		const formatted = String(activePlate).padStart(2, '0');
 		if (current) current.textContent = formatted;
 		if (singleCounter) singleCounter.textContent = `${formatted} / ${String(pages.length).padStart(2, '0')}`;
@@ -118,15 +136,31 @@ const pageError = (page: number) => language === 'ja'
 		});
 		if (prevBtn) prevBtn.disabled = activePlate <= 1;
 		if (nextBtn) nextBtn.disabled = activePlate >= pages.length;
+		if (animateSingle && changed && reader?.dataset.viewMode === 'single') {
+			triggerPlateAnimation(pages[activePlate - 1]);
+		}
 	};
+
+	const scrollBehavior = (): ScrollBehavior => (motionPreference.matches ? 'auto' : 'smooth');
 
 	const setViewMode = (mode: 'scroll' | 'single') => {
 		if (!reader) return;
+		const previousMode = reader.dataset.viewMode;
 		reader.dataset.viewMode = mode;
 		modeButtons.forEach((btn) => {
 			btn.setAttribute('aria-pressed', String(btn.dataset.readerMode === mode));
 		});
-		updateProgress(activePlate);
+		updateProgress(activePlate, false);
+		if (previousMode !== mode && !motionPreference.matches) {
+			reader.classList.remove('is-mode-switching');
+			void reader.offsetWidth;
+			reader.classList.add('is-mode-switching');
+		}
+		if (previousMode === 'single' && mode === 'scroll' && activePlate > 1) {
+			requestAnimationFrame(() => {
+				pages[activePlate - 1]?.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
+			});
+		}
 	};
 
 	modeButtons.forEach((btn) => {
@@ -137,18 +171,32 @@ const pageError = (page: number) => language === 'ja'
 	});
 
 	prevBtn?.addEventListener('click', () => {
-		updateProgress(activePlate - 1);
-		reader?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		updateProgress(activePlate - 1, true);
+		reader?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 	});
 	nextBtn?.addEventListener('click', () => {
-		updateProgress(activePlate + 1);
-		reader?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		updateProgress(activePlate + 1, true);
+		reader?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 	});
 
 	document.addEventListener('keydown', (event) => {
-		if (reader?.dataset.viewMode !== 'single') return;
-		if (event.key === 'ArrowLeft') updateProgress(activePlate - 1);
-		if (event.key === 'ArrowRight') updateProgress(activePlate + 1);
+		if (reader?.dataset.viewMode !== 'single' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+		const tag = (event.target as HTMLElement | null)?.tagName;
+		if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+		if (event.key === 'ArrowLeft') updateProgress(activePlate - 1, true);
+		if (event.key === 'ArrowRight') updateProgress(activePlate + 1, true);
+	});
+
+	reader?.addEventListener('animationend', (event) => {
+		if (event.target === reader) {
+			reader.classList.remove('is-mode-switching');
+		}
+		if (event.target instanceof HTMLElement && event.target.classList.contains('is-plate-switching')) {
+			event.target.classList.remove('is-plate-switching');
+		}
+	});
+	motionPreference.addEventListener('change', (event) => {
+		if (event.matches) clearPlateAnimation();
 	});
 
 	const altText = (language: 'en' | 'ja', page: number) => language === 'ja'

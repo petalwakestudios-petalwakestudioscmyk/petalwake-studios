@@ -59,14 +59,40 @@
 	text-decoration: none;
 	cursor: pointer;
 	transition:
-		background-color 200ms var(--ease-petal),
-		color 200ms var(--ease-petal),
-		border-color 200ms var(--ease-petal),
-		transform 200ms var(--ease-petal);
+		background-color var(--motion-duration-fast) var(--motion-ease-out),
+		color var(--motion-duration-fast) var(--motion-ease-out),
+		border-color var(--motion-duration-fast) var(--motion-ease-out),
+		transform var(--motion-duration-fast) var(--motion-ease-out);
 }
 
 .button:hover {
 	transform: translateY(-1px);
+}
+
+.button:active {
+	transform: translateY(0);
+}
+
+.button > span[aria-hidden="true"]:last-child:not(.button--line__badge):not(.artwork-action__heart),
+.text-link > span[aria-hidden="true"]:last-child,
+.creative-disclosure__colophon-link > span[aria-hidden="true"]:last-child,
+.home-stage__aside a > span[aria-hidden="true"]:last-child,
+.story-explore__topic-chip-arrow {
+	display: inline-block;
+	transition: transform var(--motion-duration-fast) var(--motion-ease-out);
+}
+
+.button:not([data-artwork-close]):not([data-artwork-previous]):not([data-artwork-next]):hover > span[aria-hidden="true"]:last-child:not(.button--line__badge):not(.artwork-action__heart),
+.button:not([data-artwork-close]):not([data-artwork-previous]):not([data-artwork-next]):focus-visible > span[aria-hidden="true"]:last-child:not(.button--line__badge):not(.artwork-action__heart),
+.text-link:hover > span[aria-hidden="true"]:last-child,
+.text-link:focus-visible > span[aria-hidden="true"]:last-child,
+.creative-disclosure__colophon-link:hover > span[aria-hidden="true"]:last-child,
+.creative-disclosure__colophon-link:focus-visible > span[aria-hidden="true"]:last-child,
+.home-stage__aside a:hover > span[aria-hidden="true"]:last-child,
+.home-stage__aside a:focus-visible > span[aria-hidden="true"]:last-child,
+.story-explore__topic-chip:hover .story-explore__topic-chip-arrow,
+.story-explore__topic-chip:focus-visible .story-explore__topic-chip-arrow {
+	transform: translateX(3px);
 }
 
 .button--primary {
@@ -138,11 +164,24 @@
 	text-decoration: underline;
 	text-decoration-color: var(--color-accent-warm);
 	text-underline-offset: 5px;
-	transition: color 180ms ease;
+	transition:
+		color var(--motion-duration-fast) var(--motion-ease-out),
+		text-decoration-color var(--motion-duration-fast) var(--motion-ease-out);
 }
 
-.text-link:hover {
+.text-link:hover,
+.text-link:focus-visible {
 	color: var(--color-accent);
+	text-decoration-color: currentColor;
+}
+
+.on-dark .text-link:hover,
+.on-dark .text-link:focus-visible,
+.for-tonight-page .text-link:hover,
+.for-tonight-page .text-link:focus-visible,
+.ishi-project-page .text-link:hover,
+.ishi-project-page .text-link:focus-visible {
+	color: var(--color-accent-amber);
 }
 
 /* ==========================================================================
@@ -321,7 +360,9 @@
 	text-decoration: underline;
 	text-decoration-color: var(--color-accent-warm);
 	text-underline-offset: 4px;
-	transition: color 180ms ease, text-decoration-color 180ms ease;
+	transition:
+		color var(--motion-duration-fast) var(--motion-ease-out),
+		text-decoration-color var(--motion-duration-fast) var(--motion-ease-out);
 }
 
 .creative-disclosure__colophon-link:hover,
@@ -654,10 +695,11 @@
 	font-size: 13px;
 	font-weight: 700;
 	text-decoration: none;
-	transition: background-color 180ms ease;
+	transition: background-color var(--motion-duration-fast) var(--motion-ease-out);
 }
 
-.line-contact-cta__button:hover {
+.line-contact-cta__button:hover,
+.line-contact-cta__button:focus-visible {
 	background: #165533;
 }
 
@@ -699,10 +741,13 @@
 	text-decoration: none;
 	color: inherit;
 	opacity: 0.85;
-	transition: opacity 160ms ease, color 160ms ease;
+	transition:
+		opacity var(--motion-duration-fast) var(--motion-ease-out),
+		color var(--motion-duration-fast) var(--motion-ease-out);
 }
 
-.social-links a:hover {
+.social-links a:hover,
+.social-links a:focus-visible {
 	opacity: 1;
 	color: var(--color-accent-amber);
 }
@@ -899,7 +944,9 @@
 	font-family: var(--body-font);
 	font-size: 13px;
 	cursor: pointer;
-	transition: background-color 180ms ease, border-color 180ms ease;
+	transition:
+		background-color var(--motion-duration-fast) var(--motion-ease-out),
+		border-color var(--motion-duration-fast) var(--motion-ease-out);
 }
 
 .ambient-night-audio__control:hover,

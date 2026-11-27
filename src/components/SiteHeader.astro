@@ -463,7 +463,9 @@ const navMeta = locale === 'ja'
 	const homeStage = document.querySelector<HTMLElement>('.home-stage');
 	const discoverHopeDawn = document.querySelector<HTMLElement>('.discover-hope-dawn');
 	if (siteHeader && (homeStage || discoverHopeDawn)) {
+		let headerSyncRaf: number | null = null;
 		const syncHeaderOverLight = () => {
+			headerSyncRaf = null;
 			const headerBottom = siteHeader.getBoundingClientRect().height || 68;
 			let overLight = false;
 			if (homeStage) {
@@ -473,8 +475,12 @@ const navMeta = locale === 'ja'
 			}
 			siteHeader.dataset.headerOver = overLight ? 'light' : 'dark';
 		};
+		const scheduleHeaderSync = () => {
+			if (headerSyncRaf !== null) return;
+			headerSyncRaf = requestAnimationFrame(syncHeaderOverLight);
+		};
 		syncHeaderOverLight();
-		window.addEventListener('scroll', syncHeaderOverLight, { passive: true });
-		window.addEventListener('resize', syncHeaderOverLight, { passive: true });
+		window.addEventListener('scroll', scheduleHeaderSync, { passive: true });
+		window.addEventListener('resize', scheduleHeaderSync, { passive: true });
 	}
 </script>
