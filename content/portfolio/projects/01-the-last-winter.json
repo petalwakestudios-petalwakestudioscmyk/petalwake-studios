@@ -1,0 +1,206 @@
+{
+  "id": "the-last-winter",
+  "slug": "the-last-winter",
+  "order": 1,
+  "publicationStatus": "published",
+  "featured": true,
+  "year": "2026",
+  "statusLabel": {
+    "en": "Completed Film · Streaming",
+    "ja": "公開中 · 短編映像"
+  },
+  "category": {
+    "en": "AI-Assisted Filmmaking / Generative Media",
+    "ja": "AI支援映像制作 / ジェネレーティブメディア"
+  },
+  "title": {
+    "en": "The Last Winter",
+    "ja": "The Last Winter（最後の冬）"
+  },
+  "subtitle": {
+    "en": "Wordless Animated Short Film · Memory, Atmosphere & Visual Pacing",
+    "ja": "セリフのない短編アニメーション映画 · 記憶・空気感・映像のリズム"
+  },
+  "summary": {
+    "en": "An original wordless animated short exploring atmosphere, emotion, and visual narrative through human-directed storytelling paired with AI-generated visual scenes and music.",
+    "ja": "記憶、責任、赦しをテーマに、人間のクリエイティブディレクションとAI生成による映像・音楽を組み合わせて制作したセリフのないオリジナル短編アニメーションです。"
+  },
+  "seoDescription": {
+    "en": "Case study for The Last Winter: human-directed animated short combining narrative pacing and editing with AI-generated visuals and score.",
+    "ja": "『The Last Winter』制作記録：人間の物語構想・演出・編集と、AI生成による映像シーンおよび音楽を統合した短編アニメーション作品。"
+  },
+  "media": {
+    "image": "/images/the-last-winter-thumbnail.webp",
+    "srcset": "/images/the-last-winter-thumbnail-640.webp 640w, /images/the-last-winter-thumbnail.webp 1280w",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": "16/9",
+    "alt": {
+      "en": "A winter-lit interior frame from The Last Winter showing two figures seated in quiet distance.",
+      "ja": "冬の光が差し込む室内で静かに向かい合う二人を描いた『The Last Winter』の一場面。"
+    },
+    "caption": {
+      "en": "Frame from The Last Winter — cold blue-gray winter tones balanced against restrained interior amber light.",
+      "ja": "『The Last Winter』本編フレーム — 冬の冷たい青灰色と、室内の控えめな琥珀色の光。"
+    },
+    "youtubeVideoId": "jdS6HNKDxRI",
+    "youtubeUrl": "https://www.youtube.com/watch?v=jdS6HNKDxRI"
+  },
+  "technologies": [
+    {
+      "name": "Google Flow",
+      "role": {
+        "en": "Generative visual scene synthesis under shot-level art direction",
+        "ja": "ショットごとの演出指示に基づく映像シーン生成"
+      }
+    },
+    {
+      "name": "Suno",
+      "role": {
+        "en": "Generative instrumental musical score aligned to emotional pacing",
+        "ja": "感情の起伏に合わせた器楽スコア生成"
+      }
+    },
+    {
+      "name": "iMovie",
+      "role": {
+        "en": "Manual timeline assembly, shot rhythm, audio sync, and final mastering",
+        "ja": "手作業によるタイムライン構成・テンポ編集・音像同期・最終マスタリング"
+      }
+    },
+    {
+      "name": "YouTube Privacy Facade",
+      "role": {
+        "en": "Click-to-load web screening embed (youtube-nocookie.com)",
+        "ja": "クリック再生方式のプライバシー配慮型Web上映プレイヤー"
+      }
+    }
+  ],
+  "contributions": {
+    "humanLabel": {
+      "en": "Human Creative Direction & Editorial Craft",
+      "ja": "人間によるクリエイティブディレクション・編集"
+    },
+    "humanItems": {
+      "en": [
+        "Conceived the original story, character history, and wordless dramatic arc",
+        "Planned shot compositions, visual motifs (hands, windows, wedding ring, crocus), and seasonal color progression",
+        "Directed iterative generation passes—selecting, rejecting, and refining visual outputs for tonal continuity",
+        "Manually edited shot durations, silences, and score alignment in iMovie and mastered the final release"
+      ],
+      "ja": [
+        "オリジナルの物語構造、登場人物の背景、セリフに頼らない感情の弧を構想",
+        "手元、窓辺、結婚指輪、クロッカスといった視覚的モチーフと季節の色彩変化を設計",
+        "生成結果の選定・却下・再調整を反復し、トーンと画面の一貫性を監督",
+        "iMovieにてショットの長さ、間の静寂、音楽の同期を手作業で編集し最終版を完成"
+      ]
+    },
+    "aiLabel": {
+      "en": "AI-Generated Production Elements",
+      "ja": "AI生成による制作要素"
+    },
+    "aiItems": {
+      "en": [
+        "Visual motion scenes generated via Google Flow under studio creative direction",
+        "Instrumental musical score generated via Suno (no spoken voice or dialogue)"
+      ],
+      "ja": [
+        "スタジオのディレクションのもと Google Flow で生成した映像シーン",
+        "Suno で生成した器楽スコア（声やセリフは不使用）"
+      ]
+    }
+  },
+  "caseStudy": {
+    "overview": {
+      "en": [
+        "The Last Winter is a wordless animated short film following an elderly woman traveling through snowy rural Japan to visit her dying former husband after decades of separation. Rather than relying on exposition, the piece communicates grief, memory, responsibility, and late reconciliation through gesture, negative space, and light.",
+        "From a creative technology perspective, the project served as an inquiry into whether generative video and audio tools could support restrained, Japanese-cinema-inspired pacing—where silence and editorial judgment carry more weight than spectacle."
+      ],
+      "ja": [
+        "『The Last Winter』は、何十年もの別離を経て、人生の終わりに近づいた元夫を雪の夜に訪ねる女性の姿を描いた、セリフのない短編アニメーション作品です。説明的な台詞に頼らず、仕草や余白、光の移ろいによって記憶と赦しを描いています。",
+        "クリエイティブ・テクノロジーの視点からは、派手な演出ではなく「間」や静寂を重んじる映像表現において、生成AIによる映像・音楽ツールがどこまで物語の抑制されたリズムを支えられるかを探る実践として制作しました。"
+      ]
+    },
+    "challenge": {
+      "en": [
+        "Generative video models naturally gravitate toward rapid visual novelty, shifting character features, and dense motion. Telling a quiet story about aging, restraint, and emotional distance required resisting that instability.",
+        "Every generated clip had to read as part of one continuous emotional world—matching winter blue-gray exteriors with warm amber interior thresholds without jarring transitions."
+      ],
+      "ja": [
+        "生成AIによる映像出力は、ともすると過剰な動きや人物像の揺らぎを生みやすく、老いや静けさ、人と人との距離感を丁寧に描く作品ではその不安定さを制御することが課題となりました。",
+        "冬の青灰色の外気と室内の柔らかな琥珀色の光を一つの連続した世界として成立させるため、単発の映像の派手さよりも、カット同士のつながりと静かな視線の持続を優先する必要がありました。"
+      ]
+    },
+    "implementation": {
+      "en": [
+        "Production separated conception from synthesis: the entire narrative sequence and visual grammar were established before generating scenes in Google Flow. Candidates were auditioned, pruned, and regenerated until posture, lighting, and atmosphere held together.",
+        "The musical score was generated in Suno and treated as an emotional undercurrent rather than wall-to-wall underscore. In iMovie, clips were trimmed to emphasize pauses—doors opening, hands resting, snow falling—giving viewers room to register emotion before the final crocus motif."
+      ],
+      "ja": [
+        "制作工程では「構想」と「生成」を明確に分け、Google Flow での生成に入る前に物語の連続性と画面設計を固めました。生成されたクリップは一つずつ検証し、姿勢・光・空気感が噛み合うまで選定と却下を繰り返しました。",
+        "Suno で生成した楽曲はBGMとして隙間なく敷き詰めるのではなく、感情の底流として扱い、iMovie での手編集によって扉の開閉や手元の動き、雪の静寂に十分な「間」を確保したうえで最後のクロッカスの場面へとつないでいます。"
+      ]
+    },
+    "technicalNotes": {
+      "en": [
+        {
+          "label": "Format & Duration",
+          "detail": "1280×720 wordless animated short film; zero spoken dialogue"
+        },
+        {
+          "label": "Visual Pipeline",
+          "detail": "Human shot planning → Google Flow scene synthesis → human curation → iMovie assembly"
+        },
+        {
+          "label": "Audio Pipeline",
+          "detail": "Suno instrumental score aligned manually to visual cuts and silence beats"
+        },
+        {
+          "label": "Web Delivery",
+          "detail": "Static-prerendered screening page with privacy-enhanced YouTube click-to-load facade"
+        }
+      ],
+      "ja": [
+        {
+          "label": "形式",
+          "detail": "1280×720 セリフなしの短編アニメーション映画"
+        },
+        {
+          "label": "映像ワークフロー",
+          "detail": "人間によるショット構想 → Google Flow 生成 → 選定・却下 → iMovie 手編集"
+        },
+        {
+          "label": "音響ワークフロー",
+          "detail": "Suno による器楽生成スコアをカットと無音の間合いに合わせて手動配置"
+        },
+        {
+          "label": "Web配信",
+          "detail": "静的プリレンダリング上映ページ＋クリック再生型 YouTube プライバシー拡張埋め込み"
+        }
+      ]
+    },
+    "liveLinks": [
+      {
+        "label": {
+          "en": "Enter Screening Room",
+          "ja": "上映室ページを見る"
+        },
+        "href": {
+          "en": "/work/the-last-winter/",
+          "ja": "/ja/work/the-last-winter/"
+        }
+      },
+      {
+        "label": {
+          "en": "Watch on YouTube",
+          "ja": "YouTubeで観る"
+        },
+        "href": {
+          "en": "https://www.youtube.com/watch?v=jdS6HNKDxRI",
+          "ja": "https://www.youtube.com/watch?v=jdS6HNKDxRI"
+        },
+        "external": true
+      }
+    ]
+  }
+}

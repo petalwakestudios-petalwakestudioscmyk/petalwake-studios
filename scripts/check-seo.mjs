@@ -74,6 +74,8 @@ const localizedRoutePairs = {
 	'ja/stories/index.html': { en: '/stories/', ja: '/ja/stories/' },
 	'collections/index.html': { en: '/collections/', ja: '/ja/collections/' },
 	'ja/collections/index.html': { en: '/collections/', ja: '/ja/collections/' },
+	'portfolio/index.html': { en: '/portfolio/', ja: '/ja/portfolio/' },
+	'ja/portfolio/index.html': { en: '/portfolio/', ja: '/ja/portfolio/' },
 	'search/index.html': { en: '/search/', ja: '/ja/search/' },
 	'ja/search/index.html': { en: '/search/', ja: '/ja/search/' },
 };
@@ -85,6 +87,19 @@ for (const collectionSlug of ['the-wonder-of-grace', 'ishi', 'visual-films', 'ar
 	};
 	localizedRoutePairs[`collections/${collectionSlug}/index.html`] = pair;
 	localizedRoutePairs[`ja/collections/${collectionSlug}/index.html`] = pair;
+}
+
+const portfolioProjectsDirectory = path.resolve('content', 'portfolio', 'projects');
+const portfolioProjectFiles = (await readdir(portfolioProjectsDirectory)).filter((file) => file.endsWith('.json')).sort();
+for (const projectFile of portfolioProjectFiles) {
+	const projectData = JSON.parse(await readFile(path.join(portfolioProjectsDirectory, projectFile), 'utf8'));
+	if (projectData.publicationStatus !== 'published' || !projectData.slug) continue;
+	const pair = {
+		en: `/portfolio/${projectData.slug}/`,
+		ja: `/ja/portfolio/${projectData.slug}/`,
+	};
+	localizedRoutePairs[`portfolio/${projectData.slug}/index.html`] = pair;
+	localizedRoutePairs[`ja/portfolio/${projectData.slug}/index.html`] = pair;
 }
 
 const storiesDirectory = path.resolve('content', 'stories');

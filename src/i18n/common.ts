@@ -45,6 +45,7 @@ export const common = {
 		searchPlaceholder: 'Search works…',
 		collections: 'Collections',
 		rssFeed: 'RSS Feed',
+		portfolio: 'Portfolio',
 	},
 	ja: {
 		skipToContent: '本文へ移動',
@@ -90,5 +91,6 @@ export const common = {
 		searchPlaceholder: '作品を検索…',
 		collections: '作品集・シリーズ',
 		rssFeed: 'RSSフィード',
+		portfolio: 'ポートフォリオ',
 	},
 } satisfies Record<Locale, Record<string, string>>;

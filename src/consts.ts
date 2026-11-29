@@ -24,6 +24,8 @@ export const PRIVACY_DESCRIPTION =
 	"Read Petalwake Studios' privacy policy on private letters, collaboration inquiries, outbound reading links, analytics, and third-party embeds.";
 export const COLLABORATE_DESCRIPTION =
 	"Create with Petalwake Studios: share your art, manga, Japanese–English localization, writing, film, or audio for voluntary creative collaboration.";
+export const PORTFOLIO_DESCRIPTION =
+	"Creative technology portfolio of Petalwake Studios: generative AI filmmaking, experimental storytelling, interactive web architecture, and R&D lab.";
 
 export const YOUTUBE_CHANNEL = "https://www.youtube.com/@PetalwakeStudios";
 export const LINE_URL = "https://line.me/ti/p/T5XCLqFt88";

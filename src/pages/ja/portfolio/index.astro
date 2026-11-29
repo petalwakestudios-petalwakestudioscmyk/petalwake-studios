@@ -1,0 +1,53 @@
+---
+export const prerender = true;
+
+import BaseHead from '../../../components/BaseHead.astro';
+import PortfolioExperience from '../../../components/PortfolioExperience.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import { PORTFOLIO_PROJECTS, portfolioCaseStudyPath } from '../../../data/portfolio';
+import { common } from '../../../i18n/common';
+import { ja } from '../../../i18n/ja';
+
+const title = ja.metadata.portfolioTitle;
+const description = ja.metadata.portfolioDescription;
+const pageUrl = new URL('/ja/portfolio/', Astro.site).href;
+const organizationId = new URL('/#organization', Astro.site).href;
+const portfolioJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: title,
+	description,
+	url: pageUrl,
+	inLanguage: 'ja',
+	publisher: { '@id': organizationId },
+	hasPart: PORTFOLIO_PROJECTS.map((project) => ({
+		'@type': 'CreativeWork',
+		name: project.title.ja,
+		description: project.summary.ja,
+		url: new URL(portfolioCaseStudyPath(project.slug, 'ja'), Astro.site).href,
+	})),
+};
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead
+			language="ja"
+			title={title}
+			description={description}
+			image="/images/petalwake-mountain-lake-hero-1440.webp"
+			imageAlt="Petalwake Studios のクリエイティブ・テクノロジー実践を象徴する山あいの湖の風景。"
+			imageWidth={1440}
+			imageHeight={576}
+			jsonLd={portfolioJsonLd}
+		/>
+	</head>
+	<body class="portfolio-page" lang="ja">
+		<a class="skip-link" href="#main-content">{common.ja.skipToContent}</a>
+		<SiteHeader />
+		<PortfolioExperience locale="ja" />
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

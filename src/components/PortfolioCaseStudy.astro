@@ -1,0 +1,310 @@
+---
+import {
+	PORTFOLIO_PROJECTS,
+	portfolioCaseStudyPath,
+	portfolioPath,
+	type PortfolioProject,
+} from '../data/portfolio';
+import { buildLettersHref, localizedPath, type Locale } from '../i18n/routing';
+import Breadcrumbs, { type BreadcrumbItem } from './Breadcrumbs.astro';
+
+interface Props {
+	project: PortfolioProject;
+	locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const isJa = locale === 'ja';
+
+const currentIndex = PORTFOLIO_PROJECTS.findIndex((item) => item.slug === project.slug);
+const prevProject = currentIndex > 0 ? PORTFOLIO_PROJECTS[currentIndex - 1] : undefined;
+const nextProject =
+	currentIndex >= 0 && currentIndex < PORTFOLIO_PROJECTS.length - 1
+		? PORTFOLIO_PROJECTS[currentIndex + 1]
+		: undefined;
+
+const breadcrumbItems: BreadcrumbItem[] = [
+	{ label: isJa ? 'ホーム' : 'Home', href: localizedPath('/', locale) },
+	{ label: isJa ? 'ポートフォリオ' : 'Portfolio', href: portfolioPath(locale) },
+	{ label: project.title[locale] },
+];
+
+const lettersInquiryHref = buildLettersHref(locale, {
+	topic: 'business',
+	from: 'portfolio',
+	type: 'work',
+});
+
+const copy = isJa
+	? {
+			caseStudyEyebrow: 'Case Study · 制作記録',
+			playPreviewLabel: '映像プレビューを再生',
+			toolsHeading: '使用技術・ツール',
+			specsHeading: '技術仕様・制作記録',
+			contributionsEyebrow: '制作体制・役割の明確化',
+			contributionsHeading: '人間の判断・実装とAI活用の切り分け',
+			overviewEyebrow: '01 · 概要と意図',
+			overviewHeading: 'プロジェクトの目的',
+			challengeEyebrow: '02 · 課題と制約',
+			challengeHeading: '表現・技術面のハードル',
+			implementationEyebrow: '03 · 実装と制作アプローチ',
+			implementationHeading: 'どのように形にしたか',
+			nextLabel: '次のケーススタディ',
+			prevLabel: '前のケーススタディ',
+			backToPortfolio: 'ポートフォリオ一覧へ戻る',
+			inquireCta: 'この領域について相談する（Letters）',
+	  }
+	: {
+			caseStudyEyebrow: 'Case Study',
+			playPreviewLabel: 'Play screening preview',
+			toolsHeading: 'Technologies & Tools',
+			specsHeading: 'Technical & Production Notes',
+			contributionsEyebrow: 'Attribution & Authorship',
+			contributionsHeading: 'Human Direction vs. Generative Tooling',
+			overviewEyebrow: '01 · Overview',
+			overviewHeading: 'Intent & Context',
+			challengeEyebrow: '02 · Challenge',
+			challengeHeading: 'Creative & Technical Constraints',
+			implementationEyebrow: '03 · Implementation',
+			implementationHeading: 'Architecture & Craft',
+			nextLabel: 'Next case study',
+			prevLabel: 'Previous case study',
+			backToPortfolio: 'Back to Portfolio',
+			inquireCta: 'Discuss a project or role via Letters',
+	  };
+---
+
+<main id="main-content" class="portfolio-case-main" tabindex="-1">
+	<section class="portfolio-case-hero on-dark" aria-labelledby="case-study-title">
+		<div class="portfolio-case-hero__inner">
+			<Breadcrumbs items={breadcrumbItems} locale={locale} className="portfolio-case-breadcrumbs" />
+
+			<header class="portfolio-case-hero__header" data-hero-enter>
+				<div class="portfolio-case-hero__meta">
+					<span class="eyebrow">{copy.caseStudyEyebrow} · {String(currentIndex + 1).padStart(2, '0')}</span>
+					<span>{project.category[locale]}</span>
+					<span>{project.statusLabel[locale]}</span>
+					{project.year && <span>{project.year}</span>}
+				</div>
+				<h1 id="case-study-title">{project.title[locale]}</h1>
+				{project.subtitle && <p class="portfolio-case-hero__subtitle">{project.subtitle[locale]}</p>}
+				<p class="portfolio-case-hero__summary">{project.summary[locale]}</p>
+
+				<div class="portfolio-case-hero__actions">
+					{project.caseStudy.liveLinks.map((link, idx) => (
+						<a
+							class:list={['button', idx === 0 ? 'button--primary' : 'button--quiet']}
+							href={link.href[locale]}
+							target={link.external ? '_blank' : undefined}
+							rel={link.external ? 'noopener noreferrer' : undefined}
+						>
+							<span>{link.label[locale]}</span>
+							<span aria-hidden="true">{link.external ? '↗' : '→'}</span>
+						</a>
+					))}
+				</div>
+			</header>
+
+			<div class="portfolio-case-hero__stage" data-hero-enter>
+				{project.media.youtubeVideoId ? (
+					<div
+						class="portfolio-project__media portfolio-project__media--video"
+						data-portfolio-video
+						data-video-id={project.media.youtubeVideoId}
+						data-video-title={project.title[locale]}
+					>
+						<button
+							type="button"
+							class="portfolio-project__video-trigger"
+							aria-label={`${copy.playPreviewLabel}: ${project.title[locale]}`}
+						>
+							<img
+								src={project.media.image}
+								srcset={project.media.srcset}
+								sizes="(max-width: 920px) calc(100vw - 40px), 1180px"
+								alt={project.media.alt[locale]}
+								width={project.media.width}
+								height={project.media.height}
+								fetchpriority="high"
+								decoding="async"
+							/>
+							<span class="portfolio-project__play-badge">
+								<span aria-hidden="true">▶</span>
+								<span>{copy.playPreviewLabel}</span>
+							</span>
+						</button>
+					</div>
+				) : (
+					<div class="portfolio-project__media">
+						<img
+							src={project.media.image}
+							srcset={project.media.srcset}
+							sizes="(max-width: 920px) calc(100vw - 40px), 1180px"
+							alt={project.media.alt[locale]}
+							width={project.media.width}
+							height={project.media.height}
+							fetchpriority="high"
+							decoding="async"
+						/>
+					</div>
+				)}
+				{project.media.caption && (
+					<p class="portfolio-case-hero__caption">{project.media.caption[locale]}</p>
+				)}
+			</div>
+		</div>
+	</section>
+
+	<section class="portfolio-case-specs" aria-labelledby="case-specs-heading" data-reveal>
+		<div class="section-wrap portfolio-case-specs__grid">
+			<div class="portfolio-case-specs__block">
+				<p class="eyebrow">{copy.toolsHeading}</p>
+				<h2 id="case-specs-heading" class="portfolio-sr-only">{copy.toolsHeading}</h2>
+				<ul class="portfolio-tech-list">
+					{project.technologies.map((tech) => (
+						<li class="portfolio-tech-item">
+							<strong>{tech.name}</strong>
+							<span>{tech.role[locale]}</span>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			<div class="portfolio-case-specs__block">
+				<p class="eyebrow">{copy.specsHeading}</p>
+				<dl class="portfolio-spec-grid">
+					{project.caseStudy.technicalNotes[locale].map((note) => (
+						<div class="portfolio-spec-item">
+							<dt>{note.label}</dt>
+							<dd>{note.detail}</dd>
+						</div>
+					))}
+				</dl>
+			</div>
+		</div>
+	</section>
+
+	<section class="portfolio-case-chapter" aria-labelledby="case-overview-heading" data-reveal>
+		<div class="section-wrap portfolio-case-chapter__grid">
+			<p class="eyebrow">{copy.overviewEyebrow}</p>
+			<div class="portfolio-case-chapter__prose">
+				<h2 id="case-overview-heading">{copy.overviewHeading}</h2>
+				{project.caseStudy.overview[locale].map((paragraph) => (
+					<p>{paragraph}</p>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="portfolio-case-chapter portfolio-case-chapter--alt" aria-labelledby="case-challenge-heading" data-reveal>
+		<div class="section-wrap portfolio-case-chapter__grid">
+			<p class="eyebrow">{copy.challengeEyebrow}</p>
+			<div class="portfolio-case-chapter__prose">
+				<h2 id="case-challenge-heading">{copy.challengeHeading}</h2>
+				{project.caseStudy.challenge[locale].map((paragraph) => (
+					<p>{paragraph}</p>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="portfolio-case-chapter" aria-labelledby="case-implementation-heading" data-reveal>
+		<div class="section-wrap portfolio-case-chapter__grid">
+			<p class="eyebrow">{copy.implementationEyebrow}</p>
+			<div class="portfolio-case-chapter__prose">
+				<h2 id="case-implementation-heading">{copy.implementationHeading}</h2>
+				{project.caseStudy.implementation[locale].map((paragraph) => (
+					<p>{paragraph}</p>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="portfolio-case-chapter portfolio-case-chapter--alt" aria-labelledby="case-contributions-heading" data-reveal>
+		<div class="section-wrap portfolio-case-chapter__grid">
+			<p class="eyebrow">{copy.contributionsEyebrow}</p>
+			<div class="portfolio-case-chapter__prose">
+				<h2 id="case-contributions-heading">{copy.contributionsHeading}</h2>
+				<div class="portfolio-project__contributions">
+					<div class="portfolio-contrib-block">
+						<p class="portfolio-project__label">{project.contributions.humanLabel[locale]}</p>
+						<ul>
+							{project.contributions.humanItems[locale].map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					</div>
+					{project.contributions.aiLabel && project.contributions.aiItems && (
+						<div class="portfolio-contrib-block portfolio-contrib-block--ai">
+							<p class="portfolio-project__label">{project.contributions.aiLabel[locale]}</p>
+							<ul>
+								{project.contributions.aiItems[locale].map((item) => (
+									<li>{item}</li>
+								))}
+							</ul>
+						</div>
+					)}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<nav class="portfolio-case-nav" aria-label={isJa ? 'ケーススタディのナビゲーション' : 'Case study navigation'}>
+		<div class="section-wrap portfolio-case-nav__inner">
+			<div class="portfolio-case-nav__seq">
+				{prevProject ? (
+					<a class="portfolio-case-nav__link" href={portfolioCaseStudyPath(prevProject.slug, locale)}>
+						<span>← {copy.prevLabel}</span>
+						<strong>{prevProject.title[locale]}</strong>
+					</a>
+				) : (
+					<div></div>
+				)}
+				{nextProject ? (
+					<a class="portfolio-case-nav__link portfolio-case-nav__link--next" href={portfolioCaseStudyPath(nextProject.slug, locale)}>
+						<span>{copy.nextLabel} →</span>
+						<strong>{nextProject.title[locale]}</strong>
+					</a>
+				) : (
+					<div></div>
+				)}
+			</div>
+
+			<div class="portfolio-case-nav__footer">
+				<a class="text-link" href={portfolioPath(locale)}>
+					<span aria-hidden="true">←</span>
+					<span>{copy.backToPortfolio}</span>
+				</a>
+				<a class="button button--quiet" href={lettersInquiryHref}>
+					<span>{copy.inquireCta}</span>
+					<span aria-hidden="true">→</span>
+				</a>
+			</div>
+		</div>
+	</nav>
+</main>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-portfolio-video]').forEach((container) => {
+		const trigger = container.querySelector<HTMLButtonElement>('button');
+		trigger?.addEventListener('click', () => {
+			const videoId = container.dataset.videoId;
+			const videoTitle = container.dataset.videoTitle;
+			if (!videoId || !videoTitle) return;
+
+			const iframe = document.createElement('iframe');
+			iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+			iframe.title = `${videoTitle} video preview`;
+			iframe.width = '1280';
+			iframe.height = '720';
+			iframe.loading = 'lazy';
+			iframe.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
+			iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+			iframe.allowFullscreen = true;
+			iframe.tabIndex = 0;
+			container.dataset.playerState = 'active';
+			container.replaceChildren(iframe);
+			iframe.focus();
+		});
+	});
+</script>

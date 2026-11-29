@@ -1,5 +1,6 @@
 import { getAllStorySlugs } from '../data/stories/index.ts';
 import { EDITORIAL_COLLECTIONS } from '../data/collections.ts';
+import { PORTFOLIO_PROJECTS } from '../data/portfolio.ts';
 
 export type Locale = 'en' | 'ja';
 
@@ -20,6 +21,7 @@ const englishRoutes = new Set([
 	'/about/',
 	'/creative-process/',
 	'/collaborate/',
+	'/portfolio/',
 	'/discover-hope/',
 	'/letters/',
 	'/for-tonight/',
@@ -42,11 +44,13 @@ const englishRoutes = new Set([
 	'/stories/',
 	...getAllStorySlugs().map((slug) => `/stories/${slug}/`),
 	...EDITORIAL_COLLECTIONS.map((col) => `/collections/${col.slug}/`),
+	...PORTFOLIO_PROJECTS.map((project) => `/portfolio/${project.slug}/`),
 ]);
 
 const directoryFallbacks: readonly [string, string][] = [
 	['/stories/', '/stories/'],
 	['/collections/', '/collections/'],
+	['/portfolio/', '/portfolio/'],
 	['/letters/', '/letters/'],
 	['/for-tonight/', '/for-tonight/'],
 	['/work/', '/work/'],

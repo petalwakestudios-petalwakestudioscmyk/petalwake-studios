@@ -1,0 +1,70 @@
+---
+export const prerender = true;
+
+import BaseHead from '../../components/BaseHead.astro';
+import PortfolioCaseStudy from '../../components/PortfolioCaseStudy.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { SITE_TITLE } from '../../consts';
+import { PORTFOLIO_PROJECTS, portfolioCaseStudyPath, type PortfolioProject } from '../../data/portfolio';
+
+export function getStaticPaths() {
+	return PORTFOLIO_PROJECTS.map((project) => ({
+		params: { slug: project.slug },
+		props: { project },
+	}));
+}
+
+interface Props {
+	project: PortfolioProject;
+}
+
+const { project } = Astro.props;
+const title = `${project.title.en} — Case Study | ${SITE_TITLE}`;
+const description = project.seoDescription.en;
+const pageUrl = new URL(portfolioCaseStudyPath(project.slug, 'en'), Astro.site).href;
+const organizationId = new URL('/#organization', Astro.site).href;
+const jsonLd = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'CreativeWork',
+		name: project.title.en,
+		description,
+		url: pageUrl,
+		image: new URL(project.media.image, Astro.site).href,
+		inLanguage: 'en',
+		creator: { '@id': organizationId },
+		publisher: { '@id': organizationId },
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+			{ '@type': 'ListItem', position: 2, name: 'Portfolio', item: new URL('/portfolio/', Astro.site).href },
+			{ '@type': 'ListItem', position: 3, name: project.title.en, item: pageUrl },
+		],
+	},
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={title}
+			description={description}
+			image={project.media.image}
+			imageAlt={project.media.alt.en}
+			imageWidth={project.media.width}
+			imageHeight={project.media.height}
+			jsonLd={jsonLd}
+		/>
+	</head>
+	<body class="portfolio-case-page">
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<SiteHeader />
+		<PortfolioCaseStudy project={project} locale="en" />
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

@@ -1,0 +1,50 @@
+---
+export const prerender = true;
+
+import BaseHead from '../../components/BaseHead.astro';
+import PortfolioExperience from '../../components/PortfolioExperience.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { PORTFOLIO_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { PORTFOLIO_PROJECTS, portfolioCaseStudyPath } from '../../data/portfolio';
+
+const title = `Creative Technology Portfolio | ${SITE_TITLE}`;
+const pageUrl = new URL('/portfolio/', Astro.site).href;
+const organizationId = new URL('/#organization', Astro.site).href;
+const portfolioJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: title,
+	description: PORTFOLIO_DESCRIPTION,
+	url: pageUrl,
+	inLanguage: 'en',
+	publisher: { '@id': organizationId },
+	hasPart: PORTFOLIO_PROJECTS.map((project) => ({
+		'@type': 'CreativeWork',
+		name: project.title.en,
+		description: project.summary.en,
+		url: new URL(portfolioCaseStudyPath(project.slug, 'en'), Astro.site).href,
+	})),
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={title}
+			description={PORTFOLIO_DESCRIPTION}
+			image="/images/petalwake-mountain-lake-hero-1440.webp"
+			imageAlt="Atmospheric mountain lake horizon representing Petalwake Studios’ creative technology practice."
+			imageWidth={1440}
+			imageHeight={576}
+			jsonLd={portfolioJsonLd}
+		/>
+	</head>
+	<body class="portfolio-page">
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<SiteHeader />
+		<PortfolioExperience locale="en" />
+		<SiteFooter showConversationCta={false} />
+	</body>
+</html>

@@ -1,0 +1,226 @@
+---
+import type { Locale } from '../i18n/routing';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isJa = locale === 'ja';
+---
+
+<div class="portfolio-hero__atmosphere" aria-hidden="true">
+	<img
+		class="portfolio-hero__photo"
+		src="/images/petalwake-mountain-lake-hero-1440.webp"
+		srcset="/images/petalwake-mountain-lake-hero-640.webp 640w, /images/petalwake-mountain-lake-hero-960.webp 960w, /images/petalwake-mountain-lake-hero-1440.webp 1440w"
+		sizes="100vw"
+		alt=""
+		width="1440"
+		height="576"
+		fetchpriority="high"
+		decoding="async"
+	/>
+	<svg class="portfolio-hero__contours" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" fill="none">
+		<g stroke="currentColor" stroke-opacity="0.16" stroke-width="0.9">
+			<path d="M-40 460 C 260 390, 540 520, 880 430 C 1140 360, 1300 410, 1480 370" />
+			<path d="M-40 500 C 280 435, 560 560, 900 470 C 1160 400, 1320 450, 1480 415" />
+			<path d="M-40 540 C 300 480, 580 595, 920 510 C 1180 445, 1340 490, 1480 460" />
+			<path d="M-40 585 C 320 530, 600 630, 940 555 C 1200 495, 1360 535, 1480 505" />
+		</g>
+		<g stroke="#e3a869" stroke-opacity="0.22" stroke-width="0.8">
+			<line x1="96" y1="88" x2="1344" y2="88" stroke-dasharray="3 9" />
+			<line x1="96" y1="632" x2="1344" y2="632" stroke-dasharray="3 9" />
+			<circle cx="1120" cy="240" r="92" />
+			<circle cx="1120" cy="240" r="148" stroke-opacity="0.12" stroke-dasharray="2 8" />
+			<line x1="1120" y1="74" x2="1120" y2="406" stroke-opacity="0.18" />
+			<line x1="954" y1="240" x2="1286" y2="240" stroke-opacity="0.18" />
+		</g>
+	</svg>
+	<canvas class="portfolio-hero__canvas" data-portfolio-field></canvas>
+	<div class="portfolio-hero__scrim"></div>
+</div>
+
+<script>
+	(() => {
+		const canvas = document.querySelector<HTMLCanvasElement>('[data-portfolio-field]');
+		const hero = canvas?.closest<HTMLElement>('.portfolio-hero');
+		const toggle = document.querySelector<HTMLButtonElement>('[data-portfolio-field-toggle]');
+		if (!canvas || !hero) return;
+
+		const ctx = canvas.getContext('2d');
+		if (!ctx) return;
+
+		const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+		let userPaused = false;
+		let inView = true;
+		let rafId: number | null = null;
+		let width = 0;
+		let height = 0;
+		let dpr = 1;
+		let pointerX = 0.72;
+		let pointerY = 0.42;
+		let targetPointerX = 0.72;
+		let targetPointerY = 0.42;
+		let phase = 0;
+
+		const syncToggleLabel = () => {
+			if (!toggle) return;
+			const active = !userPaused && !motionQuery.matches;
+			toggle.setAttribute('aria-pressed', String(!active));
+			const label = toggle.querySelector<HTMLElement>('[data-field-toggle-label]');
+			if (label) {
+				label.textContent = active
+					? (toggle.dataset.pauseLabel ?? 'Pause motion')
+					: (toggle.dataset.playLabel ?? 'Resume motion');
+			}
+			if (motionQuery.matches) {
+				toggle.disabled = true;
+				toggle.hidden = true;
+			} else {
+				toggle.disabled = false;
+				toggle.hidden = false;
+			}
+		};
+
+		const resize = () => {
+			const rect = hero.getBoundingClientRect();
+			dpr = Math.min(window.devicePixelRatio || 1, 2);
+			width = Math.max(320, Math.round(rect.width));
+			height = Math.max(360, Math.round(rect.height));
+			canvas.width = Math.round(width * dpr);
+			canvas.height = Math.round(height * dpr);
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		};
+
+		const drawFrame = (t: number) => {
+			ctx.clearRect(0, 0, width, height);
+
+			pointerX += (targetPointerX - pointerX) * 0.04;
+			pointerY += (targetPointerY - pointerY) * 0.04;
+
+			const lineCount = 9;
+			const stepX = Math.max(18, Math.round(width / 52));
+			const focusX = pointerX * width;
+			const focusY = pointerY * height;
+
+			for (let i = 0; i < lineCount; i++) {
+				const ratio = i / (lineCount - 1);
+				const baseY = height * (0.34 + ratio * 0.48);
+				const amplitude = 12 + ratio * 16;
+				const alpha = 0.06 + (1 - Math.abs(ratio - 0.5) * 1.4) * 0.14;
+
+				ctx.beginPath();
+				for (let x = -20; x <= width + 20; x += stepX) {
+					const normX = x / width;
+					const organic =
+						Math.sin(normX * 4.2 + t * 0.45 + i * 0.42) * amplitude +
+						Math.cos(normX * 8.4 - t * 0.28 + i * 0.7) * (amplitude * 0.35);
+					const dx = x - focusX;
+					const dy = baseY - focusY;
+					const dist = Math.hypot(dx, dy);
+					const influence = Math.exp(-(dist * dist) / (2 * 220 * 220)) * 18 * Math.sin(dist * 0.025 - t * 1.1);
+					const y = baseY + organic + influence;
+					if (x === -20) {
+						ctx.moveTo(x, y);
+					} else {
+						ctx.lineTo(x, y);
+					}
+				}
+				ctx.strokeStyle = i === 4 ? `rgba(227, 168, 105, ${alpha + 0.08})` : `rgba(148, 191, 212, ${alpha})`;
+				ctx.lineWidth = i === 4 ? 1.15 : 0.85;
+				ctx.stroke();
+			}
+
+			// Subtle geometric sampling ticks along the central horizon curve
+			const tickYBase = height * 0.58;
+			const tickStep = Math.max(48, Math.round(width / 16));
+			ctx.fillStyle = 'rgba(227, 168, 105, 0.34)';
+			for (let x = tickStep; x < width - tickStep / 2; x += tickStep) {
+				const normX = x / width;
+				const y =
+					tickYBase +
+					Math.sin(normX * 4.2 + t * 0.45 + 4 * 0.42) * 20 +
+					Math.cos(normX * 8.4 - t * 0.28 + 4 * 0.7) * 7;
+				ctx.fillRect(Math.round(x) - 1, Math.round(y) - 1, 2, 2);
+			}
+		};
+
+		const stopLoop = () => {
+			if (rafId !== null) {
+				cancelAnimationFrame(rafId);
+				rafId = null;
+			}
+		};
+
+		const tick = () => {
+			if (userPaused || motionQuery.matches || !inView) {
+				stopLoop();
+				return;
+			}
+			phase += 0.012;
+			drawFrame(phase);
+			rafId = requestAnimationFrame(tick);
+		};
+
+		const startOrRenderStatic = () => {
+			resize();
+			drawFrame(phase);
+			if (!userPaused && !motionQuery.matches && inView && rafId === null) {
+				rafId = requestAnimationFrame(tick);
+			}
+		};
+
+		hero.addEventListener(
+			'pointermove',
+			(event) => {
+				if (motionQuery.matches || userPaused) return;
+				const rect = hero.getBoundingClientRect();
+				if (rect.width > 0 && rect.height > 0) {
+					targetPointerX = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+					targetPointerY = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+				}
+			},
+			{ passive: true },
+		);
+
+		toggle?.addEventListener('click', () => {
+			userPaused = !userPaused;
+			syncToggleLabel();
+			if (userPaused) {
+				stopLoop();
+			} else {
+				startOrRenderStatic();
+			}
+		});
+
+		if ('IntersectionObserver' in window) {
+			const observer = new IntersectionObserver(
+				(entries) => {
+					inView = entries.some((entry) => entry.isIntersecting);
+					if (inView) {
+						startOrRenderStatic();
+					} else {
+						stopLoop();
+					}
+				},
+				{ threshold: 0.05 },
+			);
+			observer.observe(hero);
+		}
+
+		window.addEventListener('resize', startOrRenderStatic, { passive: true });
+		motionQuery.addEventListener('change', () => {
+			syncToggleLabel();
+			if (motionQuery.matches) {
+				stopLoop();
+				drawFrame(0);
+			} else {
+				startOrRenderStatic();
+			}
+		});
+
+		syncToggleLabel();
+		startOrRenderStatic();
+	})();
+</script>
