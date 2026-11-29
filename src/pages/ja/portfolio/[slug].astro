@@ -6,7 +6,7 @@ import PortfolioCaseStudy from '../../../components/PortfolioCaseStudy.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import { SITE_TITLE } from '../../../consts';
-import { PORTFOLIO_PROJECTS, portfolioCaseStudyPath, type PortfolioProject } from '../../../data/portfolio';
+import { PORTFOLIO_PROFILE, PORTFOLIO_PROJECTS, portfolioCaseStudyPath, type PortfolioProject } from '../../../data/portfolio';
 import { common } from '../../../i18n/common';
 
 export function getStaticPaths() {
@@ -21,10 +21,11 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const title = `${project.title.ja} — 制作記録｜${SITE_TITLE}`;
+const title = `${project.title.ja} — 制作記録｜${PORTFOLIO_PROFILE.name}｜${SITE_TITLE}`;
 const description = project.seoDescription.ja;
 const pageUrl = new URL(portfolioCaseStudyPath(project.slug, 'ja'), Astro.site).href;
 const organizationId = new URL('/#organization', Astro.site).href;
+const personId = new URL('/portfolio/#parker-chambliss', Astro.site).href;
 const jsonLd = [
 	{
 		'@context': 'https://schema.org',
@@ -34,7 +35,12 @@ const jsonLd = [
 		url: pageUrl,
 		image: new URL(project.media.image, Astro.site).href,
 		inLanguage: 'ja',
-		creator: { '@id': organizationId },
+		author: {
+			'@type': 'Person',
+			'@id': personId,
+			name: PORTFOLIO_PROFILE.name,
+		},
+		creator: { '@id': personId },
 		publisher: { '@id': organizationId },
 	},
 	{

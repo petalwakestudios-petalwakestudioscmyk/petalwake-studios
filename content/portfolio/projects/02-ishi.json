@@ -6,29 +6,43 @@
   "featured": true,
   "year": "2026",
   "statusLabel": {
-    "en": "Prologue 01 · Concept Presentation",
+    "en": "In Development · Prologue 01",
     "ja": "開発中 · プロローグ01公開"
   },
   "category": {
-    "en": "Experimental Storytelling / Creative Development",
-    "ja": "実験的ストーリーテリング / クリエイティブ開発"
+    "en": "Experimental Storytelling & Web Reader",
+    "ja": "実験的ストーリーテリング＆Webリーダー開発"
   },
   "title": {
     "en": "ISHI",
     "ja": "ISHI 石"
   },
   "subtitle": {
-    "en": "Prologue 01: Silence · Bilingual Interactive Sci-Fi Narrative Concept",
-    "ja": "プロローグ01「静寂」· 日英バイリンガル・インタラクティブSF構想"
+    "en": "Prologue 01: Silence · Bilingual Sci-Fi Concept & Custom Reader",
+    "ja": "プロローグ01「静寂」· 日英SFコンセプト＆独自Webリーダー"
   },
   "summary": {
-    "en": "An experimental science-fiction narrative incorporating biblical motifs, philosophical ideas, and futuristic storytelling—realized as a 13-plate bilingual concept presentation and custom web reader.",
-    "ja": "聖書的なモチーフや哲学的な問い、近未来的な世界観を織り込んだ実験的SF物語。全13ページの日英コンセプト版と専用Webリーダーとして実装しました。"
+    "en": "An experimental sci-fi concept incorporating philosophical and biblical motifs. I originated the concept, directed AI-assisted dialogue and artwork, lettered 13 bilingual plates, and directed the Astro/TypeScript web reader implementation.",
+    "ja": "哲学的・聖書的モチーフを織り込んだ実験的SF構想。原案とAI支援ビジュアル開発のディレクション、日英各13ページの構成・写植、およびAI支援開発による Astro/TypeScript 製Webリーダーの設計・検証を担当しました。"
   },
   "seoDescription": {
-    "en": "Case study for ISHI: experimental sci-fi storytelling with biblical motifs, AI-assisted concept development, and custom bilingual manga reader.",
-    "ja": "『ISHI 石』制作記録：聖書的モチーフと哲学的思索を含むSF構想のAI支援ビジュアル開発と、日英切替対応Webリーダーの設計。"
+    "en": "Case study by Parker Chambliss: ISHI bilingual sci-fi concept combining human direction, AI-assisted visual development, and a TypeScript web reader.",
+    "ja": "Parker Chambliss 制作記録『ISHI 石』：原案・AI支援ビジュアル開発のディレクションと、日英切替対応 TypeScript Webリーダーの設計・実装。"
   },
+  "landingMeta": [
+    {
+      "label": { "en": "Role", "ja": "担当" },
+      "value": { "en": "Concept, Direction, Reader Specs", "ja": "原案・演出・リーダー設計" }
+    },
+    {
+      "label": { "en": "Scope", "ja": "規模" },
+      "value": { "en": "13-Plate Bilingual Prologue", "ja": "日英各13ページ（試作版）" }
+    },
+    {
+      "label": { "en": "Status", "ja": "状態" },
+      "value": { "en": "Concept Presentation", "ja": "開発中コンセプト版" }
+    }
+  ],
   "media": {
     "image": "/images/releases/ishi/ishi-bilingual-release.png",
     "width": 1254,
@@ -47,83 +61,101 @@
     {
       "name": "Generative AI",
       "role": {
-        "en": "Iterative dialogue exploration, sci-fi setting development, and concept artwork generation",
-        "ja": "対話表現の検討、SF世界観の発展、コンセプト作画の生成"
+        "en": "Iterative dialogue exploration, sci-fi setting development, and concept artwork",
+        "ja": "対話表現の検討、SF世界観の展開、コンセプト作画の生成"
       }
     },
     {
       "name": "PowerPoint & Copilot",
       "role": {
-        "en": "Sequential panel composition, spatial pacing, and bilingual lettering layout",
+        "en": "Sequential panel composition, spatial pacing, and bilingual lettering",
         "ja": "コマ構成、視線誘導・余白設計、日英レタリング配置"
       }
     },
     {
       "name": "Astro & TypeScript",
       "role": {
-        "en": "Custom web reader with Continuous Scroll / Single Plate modes and instant EN/JA switching",
-        "ja": "縦スクロール／1枚表示切替・日英即時切替を備えた独自Webリーダー"
+        "en": "Zero-dependency reader with Scroll / Single Plate modes and instant EN/JA toggle",
+        "ja": "縦スクロール／1枚表示切替・日英即時切替を備えた専用Webリーダー"
       }
     },
     {
       "name": "HTML & CSS",
       "role": {
-        "en": "Accessible keyboard navigation, reading-progress tracking, and responsive plate scaling",
+        "en": "Keyboard navigation, reading-progress persistence, and responsive plate scaling",
         "ja": "キーボード操作・読書位置保持・レスポンシブ表示対応"
       }
     }
   ],
   "contributions": {
+    "roleSummary": {
+      "en": "Originator, creative director, layout/lettering assembler, and reader implementation lead: I created the core premise, guided AI-assisted narrative and visual drafts, composed the 13 bilingual plates, and directed and verified the custom web reader using AI-assisted development workflows.",
+      "ja": "原案・クリエイティブディレクション・構成写植・リーダー実装統括を担当。物語の核を考案し、AI支援による対話・作画試作を監督したうえで、13ページの構成とAI支援開発を用いた専用Webリーダーの設計・検証を行いました。"
+    },
     "humanLabel": {
-      "en": "Human Creative Direction, Narrative & Reader Engineering",
-      "ja": "人間による企画・物語設計・Webリーダー実装"
+      "en": "What I Personally Created, Directed & Verified",
+      "ja": "私（Parker）が担った企画・ディレクション・設計検証"
     },
     "humanItems": {
       "en": [
-        "Created the original allegorical concept, philosophical themes, and biblical motif structure",
-        "Directed worldbuilding, character voice, tone, and continuity through iterative revision and rejection",
-        "Designed and lettered the 13-plate prologue sequence for both English and Japanese editions",
-        "Engineered the custom interactive manga reader (scroll/single-plate toggle, keyboard shortcuts, and dynamic language state)"
+        "Authorship & direction: created the original allegorical premise, philosophical themes, and biblical motif structure",
+        "Iteration & editing: directed worldbuilding, character voice, tone, and continuity through repeated review and rejection",
+        "Panel assembly: designed panel pacing and bilingual lettering across the 13-plate English and Japanese prologue",
+        "Web reader direction & review: specified, directed via AI-assisted development, tested, and deployed the custom Astro + TypeScript reader (scroll/single-plate modes, arrow-key navigation, and EN/JA switching)"
       ],
       "ja": [
-        "オリジナルの寓話的コンセプト、哲学的テーマ、聖書的モチーフの骨格を考案",
-        "反復的なフィードバックと修正を通じ、世界観・キャラクター像・トーン・整合性を監督",
-        "英語版・日本語版それぞれの全13ページにわたる構成とレタリングを設計",
-        "縦スクロール／1枚集中表示、キーボード操作、言語即時切替を備えるWebリーダーを独自実装"
+        "発案・主題設計：オリジナルの寓話的コンセプト、哲学的テーマ、聖書的モチーフの骨格を考案",
+        "ディレクションと編集：反復的な検証と修正を通じ、世界観・キャラクター像・トーン・整合性を監督",
+        "構成と写植：英語版・日本語版それぞれの全13ページにわたるコマ構成とレタリングを設計",
+        "Webリーダーの設計と検証：AI支援開発を通じて縦スクロール／1枚集中表示、キーボード操作、言語即時切替を備える専用 Astro + TypeScript リーダーの仕様策定・テスト・公開を実施"
       ]
     },
     "aiLabel": {
-      "en": "AI-Assisted Development Elements",
-      "ja": "AI支援による開発要素"
+      "en": "What AI & Tooling Contributed",
+      "ja": "AIツールが補助・生成した要素"
     },
     "aiItems": {
       "en": [
-        "Substantial AI assistance in early dialogue exploration and science-fiction setting expansion",
-        "AI-generated concept panel artwork created under iterative human art direction",
-        "AI-assisted Japanese dialogue translation (clearly disclosed as awaiting independent native editorial review)"
+        "Dialogue & worldbuilding assistance: substantial AI assistance in early dialogue exploration and science-fiction setting expansion",
+        "Concept artwork output: AI-generated concept panels produced under iterative direction",
+        "Translation assistance: AI-assisted Japanese dialogue translation (awaiting independent native editorial review)",
+        "AI-assisted coding: coding agents assisted with the custom Astro/TypeScript web reader implementation under my specification and review"
       ],
       "ja": [
-        "初期開発における対話表現の検討およびSF世界観の具体化に対するAI支援",
-        "反復的なクリエイティブディレクションのもとで生成したコンセプト版パネルアート",
-        "AI支援による日本語セリフ翻訳（独立した日本語ネイティブ校閲前であることを明記）"
+        "対話・世界観の展開支援：初期開発における対話表現の検討とSF世界観の具体化に対する実質的なAI支援",
+        "コンセプト作画：反復的なディレクションのもとで生成した試作パネルアート",
+        "日本語翻訳支援：AI支援による日本語セリフ翻訳（独立した日本語ネイティブ校閲前であることを明記）",
+        "Webリーダー実装支援：仕様策定とレビューのもと、Astro + TypeScript リーダーのコード実装にAI開発支援を活用"
       ]
+    },
+    "collaborationNote": {
+      "en": "Currently a solo concept presentation by Parker Chambliss; future full series production is intended to develop alongside independent manga artists and translators.",
+      "ja": "現時点では Parker Chambliss による単独のコンセプト版です。今後の本格的なシリーズ制作は独立系の漫画家や翻訳者との協働を視野に入れています。"
+    },
+    "currentStatusDetail": {
+      "en": "Prologue 01: Silence (13 bilingual plates) is live in the custom web reader at /featured-work/ishi/.",
+      "ja": "プロローグ01「静寂」（日英各13ページ）を専用Webリーダー（/ja/featured-work/ishi/）にて公開中。"
+    },
+    "experimentalOrIncomplete": {
+      "en": "In-development concept presentation, not a completed hand-drawn manga series. Chapters beyond Prologue 01 are unwritten/unproduced, and the Japanese dialogue awaits independent native Japanese editorial review.",
+      "ja": "完成済みの商業・手描き漫画シリーズではなく開発段階のコンセプト版です。プロローグ01以降の章はまだ制作されておらず、日本語のセリフは独立した日本語話者による校閲が未実施です。"
     }
   },
   "caseStudy": {
     "overview": {
       "en": [
-        "ISHI is an experimental science-fiction mystery about isolation, memory, and an inert, forgotten stone that responds to one reluctant person alone. Drawing from philosophical questions around meaning, belonging, and biblical motifs, the story tests how allegorical resonance translates into a stark futuristic aesthetic.",
-        "Rather than keeping the world locked in an unshared pitch document, Prologue 01: Silence was developed as a complete 13-plate interactive concept presentation in both English and Japanese."
+        "ISHI is an experimental science-fiction mystery about isolation, memory, and an inert, forgotten stone that responds to one reluctant person alone. Drawing from questions around meaning, belonging, and biblical motifs, the story tests how allegorical resonance pairs with a stark futuristic aesthetic.",
+        "Rather than leaving the idea in an unshared pitch document, I assembled Prologue 01: Silence as a complete 13-plate bilingual concept presentation paired with a custom web reader."
       ],
       "ja": [
         "『ISHI 石』は、孤独と記憶、そしてただ一人の手に応答する忘れられた石をめぐる実験的SFミステリーです。存在の意味や帰属、聖書的なモチーフや哲学的思索を、静謐な近未来の空気感のなかに織り込んでいます。",
-        "企画書のまま机上に留めるのではなく、物語のトーンや視覚的方向性を具体的に体感できる形として、全13ページの『プロローグ01：静寂』を日英両言語のインタラクティブ作品としてまとめました。"
+        "企画書のまま机上に留めるのではなく、物語のトーンや視覚的方向性を体験できる形として、全13ページの『プロローグ01：静寂』と専用のWebリーダーを用意しました。"
       ]
     },
     "challenge": {
       "en": [
-        "Translating a dense allegorical concept into sequential visual storytelling without a production art team meant solving two distinct problems: visual consistency across panels and presenting sequential comic plates gracefully on both mobile phones and desktop monitors.",
-        "At the same time, it was essential to represent the work honestly as an AI-assisted concept presentation rather than disguising concept imagery as traditional hand-drawn manga."
+        "Translating an allegorical sci-fi concept into sequential panels without a production art team meant solving two distinct problems: maintaining visual coherence across concept plates and presenting comic sequences cleanly on both small mobile screens and desktop monitors.",
+        "Equally important was labeling the release accurately as an AI-assisted concept presentation rather than presenting concept imagery as traditional hand-drawn manga."
       ],
       "ja": [
         "専属の作画チームがない状態で寓話的なSF構想を連続したビジュアル物語へ落とし込むには、コマ間の視覚的一貫性を保つ課題と、スマートフォンからデスクトップまで快適に読めるWeb体験を両立させる課題がありました。",
@@ -132,12 +164,12 @@
     },
     "implementation": {
       "en": [
-        "Concept plates were developed iteratively with generative AI, curated for atmospheric coherence, and assembled with PowerPoint and Copilot for spatial rhythm and bilingual lettering.",
-        "On the web platform, a bespoke Astro + TypeScript reader renders both Continuous Scroll and Single Plate modes, supports Arrow-key navigation, updates document language metadata dynamically on EN/JA switch, and integrates progressive reading tracking without external viewer libraries."
+        "I iterated through generative concept plates for atmospheric continuity, then assembled and lettered the 13-plate English and Japanese sequences in PowerPoint and Copilot to control pacing and whitespace.",
+        "For web presentation, I specified and directed—using AI-assisted development workflows—a zero-dependency Astro + TypeScript reader supporting Continuous Scroll and Single Plate modes, Arrow-key navigation, dynamic EN/JA state updates, and local reading-progress persistence, then tested and deployed it."
       ],
       "ja": [
         "コンセプト作画は生成AIを用いて反復的に試作し、空気感の統一を図ったうえで、PowerPoint と Copilot を使ってコマの余白・視線誘導・日英レタリングを整えました。",
-        "Web上では外部ビューアに頼らず、Astro と TypeScript による専用リーダーを実装。縦スクロールと1枚表示の切り替え、キーボードの矢印キー操作、言語切替に連動したメタデータ更新までを軽量に構築しています。"
+        "Web上では外部ビューアに頼らず、AI支援開発ワークフローを通じて Astro と TypeScript による専用リーダーを設計・実装し、縦スクロールと1枚表示の切り替え、キーボードの矢印キー操作、言語切替に連動した状態更新、検証・公開までを行いました。"
       ]
     },
     "technicalNotes": {

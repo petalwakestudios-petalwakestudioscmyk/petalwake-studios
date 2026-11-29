@@ -3,15 +3,37 @@ import type { Locale } from '../i18n/routing.ts';
 export type LocalizedString = Record<Locale, string>;
 export type LocalizedStringList = Record<Locale, readonly string[]>;
 
-export type ExperimentCategory =
-	| 'generative-video'
-	| 'interactive-environments'
-	| 'procedural-worlds'
-	| 'ai-workflow-experiments'
-	| 'visual-systems'
-	| 'emerging-media';
+export const PORTFOLIO_PROFILE = {
+	name: 'Parker Chambliss',
+	role: {
+		en: 'Creative Technologist',
+		ja: 'Creative Technologist · クリエイティブ・テクノロジスト',
+	},
+	location: {
+		en: 'Birmingham, Alabama',
+		ja: '米国アラバマ州バーミングハム',
+	},
+	resumePath: '/CT_2026.pdf',
+	linkedinUrl: 'https://linkedin.com/in/parkerchambliss',
+	githubUrl: 'https://github.com/petalwakestudios-petalwakestudioscmyk/petalwake-studios',
+} as const;
 
-export type ExperimentStatus = 'concept' | 'in-progress' | 'prototype' | 'completed';
+export type ExplorationStatus =
+	| 'researching'
+	| 'planned-research'
+	| 'early-exploration'
+	| 'ongoing-research'
+	| 'future-direction';
+
+export interface PortfolioExploration {
+	id: string;
+	code: string;
+	status: ExplorationStatus;
+	area: LocalizedString;
+	title: LocalizedString;
+	summary: LocalizedString;
+	focusNote: LocalizedString;
+}
 
 export interface PortfolioTechnology {
 	name: string;
@@ -41,6 +63,11 @@ export interface PortfolioLiveLink {
 	external?: boolean;
 }
 
+export interface PortfolioLandingMeta {
+	label: LocalizedString;
+	value: LocalizedString;
+}
+
 export interface PortfolioProject {
 	id: string;
 	slug: string;
@@ -54,13 +81,18 @@ export interface PortfolioProject {
 	subtitle?: LocalizedString;
 	summary: LocalizedString;
 	seoDescription: LocalizedString;
+	landingMeta: readonly PortfolioLandingMeta[];
 	media: PortfolioMedia;
 	technologies: readonly PortfolioTechnology[];
 	contributions: {
+		roleSummary: LocalizedString;
 		humanLabel: LocalizedString;
 		humanItems: LocalizedStringList;
 		aiLabel?: LocalizedString;
 		aiItems?: LocalizedStringList;
+		collaborationNote: LocalizedString;
+		currentStatusDetail: LocalizedString;
+		experimentalOrIncomplete: LocalizedString;
 	};
 	caseStudy: {
 		overview: Record<Locale, readonly string[]>;
@@ -71,98 +103,121 @@ export interface PortfolioProject {
 	};
 }
 
-export interface PortfolioExperiment {
-	id: string;
-	slug: string;
-	code: string;
-	order: number;
-	publicationStatus: 'published' | 'draft';
-	category: ExperimentCategory;
-	status: ExperimentStatus;
-	title: LocalizedString;
-	summary: LocalizedString;
-	question?: LocalizedString;
-	tools: readonly string[];
-	media?: {
-		image: string;
-		width: number;
-		height: number;
-		alt: LocalizedString;
-	};
-	videoUrl?: string;
-	caseStudyHref?: LocalizedString;
-}
+export const EXPLORATION_STATUS_LABELS: Record<ExplorationStatus, LocalizedString> = {
+	researching: { en: 'Researching', ja: '調査中' },
+	'planned-research': { en: 'Planned Research', ja: '調査予定' },
+	'early-exploration': { en: 'Early Exploration', ja: '初期探究' },
+	'ongoing-research': { en: 'Ongoing Research', ja: '継続リサーチ' },
+	'future-direction': { en: 'Future Direction', ja: '今後の方向性' },
+};
 
-export interface ExperimentTrackMeta {
-	id: ExperimentCategory;
-	code: string;
-	label: LocalizedString;
-	inquiry: LocalizedString;
-}
-
-export const EXPERIMENT_CATEGORIES: readonly ExperimentTrackMeta[] = [
+export const CURRENT_EXPLORATIONS: readonly PortfolioExploration[] = [
 	{
-		id: 'generative-video',
-		code: 'LAB-01',
-		label: { en: 'Generative Video', ja: 'ジェネレーティブ映像' },
-		inquiry: {
-			en: 'Temporal continuity, pacing, and atmospheric control across AI motion pipelines.',
-			ja: 'AI映像パイプラインにおける時間軸の一貫性・テンポ・空気感の制御。',
+		id: 'ai-blender-3d-workflows',
+		code: 'EXP-01',
+		status: 'researching',
+		area: {
+			en: '3D & Spatial Ideation',
+			ja: '3D・空間表現の検証',
+		},
+		title: {
+			en: 'AI + Blender / 3D Workflows',
+			ja: 'AI + Blender / 3D ワークフロー',
+		},
+		summary: {
+			en: 'Beginning to investigate Blender and study where AI may assist early 3D ideation, scene blocking, scripting, or asset exploration for cinematic work—building foundational familiarity rather than claiming completed 3D productions.',
+			ja: 'Blenderの基礎を学びながら、3Dの着想、シーン構成、スクリプト補助、映像制作の前段階においてAIがどの部分を支援できるかを調査し始めています（完成した3D作品や実務レベルの熟達を示すものではありません）。',
+		},
+		focusNote: {
+			en: 'Focus: foundational Blender learning and AI-assisted 3D pre-visualization',
+			ja: '焦点：Blenderの基礎習得とAI支援プリビズ手法の調査',
 		},
 	},
 	{
-		id: 'interactive-environments',
-		code: 'LAB-02',
-		label: { en: 'Interactive Environments', ja: 'インタラクティブ環境' },
-		inquiry: {
-			en: 'Quiet, browser-native spaces combining light, spatial audio, and responsive typography.',
-			ja: '光・環境音・レスポンシブなタイポグラフィを融合したブラウザ空間。',
+		id: 'ai-post-production-davinci-resolve',
+		code: 'EXP-02',
+		status: 'planned-research',
+		area: {
+			en: 'Editorial & Finishing',
+			ja: '編集・仕上げ工程',
+		},
+		title: {
+			en: 'AI-Assisted Post-Production / DaVinci Resolve',
+			ja: 'AI支援ポストプロダクション / DaVinci Resolve',
+		},
+		summary: {
+			en: 'Planning structured experiments on bringing AI-generated clips and audio into traditional post-production workflows for editorial pacing, color consistency, compositing, sound mixing, and delivery.',
+			ja: 'AIで生成した映像や音響素材を、従来の編集・カラー・コンポジット・整音・書き出しのポストプロダクション工程へどう統合できるかを検証する計画です。',
+		},
+		focusNote: {
+			en: 'Focus: moving from iMovie-based cuts toward structured editorial and finishing workflows',
+			ja: '焦点：手作業のカット編集から体系的なポストプロダクション工程への移行検証',
 		},
 	},
 	{
-		id: 'procedural-worlds',
-		code: 'LAB-03',
-		label: { en: 'Procedural Worlds', ja: 'プロシージャル世界' },
-		inquiry: {
-			en: 'Algorithmic landscapes, organic-synthetic contour fields, and lightweight canvas studies.',
-			ja: '自然地形の揺らぎと計算的構造が交差する軽量キャンバス造形。',
+		id: 'game-animation-development',
+		code: 'EXP-03',
+		status: 'early-exploration',
+		area: {
+			en: 'Animation & Interactive Growth',
+			ja: 'アニメーション・ゲーム表現の探究',
+		},
+		title: {
+			en: 'Game Animation & Development',
+			ja: 'ゲームアニメーション＆開発の探究',
+		},
+		summary: {
+			en: 'Exploring how Blender animation, real-time environments, interactive storytelling, and game-production workflows could extend my creative practice.',
+			ja: 'Blender によるアニメーション、リアルタイム空間、インタラクティブな物語表現、ゲーム制作ワークフローを、今後の創作活動にどう広げられるかを探究しています。',
+		},
+		focusNote: {
+			en: 'Research direction only · No current game project presented',
+			ja: '研究テーマのみ · 現在公開・進行中のゲーム制作はありません',
 		},
 	},
 	{
-		id: 'ai-workflow-experiments',
-		code: 'LAB-04',
-		label: { en: 'AI Workflow Experiments', ja: 'AIワークフロー実験' },
-		inquiry: {
-			en: 'Human-in-the-loop tooling, prompt-to-edit pipelines, and bilingual editorial workflows.',
-			ja: '人間の判断を中心に据えた制作パイプラインと日英編集支援の検証。',
+		id: 'generative-media-pipelines',
+		code: 'EXP-04',
+		status: 'ongoing-research',
+		area: {
+			en: 'Workflow Architecture',
+			ja: '制作パイプライン設計',
+		},
+		title: {
+			en: 'Generative Media Pipelines',
+			ja: 'ジェネレーティブ・メディア・パイプライン',
+		},
+		summary: {
+			en: 'Ongoing inquiry into connecting image, video, audio, narrative scripting, code, and web delivery into repeatable, human-directed creative workflows—documenting what holds coherence across tools.',
+			ja: '画像・映像・音声・物語・コード・Web配信を横断し、人間の判断を中心に据えた再現性のある制作フローをどう組み立てられるか、ツール間の検証を続けています。',
+		},
+		focusNote: {
+			en: 'Focus: human-in-the-loop curation, continuity checks, and reproducible documentation',
+			ja: '焦点：人間中心の選定・一貫性検証と再現可能な制作記録',
 		},
 	},
 	{
-		id: 'visual-systems',
-		code: 'LAB-05',
-		label: { en: 'Visual Systems', ja: 'ビジュアルシステム' },
-		inquiry: {
-			en: 'Editorial layout grammars, design token architectures, and CJK-Latin typographic pairing.',
-			ja: '編集的レイアウト規範、デザイントークン設計、和欧混植の組版研究。',
+		id: 'interactive-real-time-experiences',
+		code: 'EXP-05',
+		status: 'future-direction',
+		area: {
+			en: 'Longer-Term R&D',
+			ja: '中長期の探究方向',
 		},
-	},
-	{
-		id: 'emerging-media',
-		code: 'LAB-06',
-		label: { en: 'Emerging Media', ja: 'エマージングメディア' },
-		inquiry: {
-			en: 'New hybrid formats bridging sequential narrative, web engineering, and interactive cinema.',
-			ja: '連続物語・Web技術・インタラクティブ映像を横断する新しい表現形式。',
+		title: {
+			en: 'Interactive and Real-Time Experiences',
+			ja: 'インタラクティブ＆リアルタイム体験',
+		},
+		summary: {
+			en: 'Longer-term research direction exploring interactive storytelling, real-time environments, procedural systems, and small browser or prototype studies as future learning paths.',
+			ja: 'インタラクティブな物語表現、リアルタイム空間、プロシージャルな仕組み、小規模なプロトタイプ制作に向けた中長期的な探究方向です。',
+		},
+		focusNote: {
+			en: 'Direction: evaluating interactive web graphics and real-time engines for future prototypes',
+			ja: '方向性：将来の試作に向けたリアルタイム表現技術の評価（現時点では研究段階）',
 		},
 	},
 ];
-
-export const EXPERIMENT_STATUS_LABELS: Record<ExperimentStatus, LocalizedString> = {
-	concept: { en: 'Concept', ja: '構想' },
-	'in-progress': { en: 'In Progress', ja: '進行中' },
-	prototype: { en: 'Prototype', ja: 'プロトタイプ' },
-	completed: { en: 'Completed', ja: '完了' },
-};
 
 async function loadRawJsonDir(
 	globModules: Record<string, unknown> | null,
@@ -195,28 +250,9 @@ async function loadProjects(): Promise<PortfolioProject[]> {
 	return (raw as PortfolioProject[]).sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 }
 
-async function loadExperiments(): Promise<PortfolioExperiment[]> {
-	let globModules: Record<string, unknown> | null = null;
-	try {
-		globModules = import.meta.glob('../../content/portfolio/experiments/*.json', {
-			eager: true,
-			import: 'default',
-		});
-	} catch {
-		globModules = null;
-	}
-	const raw = await loadRawJsonDir(globModules, '../../content/portfolio/experiments/');
-	return (raw as PortfolioExperiment[]).sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
-}
-
 export const ALL_PORTFOLIO_PROJECTS: readonly PortfolioProject[] = await loadProjects();
 export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = ALL_PORTFOLIO_PROJECTS.filter(
 	(project) => project.publicationStatus === 'published',
-);
-
-export const ALL_PORTFOLIO_EXPERIMENTS: readonly PortfolioExperiment[] = await loadExperiments();
-export const PORTFOLIO_EXPERIMENTS: readonly PortfolioExperiment[] = ALL_PORTFOLIO_EXPERIMENTS.filter(
-	(experiment) => experiment.publicationStatus === 'published',
 );
 
 export function getPortfolioProjectBySlug(slug: string): PortfolioProject | undefined {
@@ -243,12 +279,12 @@ export const PROCESS_STAGES: readonly {
 		title: { en: 'Explore', ja: 'Explore · 探究' },
 		jpSub: '探究',
 		description: {
-			en: 'Investigate an idea, technology, or creative possibility—tracing narrative questions, visual atmosphere, and technical feasibility side by side.',
-			ja: 'アイデア、技術、表現の可能性をリサーチし、物語の問い・視覚的な空気感・技術的実現性を並行して掘り下げます。',
+			en: 'Define the core story or technical question first—checking tone, narrative structure, and system feasibility before reaching for tools.',
+			ja: 'ツールに触れる前に、物語の問いや技術的課題を定義し、トーン・構造・実現可能性を見極めます。',
 		},
 		focus: {
-			en: 'Research · Questioning · Technical Scoping',
-			ja: '調査 · 問いの設計 · 技術要件の把握',
+			en: 'Concept · Scoping · Systems Framing',
+			ja: '構想 · 要件整理 · 全体設計',
 		},
 	},
 	{
@@ -256,38 +292,38 @@ export const PROCESS_STAGES: readonly {
 		title: { en: 'Experiment', ja: 'Experiment · 実験' },
 		jpSub: '実験',
 		description: {
-			en: 'Test tools, generative workflows, visual directions, and interactive approaches rapidly—keeping what serves tone and discarding what feels synthetic or hollow.',
-			ja: '生成ツールやワークフロー、視覚表現、インタラクティブな手法を素早く検証し、文脈に響く要素だけを残します。',
+			en: 'Test generative tools, layouts, and interactive approaches iteratively—pruning unstable outputs and keeping only what serves the piece.',
+			ja: '生成ツールやレイアウト、インタラクションを反復検証し、作品に合わない出力は却下して方向性を絞ります。',
 		},
 		focus: {
-			en: 'Prototyping · Tool Testing · Iteration',
-			ja: '試作 · ツール検証 · 反復選別',
+			en: 'Prototyping · Curation · Constraint Testing',
+			ja: '試作 · 選定 · 制約の検証',
 		},
 	},
 	{
 		number: '03',
-		title: { en: 'Develop', ja: 'Develop · 構築' },
-		jpSub: '構築',
+		title: { en: 'Develop', ja: 'Develop · 実装' },
+		jpSub: '実装',
 		description: {
-			en: 'Refine promising ideas into working experiences through code, editing, layout architecture, and disciplined revision.',
-			ja: '手応えのある着想を、コード実装、映像編集、情報設計、丁寧な推敲によって実際に機能する体験へと育てます。',
+			en: 'Turn selected material into working form through AI-assisted Astro, TypeScript, and CSS development, manual timeline editing, testing, and structured revision.',
+			ja: '選定した素材を、AI支援による Astro・TypeScript・CSS の開発実装や手作業のタイムライン編集、検証・修正によって機能する形へ仕上げます。',
 		},
 		focus: {
-			en: 'Engineering · Editing · Refinement',
-			ja: '実装 · 編集 · 構造化',
+			en: 'Directed Implementation · Editorial Assembly · QA',
+			ja: '実装ディレクション · 編集構成 · 品質検証',
 		},
 	},
 	{
 		number: '04',
-		title: { en: 'Present', ja: 'Present · 提示' },
-		jpSub: '提示',
+		title: { en: 'Present', ja: 'Present · 公開と記録' },
+		jpSub: '公開と記録',
 		description: {
-			en: 'Turn the results into accessible, finished creative work—documented transparently with clear credits for human direction and generative tooling.',
-			ja: '完成した表現をアクセシブルな体験として公開し、人間のディレクションとAIツールの役割を透明性をもって記録します。',
+			en: 'Deploy accessible, bilingual work to production with clear documentation separating my direction and review from AI-assisted elements.',
+			ja: 'アクセシブルな日英体験として本番公開し、自身の設計・レビュー・運用判断とAI支援要素を切り分けた制作記録を残します。',
 		},
 		focus: {
-			en: 'Accessibility · Documentation · Release',
-			ja: 'アクセシビリティ · 記録 · 公開',
+			en: 'Deployment · Attribution · Documentation',
+			ja: '公開 · 役割明記 · 技術記録',
 		},
 	},
 ];

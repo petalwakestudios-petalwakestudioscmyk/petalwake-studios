@@ -6,24 +6,39 @@ import PortfolioExperience from '../../components/PortfolioExperience.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import { PORTFOLIO_DESCRIPTION, SITE_TITLE } from '../../consts';
-import { PORTFOLIO_PROJECTS, portfolioCaseStudyPath } from '../../data/portfolio';
+import { PORTFOLIO_PROFILE, PORTFOLIO_PROJECTS, portfolioCaseStudyPath } from '../../data/portfolio';
 
-const title = `Creative Technology Portfolio | ${SITE_TITLE}`;
+const title = `${PORTFOLIO_PROFILE.name} — ${PORTFOLIO_PROFILE.role.en} | ${SITE_TITLE}`;
 const pageUrl = new URL('/portfolio/', Astro.site).href;
 const organizationId = new URL('/#organization', Astro.site).href;
+const personId = new URL('/portfolio/#parker-chambliss', Astro.site).href;
 const portfolioJsonLd = {
 	'@context': 'https://schema.org',
-	'@type': 'CollectionPage',
+	'@type': 'ProfilePage',
 	name: title,
 	description: PORTFOLIO_DESCRIPTION,
 	url: pageUrl,
 	inLanguage: 'en',
+	mainEntity: {
+		'@type': 'Person',
+		'@id': personId,
+		name: PORTFOLIO_PROFILE.name,
+		jobTitle: PORTFOLIO_PROFILE.role.en,
+		url: pageUrl,
+		homeLocation: {
+			'@type': 'Place',
+			name: PORTFOLIO_PROFILE.location.en,
+		},
+		affiliation: { '@id': organizationId },
+		sameAs: [PORTFOLIO_PROFILE.linkedinUrl, PORTFOLIO_PROFILE.githubUrl],
+	},
 	publisher: { '@id': organizationId },
 	hasPart: PORTFOLIO_PROJECTS.map((project) => ({
 		'@type': 'CreativeWork',
 		name: project.title.en,
 		description: project.summary.en,
 		url: new URL(portfolioCaseStudyPath(project.slug, 'en'), Astro.site).href,
+		author: { '@id': personId },
 	})),
 };
 ---
@@ -35,7 +50,7 @@ const portfolioJsonLd = {
 			title={title}
 			description={PORTFOLIO_DESCRIPTION}
 			image="/images/petalwake-mountain-lake-hero-1440.webp"
-			imageAlt="Atmospheric mountain lake horizon representing Petalwake Studios’ creative technology practice."
+			imageAlt="Atmospheric mountain lake horizon accompanying Parker Chambliss’s creative technology portfolio."
 			imageWidth={1440}
 			imageHeight={576}
 			jsonLd={portfolioJsonLd}

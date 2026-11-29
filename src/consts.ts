@@ -25,7 +25,7 @@ export const PRIVACY_DESCRIPTION =
 export const COLLABORATE_DESCRIPTION =
 	"Create with Petalwake Studios: share your art, manga, Japanese–English localization, writing, film, or audio for voluntary creative collaboration.";
 export const PORTFOLIO_DESCRIPTION =
-	"Creative technology portfolio of Petalwake Studios: generative AI filmmaking, experimental storytelling, interactive web architecture, and R&D lab.";
+	"Creative technology portfolio of Parker Chambliss: AI-assisted filmmaking, generative media, emerging creative workflows, and Petalwake Studios work.";
 
 export const YOUTUBE_CHANNEL = "https://www.youtube.com/@PetalwakeStudios";
 export const LINE_URL = "https://line.me/ti/p/T5XCLqFt88";

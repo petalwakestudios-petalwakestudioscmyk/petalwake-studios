@@ -1,5 +1,6 @@
 ---
 import {
+	PORTFOLIO_PROFILE,
 	PORTFOLIO_PROJECTS,
 	portfolioCaseStudyPath,
 	portfolioPath,
@@ -38,35 +39,45 @@ const lettersInquiryHref = buildLettersHref(locale, {
 const copy = isJa
 	? {
 			caseStudyEyebrow: 'Case Study · 制作記録',
+			bylineLabel: `担当：${PORTFOLIO_PROFILE.name}`,
+			roleSummaryLabel: '役割の概要',
+			collaborationLabel: '制作体制・協働',
 			playPreviewLabel: '映像プレビューを再生',
 			toolsHeading: '使用技術・ツール',
-			specsHeading: '技術仕様・制作記録',
-			contributionsEyebrow: '制作体制・役割の明確化',
-			contributionsHeading: '人間の判断・実装とAI活用の切り分け',
-			overviewEyebrow: '01 · 概要と意図',
+			specsHeading: '技術仕様・制作ノート',
+			contributionsEyebrow: '04 · 役割と透明性',
+			contributionsHeading: 'Parker の貢献・AI支援・現在の状態',
+			statusHeading: '成果と現在のステータス',
+			incompleteHeading: '実験段階・今後の課題',
+			overviewEyebrow: '01 · 目的と文脈',
 			overviewHeading: 'プロジェクトの目的',
-			challengeEyebrow: '02 · 課題と制約',
-			challengeHeading: '表現・技術面のハードル',
-			implementationEyebrow: '03 · 実装と制作アプローチ',
-			implementationHeading: 'どのように形にしたか',
+			challengeEyebrow: '02 · 課題と判断',
+			challengeHeading: '制約と技術・表現上の判断',
+			implementationEyebrow: '03 · プロセスと実装',
+			implementationHeading: 'どのように構築したか',
 			nextLabel: '次のケーススタディ',
 			prevLabel: '前のケーススタディ',
 			backToPortfolio: 'ポートフォリオ一覧へ戻る',
-			inquireCta: 'この領域について相談する（Letters）',
+			inquireCta: 'この領域について連絡する（Letters）',
 	  }
 	: {
 			caseStudyEyebrow: 'Case Study',
+			bylineLabel: `${PORTFOLIO_PROFILE.name} · ${PORTFOLIO_PROFILE.role.en}`,
+			roleSummaryLabel: 'Parker’s Role',
+			collaborationLabel: 'Collaboration Context',
 			playPreviewLabel: 'Play screening preview',
 			toolsHeading: 'Technologies & Tools',
-			specsHeading: 'Technical & Production Notes',
-			contributionsEyebrow: 'Attribution & Authorship',
-			contributionsHeading: 'Human Direction vs. Generative Tooling',
-			overviewEyebrow: '01 · Overview',
-			overviewHeading: 'Intent & Context',
-			challengeEyebrow: '02 · Challenge',
+			specsHeading: 'Technical & Process Ledger',
+			contributionsEyebrow: '04 · Attribution & Status',
+			contributionsHeading: 'Contribution Breakdown & Current Scope',
+			statusHeading: 'Result & Current Status',
+			incompleteHeading: 'What Remains Experimental or Incomplete',
+			overviewEyebrow: '01 · Purpose & Context',
+			overviewHeading: 'Project Purpose',
+			challengeEyebrow: '02 · Challenges & Decisions',
 			challengeHeading: 'Creative & Technical Constraints',
-			implementationEyebrow: '03 · Implementation',
-			implementationHeading: 'Architecture & Craft',
+			implementationEyebrow: '03 · Process & Implementation',
+			implementationHeading: 'How It Was Built',
 			nextLabel: 'Next case study',
 			prevLabel: 'Previous case study',
 			backToPortfolio: 'Back to Portfolio',
@@ -89,6 +100,17 @@ const copy = isJa
 				<h1 id="case-study-title">{project.title[locale]}</h1>
 				{project.subtitle && <p class="portfolio-case-hero__subtitle">{project.subtitle[locale]}</p>}
 				<p class="portfolio-case-hero__summary">{project.summary[locale]}</p>
+
+				<dl class="portfolio-case-hero__role-strip">
+					<div>
+						<dt>{copy.roleSummaryLabel}</dt>
+						<dd>{project.contributions.roleSummary[locale]}</dd>
+					</div>
+					<div>
+						<dt>{copy.collaborationLabel}</dt>
+						<dd>{project.contributions.collaborationNote[locale]}</dd>
+					</div>
+				</dl>
 
 				<div class="portfolio-case-hero__actions">
 					{project.caseStudy.liveLinks.map((link, idx) => (
@@ -244,6 +266,17 @@ const copy = isJa
 							</ul>
 						</div>
 					)}
+				</div>
+
+				<div class="portfolio-case-status-grid">
+					<div class="portfolio-case-status-card">
+						<p class="portfolio-project__label">{copy.statusHeading}</p>
+						<p>{project.contributions.currentStatusDetail[locale]}</p>
+					</div>
+					<div class="portfolio-case-status-card">
+						<p class="portfolio-project__label">{copy.incompleteHeading}</p>
+						<p>{project.contributions.experimentalOrIncomplete[locale]}</p>
+					</div>
 				</div>
 			</div>
 		</div>

@@ -10,25 +10,39 @@
     "ja": "稼働中 · 本番Webプラットフォーム"
   },
   "category": {
-    "en": "Creative Technology / Web Development",
-    "ja": "クリエイティブ・テクノロジー / Web開発"
+    "en": "Web Architecture & Creative Systems",
+    "ja": "Webアーキテクチャ＆クリエイティブ基盤"
   },
   "title": {
     "en": "Petalwake Digital Experience",
     "ja": "Petalwake Digital Experience（Webプラットフォーム構築）"
   },
   "subtitle": {
-    "en": "Custom Astro Architecture, Bilingual Publishing System & Cloudflare Edge Infrastructure",
-    "ja": "Astro 5 アーキテクチャ · 日英バイリンガル設計 · Cloudflare エッジ実装"
+    "en": "Custom Astro Architecture, Bilingual Publishing & Cloudflare Edge Infrastructure",
+    "ja": "Astro 5 アーキテクチャ · 日英バイリンガル基盤 · Cloudflare エッジ実装"
   },
   "summary": {
-    "en": "The end-to-end technical architecture, custom CSS design system, bilingual content modeling, client-side search, and Cloudflare Workers deployment behind Petalwake Studios.",
-    "ja": "Petalwake Studios のデジタル体験全体を支える独自の Astro アーキテクチャ、日英バイリンガル基盤、軽量クライアント機能、Cloudflare Workers への本番デプロイ基盤。"
+    "en": "I designed, directed, implemented, and maintain the platform using AI-assisted development workflows, with responsibility for architecture decisions, testing, deployment, troubleshooting, and final review.",
+    "ja": "AI支援開発ワークフローを用いながら私が設計・ディレクション・実装・保守を行っている Petalwake Studios の日英 Web プラットフォーム。構造判断、検証、デプロイ、トラブルシューティング、最終レビューを担っています。"
   },
   "seoDescription": {
-    "en": "Case study for Petalwake Digital Experience: Astro, TypeScript, vanilla CSS design tokens, bilingual routing, and Cloudflare Workers/D1 edge deployment.",
-    "ja": "Petalwake Digital Experience 技術記録：Astro、TypeScript、CSSトークン設計、日英ルーティング、Cloudflare Workers / D1 実装。"
+    "en": "Case study by Parker Chambliss: Astro 5, TypeScript, CSS design tokens, bilingual EN/JA routing, and Cloudflare Workers/D1 architecture behind Petalwake.",
+    "ja": "Parker Chambliss 技術記録：Astro 5、TypeScript、CSSトークン設計、日英ルーティング、Cloudflare Workers / D1 による本番基盤実装。"
   },
+  "landingMeta": [
+    {
+      "label": { "en": "Role", "ja": "担当" },
+      "value": { "en": "Direction, Architecture, Ops", "ja": "設計・実装統括・運用" }
+    },
+    {
+      "label": { "en": "Stack", "ja": "技術基盤" },
+      "value": { "en": "Astro 5 · TS · Cloudflare", "ja": "Astro 5 · TS · Cloudflare" }
+    },
+    {
+      "label": { "en": "Status", "ja": "状態" },
+      "value": { "en": "Live Production Site", "ja": "本番稼働中" }
+    }
+  ],
   "media": {
     "image": "/images/petalwake-mountain-lake-hero-1440.webp",
     "srcset": "/images/petalwake-mountain-lake-hero-640.webp 640w, /images/petalwake-mountain-lake-hero-960.webp 960w, /images/petalwake-mountain-lake-hero-1440.webp 1440w",
@@ -40,8 +54,8 @@
       "ja": "Petalwake Studios のWebデザインシステムを象徴する山あいの湖のビジュアル。"
     },
     "caption": {
-      "en": "Bilingual Astro + Cloudflare Workers platform engineered from scratch with static prerendering, edge API endpoints, and automated accessibility/SEO validation.",
-      "ja": "静的プリレンダリングとエッジAPI、自動アクセシビリティ／SEO検証を備えた日英Astroプラットフォーム。"
+      "en": "Bilingual Astro + Cloudflare Workers platform developed under Parker’s direction using AI-assisted workflows, static prerendering, edge APIs, and automated accessibility/SEO checks.",
+      "ja": "AI支援開発ワークフローのもとで設計・構築された日英 Astro + Cloudflare Workers プラットフォーム（静的出力、エッジAPI、自動アクセシビリティ／SEO検証）。"
     }
   },
   "technologies": [
@@ -55,76 +69,108 @@
     {
       "name": "TypeScript & Vanilla JS",
       "role": {
-        "en": "Bilingual search engine (NFKC + kana folding), reading progress, lightbox, and form validation",
-        "ja": "NFKC・仮名正規化対応の日英検索エンジン、読書進捗、ライトボックス、フォーム検証"
+        "en": "Bilingual search (NFKC + kana folding), reading progress, lightbox, and form validation",
+        "ja": "NFKC・仮名正規化対応の日英検索、読書進捗、ライトボックス、フォーム検証"
       }
     },
     {
       "name": "HTML5 & Vanilla CSS",
       "role": {
-        "en": "Token-based light/dark/system theme system, WCAG AA contrast, and fluid 320px–1440px layouts",
+        "en": "Token-based light/dark/system themes, WCAG AA contrast, and 320px–1440px layouts",
         "ja": "トークンベースの明暗／端末連動テーマ、AAコントラスト準拠、320px〜1440px対応"
       }
     },
     {
       "name": "Cloudflare Workers, D1 & Turnstile",
       "role": {
-        "en": "Edge contact routing via Resend, rate limiting, Turnstile verification, and anonymous D1 engagement",
-        "ja": "Resend連携メールルーティング、レート制限、Turnstile防御、D1匿名記録"
+        "en": "Edge contact routing via Resend, rate limiting, Turnstile verification, and D1 engagement",
+        "ja": "Resend連携メール配送、レート制限、Turnstile防御、D1匿名記録"
       }
     }
   ],
   "contributions": {
+    "roleSummary": {
+      "en": "I designed, directed, implemented, and maintain the platform using AI-assisted development workflows, with responsibility for architecture decisions, testing, deployment, troubleshooting, and final review.",
+      "ja": "AI支援開発ワークフローを活用し、設計・ディレクション・実装・保守を担当。アーキテクチャの意思決定、テスト検証、デプロイ、トラブルシューティング、最終レビューに責任を持っています。"
+    },
     "humanLabel": {
-      "en": "Independent Architecture, Engineering & Design",
-      "ja": "個人による設計・実装・デザイン・運用基盤構築"
+      "en": "What I Directed, Decided, Verified & Maintain",
+      "ja": "私（Parker）が担った設計判断・実装統括・検証・運用"
     },
     "humanItems": {
       "en": [
-        "Architected the hybrid Astro 5 + Cloudflare Workers repository, static route generation, and wrangler.json bindings",
-        "Engineered a bilingual routing and hreflang system pairing 80+ English and Japanese pages with localized metadata and RSS feeds",
-        "Built a custom token-driven CSS design system (tokens, chrome, sections, pages) supporting daylight, dark, system theme, and reduced-motion modes",
-        "Implemented secure serverless endpoints (/api/contact with Turnstile + Resend + per-IP rate limiting; /api/artwork-engagement with hashed browser tokens in Cloudflare D1)",
-        "Created client-side bilingual search with NFKC normalization and katakana-to-hiragana folding, plus automated Playwright & SEO validation suites"
+        "Product & architecture decisions: defined the hybrid Astro 5 + Cloudflare Workers structure, file-based JSON content modeling, and wrangler.json bindings",
+        "Bilingual & design direction: directed EN/JA routing and hreflang parity across 80+ routes alongside the token-driven light/dark/system CSS system and WCAG/reduced-motion standards",
+        "AI-assisted implementation & review: directed coding agents across frontend TypeScript, serverless /api/contact (Turnstile, Resend, rate limiting) and /api/artwork-engagement (Cloudflare D1), and bilingual search—reviewing, iterating, and troubleshooting outputs",
+        "Git/GitHub & Cloudflare workflows: manage version control, DNS/domain configuration, Wrangler deployments, and ongoing production maintenance",
+        "Testing & build validation: run and verify automated Playwright mobile/theme sweeps (320px–1440px), SEO/hreflang checks, Worker route checks, and build gates before deployment"
       ],
       "ja": [
-        "Astro 5 と Cloudflare Workers を統合したリポジトリ構造、静的ルート生成、wrangler.json バインディングを設計",
-        "80以上の日英ページを hreflang・ローカライズ済みメタデータ・RSS フィードで対応づけるバイリンガル基盤を構築",
-        "ライト／ダーク／システム連動と視差低減（reduced-motion）に対応するトークン駆動のバニラCSS体系を設計",
-        "Turnstile・Resend・IPレート制限を備えた `/api/contact` および Cloudflare D1 連携 `/api/artwork-engagement` を実装",
-        "NFKC・カタカナひらがな正規化対応のクライアント検索と、Playwright・SEO自動検証スイートを構築"
+        "設計・構造判断：Astro 5 と Cloudflare Workers のハイブリッド構成、JSONベースのコンテンツ分離、wrangler.json バインディングを決定",
+        "日英・UI方針決定：80以上の日英ルートの hreflang 対応、ライト／ダーク／システム連動CSSトークン体系、アクセシビリティ／視差低減基準を設計・指示",
+        "AI支援開発の指揮とレビュー：コーディングエージェントを指揮して TypeScript、エッジAPI（Turnstile・Resend・IP制限・D1）、日英検索を実装し、出力の確認・反復修正・問題切り分けを実施",
+        "Git/GitHub・Cloudflare 運用：バージョン管理、DNS設定、Wrangler デプロイ、本番環境の継続保守を担当",
+        "テストとビルド検証：デプロイ前に Playwright モバイル／テーマ検証（320px〜1440px）、SEO・hreflang 検査、Workerルート検証を実行・確認"
       ]
+    },
+    "aiLabel": {
+      "en": "What AI-Assisted Development & Language Tools Contributed",
+      "ja": "AI支援開発・言語ツールが担った要素"
+    },
+    "aiItems": {
+      "en": [
+        "AI-assisted coding: coding agents generated and iterated on Astro, TypeScript, CSS, Cloudflare Worker, and test code under my architectural direction, troubleshooting, and review",
+        "Language & translation support: Japanese UI and editorial copy across the studio site used AI-assisted translation under my direction and awaits independent native Japanese review",
+        "Published creative assets: visual artwork and experimental story/film media hosted on the platform disclose their individual production history per work"
+      ],
+      "ja": [
+        "AI支援コーディング：アーキテクチャ判断、問題切り分け、最終レビューのもと、コーディングエージェントが Astro・TypeScript・CSS・Cloudflare Worker・テストコードの生成と反復実装を支援",
+        "日本語翻訳・表現支援：サイト全体の日本語UIおよび編集テキストはディレクションのもとでAI翻訳支援を用いており、独立した日本語話者による校閲前です",
+        "公開作品の制作履歴：プラットフォーム上で公開している映像・漫画・物語・アートは、各作品ページおよび制作ノートで個別に制作経緯を開示しています"
+      ]
+    },
+    "collaborationNote": {
+      "en": "Directed and maintained by Parker Chambliss for Petalwake Studios using AI-assisted development workflows.",
+      "ja": "Parker Chambliss が Petalwake Studios のために AI支援開発ワークフローを用いて構築・保守しています。"
+    },
+    "currentStatusDetail": {
+      "en": "Live in production at petalwakestudios.com, validated before deployment via TypeScript, SEO, Worker, and Playwright checks.",
+      "ja": "petalwakestudios.com にて本番稼働中。デプロイ前に TypeScript・SEO・Worker・Playwright の自動検証を実施しています。"
+    },
+    "experimentalOrIncomplete": {
+      "en": "Active, evolving platform: Japanese copy across the site still awaits independent native Japanese editorial review, and Pages CMS / portfolio workflows continue to be refined as new works are published.",
+      "ja": "現在も継続的に改善中のプラットフォームです。サイト全体の日本語テキストは独立した日本語ネイティブ編集者による校閲が未完了であり、新規作品や記録の追加に合わせて運用フローを更新しています。"
     }
   },
   "caseStudy": {
     "overview": {
       "en": [
-        "The Petalwake Digital Experience is the custom web platform built to house original films, bilingual manga, literary works, visual art, and private reader correspondence. Rather than adopting a heavyweight SPA framework or off-the-shelf template, the platform was engineered around static HTML performance, editorial typography, and minimal client-side JavaScript.",
-        "This project demonstrates direct technical implementation across frontend systems, bilingual content modeling, serverless security, and automated quality verification."
+        "The Petalwake Digital Experience is the custom bilingual web platform built to publish Petalwake Studios’ films, manga, stories, visual art, and private reader correspondence. Rather than using a heavyweight SPA framework or off-the-shelf template, I directed an architecture centered on static HTML performance, restrained typography, and focused progressive enhancement.",
+        "I designed, directed, implemented, and maintain the platform using AI-assisted development workflows—retaining responsibility for product and architecture decisions, coding-agent review and iteration, troubleshooting, Git/GitHub and Cloudflare workflows, build validation, and production operations."
       ],
       "ja": [
-        "Petalwake Digital Experience は、映像、バイリンガル漫画、物語、アート、そして読者との静かな対話の場を一つの統一された体験として届けるために独自設計した Web プラットフォームです。重い SPA フレームワークや汎用テンプレートに頼らず、静的HTMLの高速性と編集的なタイポグラフィ、最小限の JavaScript で構成しています。",
-        "生成メディアの実験だけでなく、フロントエンド設計、バイリンガル情報アーキテクチャ、エッジ・サーバーレス実装、品質検証の自動化までを一貫して技術実装したプロジェクトです。"
+        "Petalwake Digital Experience は、映像、バイリンガル漫画、物語、アート、そして読者との静かな対話の場を一つの統一された体験として届けるために構築した独自 Web プラットフォームです。重い SPA フレームワークや汎用テンプレートに頼らず、静的HTMLの高速性と編集的なタイポグラフィ、最小限の JavaScript を軸にした構成を採用しました。",
+        "本プラットフォームは AI支援開発ワークフローを用いながら私が設計・ディレクション・実装・保守を行っており、構造判断、コーディングエージェントへの指示とレビュー、問題切り分け、Git/GitHub・Cloudflare 運用、自動検証、本番保守を一貫して担っています。"
       ]
     },
     "challenge": {
       "en": [
-        "Bilingual publishing in English and Japanese requires more than swapping strings: typography line-heights, CJK font fallbacks, kana-aware search, hreflang pairing, and identical light/dark theme parity must work reliably without duplicating layout code or inflating bundle size.",
-        "Additionally, private contact forms and interactive artwork appreciation needed spam protection, rate limiting, and privacy-respecting storage without introducing tracking cookies or exposing private addresses."
+        "Bilingual publishing in English and Japanese requires more than swapping strings: CJK line-heights, kana-aware search, hreflang pairing, and consistent light/dark theme surfaces must stay synchronized without inflating client bundle size.",
+        "At the same time, private contact forms and artwork appreciation needed spam resistance, rate limiting, and privacy-respecting storage without introducing tracking cookies or exposing private addresses."
       ],
       "ja": [
-        "英語と日本語のバイリンガル公開では、単なる文言置換にとどまらず、和文と欧文で行間やフォント設計を切り替え、仮名表記ゆれを吸収する検索、hreflang の整合性、ライト／ダーク両モードの完全な一貫性を軽量に保つ必要があります。",
+        "英語と日本語のバイリンガル公開では、単なる文言置換にとどまらず、和文と欧文の行間設計、仮名表記ゆれを吸収する検索、hreflang の整合性、ライト／ダーク両モードの一貫性を軽量に保つ必要があります。",
         "さらに、問い合わせフォームやギャラリーの反応機能には、トラッキングCookieや個人情報の露出を避けながら、スパム対策やレート制限を確実に行う安全なサーバーレス構成が求められました。"
       ]
     },
     "implementation": {
       "en": [
-        "Content records live in structured JSON files (`content/stories/*.json`, `content/films/*.json`, `content/portfolio/`) decoupled from Astro components, compiled at build time into static HTML alongside prerendered JSON search indexes (`/search-index.en.json`, `/search-index.ja.json`) and bilingual RSS feeds.",
-        "On the edge, Cloudflare Workers handle `/api/contact` (verifying Cloudflare Turnstile tokens, enforcing per-IP rate limits, sanitizing inputs, and dispatching via Resend) and `/api/artwork-engagement` (storing hashed anonymous tokens in Cloudflare D1). Every build is verified against a Node test suite, Playwright mobile/theme sweeps (`320px`–`1440px`), and an exhaustive SEO/link checker."
+        "Working through Git/GitHub and AI-assisted coding workflows, I structured content records as `content/` JSON files decoupled from Astro components so builds compile into static HTML, localized RSS feeds, and prerendered search indexes (`/search-index.en.json`, `/search-index.ja.json`).",
+        "On Cloudflare, I configured DNS, Wrangler bindings, and edge Worker routes for `/api/contact` (Turnstile verification, per-IP rate limiting, input sanitization, and Resend dispatch) and `/api/artwork-engagement` (hashed browser tokens stored in Cloudflare D1), validating each release with Node unit tests, Playwright mobile/theme sweeps (`320px`–`1440px`), and an exhaustive SEO/link checker."
       ],
       "ja": [
-        "作品データは `content/` 配下の構造化 JSON として表現層から分離し、ビルド時に静的HTML、日英検索インデックス（`/search-index.en.json` / `/search-index.ja.json`）、RSSフィードを生成しています。",
-        "エッジ側では Cloudflare Workers 上の `/api/contact` が Turnstile 検証・IPレート制限・入力サニタイズ・Resend 配送を担い、`/api/artwork-engagement` が匿名化ハッシュを Cloudflare D1 に記録します。変更のたびに Node テスト、Playwright による 320px〜1440px モバイル＆テーマ一貫性検証、SEO／リンク全件検査を実行しています。"
+        "Git/GitHub と AI支援コーディングワークフローを通じ、作品データを `content/` 配下の構造化 JSON として表現層から分離し、ビルド時に静的HTML、日英検索インデックス（`/search-index.en.json` / `/search-index.ja.json`）、RSSフィードを生成する構成を整えました。",
+        "Cloudflare 上では DNS・Wrangler バインディング・エッジ Worker ルートを設定し、`/api/contact`（Turnstile 検証・IPレート制限・入力サニタイズ・Resend 配送）および `/api/artwork-engagement`（Cloudflare D1 への匿名化ハッシュ記録）を運用しています。各リリースの前には Node テスト、Playwright による 320px〜1440px モバイル＆テーマ一貫性検証、SEO／リンク全件検査を実行・確認しています。"
       ]
     },
     "technicalNotes": {

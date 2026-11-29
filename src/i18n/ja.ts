@@ -46,9 +46,9 @@ export const ja = {
 		filmDescription:
 			'幾十年もの別離を経て、人生の終わりに近づいた元夫を訪ねる女性。記憶や後悔、取り戻せない過去と赦しを描く、Petalwake Studiosのオリジナル短編アニメ『The Last Winter（最後の冬）』作品ページ。',
 		filmImageAlt: '冬の光に包まれた『The Last Winter』の一場面。',
-		portfolioTitle: 'クリエイティブ・テクノロジー・ポートフォリオ｜Petalwake Studios',
+		portfolioTitle: 'Parker Chambliss｜クリエイティブ・テクノロジスト・ポートフォリオ｜Petalwake Studios',
 		portfolioDescription:
-			'Petalwake Studiosのクリエイティブ・テクノロジー・ポートフォリオ。生成AI映像、実験的ストーリーテリング、Webシステム実装、研究開発ラボを紹介。',
+			'Parker Chamblissのクリエイティブ・テクノロジー・ポートフォリオ。AI支援映像制作、生成メディア、実験的ワークフロー、Petalwake Studiosでの実装と探究を紹介。',
 	},
 	notFound: {
 		title: 'ページが見つかりません。',
