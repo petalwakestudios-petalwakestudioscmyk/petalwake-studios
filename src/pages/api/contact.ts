@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { handleContactPost } from '../../server/contact-handler.ts';
+import { handleContactPost, methodNotAllowedContactResponse } from '../../server/contact-handler.ts';
 
 export const prerender = false;
 
@@ -11,3 +11,5 @@ export function createContactPost(fetcher: typeof fetch = fetch): APIRoute {
 }
 
 export const POST = createContactPost();
+
+export const ALL: APIRoute = async () => methodNotAllowedContactResponse();

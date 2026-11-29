@@ -474,40 +474,53 @@ test('Create With Petalwake (submissionType=collaborate) routes EN and JA submis
 	assert.ok(collaborateMessages.en.sent.length > 0);
 	assert.ok(collaborateMessages.ja.sent.length > 0);
 
-	for (const action of ['contact', 'collaborate']) {
-		await t.test(`accepts Turnstile action "${action}" and includes structured collaboration fields`, async () => {
-			const { env } = createEnvironment();
-			const calls = [];
-			const response = await handleContactPost(
-				createCollaborateRequest({ interestArea: 'manga', sourcePath: '/ja/collaborate/' }),
-				env,
-				async (url, init) => {
-					calls.push({ url: String(url), init });
-					if (String(url).includes('/siteverify')) {
-						return Response.json({
-							success: true,
-							hostname: 'petalwakestudios.com',
-							action,
-						});
-					}
-					return Response.json({ id: 'collab-email-id' }, { status: 200 });
-				},
-			);
-			assert.equal(response.status, 200);
-			assert.equal(await responseCode(response), 'sent');
+	await t.test('accepts Turnstile action "collaborate" and includes structured collaboration fields', async () => {
+		const { env } = createEnvironment();
+		const calls = [];
+		const response = await handleContactPost(
+			createCollaborateRequest({ interestArea: 'manga', sourcePath: '/ja/collaborate/' }),
+			env,
+			async (url, init) => {
+				calls.push({ url: String(url), init });
+				if (String(url).includes('/siteverify')) {
+					return Response.json({
+						success: true,
+						hostname: 'petalwakestudios.com',
+						action: 'collaborate',
+					});
+				}
+				return Response.json({ id: 'collab-email-id' }, { status: 200 });
+			},
+		);
+		assert.equal(response.status, 200);
+		assert.equal(await responseCode(response), 'sent');
 
-			const resendRequest = calls.find(({ url }) => url.includes('api.resend.com/emails'));
-			assert.ok(resendRequest);
-			const payload = JSON.parse(resendRequest.init.body);
-			assert.deepEqual(payload.to, ['contact@petalwakestudios.com']);
-			assert.match(payload.subject, /^\[Petalwake Collaborate\]/);
-			assert.equal(payload.reply_to, 'ren.sato@example.net');
-			assert.match(payload.text, /Area of Creative Interest: Manga \/ Lettering \/ Production/);
-			assert.match(payload.text, /Portfolio \/ Website \/ Social Link: https:\/\/portfolio\.site\/ren-sato/);
-			assert.match(payload.text, /Voluntary \/ Unpaid Acknowledgment: Confirmed/);
-			assert.match(payload.text, /Originating Path: \/ja\/collaborate\//);
-		});
-	}
+		const resendRequest = calls.find(({ url }) => url.includes('api.resend.com/emails'));
+		assert.ok(resendRequest);
+		const payload = JSON.parse(resendRequest.init.body);
+		assert.deepEqual(payload.to, ['contact@petalwakestudios.com']);
+		assert.match(payload.subject, /^\[Petalwake Collaborate\]/);
+		assert.equal(payload.reply_to, 'ren.sato@example.net');
+		assert.match(payload.text, /Area of Creative Interest: Manga \/ Lettering \/ Production/);
+		assert.match(payload.text, /Portfolio \/ Website \/ Social Link: https:\/\/portfolio\.site\/ren-sato/);
+		assert.match(payload.text, /Voluntary \/ Unpaid Acknowledgment: Confirmed/);
+		assert.match(payload.text, /Originating Path: \/ja\/collaborate\//);
+	});
+
+	await t.test('rejects Turnstile "contact" token replayed onto collaborate submission', async () => {
+		const { env } = createEnvironment();
+		const response = await handleContactPost(
+			createCollaborateRequest(),
+			env,
+			async () => Response.json({
+				success: true,
+				hostname: 'petalwakestudios.com',
+				action: 'contact',
+			}),
+		);
+		assert.equal(response.status, 400);
+		assert.equal(await responseCode(response), 'captcha_action_mismatch');
+	});
 });
 
 test('validates collaboration fields strictly and keeps Letters isolated from collaborate fields', async (t) => {
@@ -533,7 +546,12 @@ test('validates collaboration fields strictly and keeps Letters isolated from co
 			const response = await handleContactPost(
 				createCollaborateRequest(overrides),
 				createEnvironment().env,
-				createSuccessfulFetch(),
+				async (url, init) => {
+					if (String(url).includes('/siteverify')) {
+						return Response.json({ success: true, hostname: 'petalwakestudios.com', action: 'collaborate' });
+					}
+					return Response.json({ id: 'test-email-id' }, { status: 200 });
+				},
 			);
 			assert.equal(response.status, 400);
 			assert.equal(await responseCode(response), expectedCode);

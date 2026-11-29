@@ -19,7 +19,7 @@ interface TurnstileApi {
 			sitekey: string;
 			theme: 'light' | 'dark';
 			appearance: 'always';
-			action: 'contact';
+			action: 'contact' | 'collaborate';
 			language: Locale;
 			callback: () => void;
 			'expired-callback': () => void;
@@ -550,6 +550,12 @@ form?.addEventListener('submit', async (event) => {
 	setStatus('sending', 'info');
 	formData.set('cf-turnstile-response', token);
 	formData.set('elapsedMs', String(Math.max(600, Date.now() - pageOpenedAt)));
+	formData.set(
+		'submissionId',
+		typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+			? crypto.randomUUID()
+			: `letter-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+	);
 
 	try {
 		const response = await fetch(form.action, {

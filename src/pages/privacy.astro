@@ -97,57 +97,60 @@ const privacyJsonLd = {
 			<section>
 				<h2>4. Email delivery and storage</h2>
 				<p>
-					Both forms submit to the <code>/api/contact</code> endpoint running on Cloudflare Workers, which validates your submission in memory and forwards it through <strong>Resend</strong> (our transactional email provider) to a server-selected Petalwake Studios inbox (<code>letters@</code>, <code>prayer@</code>, <code>hello@</code>, or <code>contact@petalwakestudios.com</code>). When you provide an email address, it is included as the <code>Reply-To</code> address so we can reply directly.
+					Both forms submit to the <code>/api/contact</code> endpoint running on Cloudflare Workers, which validates your submission in memory and forwards it through <strong>Resend</strong> (our transactional email provider) to a server-selected Petalwake Studios inbox matched to your chosen topic (visitors cannot supply a destination address). When you provide an email address, it is included as the <code>Reply-To</code> address so we can reply directly.
 				</p>
 				<p>
-					The website itself does not write your letter or collaboration introduction to a site database or log message bodies in application error logs. Delivered messages reside in the studio's email inbox and are processed by Resend according to Resend's service terms and our account settings. Petalwake Studios has not established a fixed automated retention schedule; inbox retention policies remain subject to studio owner review.
+					The website itself does not write your letter or collaboration introduction to a site database or log message bodies in application error logs. Delivered messages reside in the studio's email inbox and are processed by Resend according to Resend's service terms and our account settings. Correspondence may be retained as part of Petalwake Studios’ records unless deletion is requested. If you would like correspondence or personal information you submitted through the site to be deleted, you may contact Petalwake Studios through the existing contact methods described in Section 11.
 				</p>
 			</section>
 
 			<section>
-				<h2>5. External reading platforms (pixiv) &amp; LINE</h2>
+				<h2>5. External platforms (pixiv, LINE, GitHub &amp; LinkedIn)</h2>
 				<p>
 					<strong>pixiv external manga reader:</strong> Complete volumes of Petalwake manga (beginning with <em>ISHI</em>) may be published externally on <strong>pixiv</strong>. Following an external pixiv link opens a third-party platform governed by pixiv’s own terms of service and privacy policy, which Petalwake Studios does not control.
 				</p>
 				<p>
 					<strong>LINE messaging platform:</strong> For visitors who prefer a casual conversation, we provide a direct link and QR code to connect with Petalwake Studios on <strong>LINE</strong>. LINE is an independent third-party platform operated by LY Corporation. If you open LINE or message our account on LINE, your profile information, messages, and usage are governed by LINE’s own terms of service and privacy policy. Please do not treat LINE or our web forms as medical care, professional counseling, emergency support, or a legally privileged confidential channel.
 				</p>
+				<p>
+					<strong>Portfolio &amp; external professional links (GitHub, LinkedIn):</strong> The <a href="/portfolio/">Portfolio section</a> and downloadable résumé PDF (<code>/CT_2026.pdf</code>) link to external repositories and professional profiles on <strong>GitHub</strong> and <strong>LinkedIn</strong> (as well as external studio channels on Instagram, note, and YouTube). Visiting those external sites is governed by each platform’s own privacy policy and terms.
+				</p>
 			</section>
 
 			<section>
 				<h2>6. CAPTCHA, bot protection, and hosting infrastructure</h2>
 				<p>
-					The website and <code>/api/contact</code> endpoint are hosted on <strong>Cloudflare Workers</strong>.
-					The Letters and Create With Petalwake pages load <strong>Cloudflare Turnstile</strong> to verify that submissions come from a real browser session. Cloudflare's rate-limiting binding uses the connecting IP address as a short-window counter key per Cloudflare location. Cloudflare may process technical, operational, and security data as part of hosting and protecting the site under its own privacy practices.
+					The website, <code>/api/contact</code>, and <code>/api/artwork-engagement</code> endpoints are hosted on <strong>Cloudflare Workers</strong>.
+					The Letters and Create With Petalwake pages load <strong>Cloudflare Turnstile</strong> to verify that submissions come from a real browser session. Cloudflare's rate-limiting binding uses the connecting IP address as a short-window counter key per Cloudflare location. Cloudflare may process technical, operational, and security data—and issue essential security cookies such as <code>cf_clearance</code> when verifying browser requests—under Cloudflare’s own privacy practices.
 				</p>
 			</section>
 
 			<section>
 				<h2>7. Cookies and local storage</h2>
 				<p>
-					Petalwake Studios does not set first-party tracking cookies or use <code>sessionStorage</code>. Your
+					Petalwake Studios' application code does not set first-party tracking or advertising cookies or use <code>sessionStorage</code> (Cloudflare’s edge security layer may set an essential security cookie such as <code>cf_clearance</code> when verifying browser requests). Your
 					browser's <code>localStorage</code> is used only for browser-side reading convenience and functional preferences:
 				</p>
 				<ul>
 					<li><code>petalwake-language</code> — remembers whether you selected English or Japanese.</li>
 					<li><code>petalwake-appearance</code> — remembers an explicit light or dark appearance preference.</li>
 					<li><code>petalwake-reading-progress</code> — stores in-progress scroll percentages locally in your browser so returning readers can resume where they paused or clear their reading history at any time. This reading progress never leaves your browser or uploads to our servers.</li>
-					<li><code>petalwake-artwork-engagement</code> — remembers artwork pieces you marked as appreciated in your browser along with a randomly generated, non-identifying browser token (<code>crypto.randomUUID()</code>) used to help reduce obvious duplicate counting across toggles. No account is required, and clearing browser storage removes this locally remembered state and token.</li>
+					<li><code>petalwake-artwork-engagement</code> — saved only if you choose to appreciate an artwork piece in the gallery, remembering appreciated pieces alongside a randomly generated, non-identifying browser token (<code>crypto.randomUUID()</code>) to help reduce obvious duplicate counting across toggles. No account is required, and clearing browser storage removes this locally remembered state and token.</li>
 				</ul>
 				<p>
-					Third-party services loaded on specific pages—Cloudflare Turnstile on form pages and
+					Third-party services loaded on specific pages—Cloudflare Turnstile on form pages, Cloudflare Web Analytics at the hosting edge, and
 					YouTube’s privacy-enhanced <code>youtube-nocookie.com</code> player when you press play on a film—may
-					process browser or device data under their own policies.
+					process browser or request data under their own policies.
 				</p>
 			</section>
 
 			<section>
-				<h2>8. Privacy-safe interaction &amp; outbound reading analytics</h2>
+				<h2>8. Privacy-safe interaction &amp; edge web analytics</h2>
 				<p>
-					We do not use advertising trackers, cross-site behavioral profiling, or device fingerprinting. High-level page and interaction events strictly exclude names, email addresses, URLs entered in forms, prayer requests, and free-form message contents.
+					We do not use advertising trackers, cross-site behavioral profiling, or device fingerprinting, and we do not sell or share personal information for advertising. In production, Cloudflare injects the privacy-focused <strong>Cloudflare Web Analytics</strong> script (<code>static.cloudflareinsights.com</code>) at the edge to measure aggregate page views and performance without advertising profiles or third-party ad cookies. Separately, our in-page event helpers strictly exclude names, email addresses, URLs entered in forms, prayer requests, and free-form message contents, and operate only inside the browser unless a privacy-safe analytics endpoint is configured.
 				</p>
 				<p>
-					When a visitor clicks an external manga reading link (such as reading <em>ISHI</em> Volume I on pixiv), our privacy-safe telemetry records an aggregate outbound click event (<code>manga_external_read</code> with title, volume, language, destination, and source route). This records only that an outbound link was clicked—not whether a work was finished, who clicked it, or any personal profile—and does not trigger per-click notification emails.
+					When a visitor clicks an external manga reading link (such as reading <em>ISHI</em> Volume I on pixiv), our in-page event helper emits a privacy-filtered click event (<code>manga_external_read</code> with title, volume, language, destination, and source route) containing no visitor profile or personal data, and does not trigger notification emails.
 				</p>
 				<p>
 					In the <a href="/artwork/">artwork gallery</a>, choosing <strong>Appreciate</strong> or <strong>Share</strong> works without an account. Selecting <strong>Appreciate</strong> sends only the artwork identifier, page locale (<code>en</code> or <code>ja</code>), action, and random browser token to <code>/api/artwork-engagement</code>, where the token is cryptographically hashed server-side before storing an anonymous record in <strong>Cloudflare D1</strong> (no public counts are shown). These D1 records intentionally exclude visitor names, email addresses, and visitor IP addresses. Share telemetry (<code>share_initiated</code>) records only that Share or Copy Link was initiated (artwork ID, locale, and method), not confirmed recipient delivery or recipient contact details. Outside the D1 application record, Cloudflare infrastructure may still process normal network/security metadata, including using connecting IP addresses transiently for per-IP rate limiting.
@@ -177,7 +180,7 @@ const privacyJsonLd = {
 				</p>
 				<ul>
 					<li><strong>To stop communication:</strong> You may stop replying at any time, block or remove our account on LINE, or reply to any email from us asking that we do not contact you again.</li>
-					<li><strong>To request deletion:</strong> If you previously sent a letter or collaboration introduction with your email address and would like us to delete your message from our studio inbox, please send a request through the <a href="/letters/">Letters</a> page (selecting “Something else”) from the same email address, or reply directly to our email thread. We will delete the correspondence from our studio inbox upon verification, while noting that third-party infrastructure providers (Cloudflare, Resend, LINE, and pixiv) handle their own system logs under their respective policies.</li>
+					<li><strong>To request deletion:</strong> If you previously sent a letter or collaboration introduction with your email address and would like to request deletion of your message, please reply directly to our email thread or send a request through the <a href="/letters/">Letters</a> page (selecting “Something else”, which requires JavaScript and Cloudflare Turnstile) from the same email address. Reasonable deletion requests will be reviewed upon verification and honored where technically and legally possible, subject to information that may need to be retained for security, abuse prevention, dispute resolution, recordkeeping, or legal obligations. Third-party infrastructure providers (Cloudflare, Resend, LINE, and pixiv) handle their own backups and system logs under their respective policies.</li>
 				</ul>
 			</section>
 		</main>

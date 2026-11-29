@@ -22,7 +22,7 @@ test('portfolio data layer defines Parker Chambliss profile, 3 core projects, 5 
 	assert.equal(PORTFOLIO_PROFILE.role.en, 'Creative Technologist');
 	assert.equal(PORTFOLIO_PROFILE.location.en, 'Birmingham, Alabama');
 	assert.equal(PORTFOLIO_PROFILE.resumePath, '/CT_2026.pdf');
-	assert.equal(PORTFOLIO_PROFILE.linkedinUrl, 'https://linkedin.com/in/parkerchambliss');
+	assert.equal(PORTFOLIO_PROFILE.linkedinUrl, 'https://www.linkedin.com/in/parkerchambliss');
 	assert.equal(
 		PORTFOLIO_PROFILE.githubUrl,
 		'https://github.com/petalwakestudios-petalwakestudioscmyk/petalwake-studios',
@@ -141,7 +141,9 @@ test('public résumé PDF exists at /CT_2026.pdf with verified links and built P
 		enPortfolio,
 		/Exploring AI-assisted filmmaking, generative media, and emerging creative workflows, with growing interests in 3D and interactive experiences\./,
 	);
-	assert.match(enPortfolio, /https:\/\/linkedin\.com\/in\/parkerchambliss/);
+	assert.match(enPortfolio, /https:\/\/www\.linkedin\.com\/in\/parkerchambliss/);
+	assert.doesNotMatch(enPortfolio, /https:\/\/linkedin\.com\/in\/parkerchambliss/);
+	assert.match(enPortfolio, /"sameAs":\["https:\/\/www\.linkedin\.com\/in\/parkerchambliss","https:\/\/github\.com\/petalwakestudios-petalwakestudioscmyk\/petalwake-studios"\]/);
 	assert.match(enPortfolio, /https:\/\/github\.com\/petalwakestudios-petalwakestudioscmyk\/petalwake-studios/);
 	assert.equal((enPortfolio.match(/\/CT_2026\.pdf/g) ?? []).length, 2, 'Expected two /CT_2026.pdf résumé links (hero and about)');
 	assert.match(enPortfolio, /Current Explorations/);
@@ -159,7 +161,9 @@ test('public résumé PDF exists at /CT_2026.pdf with verified links and built P
 	assert.equal((jaPortfolio.match(/\/CT_2026\.pdf/g) ?? []).length, 2, 'Expected two /CT_2026.pdf résumé links on JA portfolio');
 	assert.match(jaPortfolio, /ゲームアニメーション＆開発の探究/);
 	assert.doesNotMatch(jaPortfolio, /共同ゲーム開発|友人|小規模グループ|初期段階の協働/);
-	assert.match(jaPortfolio, /https:\/\/linkedin\.com\/in\/parkerchambliss/);
+	assert.match(jaPortfolio, /https:\/\/www\.linkedin\.com\/in\/parkerchambliss/);
+	assert.doesNotMatch(jaPortfolio, /https:\/\/linkedin\.com\/in\/parkerchambliss/);
+	assert.match(jaPortfolio, /"sameAs":\["https:\/\/www\.linkedin\.com\/in\/parkerchambliss","https:\/\/github\.com\/petalwakestudios-petalwakestudioscmyk\/petalwake-studios"\]/);
 	assert.match(jaPortfolio, /https:\/\/github\.com\/petalwakestudios-petalwakestudioscmyk\/petalwake-studios/);
 
 	const enCaseStudy = fs.readFileSync(path.join(distDir, 'portfolio', 'the-last-winter', 'index.html'), 'utf8');

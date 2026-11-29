@@ -14,7 +14,7 @@ export const PORTFOLIO_PROFILE = {
 		ja: '米国アラバマ州バーミングハム',
 	},
 	resumePath: '/CT_2026.pdf',
-	linkedinUrl: 'https://linkedin.com/in/parkerchambliss',
+	linkedinUrl: 'https://www.linkedin.com/in/parkerchambliss',
 	githubUrl: 'https://github.com/petalwakestudios-petalwakestudioscmyk/petalwake-studios',
 } as const;
 

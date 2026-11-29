@@ -6,6 +6,8 @@ type ContactUiMessage = ContactResponseCode | 'sending' | 'captcha_script_failed
 export const contactMessages: Record<Locale, Record<ContactUiMessage, string>> = {
 	en: {
 		sent: 'Thank you for writing to us. Your words will be read with care. If you requested a response, we will do our best to reply thoughtfully.',
+		method_not_allowed: 'That request method is not supported.',
+		origin_mismatch: 'The form submission must originate from this website.',
 		invalid_content_type: 'The form could not be read. Please refresh the page and try again.',
 		invalid_content_length: 'The form could not be read. Please refresh the page and try again.',
 		request_too_large: 'Your letter is too long. Please shorten it and try again.',
@@ -38,6 +40,8 @@ export const contactMessages: Record<Locale, Record<ContactUiMessage, string>> =
 	},
 	ja: {
 		sent: '手紙を送ってくださり、ありがとうございます。あなたの言葉を大切に読ませていただきます。返信をご希望の場合は、できる限り丁寧にお返事します。',
+		method_not_allowed: 'このリクエスト方法はご利用いただけません。',
+		origin_mismatch: 'このフォームは当ウェブサイト上から送信してください。',
 		invalid_content_type: 'フォームを読み取れませんでした。ページを再読み込みしてお試しください。',
 		invalid_content_length: 'フォームを読み取れませんでした。ページを再読み込みしてお試しください。',
 		request_too_large: 'メッセージが長すぎます。内容を短くしてお試しください。',

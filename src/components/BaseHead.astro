@@ -88,6 +88,11 @@ const primaryRssUrl = new URL(language === 'ja' ? '/ja/rss.xml' : '/rss.xml', As
 const primaryRssTitle = language === 'ja' ? 'Petalwake Studios（日本語版）RSS' : 'Petalwake Studios (English) RSS';
 const secondaryRssUrl = new URL(language === 'ja' ? '/rss.xml' : '/ja/rss.xml', Astro.site).href;
 const secondaryRssTitle = language === 'ja' ? 'Petalwake Studios (English) RSS' : 'Petalwake Studios（日本語版）RSS';
+const serializeJsonLd = (payload: Record<string, unknown>) =>
+	JSON.stringify(payload)
+		.replaceAll('<', '\\u003c')
+		.replaceAll('>', '\\u003e')
+		.replaceAll('&', '\\u0026');
 ---
 
 <meta charset="utf-8" />
@@ -208,9 +213,9 @@ const secondaryRssTitle = language === 'ja' ? 'Petalwake Studios (English) RSS' 
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageURL.href} />
 <meta name="twitter:image:alt" content={imageAlt} />
-<script type="application/ld+json" set:html={JSON.stringify(organization)} />
-{websiteSchema && <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />}
-{jsonLdItems.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+<script type="application/ld+json" set:html={serializeJsonLd(organization)} />
+{websiteSchema && <script type="application/ld+json" set:html={serializeJsonLd(websiteSchema)} />}
+{jsonLdItems.map((item) => <script type="application/ld+json" set:html={serializeJsonLd(item)} />)}
 
 <script>
 	import { trackPetalwakeEvent, type SafeAnalyticsEvent } from '../lib/analytics';

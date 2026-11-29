@@ -5,6 +5,7 @@ import {
 	ARTWORK_ENGAGEMENT_STORAGE_KEY,
 	buildArtworkShareUrl,
 	parseStoredEngagementState,
+	readLocalEngagementState,
 	readOrCreateLocalEngagementState,
 } from '../src/lib/artwork-engagement.ts';
 import {
@@ -390,6 +391,20 @@ test('localStorage helpers sanitize corrupted payloads, handle unavailable stora
 	assert.equal(recovered.storageAvailable, true);
 	assert.match(recovered.state.visitorToken, /^[0-9a-f-]{36}$/);
 	assert.deepEqual(recovered.state.appreciatedIds, []);
+
+	// Passive read on empty storage must not persist a UUID before visitor interaction
+	let writes = 0;
+	const passiveMock = {
+		getItem: () => null,
+		setItem: () => {
+			writes += 1;
+		},
+	};
+	const passive = readLocalEngagementState(passiveMock);
+	assert.equal(passive.storageAvailable, true);
+	assert.equal(writes, 0);
+	assert.match(passive.state.visitorToken, /^[0-9a-f-]{36}$/);
+	assert.deepEqual(passive.state.appreciatedIds, []);
 });
 
 test('wrangler config, SQL migration, and EN/JA privacy disclosures match Phase B architecture', async () => {

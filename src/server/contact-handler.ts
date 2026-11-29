@@ -81,19 +81,30 @@ interface TurnstileResult {
 	'error-codes'?: string[];
 }
 
-function jsonResponse(status: number, code: ContactResponseCode) {
+function jsonResponse(status: number, code: ContactResponseCode, extraHeaders?: Record<string, string>) {
 	return new Response(JSON.stringify({ code }), {
 		status,
 		headers: {
 			'Content-Type': 'application/json; charset=utf-8',
 			'Cache-Control': 'no-store',
+			'X-Content-Type-Options': 'nosniff',
+			'X-Frame-Options': 'DENY',
+			'Referrer-Policy': 'no-referrer',
+			'Cross-Origin-Resource-Policy': 'same-origin',
+			'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+			...extraHeaders,
 		},
 	});
 }
 
+export function methodNotAllowedContactResponse() {
+	return jsonResponse(405, 'method_not_allowed', { Allow: 'POST' });
+}
+
 function isAllowedContentType(contentType: string | null) {
-	return contentType?.toLowerCase().startsWith('multipart/form-data;') === true
-		|| contentType?.toLowerCase() === 'application/x-www-form-urlencoded';
+	if (!contentType) return false;
+	const mediaType = contentType.split(';', 1)[0].trim().toLowerCase();
+	return mediaType === 'multipart/form-data' || mediaType === 'application/x-www-form-urlencoded';
 }
 
 async function readBoundedBody(request: Request) {
@@ -140,6 +151,27 @@ function getAllowedHostnames(env: ContactEnvironment) {
 	]);
 }
 
+function isValidSameOriginHeader(request: Request, requestUrl: URL): boolean {
+	const secFetchSite = request.headers.get('sec-fetch-site')?.trim().toLowerCase();
+	if (secFetchSite === 'cross-site') {
+		return false;
+	}
+
+	const originHeader = request.headers.get('origin')?.trim();
+	if (originHeader) {
+		try {
+			const parsedOrigin = new URL(originHeader);
+			if (parsedOrigin.origin !== requestUrl.origin) {
+				return false;
+			}
+		} catch {
+			return false;
+		}
+	}
+
+	return true;
+}
+
 function readFormFields(formData: FormData) {
 	const values = new Map<string, string>();
 	for (const [key, value] of formData.entries()) {
@@ -158,6 +190,7 @@ async function verifyTurnstile(
 	secret: string,
 	clientIp: string,
 	expectedHostname: string,
+	expectedAction: 'contact' | 'collaborate',
 	fetcher: typeof fetch,
 ) {
 	try {
@@ -179,7 +212,11 @@ async function verifyTurnstile(
 		if (typeof result.hostname !== 'string' || result.hostname.toLowerCase() !== expectedHostname) {
 			return { code: 'captcha_hostname_mismatch' as const };
 		}
-		if (typeof result.action !== 'string' || !EXPECTED_ACTIONS.has(result.action)) {
+		if (
+			typeof result.action !== 'string'
+			|| !EXPECTED_ACTIONS.has(result.action)
+			|| result.action !== expectedAction
+		) {
 			return { code: 'captcha_action_mismatch' as const };
 		}
 		return { code: undefined };
@@ -193,6 +230,10 @@ export async function handleContactPost(
 	env: ContactEnvironment,
 	fetcher: typeof fetch = fetch,
 ) {
+	if (request.method.toUpperCase() !== 'POST') {
+		return methodNotAllowedContactResponse();
+	}
+
 	if (!isAllowedContentType(request.headers.get('content-type'))) {
 		return jsonResponse(415, 'invalid_content_type');
 	}
@@ -203,10 +244,19 @@ export async function handleContactPost(
 		if (Number(contentLength) > MAX_REQUEST_BYTES) return jsonResponse(413, 'request_too_large');
 	}
 
-	const requestHostname = new URL(request.url).hostname.toLowerCase();
+	let requestUrl: URL;
+	try {
+		requestUrl = new URL(request.url);
+	} catch {
+		return jsonResponse(400, 'malformed_request');
+	}
+	const requestHostname = requestUrl.hostname.toLowerCase();
 	const allowedHostnames = getAllowedHostnames(env);
 	if (!allowedHostnames.has(requestHostname)) {
 		return jsonResponse(400, 'captcha_hostname_mismatch');
+	}
+	if (!isValidSameOriginHeader(request, requestUrl)) {
+		return jsonResponse(403, 'origin_mismatch');
 	}
 
 	const clientIp = request.headers.get('cf-connecting-ip')?.trim();
@@ -388,7 +438,8 @@ export async function handleContactPost(
 
 	const turnstileSecret = env.TURNSTILE_SECRET_KEY?.trim();
 	if (!turnstileSecret) return jsonResponse(503, 'not_configured');
-	const verification = await verifyTurnstile(token, turnstileSecret, clientIp, requestHostname, fetcher);
+	const expectedAction = isCollaborate ? 'collaborate' : 'contact';
+	const verification = await verifyTurnstile(token, turnstileSecret, clientIp, requestHostname, expectedAction, fetcher);
 	if (verification.code) {
 		return jsonResponse(
 			verification.code === 'captcha_unavailable' ? 503 : 400,
@@ -398,7 +449,9 @@ export async function handleContactPost(
 
 	const resendApiKey = env.RESEND_API_KEY?.trim();
 	const resendFrom = env.RESEND_FROM_EMAIL?.trim();
-	if (!resendApiKey || !resendFrom) return jsonResponse(503, 'not_configured');
+	if (!resendApiKey || !resendFrom || HEADER_INJECTION_PATTERN.test(resendFrom)) {
+		return jsonResponse(503, 'not_configured');
+	}
 
 	const routeTopicKey = isCollaborate ? 'collaboration' : topic;
 	const destination = getContactDestination(routeTopicKey);

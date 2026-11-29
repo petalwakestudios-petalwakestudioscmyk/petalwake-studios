@@ -303,7 +303,7 @@ const engagementLabels = locale === 'ja'
 	import {
 		buildArtworkShareUrl,
 		isValidArtworkId,
-		readOrCreateLocalEngagementState,
+		readLocalEngagementState,
 		saveLocalEngagementState,
 		type ArtworkEngagementLocale,
 		type ArtworkShareMethod,
@@ -351,7 +351,7 @@ const engagementLabels = locale === 'ja'
 		}
 	})();
 
-	const engagementInit = readOrCreateLocalEngagementState(safeStorage);
+	const engagementInit = readLocalEngagementState(safeStorage);
 	const engagementState: LocalEngagementState = engagementInit.state;
 	const inFlightAppreciate = new Set<string>();
 	const supportsNativeShare = typeof navigator.share === 'function';

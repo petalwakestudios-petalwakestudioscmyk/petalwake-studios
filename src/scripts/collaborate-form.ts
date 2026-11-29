@@ -17,7 +17,7 @@ interface TurnstileApi {
 			sitekey: string;
 			theme: 'light' | 'dark';
 			appearance: 'always';
-			action: 'contact';
+			action: 'contact' | 'collaborate';
 			language: Locale;
 			callback: () => void;
 			'expired-callback': () => void;
@@ -146,7 +146,7 @@ function renderTurnstile() {
 			sitekey: siteKey,
 			theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
 			appearance: 'always',
-			action: 'contact',
+			action: 'collaborate',
 			language: locale,
 			callback: () => {
 				showRetry(false);

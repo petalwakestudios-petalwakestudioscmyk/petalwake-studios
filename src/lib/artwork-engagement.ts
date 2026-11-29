@@ -91,6 +91,26 @@ export function generateRandomVisitorToken(): string | null {
 	return null;
 }
 
+export function readLocalEngagementState(storage?: Pick<Storage, 'getItem'> | null): {
+	state: LocalEngagementState;
+	storageAvailable: boolean;
+} {
+	const memoryToken = generateRandomVisitorToken() ?? '00000000-0000-4000-8000-000000000000';
+	if (!storage) {
+		return { state: { visitorToken: memoryToken, appreciatedIds: [] }, storageAvailable: false };
+	}
+
+	try {
+		const existing = parseStoredEngagementState(storage.getItem(ARTWORK_ENGAGEMENT_STORAGE_KEY));
+		if (existing) {
+			return { state: existing, storageAvailable: true };
+		}
+		return { state: { visitorToken: memoryToken, appreciatedIds: [] }, storageAvailable: true };
+	} catch {
+		return { state: { visitorToken: memoryToken, appreciatedIds: [] }, storageAvailable: false };
+	}
+}
+
 export function readOrCreateLocalEngagementState(storage?: Pick<Storage, 'getItem' | 'setItem'> | null): {
 	state: LocalEngagementState;
 	storageAvailable: boolean;

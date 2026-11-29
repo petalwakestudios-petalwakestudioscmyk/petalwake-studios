@@ -62,6 +62,8 @@ export function normalizeHttpUrl(candidate: string): string | null {
 
 export const CONTACT_RESPONSE_CODES = [
 	'sent',
+	'method_not_allowed',
+	'origin_mismatch',
 	'invalid_content_type',
 	'invalid_content_length',
 	'request_too_large',
