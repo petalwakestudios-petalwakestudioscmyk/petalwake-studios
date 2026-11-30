@@ -125,7 +125,7 @@ export const CURRENT_EXPLORATIONS: readonly PortfolioExploration[] = [
 			ja: 'AI + Blender / 3D ワークフロー',
 		},
 		summary: {
-			en: 'Beginning to investigate Blender and study where AI may assist early 3D ideation, scene blocking, scripting, or asset exploration for cinematic work—building foundational familiarity rather than claiming completed 3D productions.',
+			en: 'I am beginning to learn Blender and test where AI can assist early 3D ideation, scene blocking, scripting, or asset exploration—building foundational familiarity rather than claiming completed 3D productions.',
 			ja: 'Blenderの基礎を学びながら、3Dの着想、シーン構成、スクリプト補助、映像制作の前段階においてAIがどの部分を支援できるかを調査し始めています（完成した3D作品や実務レベルの熟達を示すものではありません）。',
 		},
 		focusNote: {
@@ -146,12 +146,12 @@ export const CURRENT_EXPLORATIONS: readonly PortfolioExploration[] = [
 			ja: 'AI支援ポストプロダクション / DaVinci Resolve',
 		},
 		summary: {
-			en: 'Planning structured experiments on bringing AI-generated clips and audio into traditional post-production workflows for editorial pacing, color consistency, compositing, sound mixing, and delivery.',
-			ja: 'AIで生成した映像や音響素材を、従来の編集・カラー・コンポジット・整音・書き出しのポストプロダクション工程へどう統合できるかを検証する計画です。',
+			en: 'I am planning structured experiments on bringing AI-generated clips and audio into DaVinci Resolve for editorial pacing, color consistency, compositing, sound mixing, and delivery.',
+			ja: 'AIで生成した映像や音響素材を、DaVinci Resolve を用いた編集・カラー・コンポジット・整音・書き出しのポストプロダクション工程へどう統合できるかを検証する計画です。',
 		},
 		focusNote: {
-			en: 'Focus: moving from iMovie-based cuts toward structured editorial and finishing workflows',
-			ja: '焦点：手作業のカット編集から体系的なポストプロダクション工程への移行検証',
+			en: 'Focus: moving from iMovie cuts toward structured editorial and finishing workflows',
+			ja: '焦点：iMovieでのカット編集から体系的なポストプロダクション工程への移行検証',
 		},
 	},
 	{
@@ -167,8 +167,8 @@ export const CURRENT_EXPLORATIONS: readonly PortfolioExploration[] = [
 			ja: 'ゲームアニメーション＆開発の探究',
 		},
 		summary: {
-			en: 'Exploring how Blender animation, real-time environments, interactive storytelling, and game-production workflows could extend my creative practice.',
-			ja: 'Blender によるアニメーション、リアルタイム空間、インタラクティブな物語表現、ゲーム制作ワークフローを、今後の創作活動にどう広げられるかを探究しています。',
+			en: 'I am exploring how Blender animation, real-time environments, interactive storytelling, and game-production workflows could extend my creative practice.',
+			ja: 'Blender によるアニメーション、リアルタイム空間、インタラクティブな物語表現、ゲーム制作ワークフローを、今後の私の創作活動にどう広げられるかを探究しています。',
 		},
 		focusNote: {
 			en: 'Research direction only · No current game project presented',
@@ -188,7 +188,7 @@ export const CURRENT_EXPLORATIONS: readonly PortfolioExploration[] = [
 			ja: 'ジェネレーティブ・メディア・パイプライン',
 		},
 		summary: {
-			en: 'Ongoing inquiry into connecting image, video, audio, narrative scripting, code, and web delivery into repeatable, human-directed creative workflows—documenting what holds coherence across tools.',
+			en: 'I am continuing to test how image, video, audio, narrative scripting, code, and web delivery can connect into repeatable, human-directed workflows while keeping tone and continuity intact.',
 			ja: '画像・映像・音声・物語・コード・Web配信を横断し、人間の判断を中心に据えた再現性のある制作フローをどう組み立てられるか、ツール間の検証を続けています。',
 		},
 		focusNote: {
@@ -209,8 +209,8 @@ export const CURRENT_EXPLORATIONS: readonly PortfolioExploration[] = [
 			ja: 'インタラクティブ＆リアルタイム体験',
 		},
 		summary: {
-			en: 'Longer-term research direction exploring interactive storytelling, real-time environments, procedural systems, and small browser or prototype studies as future learning paths.',
-			ja: 'インタラクティブな物語表現、リアルタイム空間、プロシージャルな仕組み、小規模なプロトタイプ制作に向けた中長期的な探究方向です。',
+			en: 'A longer-term direction I am studying: interactive storytelling, real-time environments, procedural systems, and small browser prototypes as future learning paths.',
+			ja: 'インタラクティブな物語表現、リアルタイム空間、プロシージャルな仕組み、小規模なブラウザ試作に向けた中長期的な学習・探究方向です。',
 		},
 		focusNote: {
 			en: 'Direction: evaluating interactive web graphics and real-time engines for future prototypes',
@@ -276,54 +276,54 @@ export const PROCESS_STAGES: readonly {
 }[] = [
 	{
 		number: '01',
-		title: { en: 'Explore', ja: 'Explore · 探究' },
-		jpSub: '探究',
+		title: { en: 'Frame & Scope', ja: '課題整理と設計' },
+		jpSub: '課題整理',
 		description: {
-			en: 'Define the core story or technical question first—checking tone, narrative structure, and system feasibility before reaching for tools.',
-			ja: 'ツールに触れる前に、物語の問いや技術的課題を定義し、トーン・構造・実現可能性を見極めます。',
+			en: 'I start with the problem or story before choosing tools—defining constraints, technical requirements, and what needs to hold together.',
+			ja: 'ツールを選ぶ前に課題や物語の核を整理し、制約条件・技術要件・成立させるべき基準を明確にします。',
 		},
 		focus: {
-			en: 'Concept · Scoping · Systems Framing',
-			ja: '構想 · 要件整理 · 全体設計',
+			en: 'Problem Framing · Scoping · Constraints',
+			ja: '課題設定 · 要件整理 · 制約定義',
 		},
 	},
 	{
 		number: '02',
-		title: { en: 'Experiment', ja: 'Experiment · 実験' },
-		jpSub: '実験',
+		title: { en: 'Learn & Prototype', ja: '検証と試作' },
+		jpSub: '検証と試作',
 		description: {
-			en: 'Test generative tools, layouts, and interactive approaches iteratively—pruning unstable outputs and keeping only what serves the piece.',
-			ja: '生成ツールやレイアウト、インタラクションを反復検証し、作品に合わない出力は却下して方向性を絞ります。',
+			en: 'I test unfamiliar tools and layouts in small passes—auditioning outputs, pruning what feels noisy or off-tone, and keeping only what serves the goal.',
+			ja: '新しいツールや構成を小さな単位で試し、目的に合わない出力や不安定な案を削ぎ落としながら方向性を絞ります。',
 		},
 		focus: {
-			en: 'Prototyping · Curation · Constraint Testing',
-			ja: '試作 · 選定 · 制約の検証',
+			en: 'Tool Learning · Iteration · Curation',
+			ja: 'ツール習得 · 反復検証 · 選定',
 		},
 	},
 	{
 		number: '03',
-		title: { en: 'Develop', ja: 'Develop · 実装' },
-		jpSub: '実装',
+		title: { en: 'Direct & Assemble', ja: 'ディレクションと構築' },
+		jpSub: '構築と編集',
 		description: {
-			en: 'Turn selected material into working form through AI-assisted Astro, TypeScript, and CSS development, manual timeline editing, testing, and structured revision.',
-			ja: '選定した素材を、AI支援による Astro・TypeScript・CSS の開発実装や手作業のタイムライン編集、検証・修正によって機能する形へ仕上げます。',
+			en: 'I combine AI-assisted coding and media generation with hands-on editing, configuration, and troubleshooting—retaining ownership of structure and decisions.',
+			ja: 'AI支援による実装や素材生成と、手作業の編集・環境設定・切り分けを組み合わせ、構造と品質判断に責任を持ちます。',
 		},
 		focus: {
-			en: 'Directed Implementation · Editorial Assembly · QA',
-			ja: '実装ディレクション · 編集構成 · 品質検証',
+			en: 'AI Direction · Troubleshooting · Editing',
+			ja: 'AIディレクション · 切り分け · 編集構成',
 		},
 	},
 	{
 		number: '04',
-		title: { en: 'Present', ja: 'Present · 公開と記録' },
-		jpSub: '公開と記録',
+		title: { en: 'Validate & Ship', ja: '検証と公開' },
+		jpSub: '検証と公開',
 		description: {
-			en: 'Deploy accessible, bilingual work to production with clear documentation separating my direction and review from AI-assisted elements.',
-			ja: 'アクセシブルな日英体験として本番公開し、自身の設計・レビュー・運用判断とAI支援要素を切り分けた制作記録を残します。',
+			en: 'I verify changes through build, SEO, accessibility, and responsive checks before deployment, then document my role separately from AI assistance.',
+			ja: '公開前にビルド・SEO・アクセシビリティ・各画面幅での表示を検証し、自身の担当判断とAI支援の範囲を切り分けて記録します。',
 		},
 		focus: {
-			en: 'Deployment · Attribution · Documentation',
-			ja: '公開 · 役割明記 · 技術記録',
+			en: 'QA Checks · Deployment · Documentation',
+			ja: '動作検証 · 公開運用 · 技術記録',
 		},
 	},
 ];

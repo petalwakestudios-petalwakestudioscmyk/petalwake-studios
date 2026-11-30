@@ -22,8 +22,8 @@
     "ja": "プロローグ01「静寂」· 日英SFコンセプト＆独自Webリーダー"
   },
   "summary": {
-    "en": "An experimental sci-fi concept incorporating philosophical and biblical motifs. I originated the concept, directed AI-assisted dialogue and artwork, lettered 13 bilingual plates, and directed the Astro/TypeScript web reader implementation.",
-    "ja": "哲学的・聖書的モチーフを織り込んだ実験的SF構想。原案とAI支援ビジュアル開発のディレクション、日英各13ページの構成・写植、およびAI支援開発による Astro/TypeScript 製Webリーダーの設計・検証を担当しました。"
+    "en": "An experimental sci-fi concept exploring isolation, memory, and biblical motifs across a 13-plate bilingual prologue. I originated the story, directed AI-assisted visuals and dialogue, lettered both editions, and directed the custom web reader.",
+    "ja": "孤独や記憶、聖書的モチーフを織り込んだ実験的SF構想（日英各13ページのプロローグ）。私は原案とAI支援の作画・対話ディレクション、両言語の写植、および専用Webリーダーの仕様策定・検証を担当しました。"
   },
   "seoDescription": {
     "en": "Case study by Parker Chambliss: ISHI bilingual sci-fi concept combining human direction, AI-assisted visual development, and a TypeScript web reader.",
@@ -31,16 +31,16 @@
   },
   "landingMeta": [
     {
-      "label": { "en": "Role", "ja": "担当" },
+      "label": { "en": "My Role", "ja": "担当" },
       "value": { "en": "Concept, Direction, Reader Specs", "ja": "原案・演出・リーダー設計" }
     },
     {
-      "label": { "en": "Scope", "ja": "規模" },
-      "value": { "en": "13-Plate Bilingual Prologue", "ja": "日英各13ページ（試作版）" }
+      "label": { "en": "Tools / Workflow", "ja": "ツール・手法" },
+      "value": { "en": "Generative AI · PowerPoint · Astro/TS", "ja": "生成AI · PowerPoint · Astro/TS" }
     },
     {
-      "label": { "en": "Status", "ja": "状態" },
-      "value": { "en": "Concept Presentation", "ja": "開発中コンセプト版" }
+      "label": { "en": "Outcome", "ja": "公開状態" },
+      "value": { "en": "Live 13-Plate Bilingual Reader", "ja": "13ページ日英リーダー公開中" }
     }
   ],
   "media": {
@@ -94,14 +94,14 @@
     },
     "humanLabel": {
       "en": "What I Personally Created, Directed & Verified",
-      "ja": "私（Parker）が担った企画・ディレクション・設計検証"
+      "ja": "私が担った企画・ディレクション・設計検証"
     },
     "humanItems": {
       "en": [
-        "Authorship & direction: created the original allegorical premise, philosophical themes, and biblical motif structure",
-        "Iteration & editing: directed worldbuilding, character voice, tone, and continuity through repeated review and rejection",
-        "Panel assembly: designed panel pacing and bilingual lettering across the 13-plate English and Japanese prologue",
-        "Web reader direction & review: specified, directed via AI-assisted development, tested, and deployed the custom Astro + TypeScript reader (scroll/single-plate modes, arrow-key navigation, and EN/JA switching)"
+        "Authorship & direction: I created the original allegorical premise, philosophical themes, and biblical motif structure",
+        "Iteration & editing: I directed worldbuilding, character voice, tone, and continuity through repeated review and rejection",
+        "Panel assembly: I designed panel pacing and bilingual lettering across the 13-plate English and Japanese prologue",
+        "Web reader direction & review: I specified, directed via AI-assisted development, tested, and deployed the custom Astro + TypeScript reader (scroll/single-plate modes, arrow-key navigation, and EN/JA switching)"
       ],
       "ja": [
         "発案・主題設計：オリジナルの寓話的コンセプト、哲学的テーマ、聖書的モチーフの骨格を考案",
@@ -129,8 +129,8 @@
       ]
     },
     "collaborationNote": {
-      "en": "Currently a solo concept presentation by Parker Chambliss; future full series production is intended to develop alongside independent manga artists and translators.",
-      "ja": "現時点では Parker Chambliss による単独のコンセプト版です。今後の本格的なシリーズ制作は独立系の漫画家や翻訳者との協働を視野に入れています。"
+      "en": "Currently a solo concept presentation by me; I intend to develop any future full series production alongside independent manga artists and translators.",
+      "ja": "現時点では私による単独のコンセプト版です。今後の本格的なシリーズ制作は独立系の漫画家や翻訳者との協働を視野に入れています。"
     },
     "currentStatusDetail": {
       "en": "Prologue 01: Silence (13 bilingual plates) is live in the custom web reader at /featured-work/ishi/.",

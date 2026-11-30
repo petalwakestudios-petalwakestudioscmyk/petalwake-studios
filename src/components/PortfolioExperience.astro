@@ -23,26 +23,28 @@ const lettersInquiryHref = buildLettersHref(locale, {
 	from: 'portfolio',
 	type: 'work',
 });
-const collaborateHref = localizedPath('/collaborate/', locale);
+const studioHomeHref = localizedPath('/', locale);
 const aboutHref = localizedPath('/about/', locale);
 const processHref = localizedPath('/creative-process/', locale);
 
 const copy = isJa
 	? {
-			heroCoord: `R&D NOTEBOOK // ${PORTFOLIO_PROFILE.name.toUpperCase()} · ${PORTFOLIO_PROFILE.location.ja}`,
-			heroEyebrow: `クリエイティブ・テクノロジー・ポートフォリオ · ${PORTFOLIO_PROFILE.location.ja}`,
+			heroCoord: `PORTFOLIO · ${PORTFOLIO_PROFILE.location.ja}`,
+			heroEyebrow: 'IT実務基盤 × クリエイティブ・テクノロジー',
 			heroTitle: `${PORTFOLIO_PROFILE.name}<br /><em>Creative Technologist</em>`,
 			heroSupport:
-				'AI支援映像制作、ジェネレーティブメディア、新しい制作ワークフローを中心に実践しながら、3D表現やインタラクティブ体験への探究を広げています。',
+				'ITエンジニアリング・技術サポート・プロジェクト調整を本業の基盤としながら、AI支援映像制作、ジェネレーティブメディア、バイリンガルWeb実装などの自主制作を通じてクリエイティブ・テクノロジー領域へ活動の幅を広げています。',
 			heroIdentity:
-				'独立系クリエイティブスタジオ「Petalwake Studios」での制作を含め、Parker Chambliss 個人の役割、設計・運用判断、制作プロセス、研究中の方向性をまとめたポートフォリオです。',
+				'私が創設しディレクションを担う独立系スタジオ「Petalwake Studios」での制作を含め、私自身の設計・運用判断、進め方、現在進行中の探究をまとめたポートフォリオです。',
 			heroPrimaryCta: 'Selected Work を見る',
-			heroResumeCta: '履歴書をダウンロード（英語PDF）',
-			heroResumeAria: 'Parker Chambliss の履歴書（英語PDF）を新しいタブで開く',
+			heroResumeCta: '履歴書を見る（英語PDF）',
+			heroResumeAria: '私の履歴書（英語PDF）を新しいタブで開く',
 			heroGithubCta: 'GitHub',
 			heroGithubAria: 'Petalwake Studios の公開 GitHub リポジトリを新しいタブで開く',
 			heroLinkedinCta: 'LinkedIn',
-			heroLinkedinAria: 'Parker Chambliss の LinkedIn プロフィールを新しいタブで開く',
+			heroLinkedinAria: '私の LinkedIn プロフィールを新しいタブで開く',
+			heroStudioCta: 'Petalwake Studios',
+			heroStudioAria: '私が創設した公開スタジオサイト Petalwake Studios へ移動',
 			heroContactCta: 'お問い合わせ',
 			fieldPause: '動きを止める',
 			fieldPlay: '動きを再開',
@@ -50,65 +52,66 @@ const copy = isJa
 			workEyebrow: '01 · 主な制作実績',
 			workHeading: 'Selected Work · 主な制作と実装',
 			workIntro:
-				'Petalwake Studios が作品・物語を公開するスタジオの場であるのに対し、ここでは私自身の役割、技術ディレクション、AI支援による実装と制作判断に焦点を当てています。使用ツールや役割分担の詳細は各ケーススタディに記録しています。',
+				'Petalwake Studios が作品や物語を届ける公開の場であるのに対し、ここでは私自身が何を設計し、どうディレクションし、どのツールやAI支援ワークフローで形にしたかを整理しています。',
 			caseStudyCta: 'ケーススタディを読む',
 			playPreviewLabel: 'プレビュー映像を再生',
 			explorationsEyebrow: '02 · 現在の探究',
 			explorationsHeading: '現在の探究テーマ（Current Explorations）',
 			explorationsIntro:
-				'完成済みの実績として見せるのではなく、現在取り組んでいる学習、今後予定している編集検証、将来の表現・開発に向けた探究テーマを、実際の進捗どおりに記録した研究ノートです。',
-			approachEyebrow: '03 · 制作アプローチ',
-			approachHeading: '構想から公開までのアプローチ',
+				'完成済みの実績として見せるのではなく、いま基礎から学んでいるツールや今後検証したい編集・制作フローを、現在の到達点どおりに記録しています。',
+			approachEyebrow: '03 · 制作の進め方',
+			approachHeading: '課題の整理から、検証と公開まで。',
 			approachIntro:
-				'ITシステム実装で培った構造的な思考と、生成・開発ツールに対する編集的な選別眼を組み合わせ、着想を実際に動く形へ落とし込みます。',
+				'IT実務で培った切り分けと進行管理の習慣を、AI支援の試行錯誤と手作業の編集に組み合わせた私の制作手順です。',
 			aboutEyebrow: '04 · 背景と経歴',
-			aboutHeading: 'システム基盤の経験と、創作テクノロジーの実践。',
-			aboutMetaNameLabel: '氏名・肩書',
-			aboutMetaNameValue: 'Parker Chambliss（Creative Technologist）',
+			aboutHeading: 'IT実務の基盤と、<br />クリエイティブ・テクノロジーへの展開。',
+			aboutMetaRoleLabel: '現在の本業',
+			aboutMetaRoleValue: 'ITエンジニア・プロジェクトコーディネーター（MSP）',
+			aboutMetaPriorLabel: 'これまでの実務経験',
+			aboutMetaPriorValue: 'Apple Lead Genius · 技術サポート · 業務自動化・SOP整備',
+			aboutMetaStudioLabel: '個人プロジェクト',
+			aboutMetaStudioValue: 'Petalwake Studios 創設者',
 			aboutMetaLocationLabel: '拠点',
-			aboutMetaLocationValue: '米国アラバマ州バーミングハム（Birmingham, Alabama）',
-			aboutMetaStudioLabel: 'スタジオとの位置づけ',
-			aboutMetaStudioValue: 'Petalwake Studios 創設者・運営（物語・映像・アートを公開する独立スタジオ）',
-			aboutMetaValueLabel: '実務から活かす強み',
-			aboutMetaValueText:
-				'構造的な課題解決 · システム思考 · AI支援開発の統括 · 反復検証 · ドキュメント整備 · 企画から公開・保守までの一貫推進',
+			aboutMetaLocationValue: PORTFOLIO_PROFILE.location.ja,
 			aboutLead:
-				'ITエンジニアリング、システム実装、トラブルシューティング、業務自動化、プロジェクト調整の実務経験を土台に、クリエイティブ・テクノロジー、生成メディア、実験的なデジタル制作へ取り組んでいます。',
+				'私のキャリアの土台は、MSPでのITエンジニアリング・プロジェクト調整、そしてAppleでの技術サポート・Genius Bar 運営にあります。このポートフォリオは、その技術実務からクリエイティブ・テクノロジー領域へと意図的に活動を広げている取り組みの記録です。',
 			aboutBodyOne:
-				'これまでの技術職で培った課題の構造化、ドキュメント化、環境構築から運用までの推進力を活かし、AI支援の開発・制作ワークフローを指揮しながら、表現検証から Web サイトの構成・検証・デプロイ・保守までを一貫して推進しています。',
+				'日々のIT業務で培った課題の構造化、環境構築、原因の切り分け、ドキュメント化、Power Automate や Copilot を用いた業務自動化の経験が、そのまま私の創作・Web制作の進め方にも生きています。未知のツールを扱うときも、小さく検証し、目的に合わない生成出力を外し、動く状態をテストで確認してから公開する姿勢を大切にしています。',
 			aboutBodyTwo:
-				'Petalwake Studios は作品や物語・アートを届ける公開スタジオの場であり、このポートフォリオは私自身の制作上の判断、設計・運用への貢献、試行錯誤の記録、今後の方向性を示す個人領域です。',
-			aboutLinksHeading: '履歴書・外部プロフィール・スタジオ資料',
-			aboutResumeCta: '履歴書をダウンロード（英語PDF）',
-			aboutGithubCta: 'GitHub リポジトリ',
-			aboutLinkedinCta: 'LinkedIn プロフィール',
-			aboutContactCta: 'Letters で連絡する',
+				'Petalwake Studios は物語・映像・アートを公開するための独立したスタジオの場であり、このポートフォリオは私個人がどう考え、どうツールを指揮し、どこへ向かおうとしているかを示す領域です。',
+			aboutLinksHeading: '履歴書・外部プロフィール・スタジオサイト',
+			aboutResumeCta: '履歴書を見る（英語PDF）',
+			aboutGithubCta: 'GitHub',
+			aboutLinkedinCta: 'LinkedIn',
+			aboutStudioHomeCta: 'Petalwake Studios を見る',
 			aboutStudioLinksHeading: 'Petalwake Studios 関連資料',
 			aboutStudioLink: 'スタジオについて',
 			aboutProcessLink: '制作について（AI・制作透明性）',
 			contactEyebrow: '05 · お問い合わせ',
-			contactHeading: '対話・協働・採用に関するご相談',
+			contactHeading: '対話・職務・協働に関するご相談',
 			contactBody:
-				'クリエイティブ・テクノロジー領域の職務機会、実験的プロトタイピング、AI支援制作ワークフローに関する対話のご連絡をお待ちしています。お問い合わせは既存の安全なフォーム（Letters）および LINE 窓口から受け付けています。',
+				'IT実務とクリエイティブ・テクノロジーの接点に関わる職務機会、AI支援制作ワークフロー、実験的プロトタイピングについてのご連絡をお待ちしています。既存の保護された窓口（Letters）または LINE からご連絡いただけます。',
 			contactPrimary: 'Letters から連絡する',
-			contactSecondary: 'Create With Petalwake を見る',
+			contactLinkedin: 'LinkedIn でつながる',
 			contactLine: 'LINE で連絡する',
 	  }
 	: {
-			heroCoord: `R&D NOTEBOOK // ${PORTFOLIO_PROFILE.name.toUpperCase()} · ${PORTFOLIO_PROFILE.location.en.toUpperCase()}`,
-			heroEyebrow: `Creative Technology Portfolio · ${PORTFOLIO_PROFILE.location.en}`,
+			heroCoord: `PORTFOLIO · ${PORTFOLIO_PROFILE.location.en.toUpperCase()}`,
+			heroEyebrow: 'IT Systems & Project Coordination → Creative Technology',
 			heroTitle: `${PORTFOLIO_PROFILE.name}<br /><em>Creative Technologist</em>`,
 			heroSupport:
-				'Exploring AI-assisted filmmaking, generative media, and emerging creative workflows, with growing interests in 3D and interactive experiences.',
+				'My established work is in IT engineering, technical support, and project coordination; I am expanding into creative technology through independently directed projects in AI-assisted media, bilingual web publishing, and creative workflows.',
 			heroIdentity:
-				'This portfolio documents my personal role, implementation decisions, experiments, and creative direction—including works developed for Petalwake Studios, the independent creative studio and publishing platform I founded.',
-			heroPrimaryCta: 'Selected Work',
-			heroResumeCta: 'Download Résumé',
-			heroResumeAria: 'Download Parker Chambliss Creative Technologist Résumé (PDF, opens in new tab)',
+				'This portfolio focuses on how I frame problems, direct AI-assisted tools, test changes, and ship working projects—centered on Petalwake Studios, the independent studio I founded.',
+			heroPrimaryCta: 'Explore Selected Work',
+			heroResumeCta: 'View Résumé (PDF)',
+			heroResumeAria: 'Open my résumé PDF in a new tab',
 			heroGithubCta: 'GitHub',
 			heroGithubAria: 'Open the Petalwake Studios public GitHub repository in a new tab',
 			heroLinkedinCta: 'LinkedIn',
-			heroLinkedinAria: 'Open Parker Chambliss on LinkedIn in a new tab',
+			heroLinkedinAria: 'Open my LinkedIn profile in a new tab',
+			heroStudioCta: 'Petalwake Studios',
+			heroStudioAria: 'Visit the live Petalwake Studios website',
 			heroContactCta: 'Contact',
 			fieldPause: 'Pause motion',
 			fieldPlay: 'Resume motion',
@@ -116,48 +119,47 @@ const copy = isJa
 			workEyebrow: '01 · Selected Work',
 			workHeading: 'Selected Work',
 			workIntro:
-				'While Petalwake Studios presents the finished films, stories, and art to the public, these projects focus on my role, direction, AI-assisted implementation, and process. Full stack notes and human-versus-AI attribution live inside each case study.',
+				'While Petalwake Studios is the public home for the finished films, stories, and art, these summaries highlight what each project is, what I personally directed, the tools involved, and what is live today.',
 			caseStudyCta: 'Read case study',
 			playPreviewLabel: 'Play screening preview',
 			explorationsEyebrow: '02 · Current Explorations',
 			explorationsHeading: 'Current Explorations',
 			explorationsIntro:
-				'An honest R&D notebook of active learning directions, planned post-production studies, and emerging creative explorations—kept clearly distinct from completed portfolio work.',
-			approachEyebrow: '03 · Approach',
-			approachHeading: 'How ideas move into working form.',
+				'I keep active learning directions separate from completed work—tracking what I am studying in 3D, post-production, and interactive media without claiming finished productions yet.',
+			approachEyebrow: '03 · How I Work',
+			approachHeading: 'From problem framing to validated release.',
 			approachIntro:
-				'A four-stage workflow pairing IT systems discipline with editorial restraint, AI-assisted iteration, and documented attribution.',
-			aboutEyebrow: '04 · About & Background',
-			aboutHeading: 'Systems background. Creative direction.',
-			aboutMetaNameLabel: 'Name & Role',
-			aboutMetaNameValue: 'Parker Chambliss · Creative Technologist',
+				'My workflow applies IT troubleshooting, scoping, and verification habits to AI-assisted media and digital production.',
+			aboutEyebrow: '04 · Background',
+			aboutHeading: 'IT systems foundation.<br />Creative direction.',
+			aboutMetaRoleLabel: 'Current Role',
+			aboutMetaRoleValue: 'IT Engineer & Project Coordinator (MSP)',
+			aboutMetaPriorLabel: 'Prior Experience',
+			aboutMetaPriorValue: 'Apple Lead Genius · Technical Support · Workflow Automation',
+			aboutMetaStudioLabel: 'Independent Project',
+			aboutMetaStudioValue: 'Founder, Petalwake Studios',
 			aboutMetaLocationLabel: 'Location',
-			aboutMetaLocationValue: 'Birmingham, Alabama',
-			aboutMetaStudioLabel: 'Studio Relationship',
-			aboutMetaStudioValue: 'Founder of Petalwake Studios (independent creative publishing platform)',
-			aboutMetaValueLabel: 'Applied Strengths',
-			aboutMetaValueText:
-				'Structured problem-solving · Systems thinking · AI-assisted workflow direction · Iterative testing · Documentation · Concept-to-deployment delivery',
+			aboutMetaLocationValue: PORTFOLIO_PROFILE.location.en,
 			aboutLead:
-				'I come from a professional foundation in IT engineering, systems implementation, troubleshooting, automation, and project coordination—and I apply that technical background to creative technology, generative media, and experimental digital production.',
+				'My professional foundation is in IT/MSP engineering, technical support, endpoint management, and project coordination—from leading Genius Bar technical operations at Apple to coordinating client deployments and automation workflows today.',
 			aboutBodyOne:
-				'Rather than separating systems work from creative practice, I apply structured problem-solving, documentation, and AI-assisted development workflows to test emerging tools, direct bilingual web builds, and carry projects from initial concept through testing, deployment, and maintenance.',
+				'That operational background shapes how I work in creative technology. Rather than treating AI or web tools as black boxes, I scope the problem first, learn new systems hands-on, iterate deliberately, troubleshoot edge cases, and validate changes before shipping.',
 			aboutBodyTwo:
-				'Petalwake Studios serves as the public creative home for films, stories, and visual art. This portfolio documents the person behind that work: my decisions, directed implementations, ongoing research, and professional trajectory.',
-			aboutLinksHeading: 'Résumé & Professional Links',
-			aboutResumeCta: 'Download Résumé (PDF)',
+				'I founded Petalwake Studios as an independent venue for bilingual storytelling, short film, and visual art. This portfolio stays distinct from the studio site by focusing on my decisions, directed implementations, and the creative-technology capabilities I am building next.',
+			aboutLinksHeading: 'Résumé, Profiles & Live Studio Site',
+			aboutResumeCta: 'View Résumé (PDF)',
 			aboutGithubCta: 'GitHub',
 			aboutLinkedinCta: 'LinkedIn',
-			aboutContactCta: 'Contact via Letters',
+			aboutStudioHomeCta: 'Visit Petalwake Studios',
 			aboutStudioLinksHeading: 'Petalwake Studios Context',
 			aboutStudioLink: 'About Petalwake Studios',
 			aboutProcessLink: 'Studio Creative Process',
 			contactEyebrow: '05 · Contact',
-			contactHeading: 'Open to creative technology dialogue.',
+			contactHeading: 'Open to technical, creative-technology, and collaboration dialogue.',
 			contactBody:
-				'Available for conversations around creative technology roles, AI-assisted media workflows, experimental prototyping, and emerging interactive work. Inquiries route through Petalwake’s existing protected contact channels.',
-			contactPrimary: 'Send an inquiry via Letters',
-			contactSecondary: 'Create With Petalwake',
+				'I welcome conversations around roles bridging technical operations and creative technology, AI-assisted media workflows, or experimental prototyping. Messages route through my existing protected contact desk or LINE.',
+			contactPrimary: 'Send a message via Letters',
+			contactLinkedin: 'Connect on LinkedIn',
 			contactLine: 'Message on LINE',
 	  };
 ---
@@ -178,7 +180,6 @@ const copy = isJa
 					data-play-label={copy.fieldPlay}
 					aria-pressed="false"
 				>
-					<span class="portfolio-hero__motion-dot" aria-hidden="true"></span>
 					<span data-field-toggle-label>{copy.fieldPause}</span>
 				</button>
 			</div>
@@ -190,23 +191,25 @@ const copy = isJa
 				<p class="portfolio-hero__identity">{copy.heroIdentity}</p>
 
 				<nav class="portfolio-hero__actions" aria-label={copy.jumpAria}>
-					<a class="button button--primary" href="#selected-work">
-						<span>{copy.heroPrimaryCta}</span>
-						<span aria-hidden="true">↓</span>
-					</a>
-					<a
-						class="button button--quiet"
-						href={PORTFOLIO_PROFILE.resumePath}
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label={copy.heroResumeAria}
-					>
-						<span>{copy.heroResumeCta}</span>
-						<span aria-hidden="true">↗</span>
-					</a>
+					<div class="portfolio-hero__cta-row">
+						<a class="button button--primary" href="#selected-work">
+							<span>{copy.heroPrimaryCta}</span>
+							<span aria-hidden="true">↓</span>
+						</a>
+						<a
+							class="button button--quiet"
+							href={PORTFOLIO_PROFILE.resumePath}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={copy.heroResumeAria}
+						>
+							<span>{copy.heroResumeCta}</span>
+							<span aria-hidden="true">↗</span>
+						</a>
+					</div>
 					<div class="portfolio-hero__profile-links">
 						<a
-							class="portfolio-hero__chip-link"
+							class="text-link"
 							href={PORTFOLIO_PROFILE.githubUrl}
 							target="_blank"
 							rel="noopener noreferrer"
@@ -216,7 +219,7 @@ const copy = isJa
 							<span aria-hidden="true">↗</span>
 						</a>
 						<a
-							class="portfolio-hero__chip-link"
+							class="text-link"
 							href={PORTFOLIO_PROFILE.linkedinUrl}
 							target="_blank"
 							rel="noopener noreferrer"
@@ -225,7 +228,15 @@ const copy = isJa
 							<span>{copy.heroLinkedinCta}</span>
 							<span aria-hidden="true">↗</span>
 						</a>
-						<a class="portfolio-hero__chip-link" href="#contact">
+						<a
+							class="text-link"
+							href={studioHomeHref}
+							aria-label={copy.heroStudioAria}
+						>
+							<span>{copy.heroStudioCta}</span>
+							<span aria-hidden="true">→</span>
+						</a>
+						<a class="text-link" href="#contact">
 							<span>{copy.heroContactCta}</span>
 							<span aria-hidden="true">↓</span>
 						</a>
@@ -277,7 +288,7 @@ const copy = isJa
 												alt={project.media.alt[locale]}
 												width={project.media.width}
 												height={project.media.height}
-												loading="lazy"
+												loading="eager"
 												decoding="async"
 											/>
 											<span class="portfolio-project__play-badge">
@@ -302,7 +313,7 @@ const copy = isJa
 											alt={project.media.alt[locale]}
 											width={project.media.width}
 											height={project.media.height}
-											loading="lazy"
+											loading="eager"
 											decoding="async"
 										/>
 									</a>
@@ -370,16 +381,20 @@ const copy = isJa
 			</div>
 
 			<div class="portfolio-lab__grid">
-				{CURRENT_EXPLORATIONS.map((exploration) => (
-					<article class="portfolio-lab-card" data-exploration-id={exploration.id}>
+				{CURRENT_EXPLORATIONS.map((exploration, idx) => (
+					<article
+						class:list={[
+							'portfolio-lab-card',
+							idx === CURRENT_EXPLORATIONS.length - 1 && 'portfolio-lab-card--wide',
+						]}
+						data-exploration-id={exploration.id}
+					>
 						<div class="portfolio-lab-card__head">
-							<span class="portfolio-lab-card__code">{exploration.code}</span>
-							<span class="portfolio-status-pill" data-status={exploration.status}>
-								<span class="portfolio-status-pill__dot" aria-hidden="true"></span>
-								<span>{EXPLORATION_STATUS_LABELS[exploration.status][locale]}</span>
+							<span class="portfolio-lab-card__code">{exploration.code} · {exploration.area[locale]}</span>
+							<span class="portfolio-status-tag" data-status={exploration.status}>
+								{EXPLORATION_STATUS_LABELS[exploration.status][locale]}
 							</span>
 						</div>
-						<p class="portfolio-lab-card__cat">{exploration.area[locale]}</p>
 						<h3>{exploration.title[locale]}</h3>
 						<p>{exploration.summary[locale]}</p>
 						<p class="portfolio-lab-card__note">{exploration.focusNote[locale]}</p>
@@ -389,7 +404,7 @@ const copy = isJa
 		</div>
 	</section>
 
-	<!-- Section D — Approach -->
+	<!-- Section D — How I Work -->
 	<section id="approach" class="portfolio-section portfolio-process" aria-labelledby="approach-heading" data-reveal>
 		<div class="section-wrap">
 			<div class="section-heading portfolio-heading">
@@ -405,7 +420,6 @@ const copy = isJa
 					<li class="portfolio-process__step">
 						<div class="portfolio-process__step-head">
 							<span class="portfolio-process__num">{stage.number}</span>
-							<span class="portfolio-process__jp" lang="ja">{stage.jpSub}</span>
 						</div>
 						<h3>{stage.title[locale]}</h3>
 						<p>{stage.description[locale]}</p>
@@ -416,28 +430,28 @@ const copy = isJa
 		</div>
 	</section>
 
-	<!-- Section E — About & Professional Links -->
+	<!-- Section E — Background & Links -->
 	<section id="about" class="portfolio-section portfolio-about" aria-labelledby="portfolio-about-heading" data-reveal>
 		<div class="section-wrap portfolio-about__grid">
 			<div class="portfolio-about__aside">
 				<p class="eyebrow">{copy.aboutEyebrow}</p>
-				<h2 id="portfolio-about-heading">{copy.aboutHeading}</h2>
+				<h2 id="portfolio-about-heading" set:html={copy.aboutHeading} />
 				<dl class="portfolio-about__ledger">
 					<div>
-						<dt>{copy.aboutMetaNameLabel}</dt>
-						<dd>{copy.aboutMetaNameValue}</dd>
+						<dt>{copy.aboutMetaRoleLabel}</dt>
+						<dd>{copy.aboutMetaRoleValue}</dd>
 					</div>
 					<div>
-						<dt>{copy.aboutMetaLocationLabel}</dt>
-						<dd>{copy.aboutMetaLocationValue}</dd>
+						<dt>{copy.aboutMetaPriorLabel}</dt>
+						<dd>{copy.aboutMetaPriorValue}</dd>
 					</div>
 					<div>
 						<dt>{copy.aboutMetaStudioLabel}</dt>
 						<dd>{copy.aboutMetaStudioValue}</dd>
 					</div>
 					<div>
-						<dt>{copy.aboutMetaValueLabel}</dt>
-						<dd>{copy.aboutMetaValueText}</dd>
+						<dt>{copy.aboutMetaLocationLabel}</dt>
+						<dd>{copy.aboutMetaLocationValue}</dd>
 					</div>
 				</dl>
 			</div>
@@ -480,8 +494,8 @@ const copy = isJa
 							<span>{copy.aboutLinkedinCta}</span>
 							<span aria-hidden="true">↗</span>
 						</a>
-						<a class="text-link" href={lettersInquiryHref}>
-							<span>{copy.aboutContactCta}</span>
+						<a class="text-link" href={studioHomeHref}>
+							<span>{copy.aboutStudioHomeCta}</span>
 							<span aria-hidden="true">→</span>
 						</a>
 					</div>
@@ -492,11 +506,11 @@ const copy = isJa
 					<div class="portfolio-about__link-row">
 						<a class="text-link" href={aboutHref}>
 							<span>{copy.aboutStudioLink}</span>
-							<span aria-hidden="true">↗</span>
+							<span aria-hidden="true">→</span>
 						</a>
 						<a class="text-link" href={processHref}>
 							<span>{copy.aboutProcessLink}</span>
-							<span aria-hidden="true">↗</span>
+							<span aria-hidden="true">→</span>
 						</a>
 					</div>
 				</div>
@@ -518,8 +532,14 @@ const copy = isJa
 					<span>{copy.contactPrimary}</span>
 					<span aria-hidden="true">→</span>
 				</a>
-				<a class="button button--quiet" href={collaborateHref}>
-					<span>{copy.contactSecondary}</span>
+				<a
+					class="button button--quiet"
+					href={PORTFOLIO_PROFILE.linkedinUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={copy.heroLinkedinAria}
+				>
+					<span>{copy.contactLinkedin}</span>
 					<span aria-hidden="true">↗</span>
 				</a>
 				<a
