@@ -7,6 +7,37 @@
 		"ENVIRONMENT": "production",
 		"RESEND_FROM_EMAIL": "noreply@petalwakestudios.com"
 	},
+	"previews": {
+		"vars": {
+			"ENVIRONMENT": "preview",
+			"RESEND_FROM_EMAIL": "noreply@petalwakestudios.com"
+		},
+		"d1_databases": [
+			{
+				"binding": "ARTWORK_ENGAGEMENT_DB",
+				"database_name": "petalwake-artwork-engagement-preview",
+				"database_id": "7fa6f5f8-b4f9-4d05-a7c2-6ab0834c54ce"
+			}
+		],
+		"ratelimits": [
+			{
+				"name": "CONTACT_RATE_LIMITER",
+				"namespace_id": "2026110402",
+				"simple": {
+					"limit": 5,
+					"period": 60
+				}
+			},
+			{
+				"name": "ARTWORK_ENGAGEMENT_RATE_LIMITER",
+				"namespace_id": "2026112302",
+				"simple": {
+					"limit": 25,
+					"period": 60
+				}
+			}
+		]
+	},
 	"assets": {
 		"directory": "./dist",
 		"binding": "ASSETS"

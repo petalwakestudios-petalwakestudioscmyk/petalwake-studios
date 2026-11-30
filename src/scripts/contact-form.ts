@@ -3,9 +3,11 @@ import {
 	CONTACT_TOPICS,
 	PREFERRED_LANGUAGES,
 	RESPONSE_PREFERENCES,
+	WRITING_INTENTS,
 	type ContactTopic,
 	type PreferredLanguage,
 	type ResponsePreference,
+	type WritingIntent,
 } from '../lib/contact-contract';
 import { contactMessages } from '../i18n/contact-messages';
 import { isLettersTopicSlug, LETTERS_TOPIC_META_BY_SLUG } from '../data/letters-topics/meta';
@@ -160,8 +162,8 @@ function updateEmailRequirementUi() {
 const contextBanner = document.querySelector<HTMLElement>('[data-letters-topic-context]');
 const clearTopicButton = document.querySelector<HTMLButtonElement>('[data-clear-topic-context]');
 
-const SAFE_INTENT_VALUES = ['topic', 'faith', 'listen', 'anonymous'] as const;
-type SafeIntent = (typeof SAFE_INTENT_VALUES)[number];
+const SAFE_INTENT_VALUES = WRITING_INTENTS;
+type SafeIntent = WritingIntent;
 
 const intentStarters: Record<Locale, Record<SafeIntent, string>> = {
 	ja: {
@@ -204,6 +206,7 @@ function applyIntent(intent: SafeIntent) {
 		const noRadio = form?.querySelector<HTMLInputElement>('input[name="wantsResponse"][value="no"]');
 		if (noRadio) {
 			noRadio.checked = true;
+			userChangedResponse = false;
 			updateEmailRequirementUi();
 		}
 	} else if ((intent === 'topic' || intent === 'faith') && !userChangedResponse) {
@@ -403,6 +406,14 @@ updateEmailRequirementUi();
 form?.querySelectorAll<HTMLInputElement>('input[name="wantsResponse"]').forEach((radio) => {
 	radio.addEventListener('change', () => {
 		userChangedResponse = true;
+		if (currentResponsePreference() === 'yes') {
+			const anonymousIntentRadio = form?.querySelector<HTMLInputElement>(
+				'input[name="writingIntent"][value="anonymous"]',
+			);
+			if (anonymousIntentRadio?.checked) {
+				anonymousIntentRadio.checked = false;
+			}
+		}
 		updateEmailRequirementUi();
 	});
 });

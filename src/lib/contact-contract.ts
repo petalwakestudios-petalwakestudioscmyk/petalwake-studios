@@ -47,6 +47,9 @@ export type PreferredLanguage = (typeof PREFERRED_LANGUAGES)[number];
 export const RESPONSE_PREFERENCES = ['yes', 'no'] as const;
 export type ResponsePreference = (typeof RESPONSE_PREFERENCES)[number];
 
+export const WRITING_INTENTS = ['topic', 'faith', 'listen', 'anonymous'] as const;
+export type WritingIntent = (typeof WRITING_INTENTS)[number];
+
 export function normalizeHttpUrl(candidate: string): string | null {
 	const trimmed = candidate.trim();
 	if (!trimmed || trimmed.length > 300 || /[\s\r\n\0]/.test(trimmed)) return null;
