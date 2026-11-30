@@ -40,13 +40,13 @@ const copy = isJa
 	? {
 			caseStudyEyebrow: 'Case Study · 制作記録',
 			bylineLabel: `担当：${PORTFOLIO_PROFILE.name}`,
-			roleSummaryLabel: '役割の概要',
+			roleSummaryLabel: '私の担当範囲',
 			collaborationLabel: '制作体制・協働',
 			playPreviewLabel: '映像プレビューを再生',
 			toolsHeading: '使用技術・ツール',
 			specsHeading: '技術仕様・制作ノート',
 			contributionsEyebrow: '04 · 役割と透明性',
-			contributionsHeading: 'Parker の貢献・AI支援・現在の状態',
+			contributionsHeading: '私の貢献・AI支援・現在の状態',
 			statusHeading: '成果と現在のステータス',
 			incompleteHeading: '実験段階・今後の課題',
 			overviewEyebrow: '01 · 目的と文脈',
@@ -63,13 +63,13 @@ const copy = isJa
 	: {
 			caseStudyEyebrow: 'Case Study',
 			bylineLabel: `${PORTFOLIO_PROFILE.name} · ${PORTFOLIO_PROFILE.role.en}`,
-			roleSummaryLabel: 'Parker’s Role',
+			roleSummaryLabel: 'My Role',
 			collaborationLabel: 'Collaboration Context',
 			playPreviewLabel: 'Play screening preview',
 			toolsHeading: 'Technologies & Tools',
 			specsHeading: 'Technical & Process Ledger',
 			contributionsEyebrow: '04 · Attribution & Status',
-			contributionsHeading: 'Contribution Breakdown & Current Scope',
+			contributionsHeading: 'My Contributions, AI Assistance & Scope',
 			statusHeading: 'Result & Current Status',
 			incompleteHeading: 'What Remains Experimental or Incomplete',
 			overviewEyebrow: '01 · Purpose & Context',
@@ -157,7 +157,12 @@ const copy = isJa
 						</button>
 					</div>
 				) : (
-					<div class="portfolio-project__media">
+					<div
+						class:list={[
+							'portfolio-project__media',
+							project.media.aspectRatio === '4/3' && 'portfolio-project__media--4x3',
+						]}
+					>
 						<img
 							src={project.media.image}
 							srcset={project.media.srcset}
@@ -245,7 +250,7 @@ const copy = isJa
 	<section class="portfolio-case-chapter portfolio-case-chapter--alt" aria-labelledby="case-contributions-heading" data-reveal>
 		<div class="section-wrap portfolio-case-chapter__grid">
 			<p class="eyebrow">{copy.contributionsEyebrow}</p>
-			<div class="portfolio-case-chapter__prose">
+			<div class="portfolio-case-chapter__prose portfolio-case-chapter__prose--wide">
 				<h2 id="case-contributions-heading">{copy.contributionsHeading}</h2>
 				<div class="portfolio-project__contributions">
 					<div class="portfolio-contrib-block">

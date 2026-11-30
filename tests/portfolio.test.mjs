@@ -80,7 +80,7 @@ test('portfolio data layer defines Parker Chambliss profile, 3 core projects, 5 
 	const gameExp = CURRENT_EXPLORATIONS.find((exp) => exp.id === 'game-animation-development');
 	assert.ok(gameExp);
 	assert.equal(gameExp.title.en, 'Game Animation & Development');
-	assert.match(gameExp.summary.en, /Exploring how Blender animation, real-time environments, interactive storytelling, and game-production workflows could extend my creative practice\./);
+	assert.match(gameExp.summary.en, /I am exploring how Blender animation, real-time environments, interactive storytelling, and game-production workflows could extend my creative practice\./);
 	assert.equal(gameExp.focusNote.en, 'Research direction only · No current game project presented');
 	assert.doesNotMatch(gameExp.summary.en, /\bAI\b|friend|team|group|invited|collaborat|founded|shipped/i);
 	assert.doesNotMatch(gameExp.summary.ja, /友人|グループ|チーム|招かれ|協働/);
@@ -131,16 +131,24 @@ test('public résumé PDF exists at /CT_2026.pdf with verified links and built P
 		const html = fs.readFileSync(filePath, 'utf8');
 		assert.doesNotMatch(html, /mailto:|@petalwakestudios\.com|kpcham@icloud\.com|862-9626/i, `${route} must not expose private email or phone details`);
 		assert.doesNotMatch(html, /Creative-Technologist-Resume\.pdf/i, `${route} must not reference old résumé path`);
+		const mainHtml = html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? '';
+		assert.doesNotMatch(
+			mainHtml,
+			/Parker’s|Parker&#39;s|by Parker Chambliss|under Parker|Parker Chambliss による|Parker Chambliss が|Parker の貢献|私（Parker）|Parker Chambliss 個人の/,
+			`${route} main narrative must consistently use first person`,
+		);
 	}
 
 	const enPortfolio = fs.readFileSync(path.join(distDir, 'portfolio', 'index.html'), 'utf8');
 	assert.match(enPortfolio, /Parker Chambliss/);
 	assert.match(enPortfolio, /Creative Technologist/);
-	assert.match(enPortfolio, /Birmingham, Alabama/);
+	assert.match(enPortfolio, /BIRMINGHAM, ALABAMA/);
 	assert.match(
 		enPortfolio,
-		/Exploring AI-assisted filmmaking, generative media, and emerging creative workflows, with growing interests in 3D and interactive experiences\./,
+		/My established work is in IT engineering, technical support, and project coordination; I am expanding into creative technology/,
 	);
+	assert.match(enPortfolio, /Founder, Petalwake Studios/);
+	assert.doesNotMatch(enPortfolio, /Founder &amp; Director, Petalwake Studios/);
 	assert.match(enPortfolio, /https:\/\/www\.linkedin\.com\/in\/parkerchambliss/);
 	assert.doesNotMatch(enPortfolio, /https:\/\/linkedin\.com\/in\/parkerchambliss/);
 	assert.match(enPortfolio, /"sameAs":\["https:\/\/www\.linkedin\.com\/in\/parkerchambliss","https:\/\/github\.com\/petalwakestudios-petalwakestudioscmyk\/petalwake-studios"\]/);
@@ -167,7 +175,7 @@ test('public résumé PDF exists at /CT_2026.pdf with verified links and built P
 	assert.match(jaPortfolio, /https:\/\/github\.com\/petalwakestudios-petalwakestudioscmyk\/petalwake-studios/);
 
 	const enCaseStudy = fs.readFileSync(path.join(distDir, 'portfolio', 'the-last-winter', 'index.html'), 'utf8');
-	assert.match(enCaseStudy, /Parker’s Role|Parker&#39;s Role/);
+	assert.match(enCaseStudy, /My Role/);
 	assert.match(enCaseStudy, /What I Personally Directed, Authored &amp; Edited/);
 	assert.match(enCaseStudy, /What AI &amp; External Tools Contributed/);
 	assert.match(enCaseStudy, /Result &amp; Current Status/);
@@ -228,7 +236,7 @@ test('Playwright: /portfolio/ EN/JA & case studies render cleanly across 320px�
 			'/portfolio/petalwake-digital-experience/',
 			'/ja/portfolio/petalwake-digital-experience/',
 		]) {
-			for (const width of [320, 390, 1280, 1440]) {
+			for (const width of [320, 390, 768, 1280, 1440]) {
 				const context = await browser.newContext({ viewport: { width, height: 900 } });
 				const page = await context.newPage();
 				await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' });

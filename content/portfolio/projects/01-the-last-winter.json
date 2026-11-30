@@ -22,8 +22,8 @@
     "ja": "セリフのない短編アニメーション · 構想・ディレクション・編集"
   },
   "summary": {
-    "en": "An original wordless animated short exploring memory and reconciliation. I wrote the story, planned the shots, directed AI-generated visual and musical passes, and manually edited the final film.",
-    "ja": "記憶と和解を描くセリフのないオリジナル短編アニメーション。物語構想、ショット設計、AI生成による映像・音楽のディレクション、および最終編集を担当しました。"
+    "en": "An original wordless animated short film following an elderly woman visiting her dying former husband in rural Japan. I wrote the story, planned the shots, directed AI-generated visuals and score, and manually edited the final cut.",
+    "ja": "雪の夜に疎遠だった元夫を訪ねる女性を描いた、セリフのないオリジナル短編アニメーション。私は物語の原案とショット設計を手がけ、AIで生成した映像・音楽のディレクションと最終編集を担当しました。"
   },
   "seoDescription": {
     "en": "Case study by Parker Chambliss: The Last Winter, a wordless animated short pairing human story direction and editing with AI-generated scenes and score.",
@@ -31,16 +31,16 @@
   },
   "landingMeta": [
     {
-      "label": { "en": "Role", "ja": "担当" },
-      "value": { "en": "Creator, Director, Editor", "ja": "企画・監督・編集" }
+      "label": { "en": "My Role", "ja": "担当" },
+      "value": { "en": "Story, Direction, Editing", "ja": "企画・ディレクション・編集" }
     },
     {
-      "label": { "en": "Medium", "ja": "形式" },
-      "value": { "en": "AI-Assisted Short Film", "ja": "AI支援短編映像" }
+      "label": { "en": "Tools / Workflow", "ja": "ツール・手法" },
+      "value": { "en": "Google Flow · Suno · iMovie", "ja": "Google Flow · Suno · iMovie" }
     },
     {
-      "label": { "en": "Year", "ja": "公開年" },
-      "value": { "en": "2026 · Published", "ja": "2026年 · 公開中" }
+      "label": { "en": "Outcome", "ja": "公開状態" },
+      "value": { "en": "Streaming (Petalwake & YouTube)", "ja": "2026年公開 · 視聴可能" }
     }
   ],
   "media": {
@@ -97,14 +97,14 @@
     },
     "humanLabel": {
       "en": "What I Personally Directed, Authored & Edited",
-      "ja": "私（Parker）が担った構想・ディレクション・編集"
+      "ja": "私が担った構想・ディレクション・編集"
     },
     "humanItems": {
       "en": [
-        "Authorship & story: conceived the original narrative, character history, and wordless dramatic arc",
-        "Direction: planned shot compositions, visual motifs (hands, windows, wedding ring, crocus), and winter-to-spring color progression",
-        "Curation: directed iterative generation passes—auditioning, rejecting, and regenerating clips for tonal continuity",
-        "Editing & implementation: manually trimmed shot durations, silences, and score alignment in iMovie and published the screening page"
+        "Authorship & story: I conceived the original narrative, character history, and wordless dramatic arc",
+        "Direction: I planned shot compositions, visual motifs (hands, windows, wedding ring, crocus), and winter-to-spring color progression",
+        "Curation: I directed iterative generation passes—auditioning, rejecting, and regenerating clips for tonal continuity",
+        "Editing & implementation: I manually trimmed shot durations, silences, and score alignment in iMovie and published the screening page"
       ],
       "ja": [
         "発案・脚本構成：オリジナルの物語構造、登場人物の背景、セリフのない感情の弧を執筆・設計",
@@ -128,8 +128,8 @@
       ]
     },
     "collaborationNote": {
-      "en": "Solo independent production by Parker Chambliss, published through Petalwake Studios.",
-      "ja": "Parker Chambliss による単独制作プロジェクト（Petalwake Studios を通じて公開）。"
+      "en": "Solo independent production—written, directed, and edited by me and published through Petalwake Studios.",
+      "ja": "私による単独制作プロジェクト（Petalwake Studios を通じて公開）。"
     },
     "currentStatusDetail": {
       "en": "Completed and publicly streaming on Petalwake Studios (/work/the-last-winter/) and YouTube.",
