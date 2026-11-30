@@ -19,6 +19,28 @@ const mimeTypes = {
 	'.woff2': 'font/woff2',
 };
 
+async function preparePageWithMockTurnstile(page) {
+    await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', async (route) => {
+        await route.fulfill({
+            status: 200,
+            contentType: 'application/javascript',
+            body: `
+                window.turnstile = {
+                    render(container, options) {
+                        if (options && typeof options.callback === 'function') {
+                            setTimeout(() => options.callback(), 0);
+                        }
+                        return 'mock-widget-id';
+                    },
+                    getResponse() { return 'mock-turnstile-token'; },
+                    reset() {},
+                    remove() {},
+                };
+            `,
+        });
+    });
+}
+
 function createStaticServer() {
 	return http.createServer((req, res) => {
 		let reqPath = decodeURI((req.url || '/').split('?')[0]);
@@ -99,6 +121,7 @@ test('EN/JA theme consistency: global appearance persists across language switch
 					colorScheme: row.colorScheme,
 				});
 				const page = await context.newPage();
+            await preparePageWithMockTurnstile(page);
 				await page.goto(`${baseUrl}${row.start}`, { waitUntil: 'networkidle' });
 
 				if (row.explicit) {
@@ -147,6 +170,7 @@ test('EN/JA theme consistency: global appearance persists across language switch
 					colorScheme: mode,
 				});
 				const page = await context.newPage();
+            await preparePageWithMockTurnstile(page);
 
 				async function inspectRoute(route) {
 					await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' });
@@ -213,6 +237,7 @@ test('EN/JA theme consistency: global appearance persists across language switch
 				javaScriptEnabled: false,
 			});
 			const page = await context.newPage();
+            await preparePageWithMockTurnstile(page);
 
 			async function inspectNoJs(route) {
 				await page.goto(`${baseUrl}${route}`, { waitUntil: 'load' });
