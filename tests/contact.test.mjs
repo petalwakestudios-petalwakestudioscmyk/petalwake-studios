@@ -174,6 +174,110 @@ test('supports anonymous submissions without name or email and reply-requested s
 		assert.match(emailPayload.text, /Originating Path: \/featured-work\/ishi\//);
 	});
 
+	await t.test('anonymous submission with writingIntent=anonymous and omitted email succeeds and omits reply_to', async () => {
+		const { env } = createEnvironment();
+		const calls = [];
+		const formData = new FormData();
+		formData.set('writingIntent', 'anonymous');
+		formData.set('preferredLanguage', 'en');
+		formData.set('wantsResponse', 'no');
+		formData.set('topic', 'life');
+		formData.set('message', 'Something I could not say out loud, sent anonymously.');
+		formData.set('cf-turnstile-response', 'test-token');
+		const response = await handleContactPost(
+			new Request('https://petalwakestudios.com/api/contact', {
+				method: 'POST',
+				headers: { 'cf-connecting-ip': '203.0.113.10' },
+				body: formData,
+			}),
+			env,
+			createSuccessfulFetch(calls),
+		);
+		assert.equal(response.status, 200);
+		assert.equal(await responseCode(response), 'sent');
+		const resendRequest = calls.find(({ url }) => url.includes('api.resend.com/emails'));
+		assert.ok(resendRequest);
+		const emailPayload = JSON.parse(resendRequest.init.body);
+		assert.equal(Object.hasOwn(emailPayload, 'reply_to'), false);
+		assert.match(emailPayload.text, /Anonymous \(not provided\)/);
+		assert.match(emailPayload.text, /Response Requested: No \(read-only \/ anonymous\)/);
+		assert.match(emailPayload.text, /Writing Intent: Send anonymously/);
+		assert.doesNotMatch(emailPayload.text, /203\.0\.113\.10/);
+	});
+
+	await t.test('anonymous submission with writingIntent=anonymous and empty-string or whitespace email omits reply_to safely', async () => {
+		for (const emailValue of ['', '   ']) {
+			const { env } = createEnvironment();
+			const calls = [];
+			const response = await handleContactPost(
+				createRequest({
+					writingIntent: 'anonymous',
+					name: 'Quiet Reader',
+					wantsResponse: 'no',
+					email: emailValue,
+					topic: 'anxiety_loneliness',
+				}),
+				env,
+				createSuccessfulFetch(calls),
+			);
+			assert.equal(response.status, 200);
+			assert.equal(await responseCode(response), 'sent');
+			const resendRequest = calls.find(({ url }) => url.includes('api.resend.com/emails'));
+			assert.ok(resendRequest);
+			const emailPayload = JSON.parse(resendRequest.init.body);
+			assert.equal(Object.hasOwn(emailPayload, 'reply_to'), false);
+			assert.match(emailPayload.text, /Email: Not provided \(no reply requested\)/);
+			assert.match(emailPayload.text, /Response Requested: No \(read-only \/ anonymous\)/);
+			assert.match(emailPayload.text, /Writing Intent: Send anonymously/);
+		}
+	});
+
+	await t.test('anonymous submission with writingIntent=anonymous and omitted wantsResponse/email defaults to no reply and succeeds', async () => {
+		const { env } = createEnvironment();
+		const calls = [];
+		const formData = new FormData();
+		formData.set('writingIntent', 'anonymous');
+		formData.set('preferredLanguage', 'ja');
+		formData.set('topic', 'prayer');
+		formData.set('message', 'Anonymous prayer request with no wantsResponse field.');
+		formData.set('cf-turnstile-response', 'test-token');
+		const response = await handleContactPost(
+			new Request('https://petalwakestudios.com/api/contact', {
+				method: 'POST',
+				headers: { 'cf-connecting-ip': '203.0.113.10' },
+				body: formData,
+			}),
+			env,
+			createSuccessfulFetch(calls),
+		);
+		assert.equal(response.status, 200);
+		assert.equal(await responseCode(response), 'sent');
+		const resendRequest = calls.find(({ url }) => url.includes('api.resend.com/emails'));
+		assert.ok(resendRequest);
+		const emailPayload = JSON.parse(resendRequest.init.body);
+		assert.equal(Object.hasOwn(emailPayload, 'reply_to'), false);
+		assert.match(emailPayload.text, /Writing Intent: Send anonymously/);
+	});
+
+	await t.test('rejects invalid writingIntent values and writingIntent on collaborate submissions', async () => {
+		const { env } = createEnvironment();
+		const invalidIntent = await handleContactPost(
+			createRequest({ writingIntent: 'unexpected_intent' }),
+			env,
+			createSuccessfulFetch(),
+		);
+		assert.equal(invalidIntent.status, 400);
+		assert.equal(await responseCode(invalidIntent), 'invalid_fields');
+
+		const collabWithIntent = await handleContactPost(
+			createCollaborateRequest({ writingIntent: 'anonymous' }),
+			env,
+			createSuccessfulFetch(),
+		);
+		assert.equal(collabWithIntent.status, 400);
+		assert.equal(await responseCode(collabWithIntent), 'invalid_fields');
+	});
+
 	await t.test('reply-requested submission requires a valid email address', async () => {
 		const { env } = createEnvironment();
 		const response = await handleContactPost(

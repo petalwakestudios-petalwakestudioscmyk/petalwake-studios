@@ -2,12 +2,14 @@ import {
 	COLLABORATION_INTEREST_AREAS,
 	PREFERRED_LANGUAGES,
 	RESPONSE_PREFERENCES,
+	WRITING_INTENTS,
 	normalizeHttpUrl,
 	type CollaborationInterestArea,
 	type ContactResponseCode,
 	type ContactTopic,
 	type PreferredLanguage,
 	type ResponsePreference,
+	type WritingIntent,
 } from '../lib/contact-contract.ts';
 import { collaborationInterestLabels } from '../i18n/contact-topics.ts';
 import { CONTACT_ROUTING, getContactDestination } from './contact-routing.ts';
@@ -26,6 +28,7 @@ const EXPECTED_ACTIONS = new Set(['contact', 'collaborate']);
 const PRODUCTION_HOSTNAMES = new Set(['petalwakestudios.com', 'www.petalwakestudios.com']);
 const ALLOWED_FIELDS = new Set([
 	'submissionType',
+	'writingIntent',
 	'name',
 	'email',
 	'preferredLanguage',
@@ -44,6 +47,13 @@ const ALLOWED_FIELDS = new Set([
 	'website',
 	'cf-turnstile-response',
 ]);
+
+const WRITING_INTENT_LABELS: Record<WritingIntent, string> = {
+	topic: 'Talk about this topic',
+	faith: 'Question about Christianity',
+	listen: 'Just want someone to listen',
+	anonymous: 'Send anonymously',
+};
 
 const COLLABORATE_ONLY_FIELDS = new Set([
 	'interestArea',
@@ -304,6 +314,7 @@ export async function handleContactPost(
 
 	const name = fields.get('name') ?? '';
 	const email = fields.get('email') ?? '';
+	const rawWritingIntent = fields.get('writingIntent') ?? '';
 	const rawPreferredLanguage = fields.get('preferredLanguage') ?? '';
 	const rawWantsResponse = fields.get('wantsResponse') ?? '';
 	const topic = fields.get('topic') ?? '';
@@ -347,6 +358,11 @@ export async function handleContactPost(
 		return jsonResponse(400, 'invalid_name');
 	}
 
+	if (rawWritingIntent && (isCollaborate || !WRITING_INTENTS.includes(rawWritingIntent as WritingIntent))) {
+		return jsonResponse(400, 'invalid_fields');
+	}
+	const writingIntent: WritingIntent | '' = rawWritingIntent as WritingIntent | '';
+
 	const preferredLanguage: PreferredLanguage = rawPreferredLanguage
 		? (PREFERRED_LANGUAGES.includes(rawPreferredLanguage as PreferredLanguage)
 			? (rawPreferredLanguage as PreferredLanguage)
@@ -360,7 +376,9 @@ export async function handleContactPost(
 			? (RESPONSE_PREFERENCES.includes(rawWantsResponse as ResponsePreference)
 				? (rawWantsResponse as ResponsePreference)
 				: (null as never))
-			: 'yes';
+			: writingIntent === 'anonymous' || writingIntent === 'listen'
+				? 'no'
+				: 'yes';
 	if (!wantsResponse) return jsonResponse(400, 'invalid_response_preference');
 
 	const emailRequired = isCollaborate || wantsResponse === 'yes';
@@ -494,6 +512,7 @@ export async function handleContactPost(
 			`Name: ${safeName}`,
 			`Email: ${safeEmail}`,
 			`Response Requested: ${wantsResponse === 'yes' ? 'Yes' : 'No (read-only / anonymous)'}`,
+			...(writingIntent ? [`Writing Intent: ${WRITING_INTENT_LABELS[writingIntent]}`] : []),
 			`Preferred Language: ${preferredLanguage}`,
 			`Topic: ${route.label}`,
 			...contextLines,
