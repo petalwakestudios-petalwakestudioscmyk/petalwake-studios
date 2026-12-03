@@ -57,6 +57,26 @@ const copy = locale === 'ja'
 			localizationHeading: '直訳ではなく、それぞれの文化で自然に息づく言葉へ。',
 			localizationBody:
 				'Petalwakeは日本語と英語の両方で物語を届けています。そのため、日本語から英語、英語から日本語への翻訳やカルチャライズ（文脈の調整）、漫画の写植・ニュアンスの推敲に力を貸してくださる方とのご縁をとりわけ大切にしています。言葉の「間」や余白、文化的な自然さを一緒に整えてくださる方がいらっしゃれば、ぜひお声がけください。',
+			approachHeading: 'コラボレーションに対する私たちの考え方',
+			approachParagraphs: [
+				'Petalwake Studiosは、キリスト教の信仰を土台とする独立系クリエイティブスタジオです。',
+				'私たちの信仰は、スタジオが大切にする価値観や創作への姿勢、そして物語づくりのあり方に影響を与えています。',
+				'私たちは、さまざまな背景や考え方を持つアーティスト、作家、クリエイターの皆さまとの出会いを歓迎しています。',
+				'コラボレーションにあたり、私たちと同じ宗教的信念を持つ必要はありません。',
+				'一方で、お互いを尊重すること、創作に誠実に向き合うこと、そしてスタジオの芸術的な方向性を理解し、尊重していただくことを大切にしています。',
+				'異なる視点や経験からも、心に残る物語は生まれると私たちは信じています。',
+				'そして、創作を通じて築かれる人と人とのつながりも大切にしています。',
+			],
+			submissionHeading: '作品のご紹介について',
+			submissionSubheading: 'あなたの物語を聞かせてください',
+			submissionParagraphs: [
+				'Petalwake Studiosでは、創作を通じたコラボレーションに関心をお持ちの作家、アーティスト、クリエイターの皆さまからのお問い合わせを歓迎しています。',
+				'まずは、コラボレーションのお問い合わせフォームから、簡単な自己紹介と作品の概要をお知らせください。',
+				'最初の段階で、原稿の全文や大量のポートフォリオ資料をお送りいただく必要はありません。',
+				'お互いに協力の可能性を探っていけそうな場合には、追加資料の共有方法についてこちらからご案内いたします。',
+				'作品に関する権利は、引き続きそれぞれの制作者に帰属します。',
+				'お問い合わせいただいたことによって、作品の審査やコラボレーションの実施が保証されるものではありません。',
+			],
 			guideOneEyebrow: 'ご連絡にあたって',
 			guideOneTitle: '気軽な自己紹介から',
 			guideOneBody:
@@ -192,6 +212,20 @@ const copy = locale === 'ja'
 			localizationHeading: 'Language and cultural localization beyond literal translation.',
 			localizationBody:
 				'Because Petalwake publishes in both English and Japanese, we especially value people who understand the nuance, cadence, and cultural context of both languages—including Japanese ↔ English translation, dialogue polish, and manga lettering so stories read naturally in each language.',
+			approachHeading: 'Our Approach to Collaboration',
+			approachParagraphs: [
+				'Petalwake Studios is an independent creative studio rooted in Christian faith. Our beliefs guide our values, creative philosophy, and approach to storytelling.',
+				"We welcome artists, writers, and creators from all backgrounds. Sharing our religious beliefs is not a requirement for collaboration, but mutual respect, creative integrity, and openness to the studio's artistic direction are important to us.",
+				'We believe meaningful stories can emerge from different perspectives, and we value the relationships formed along the way.',
+			],
+			submissionHeading: 'Submitting Your Work',
+			submissionSubheading: "Have a story you'd like to share?",
+			submissionParagraphs: [
+				'We welcome inquiries from independent writers, artists, and storytellers interested in exploring creative collaboration with Petalwake Studios.',
+				'To begin, please introduce yourself and share a brief overview of your project through our collaboration inquiry form.',
+				"There's no need to submit a complete manuscript or extensive portfolio initially. If we believe there may be an opportunity to explore your project together, we'll reach out with information about sharing additional materials.",
+				'All creative works remain the property of their respective creators. Submitting an inquiry does not guarantee a review or collaboration.',
+			],
 			guideOneEyebrow: 'No formal resume needed',
 			guideOneTitle: 'A straightforward introduction',
 			guideOneBody:
@@ -347,6 +381,21 @@ const copy = locale === 'ja'
 			<h2>{copy.localizationHeading}</h2>
 			<p>{copy.localizationBody}</p>
 		</div>
+
+		<section class="collaborate-approach" aria-labelledby="collaborate-approach-heading">
+			<h2 id="collaborate-approach-heading">{copy.approachHeading}</h2>
+			{copy.approachParagraphs.map((paragraph) => (
+				<p>{paragraph}</p>
+			))}
+		</section>
+
+		<section class="collaborate-approach" aria-labelledby="collaborate-submission-heading">
+			<h2 id="collaborate-submission-heading">{copy.submissionHeading}</h2>
+			<h3>{copy.submissionSubheading}</h3>
+			{copy.submissionParagraphs.map((paragraph) => (
+				<p>{paragraph}</p>
+			))}
+		</section>
 	</section>
 
 	<section class="collaborate-section" aria-labelledby="collaborate-form-heading" data-reveal>
