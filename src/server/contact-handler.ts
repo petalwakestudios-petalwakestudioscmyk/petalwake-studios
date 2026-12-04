@@ -1,23 +1,49 @@
 import {
+	AVAILABILITY_OPTIONS,
 	COLLABORATION_INTEREST_AREAS,
+	COLLABORATION_PREFERRED_LANGUAGES,
+	COLLABORATION_TYPES,
+	COMMUNICATION_METHODS,
+	LANGUAGE_PROFICIENCY_LEVELS,
 	PREFERRED_LANGUAGES,
 	RESPONSE_PREFERENCES,
 	WRITING_INTENTS,
 	normalizeHttpUrl,
+	type AvailabilityOption,
 	type CollaborationInterestArea,
+	type CollaborationPreferredLanguage,
+	type CollaborationType,
+	type CommunicationMethod,
 	type ContactResponseCode,
 	type ContactTopic,
+	type LanguageProficiency,
 	type PreferredLanguage,
 	type ResponsePreference,
 	type WritingIntent,
 } from '../lib/contact-contract.ts';
-import { collaborationInterestLabels } from '../i18n/contact-topics.ts';
+import {
+	getCountryDisplayName,
+	getLanguageDisplayName,
+	isValidCountryCode,
+	isValidLanguageCode,
+	isValidTimezone,
+} from '../lib/collaboration-data.ts';
+import {
+	availabilityLabels,
+	collaborationInterestLabels,
+	collaborationPreferredLanguageLabels,
+	collaborationTypeLabels,
+	communicationMethodLabels,
+	languageProficiencyLabels,
+} from '../i18n/contact-topics.ts';
 import { CONTACT_ROUTING, getContactDestination } from './contact-routing.ts';
 
 const MAX_REQUEST_BYTES = 16_384;
 const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 254;
 const MAX_LANGUAGES_LENGTH = 120;
+const MAX_PREFERRED_LANGUAGE_OTHER_LENGTH = 80;
+const MAX_ADDITIONAL_LANGUAGES = 15;
 const MAX_MESSAGE_LENGTH = 2_500;
 const MAX_TOKEN_LENGTH = 2_048;
 const MAX_CONTEXT_LENGTH = 120;
@@ -31,12 +57,22 @@ const ALLOWED_FIELDS = new Set([
 	'writingIntent',
 	'name',
 	'email',
+	'country',
+	'primaryLanguage',
+	'additionalLanguages',
 	'preferredLanguage',
+	'preferredLanguageOther',
+	'timezone',
+	'communicationMethod',
 	'topic',
 	'interestArea',
+	'interestAreas',
+	'collaborationType',
+	'availability',
 	'languages',
 	'portfolioUrl',
 	'collaborationAcknowledged',
+	'privacyAcknowledged',
 	'message',
 	'wantsResponse',
 	'sourceWork',
@@ -56,10 +92,20 @@ const WRITING_INTENT_LABELS: Record<WritingIntent, string> = {
 };
 
 const COLLABORATE_ONLY_FIELDS = new Set([
+	'country',
+	'primaryLanguage',
+	'additionalLanguages',
+	'preferredLanguageOther',
+	'timezone',
+	'communicationMethod',
 	'interestArea',
+	'interestAreas',
+	'collaborationType',
+	'availability',
 	'languages',
 	'portfolioUrl',
 	'collaborationAcknowledged',
+	'privacyAcknowledged',
 ]);
 
 const DANGEROUS_MARKUP_PATTERN =
@@ -235,6 +281,82 @@ async function verifyTurnstile(
 	}
 }
 
+function parseInterestAreas(rawInterestAreas: string, rawLegacyInterestArea: string): CollaborationInterestArea[] | null {
+	let candidates: string[] = [];
+	if (rawInterestAreas) {
+		if (rawInterestAreas.startsWith('[')) {
+			try {
+				const parsed = JSON.parse(rawInterestAreas);
+				if (!Array.isArray(parsed)) return null;
+				candidates = parsed.map((item) => (typeof item === 'string' ? item.trim() : ''));
+			} catch {
+				return null;
+			}
+		} else {
+			candidates = rawInterestAreas.split(',').map((item) => item.trim()).filter(Boolean);
+		}
+	} else if (rawLegacyInterestArea) {
+		candidates = [rawLegacyInterestArea.trim()];
+	}
+
+	if (candidates.length === 0 || candidates.length > COLLABORATION_INTEREST_AREAS.length) {
+		return null;
+	}
+
+	const unique = new Set<CollaborationInterestArea>();
+	for (const candidate of candidates) {
+		if (!COLLABORATION_INTEREST_AREAS.includes(candidate as CollaborationInterestArea)) {
+			return null;
+		}
+		unique.add(candidate as CollaborationInterestArea);
+	}
+	return Array.from(unique);
+}
+
+interface AdditionalLanguageEntry {
+	language: string;
+	proficiency: LanguageProficiency;
+}
+
+function parseAdditionalLanguages(
+	raw: string,
+	primaryLanguage: string,
+): { entries: AdditionalLanguageEntry[]; error?: 'invalid_additional_languages' | 'duplicate_language_selection' } {
+	if (!raw) return { entries: [] };
+	let parsed: unknown;
+	try {
+		parsed = JSON.parse(raw);
+	} catch {
+		return { entries: [], error: 'invalid_additional_languages' };
+	}
+	if (!Array.isArray(parsed) || parsed.length > MAX_ADDITIONAL_LANGUAGES) {
+		return { entries: [], error: 'invalid_additional_languages' };
+	}
+
+	const seen = new Set<string>([primaryLanguage.toLowerCase()]);
+	const entries: AdditionalLanguageEntry[] = [];
+	for (const item of parsed) {
+		if (!item || typeof item !== 'object') {
+			return { entries: [], error: 'invalid_additional_languages' };
+		}
+		const lang = typeof (item as { language?: unknown }).language === 'string'
+			? (item as { language: string }).language.trim().toLowerCase()
+			: '';
+		const proficiency = typeof (item as { proficiency?: unknown }).proficiency === 'string'
+			? (item as { proficiency: string }).proficiency.trim().toLowerCase()
+			: '';
+		if (!isValidLanguageCode(lang) || !LANGUAGE_PROFICIENCY_LEVELS.includes(proficiency as LanguageProficiency)) {
+			return { entries: [], error: 'invalid_additional_languages' };
+		}
+		if (seen.has(lang)) {
+			return { entries: [], error: 'duplicate_language_selection' };
+		}
+		seen.add(lang);
+		entries.push({ language: lang, proficiency: proficiency as LanguageProficiency });
+	}
+	return { entries };
+}
+
 export async function handleContactPost(
 	request: Request,
 	env: ContactEnvironment,
@@ -314,14 +436,24 @@ export async function handleContactPost(
 
 	const name = fields.get('name') ?? '';
 	const email = fields.get('email') ?? '';
+	const rawCountry = fields.get('country') ?? '';
+	const rawPrimaryLanguage = fields.get('primaryLanguage') ?? '';
+	const rawAdditionalLanguages = fields.get('additionalLanguages') ?? '';
 	const rawWritingIntent = fields.get('writingIntent') ?? '';
 	const rawPreferredLanguage = fields.get('preferredLanguage') ?? '';
+	const preferredLanguageOther = fields.get('preferredLanguageOther') ?? '';
+	const rawTimezone = fields.get('timezone') ?? '';
+	const rawCommunicationMethod = fields.get('communicationMethod') ?? '';
 	const rawWantsResponse = fields.get('wantsResponse') ?? '';
 	const topic = fields.get('topic') ?? '';
-	const interestArea = fields.get('interestArea') ?? '';
+	const rawInterestArea = fields.get('interestArea') ?? '';
+	const rawInterestAreas = fields.get('interestAreas') ?? '';
+	const rawCollaborationType = fields.get('collaborationType') ?? '';
+	const rawAvailability = fields.get('availability') ?? '';
 	const languages = fields.get('languages') ?? '';
 	const portfolioUrlRaw = fields.get('portfolioUrl') ?? '';
 	const collaborationAcknowledged = fields.get('collaborationAcknowledged') ?? '';
+	const privacyAcknowledged = fields.get('privacyAcknowledged') ?? '';
 	const message = fields.get('message') ?? '';
 	const sourceWork = fields.get('sourceWork') ?? '';
 	const sourceType = fields.get('sourceType') ?? '';
@@ -363,11 +495,17 @@ export async function handleContactPost(
 	}
 	const writingIntent: WritingIntent | '' = rawWritingIntent as WritingIntent | '';
 
-	const preferredLanguage: PreferredLanguage = rawPreferredLanguage
-		? (PREFERRED_LANGUAGES.includes(rawPreferredLanguage as PreferredLanguage)
-			? (rawPreferredLanguage as PreferredLanguage)
-			: (null as never))
-		: 'either';
+	const preferredLanguage = isCollaborate
+		? (rawPreferredLanguage
+			? (COLLABORATION_PREFERRED_LANGUAGES.includes(rawPreferredLanguage as CollaborationPreferredLanguage)
+				? (rawPreferredLanguage as CollaborationPreferredLanguage)
+				: (null as never))
+			: 'either')
+		: (rawPreferredLanguage
+			? (PREFERRED_LANGUAGES.includes(rawPreferredLanguage as PreferredLanguage)
+				? (rawPreferredLanguage as PreferredLanguage)
+				: (null as never))
+			: 'either');
 	if (!preferredLanguage) return jsonResponse(400, 'invalid_language');
 
 	const wantsResponse: ResponsePreference = isCollaborate
@@ -397,10 +535,80 @@ export async function handleContactPost(
 	}
 
 	let normalizedPortfolioUrl = '';
+	let normalizedCountry = '';
+	let normalizedPrimaryLanguage = '';
+	let parsedAdditionalLanguages: AdditionalLanguageEntry[] = [];
+	let parsedInterestAreas: CollaborationInterestArea[] = [];
+	let normalizedCollaborationType: CollaborationType | '' = '';
+	let normalizedAvailability: AvailabilityOption | '' = '';
+	let normalizedTimezone = '';
+	let normalizedCommunicationMethod: CommunicationMethod | '' = '';
+	let normalizedPreferredLanguageOther = '';
+
 	if (isCollaborate) {
-		if (!COLLABORATION_INTEREST_AREAS.includes(interestArea as CollaborationInterestArea)) {
+		if (!rawCountry || !isValidCountryCode(rawCountry)) {
+			return jsonResponse(400, 'invalid_country');
+		}
+		normalizedCountry = rawCountry.trim().toUpperCase();
+
+		if (!rawPrimaryLanguage || !isValidLanguageCode(rawPrimaryLanguage)) {
+			return jsonResponse(400, 'invalid_primary_language');
+		}
+		normalizedPrimaryLanguage = rawPrimaryLanguage.trim().toLowerCase();
+
+		if (rawAdditionalLanguages) {
+			const parsedAdd = parseAdditionalLanguages(rawAdditionalLanguages, normalizedPrimaryLanguage);
+			if (parsedAdd.error) {
+				return jsonResponse(400, parsedAdd.error);
+			}
+			parsedAdditionalLanguages = parsedAdd.entries;
+		}
+
+		if (preferredLanguage === 'other') {
+			if (
+				!preferredLanguageOther
+				|| preferredLanguageOther.length > MAX_PREFERRED_LANGUAGE_OTHER_LENGTH
+				|| HEADER_INJECTION_PATTERN.test(preferredLanguageOther)
+				|| CONTROL_CHAR_PATTERN.test(preferredLanguageOther)
+				|| DANGEROUS_MARKUP_PATTERN.test(preferredLanguageOther)
+			) {
+				return jsonResponse(400, 'invalid_preferred_language_other');
+			}
+			normalizedPreferredLanguageOther = preferredLanguageOther;
+		}
+
+		if (rawTimezone) {
+			if (!isValidTimezone(rawTimezone)) {
+				return jsonResponse(400, 'invalid_timezone');
+			}
+			normalizedTimezone = rawTimezone.trim();
+		}
+
+		if (rawCommunicationMethod) {
+			if (!COMMUNICATION_METHODS.includes(rawCommunicationMethod as CommunicationMethod)) {
+				return jsonResponse(400, 'invalid_communication_method');
+			}
+			normalizedCommunicationMethod = rawCommunicationMethod as CommunicationMethod;
+		}
+
+		const interestList = parseInterestAreas(rawInterestAreas, rawInterestArea);
+		if (!interestList) {
 			return jsonResponse(400, 'invalid_interest_area');
 		}
+		parsedInterestAreas = interestList;
+
+		if (!COLLABORATION_TYPES.includes(rawCollaborationType as CollaborationType)) {
+			return jsonResponse(400, 'invalid_collaboration_type');
+		}
+		normalizedCollaborationType = rawCollaborationType as CollaborationType;
+
+		if (rawAvailability) {
+			if (!AVAILABILITY_OPTIONS.includes(rawAvailability as AvailabilityOption)) {
+				return jsonResponse(400, 'invalid_availability');
+			}
+			normalizedAvailability = rawAvailability as AvailabilityOption;
+		}
+
 		if (
 			languages.length > MAX_LANGUAGES_LENGTH
 			|| HEADER_INJECTION_PATTERN.test(languages)
@@ -423,6 +631,9 @@ export async function handleContactPost(
 		}
 		if (collaborationAcknowledged !== 'yes') {
 			return jsonResponse(400, 'collaboration_acknowledgment_required');
+		}
+		if (privacyAcknowledged !== 'yes') {
+			return jsonResponse(400, 'privacy_acknowledgment_required');
 		}
 	} else {
 		if (!Object.hasOwn(CONTACT_ROUTING, topic)) return jsonResponse(400, 'invalid_topic');
@@ -490,17 +701,52 @@ export async function handleContactPost(
 	let emailBody: string;
 
 	if (isCollaborate) {
-		const typedInterest = interestArea as CollaborationInterestArea;
-		const interestLabel = `${collaborationInterestLabels.en[typedInterest]} / ${collaborationInterestLabels.ja[typedInterest]}`;
-		emailSubject = `[Petalwake Collaborate] ${collaborationInterestLabels.en[typedInterest]}`;
+		const interestLabelsEn = parsedInterestAreas.map((area) => collaborationInterestLabels.en[area]);
+		const interestLabelsBilingual = parsedInterestAreas.map(
+			(area) => `${collaborationInterestLabels.en[area]} / ${collaborationInterestLabels.ja[area]}`,
+		);
+		const countryLabel = `${getCountryDisplayName(normalizedCountry, 'en')} (${normalizedCountry})`;
+		const primaryLangLabel = `${getLanguageDisplayName(normalizedPrimaryLanguage, 'en')} (${normalizedPrimaryLanguage})`;
+		const additionalLangsLabel = parsedAdditionalLanguages.length > 0
+			? parsedAdditionalLanguages
+				.map(
+					(entry) =>
+						`${getLanguageDisplayName(entry.language, 'en')} (${entry.language}) — ${languageProficiencyLabels.en[entry.proficiency]}`,
+				)
+				.join('; ')
+			: languages
+				? sanitizePlainText(languages)
+				: 'Not specified';
+		const collabTypeLabel = normalizedCollaborationType
+			? `${collaborationTypeLabels.en[normalizedCollaborationType]} / ${collaborationTypeLabels.ja[normalizedCollaborationType]}`
+			: 'Not specified';
+		const availabilityLabel = normalizedAvailability
+			? `${availabilityLabels.en[normalizedAvailability]} / ${availabilityLabels.ja[normalizedAvailability]}`
+			: 'Not specified';
+		const commMethodLabel = normalizedCommunicationMethod
+			? `${communicationMethodLabels.en[normalizedCommunicationMethod]} / ${communicationMethodLabels.ja[normalizedCommunicationMethod]}`
+			: 'Not specified';
+		const typedPrefLang = preferredLanguage as CollaborationPreferredLanguage;
+		const prefLangLabel = typedPrefLang === 'other'
+			? `Other: ${sanitizePlainText(normalizedPreferredLanguageOther)}`
+			: collaborationPreferredLanguageLabels.en[typedPrefLang];
+
+		emailSubject = `[Petalwake Collaborate] ${interestLabelsEn.slice(0, 2).join(', ')}${interestLabelsEn.length > 2 ? ` (+${interestLabelsEn.length - 2})` : ''}`;
 		emailBody = [
 			`Name: ${safeName}`,
 			`Email: ${safeEmail}`,
-			`Area of Creative Interest: ${interestLabel}`,
-			`Languages: ${languages ? sanitizePlainText(languages) : 'Not specified'}`,
+			`Country of Residence: ${countryLabel}`,
+			`Primary Language: ${primaryLangLabel}`,
+			`Additional Languages: ${additionalLangsLabel}`,
+			`Preferred Collaboration Language: ${prefLangLabel}`,
+			`Time Zone: ${normalizedTimezone || 'Not specified'}`,
+			`Preferred Communication Method: ${commMethodLabel}`,
+			`Creative Categories: ${interestLabelsBilingual.join(', ')}`,
+			`Collaboration Type: ${collabTypeLabel}`,
+			`Current Availability: ${availabilityLabel}`,
 			`Portfolio / Website / Social Link: ${normalizedPortfolioUrl || 'Not provided'}`,
-			`Preferred Correspondence Language: ${preferredLanguage}`,
-			'Voluntary / Unpaid Acknowledgment: Confirmed (explicit agreement checked)',
+			'Voluntary / Unpaid & IP Acknowledgment: Confirmed (explicit agreement checked)',
+			'Privacy Policy Acknowledgment: Confirmed (explicit agreement checked)',
 			...contextLines,
 			'',
 			'About what they would like to make or explore:',

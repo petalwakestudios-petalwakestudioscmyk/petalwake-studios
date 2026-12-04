@@ -73,7 +73,7 @@ test('manga_external_read and collaborate analytics events allow aggregate conte
 	const cleanCollab = sanitizeAnalyticsPayload('collaborate_submit_success', {
 		locale: 'en',
 		sourcePage: '/collaborate/',
-		interestArea: 'translation',
+		interestArea: 'translation_localization',
 		email: 'creator@example.net',
 		message: 'Secret manuscript details',
 	});
@@ -81,7 +81,7 @@ test('manga_external_read and collaborate analytics events allow aggregate conte
 	assert.deepEqual(cleanCollab.props, {
 		locale: 'en',
 		sourcePage: '/collaborate/',
-		interestArea: 'translation',
+		interestArea: 'translation_localization',
 	});
 });
 
@@ -350,10 +350,16 @@ test('Playwright QA: collaborate, ISHI, and manga pages render cleanly on mobile
 							await page.click('#collaborate-form button[type="submit"]');
 							const errorState = await page.evaluate(() => ({
 								statusText: document.querySelector('#collaborate-form-status')?.textContent?.trim() || '',
+								summaryVisible: !document.querySelector('#collaborate-error-summary')?.hasAttribute('hidden'),
+								summaryCount: document.querySelectorAll('#collaborate-error-summary-list li').length,
+								preservedName: document.querySelector('#collaborate-form input[name="name"]')?.value || '',
 								invalidEmail: document.querySelector('#collaborate-form input[name="email"]')?.getAttribute('aria-invalid'),
 								events: window.__petalwakeEvents,
 							}));
 							assert.ok(errorState.statusText.length > 0, `${route} should show localized validation feedback`);
+							assert.equal(errorState.summaryVisible, true, `${route} should display accessible error summary`);
+							assert.ok(errorState.summaryCount >= 2, `${route} error summary should list missing fields`);
+							assert.equal(errorState.preservedName, 'Ren', `${route} should preserve entered name after error`);
 							assert.equal(errorState.invalidEmail, 'true', `${route} should mark invalid email accessible state`);
 							assert.ok(
 								errorState.events.some((entry) => entry.event === 'collaborate_form_start'),
@@ -363,6 +369,22 @@ test('Playwright QA: collaborate, ISHI, and manga pages render cleanly on mobile
 								assert.equal(Object.hasOwn(ev.props || {}, 'name'), false);
 								assert.equal(Object.hasOwn(ev.props || {}, 'email'), false);
 							}
+
+							// Keyboard navigation on searchable country combobox & progressive disclosure
+							await page.focus('#collaborate-country-input');
+							await page.fill('#collaborate-country-input', 'Japan');
+							await page.keyboard.press('ArrowDown');
+							await page.keyboard.press('Enter');
+							const selectedCountry = await page.inputValue('#collaborate-form input[name="country"]');
+							assert.equal(selectedCountry, 'JP', `${route} should select JP via keyboard`);
+
+							await page.selectOption('#collaborate-preferred-language', 'other');
+							const otherVisible = await page.isVisible('#collaborate-preferred-language-other');
+							assert.equal(otherVisible, true, `${route} should reveal specify input when Other is chosen`);
+
+							await page.click('[data-add-language-button]');
+							const langRowCount = await page.locator('.collaborate-lang-row').count();
+							assert.equal(langRowCount, 1, `${route} should add an additional language row`);
 						}
 					}
 
