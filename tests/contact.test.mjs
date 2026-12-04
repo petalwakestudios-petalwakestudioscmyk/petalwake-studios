@@ -558,11 +558,18 @@ function createCollaborateRequest(fields = {}, headers = {}) {
 			submissionType: 'collaborate',
 			name: 'Ren Sato',
 			email: 'ren.sato@example.net',
+			country: 'JP',
+			primaryLanguage: 'ja',
+			additionalLanguages: JSON.stringify([{ language: 'en', proficiency: 'fluent' }]),
 			preferredLanguage: 'ja',
-			interestArea: 'translation',
-			languages: 'Japanese (native), English (fluent)',
+			timezone: 'Asia/Tokyo',
+			communicationMethod: 'email',
+			interestAreas: JSON.stringify(['translation_localization']),
+			collaborationType: 'existing_project',
+			availability: 'within_1_3_months',
 			portfolioUrl: 'https://portfolio.site/ren-sato',
 			collaborationAcknowledged: 'yes',
+			privacyAcknowledged: 'yes',
 			message: 'Hello, I translate short indie manga and would love to help with Japanese and English nuance.',
 			topic: '',
 			wantsResponse: 'yes',
@@ -582,7 +589,10 @@ test('Create With Petalwake (submissionType=collaborate) routes EN and JA submis
 		const { env } = createEnvironment();
 		const calls = [];
 		const response = await handleContactPost(
-			createCollaborateRequest({ interestArea: 'manga', sourcePath: '/ja/collaborate/' }),
+			createCollaborateRequest({
+				interestAreas: JSON.stringify(['manga_comics', 'translation_localization']),
+				sourcePath: '/ja/collaborate/',
+			}),
 			env,
 			async (url, init) => {
 				calls.push({ url: String(url), init });
@@ -605,10 +615,55 @@ test('Create With Petalwake (submissionType=collaborate) routes EN and JA submis
 		assert.deepEqual(payload.to, ['contact@petalwakestudios.com']);
 		assert.match(payload.subject, /^\[Petalwake Collaborate\]/);
 		assert.equal(payload.reply_to, 'ren.sato@example.net');
-		assert.match(payload.text, /Area of Creative Interest: Manga \/ Lettering \/ Production/);
+		assert.match(payload.text, /Country of Residence: Japan \(JP\)/);
+		assert.match(payload.text, /Primary Language: Japanese \(ja\)/);
+		assert.match(payload.text, /Additional Languages: English \(en\) — Fluent/);
+		assert.match(payload.text, /Time Zone: Asia\/Tokyo/);
+		assert.match(payload.text, /Preferred Communication Method: Email/);
+		assert.match(payload.text, /Creative Categories: Manga \/ Comics \/ 漫画・コミック, Translation \/ Localization \/ 翻訳・ローカライズ/);
+		assert.match(payload.text, /Collaboration Type: Contributing to an existing PWS project/);
+		assert.match(payload.text, /Current Availability: Available within 1–3 months/);
 		assert.match(payload.text, /Portfolio \/ Website \/ Social Link: https:\/\/portfolio\.site\/ren-sato/);
-		assert.match(payload.text, /Voluntary \/ Unpaid Acknowledgment: Confirmed/);
+		assert.match(payload.text, /Voluntary \/ Unpaid & IP Acknowledgment: Confirmed/);
+		assert.match(payload.text, /Privacy Policy Acknowledgment: Confirmed/);
 		assert.match(payload.text, /Originating Path: \/ja\/collaborate\//);
+	});
+
+	await t.test('succeeds when optional fields (additionalLanguages, timezone, communicationMethod, availability, portfolioUrl) are omitted', async () => {
+		const { env } = createEnvironment();
+		const calls = [];
+		const response = await handleContactPost(
+			createCollaborateRequest({
+				additionalLanguages: '',
+				timezone: '',
+				communicationMethod: '',
+				availability: '',
+				portfolioUrl: '',
+				preferredLanguage: 'other',
+				preferredLanguageOther: 'Korean',
+			}),
+			env,
+			async (url, init) => {
+				calls.push({ url: String(url), init });
+				if (String(url).includes('/siteverify')) {
+					return Response.json({
+						success: true,
+						hostname: 'petalwakestudios.com',
+						action: 'collaborate',
+					});
+				}
+				return Response.json({ id: 'collab-email-id-2' }, { status: 200 });
+			},
+		);
+		assert.equal(response.status, 200);
+		assert.equal(await responseCode(response), 'sent');
+		const resendRequest = calls.find(({ url }) => url.includes('api.resend.com/emails'));
+		const payload = JSON.parse(resendRequest.init.body);
+		assert.match(payload.text, /Preferred Collaboration Language: Other: Korean/);
+		assert.match(payload.text, /Time Zone: Not specified/);
+		assert.match(payload.text, /Preferred Communication Method: Not specified/);
+		assert.match(payload.text, /Current Availability: Not specified/);
+		assert.match(payload.text, /Portfolio \/ Website \/ Social Link: Not provided/);
 	});
 
 	await t.test('rejects Turnstile "contact" token replayed onto collaborate submission', async () => {
@@ -636,12 +691,26 @@ test('validates collaboration fields strictly and keeps Letters isolated from co
 	const cases = [
 		['missing name', { name: '' }, 'invalid_name'],
 		['missing email', { email: '' }, 'invalid_email'],
-		['invalid interest area', { interestArea: 'salary_role' }, 'invalid_interest_area'],
-		['dangerous markup in languages', { languages: '<script>alert(1)</script>' }, 'invalid_languages'],
+		['invalid email', { email: 'not-an-email' }, 'invalid_email'],
+		['missing country', { country: '' }, 'invalid_country'],
+		['invalid country', { country: 'XX' }, 'invalid_country'],
+		['missing primary language', { primaryLanguage: '' }, 'invalid_primary_language'],
+		['invalid primary language', { primaryLanguage: 'zz' }, 'invalid_primary_language'],
+		['duplicate additional language matching primary', { primaryLanguage: 'ja', additionalLanguages: JSON.stringify([{ language: 'ja', proficiency: 'native' }]) }, 'duplicate_language_selection'],
+		['duplicate additional languages', { additionalLanguages: JSON.stringify([{ language: 'en', proficiency: 'fluent' }, { language: 'en', proficiency: 'basic' }]) }, 'duplicate_language_selection'],
+		['invalid proficiency level', { additionalLanguages: JSON.stringify([{ language: 'en', proficiency: 'expert' }]) }, 'invalid_additional_languages'],
+		['preferredLanguage other without specify', { preferredLanguage: 'other', preferredLanguageOther: '' }, 'invalid_preferred_language_other'],
+		['invalid timezone', { timezone: 'Mars/Olympus' }, 'invalid_timezone'],
+		['invalid communicationMethod', { communicationMethod: 'carrier_pigeon' }, 'invalid_communication_method'],
+		['missing interestAreas', { interestAreas: '[]' }, 'invalid_interest_area'],
+		['invalid interest area', { interestAreas: JSON.stringify(['salary_role']) }, 'invalid_interest_area'],
+		['invalid collaborationType', { collaborationType: 'full_time_job' }, 'invalid_collaboration_type'],
+		['invalid availability', { availability: 'yesterday' }, 'invalid_availability'],
 		['javascript portfolioUrl', { portfolioUrl: 'javascript:alert(1)' }, 'invalid_portfolio_url'],
 		['malformed portfolioUrl', { portfolioUrl: 'just-text' }, 'invalid_portfolio_url'],
 		['message shorter than 20 chars', { message: 'Too short note' }, 'invalid_message'],
 		['missing voluntary/unpaid acknowledgment', { collaborationAcknowledged: '' }, 'collaboration_acknowledgment_required'],
+		['missing privacy acknowledgment', { privacyAcknowledged: '' }, 'privacy_acknowledgment_required'],
 		['honeypot filled', { website: 'https://spam.example' }, 'spam_detected'],
 	];
 
@@ -650,7 +719,7 @@ test('validates collaboration fields strictly and keeps Letters isolated from co
 			const response = await handleContactPost(
 				createCollaborateRequest(overrides),
 				createEnvironment().env,
-				async (url, init) => {
+				async (url) => {
 					if (String(url).includes('/siteverify')) {
 						return Response.json({ success: true, hostname: 'petalwakestudios.com', action: 'collaborate' });
 					}
@@ -664,7 +733,7 @@ test('validates collaboration fields strictly and keeps Letters isolated from co
 
 	await t.test('rejects collaborate-only fields sent to a standard letter submission', async () => {
 		const response = await handleContactPost(
-			createRequest({ interestArea: 'translation' }),
+			createRequest({ country: 'JP' }),
 			createEnvironment().env,
 			createSuccessfulFetch(),
 		);

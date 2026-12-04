@@ -1,12 +1,18 @@
 ---
 import { TURNSTILE_SITE_KEY } from '../consts';
 import {
+	AVAILABILITY_OPTIONS,
 	COLLABORATION_INTEREST_AREAS,
-	PREFERRED_LANGUAGES,
+	COLLABORATION_PREFERRED_LANGUAGES,
+	COLLABORATION_TYPES,
+	COMMUNICATION_METHODS,
 } from '../lib/contact-contract';
 import {
+	availabilityLabels,
 	collaborationInterestLabels,
-	preferredLanguageLabels,
+	collaborationPreferredLanguageLabels,
+	collaborationTypeLabels,
+	communicationMethodLabels,
 } from '../i18n/contact-topics';
 import { localizedPath, type Locale } from '../i18n/routing';
 
@@ -26,110 +32,129 @@ const copy = locale === 'ja'
 			title: 'Petalwakeとつくる',
 			jaSub: '小さな独立系スタジオから、誠実な創作の対話を。',
 			introOne:
-				'Petalwake Studiosは、キリスト教の世界観を土台に、物語・映画・アニメーション・漫画・アートを日英で育みながら、作品を通して美しさや悲しみ、生きる意味、希望をめぐる誠実な対話がひらかれる場を目指している独立系スタジオです。既存の制作工程を置き換えるためではなく、このスタジオが描こうとしているビジョンそのものに共鳴してくださる独立系の漫画家、イラストレーター、アニメーター、映像制作者、作家、作曲家、デザイナー、写植・レタリング担当、日英の翻訳・ローカライズに携わるクリエイターの方々との出会いを願っています。',
+				'Petalwake Studiosは、キリスト教の世界観を土台に、物語・漫画・映画・アニメーション・アートを日英で育む独立系スタジオです。美しさや悲しみ、生きる意味、希望をめぐる誠実な対話がひらかれる場を目指し、このビジョンに共鳴してくださる独立系のクリエイターとの出会いを願っています。',
 			introTwo:
-				'現在公開している作品のなかには、制作チームがそろう前から構想を形にして共有するため、AI支援ツールを用いて試作・視覚化したものがあります。初期の作品を目に見える形で公開しているのは、「このスタジオが何をつくろうとしているのか分かる。これからの歩みに、自分も関わってみたい」と感じてくださる創作者と出会うための招待でもあります。進行中の企画への参加、日英の自然な表現づくり、ご自身のオリジナル作品についての相談など、関心をお持ちの方はぜひ気軽に自己紹介をお寄せください。',
+				'初期の作品には、制作チームがそろう前から構想を形にするためAI支援ツールで試作・視覚化したものもありますが、それは「これからの歩みを共につくる仲間」と出会うための招待でもあります。進行中の企画への参加からオリジナル作品の相談まで、ぜひ気軽に自己紹介をお寄せください。',
 			noticeEyebrow: 'ご応募・ご連絡の前に（重要なお知らせ）',
 			noticeHeading: '現在の協働は、原則として無償・任意参加となります。',
 			noticeBody:
-				'Petalwake Studiosは現在、収益化前の小規模な独立系プロジェクトとして運営されています。そのため、現時点での協働の機会は、事前に書面等による別段の明示的な合意がない限り、原則として無償（ボランティアベース・任意参加）となります。継続的な参加義務や、雇用・業務委託契約の勧誘を前提とするものではありません。互いに無理のない範囲で、誠実にお話しできることを大切にしています。',
+				'Petalwake Studiosは現在、収益化前の小規模な独立系プロジェクトとして運営されています。そのため、事前に書面による別段の合意がない限り、協働は原則として無償（ボランティアベース・任意参加）となります。継続的な参加義務や、雇用・業務委託契約の勧誘を前提とするものではありません。',
 			pathwayA: {
-				eyebrow: '道すじ A · 進行中または今後の企画への関わり',
-				title: 'Petalwakeの企画に関わる',
-				body: '漫画制作、イラスト、アニメーション、映像、執筆・編集、作曲・音響、デザイン、写植・レタリング、日英ローカライズなど、Petalwakeの既存の物語や新しい企画のこれからを一緒に形づくる形です。',
+				eyebrow: '道すじ A · Petalwakeの企画に関わる',
+				title: '進行中または今後の企画への参加',
+				body: '漫画、イラスト、アニメーション、映像、執筆・編集、音楽・音響、声優、翻訳・ローカライズなどの分野で、Petalwakeの企画を一緒に形づくる形です。',
 				points: [
-					'役割や参加の範囲は、お話し合いの上でその都度決めていきます。',
-					'継続的なコミットメントや決まった稼働時間の義務はありません。',
+					'役割や参加の範囲は、お話し合いの上で無理のない形で決めていきます。',
+					'固定の稼働時間や継続的なノルマの義務はありません。',
 					'クレジット表記の方法は、公開前に必ず双方で確認します。',
 				],
 			},
 			pathwayB: {
-				eyebrow: '道すじ B · ご自身の作品・企画について話す',
+				eyebrow: '道すじ B · オリジナル作品の相談',
 				title: 'オリジナル作品や将来の出版相談',
-				body: 'ご自身で描かれた漫画、小説、企画案などについて、将来の出版や共同発表の可能性を相談したい場合も歓迎しています。お送りいただくのは公開URL・紹介文のみとし、作品ファイル自体のアップロード窓口は設けていません。',
+				body: 'ご自身の漫画、小説、映像企画などについて、将来の出版や共同発表の可能性を相談したい場合も歓迎しています。公開URLと概要のみで十分です。',
 				points: [
-					'著作権はすべて制作者ご本人に留保されます。',
-					'自己紹介やリンクの共有によって、著作権の譲渡や出版権の許諾が生じることはありません。',
+					'著作権は制作者本人に帰属し、紹介によって権利が譲渡されることはありません。',
 					'実際の公開・出版や協働を行う場合は、必ず事前に別途書面による合意を取り交わします。',
 				],
 			},
 			localizationEyebrow: '日英の言葉と文化をつなぐこと',
 			localizationHeading: '直訳ではなく、それぞれの文化で自然に息づく言葉へ。',
 			localizationBody:
-				'Petalwakeは日本語と英語の両方で物語を届けています。そのため、日本語から英語、英語から日本語への翻訳やカルチャライズ（文脈の調整）、漫画の写植・ニュアンスの推敲に力を貸してくださる方とのご縁をとりわけ大切にしています。言葉の「間」や余白、文化的な自然さを一緒に整えてくださる方がいらっしゃれば、ぜひお声がけください。',
+				'日英両言語で作品を届けるにあたり、日本語 ↔ 英語の翻訳やカルチャライズ、漫画の写植など、それぞれの文化で自然に息づく表現を一緒に整えてくださる方とのご縁を大切にしています。',
 			approachHeading: 'コラボレーションに対する私たちの考え方',
 			approachParagraphs: [
-				'Petalwake Studiosは、キリスト教の信仰を土台とする独立系クリエイティブスタジオです。',
-				'私たちの信仰は、スタジオが大切にする価値観や創作への姿勢、そして物語づくりのあり方に影響を与えています。',
-				'私たちは、さまざまな背景や考え方を持つアーティスト、作家、クリエイターの皆さまとの出会いを歓迎しています。',
-				'コラボレーションにあたり、私たちと同じ宗教的信念を持つ必要はありません。',
-				'一方で、お互いを尊重すること、創作に誠実に向き合うこと、そしてスタジオの芸術的な方向性を理解し、尊重していただくことを大切にしています。',
-				'異なる視点や経験からも、心に残る物語は生まれると私たちは信じています。',
-				'そして、創作を通じて築かれる人と人とのつながりも大切にしています。',
+				'Petalwake Studiosはキリスト教の信仰を土台としており、その価値観が創作への姿勢や物語づくりに息づいています。',
+				'コラボレーションにあたり同じ信仰を持つ必要はなく、さまざまな背景や視点を持つクリエイターとの出会いを歓迎しています。',
+				'互いに尊重し合い、創作に誠実に向き合う姿勢を大切にしながら、人と人とのつながりから心に残る物語が生まれることを願っています。',
 			],
-			submissionHeading: '作品のご紹介について',
+			submissionHeading: '作品のご紹介と審査について',
 			submissionSubheading: 'あなたの物語を聞かせてください',
 			submissionParagraphs: [
-				'Petalwake Studiosでは、創作を通じたコラボレーションに関心をお持ちの作家、アーティスト、クリエイターの皆さまからのお問い合わせを歓迎しています。',
-				'まずは、コラボレーションのお問い合わせフォームから、簡単な自己紹介と作品の概要をお知らせください。',
-				'最初の段階で、原稿の全文や大量のポートフォリオ資料をお送りいただく必要はありません。',
-				'お互いに協力の可能性を探っていけそうな場合には、追加資料の共有方法についてこちらからご案内いたします。',
-				'作品に関する権利は、引き続きそれぞれの制作者に帰属します。',
-				'お問い合わせいただいたことによって、作品の審査やコラボレーションの実施が保証されるものではありません。',
+				'まずは下のフォームから簡単な自己紹介をお送りください。履歴書や完成原稿の全文を最初から用意していただく必要はありません。',
+				'いただいた内容は一件ずつ丁寧に拝見し、互いに協力の可能性を探れそうな場合はこちらからご連絡します。なお、送信によって審査・返信・協働・出版が保証されるものではありません。',
 			],
 			guideOneEyebrow: 'ご連絡にあたって',
 			guideOneTitle: '気軽な自己紹介から',
 			guideOneBody:
-				'履歴書や形式ばった職務経歴書は不要です。現在つくっているものや好きな表現、ご自身の制作ペースについて、気軽にお聞かせください。',
+				'形式ばった職務経歴書は不要です。現在つくっているものや好きな表現、ご自身の制作ペースについて、ありのままにお聞かせください。',
 			guideTwoEyebrow: 'ご注意ください',
 			guideTwoTitle: '一般的な感想は「手紙」へ',
 			guideTwoList: [
 				'作品の感想や人生・信仰に関するお便りは「手紙」ページよりお送りください。',
-				'制作プロセスとAIの役割については「制作について」ページに明記しています。',
-				'本フォームではファイル添付を受け付けていません。公開WebサイトやSNSのリンク（URL）をご共有ください。',
+				'制作プロセスとツールの役割については「制作について」ページに明記しています。',
+				'本フォームではファイル添付を受け付けていません。公開済みのWebサイトやSNSのURLをご共有ください。',
 			],
 			lettersLinkLabel: '「手紙」ページへ',
 			processLinkLabel: '「制作について」を見る',
 			formEyebrow: '自己紹介フォーム · CREATE WITH US',
 			formHeading: '自己紹介を送る',
 			formIntro:
-				'お送りいただいた内容はPetalwakeの受信ボックスに届き、人が目を通します。原則として18歳以上の方を対象としています。',
+				'お送りいただいた内容はPetalwakeの受信ボックスに届き、担当者が一件ずつ拝見します。原則として18歳以上の方を対象としています。',
 			noscript:
 				'フォームの送信にはJavaScriptとセキュリティ確認（Cloudflare Turnstile）が必要です。',
+			errorSummaryHeading: '入力内容をご確認ください',
+			sectionAboutHeading: '基本情報と連絡方法',
+			sectionCreativeHeading: '創作分野とコラボレーション',
+			requiredBadge: '（必須）',
+			optionalBadge: '（任意）',
 			nameLabel: 'お名前・活動名',
-			nameBadge: '（必須）',
 			namePlaceholder: 'お名前またはペンネーム',
 			emailLabel: 'メールアドレス',
-			emailBadge: '（必須）',
 			emailPlaceholder: 'you@domain.com',
+			countryLabel: '現在お住まいの国',
+			countryPlaceholder: '国名または国コードで検索…',
+			countryHint: '現在の居住国をお選びください（国籍・市民権をお尋ねするものではありません）。',
+			primaryLanguageLabel: '主な使用言語',
+			primaryLanguagePlaceholder: '言語を検索…',
+			additionalLanguagesLabel: 'その他の使用可能な言語',
+			additionalLanguagesHint: '複数追加できます（主な使用言語との重複はできません）。',
+			addLanguageButton: '＋ 言語を追加する',
 			preferredLanguageLabel: 'やり取りを希望する言語',
-			interestLabel: '関心のある分野・関わり方',
-			interestPlaceholder: '分野をお選びください',
-			languagesLabel: '使用できる言語',
-			languagesBadge: '（任意）',
-			languagesPlaceholder: '例：日本語（母語）、英語（日常・読解）',
+			preferredLanguageOtherLabel: 'ご希望の言語をご記入ください',
+			preferredLanguageOtherPlaceholder: '例：韓国語、スペイン語など',
+			timezoneLabel: 'タイムゾーン',
+			timezonePlaceholder: '都市名またはUTC等で検索（例：Asia/Tokyo）…',
+			timezoneHint: '任意です。居住国から自動判定せず、ご希望に合わせて手動でお選びいただけます。',
+			communicationMethodLabel: '希望する連絡方法',
+			communicationMethodPlaceholder: '選択しない（任意）',
+			interestLabel: '関心のある創作分野（複数選択可）',
+			collaborationTypeLabel: '希望するコラボレーションの形',
+			collaborationTypePlaceholder: '選択してください',
+			availabilityLabel: '現在の対応可能時期',
+			availabilityPlaceholder: '選択しない（任意）',
 			portfolioLabel: '作品サイト・SNS・ポートフォリオ等のURL',
-			portfolioBadge: '（任意・公開リンクのみ）',
 			portfolioPlaceholder: 'https://...',
 			portfolioHint: 'ファイルのアップロードは行いません。公開済みの作品リンクがあればご記入ください。',
 			messageLabel: '制作しているもの・関心のある関わり方',
 			messagePlaceholder:
 				'これまでに制作された作品のこと、大切にしている表現、どのような形で関わることに関心があるかなどを、無理のない長さでお書きください（20文字以上）。',
+			ipNoticeHeading: '知的財産権およびお問い合わせの取り扱いについて',
+			ipNoticePoints: [
+				'オリジナル作品の著作権およびすべての知的財産権は、引き続き制作者ご本人に帰属します。',
+				'お問い合わせやリンクの共有によって、権利の譲渡・使用許諾・契約・雇用関係が生じることはありません。',
+				'送信によって審査・返信・協働・出版が保証されるものではありません。',
+				'事前に書面による適切な合意を取り交わすまでは、未公開の機密資料や秘匿すべき原稿をお送りにならないでください。',
+			],
 			acknowledgmentLabel:
-				'別段の明示的な書面合意がない限り、現在のPetalwakeとの協働は無償・任意参加であること、また自己紹介や作品リンクの共有によって著作権の譲渡・使用許諾・雇用関係が生じるものではないことを確認しました。',
+				'明示的な書面合意がない限り現在の協働は無償・任意参加であること、また送信によって権利の譲渡や雇用契約が生じないことを確認しました。',
+			privacyAcknowledgmentLabel:
+				'プライバシーポリシーの内容を確認し、送信した情報がお問い合わせの確認・連絡のために処理されることに同意します。',
 			honeypotLabel: 'この欄は空欄のままにしてください',
 			turnstileNotConfigured:
 				'このビルドではセキュリティ確認が未設定のため、送信できません。',
 			retryTurnstile: 'セキュリティ確認を再読み込み',
-			privacyPrefix: 'お送りいただいた情報（作品リンクや自己紹介内容を含みます）の取り扱いは',
+			privacyPrefix: '送信内容は',
 			privacyLink: 'プライバシーポリシー',
 			privacySuffix:
-				'および下の「協働・応募に関する条件」に従います。制作途中の非公開作品や自己紹介内容を、同意なく生成AIの学習に用いることはありません。',
+				'および下の「協働・応募に関する条件」に従って取り扱われます。非公開の構想や自己紹介内容を、同意なく生成AIの学習に用いることはありません。',
 			submitButton: '自己紹介を送る',
+			clearButtonLabel: '選択をクリア',
+			toggleListLabel: '一覧を開く',
 			successEyebrow: '送信完了',
-			successHeading: '自己紹介をお送りいただき、ありがとうございます。',
+			successHeading: '自己紹介を受け付けました。',
 			successBody:
-				'いただいたメッセージとリンクは、Petalwakeにて大切に拝見いたします。すべての提案にお応えできるわけではありませんが、丁寧にお読みします。',
+				'ご関心をお寄せいただきありがとうございます。いただいた内容は一件ずつ大切に拝見いたします。なお、すべてのメッセージへの返信や協働のお約束はいたしかねますので、あらかじめご了承ください。',
 			successHome: 'ホームへ戻る',
 			successWork: '作品を見る',
 			successProcess: '制作について',
@@ -139,40 +164,40 @@ const copy = locale === 'ja'
 				'互いに安心して創作の話ができるよう、Petalwake Studiosへ自己紹介や作品リンクをお送りいただく際の基本方針をまとめています。',
 			termsItems: [
 				{
-					title: '1. 原則として無償・任意参加（有償契約の勧誘ではありません）',
-					body: '事前の書面等で明示的に有償と合意された場合を除き、現在の協働は任意かつ無償での参加となります。有給雇用、給与、業務委託報酬を保証・約束するものではありません。',
+					title: '1. 原則として無償・任意参加',
+					body: '事前の書面合意がない限り、現在の協働は任意・無償の参加となります。雇用や報酬を約束するものではありません。',
 				},
 				{
-					title: '2. 雇用・代理・パートナーシップ関係の不存在',
-					body: 'このフォームからの送信または連絡のやり取りによって、Petalwake Studiosとの間に雇用関係、労働契約、業務委託関係、組合・代理店関係が生じることはありません。',
+					title: '2. 雇用・代理関係の不存在',
+					body: 'このフォームからの送信や対話によって、雇用契約、業務委託、パートナーシップ関係が生じることはありません。',
 				},
 				{
-					title: '3. 著作権は制作者本人に帰属します',
-					body: 'リンク等で共有されたオリジナル作品の著作権および一切の知的財産権は、制作者ご本人に留保されます。自己紹介の送信によって、Petalwakeへ著作権が譲渡されたり、使用許諾・出版権が付与されたりすることはありません。',
+					title: '3. 著作権は制作者本人に帰属',
+					body: '共有された作品の著作権・知的財産権はすべて制作者ご本人に帰属し、送信によって権利や使用許諾が移転することはありません。',
 				},
 				{
-					title: '4. 実際の協働・公開には書面による事前合意が必要',
-					body: '将来的に特定の企画への参加やオリジナル作品の公開・出版を進める場合には、着手および公開の前に、役割・権利・クレジット・報酬の有無などを定めた別途の書面合意を取り交わします。',
+					title: '4. 協働・公開には書面合意が必要',
+					body: '具体的な制作参加や出版・公開を進める場合は、着手前に役割・権利・クレジット・条件を定めた別途の書面合意を交わします。',
 				},
 				{
 					title: '5. 審査・採用・返信義務の不存在',
-					body: 'すべてのメッセージは大切に読みますが、小規模な個人プロジェクトという性質上、企画の採用・公開や具体的な共同制作の実施を保証するものではありません。',
+					body: 'すべての連絡を拝見しますが、採用・公開・協働の実施や特定の返信期限を保証するものではありません。',
 				},
 				{
 					title: '6. 機密保持・NDAの不存在',
-					body: '別途書面で秘密保持契約（NDA）を締結しない限り、このフォームを通じて送信された内容に秘密保持義務は発生しません。未公開の機密情報や第三者の権利を侵害する内容は送付しないでください。',
+					body: '別途書面でNDAを締結しない限り秘密保持義務は生じません。未公開の機密情報は送付しないでください。',
 				},
 				{
 					title: '7. クレジットと外部リンク',
-					body: '共作や参加が実現した場合のクレジット表記は公開前に明示的に確認します。また、ご記入いただいた外部サイトのURLは第三者サービスの規約のもとで運営されており、Petalwakeは外部サイトの管理責任を負いません。',
+					body: '協働作品のクレジット表記は公開前に双方で確認します。外部URLは各サービス提供元の規約に従います。',
 				},
 				{
 					title: '8. 生成AIへの学習利用を行いません',
-					body: 'お送りいただいた自己紹介文、連絡先、リンク先の作品、未公開の原稿やアイデアを、制作者ご本人の明確な事前同意なく生成AIモデルの学習データとして使用することはありません。',
+					body: 'お送りいただいた内容・リンク先作品・未公開の構想を、ご本人の明示的な同意なく生成AIの学習に用いることはありません。',
 				},
 				{
 					title: '9. 対象年齢と適格性',
-					body: '本窓口は原則として18歳以上で、ご自身のオリジナル作品または紹介リンクを共有する正当な権限をお持ちの方を対象としています。',
+					body: '本窓口は原則として18歳以上で、ご自身の作品や公開リンクを共有する正当な権限をお持ちの方を対象としています。',
 				},
 			],
 	  }
@@ -181,91 +206,114 @@ const copy = locale === 'ja'
 			title: 'Create With Petalwake',
 			jaSub: 'Petalwakeとつくる — 独立系クリエイターとの創作の対話。',
 			introOne:
-				'Petalwake Studios is an independent, Christian-founded creative studio growing toward both a creative hub for original stories, manga, film, and art and a space for sincere conversations about beauty, grief, longing, purpose, and hope. We want to meet independent creators who connect with that larger vision—manga artists, illustrators, animators, filmmakers, writers, composers, designers, letterers, Japanese ↔ English translators, and other independent creators.',
+				'Petalwake Studios is an independent, Christian-founded creative studio cultivating original stories, manga, film, animation, and art in English and Japanese. We hope to meet independent creators who resonate with sincere storytelling about beauty, grief, longing, purpose, and hope.',
 			introTwo:
-				'Some of our current projects became visible before a wider creative circle existed because AI-assisted tools allowed us to prototype and share them early. In that sense, the work on this site is also an open creative invitation to people who look at it and think: “I understand what you’re trying to make. I’d like to be part of where this goes.” Whether you are interested in shaping an upcoming project, helping with lettering or bilingual localization, discussing an original work, or simply introducing what you make, we would be glad to hear from you.',
+				'Some of our early projects were prototyped with AI-assisted tools before a wider creative circle existed, serving in part as an open invitation to collaborators who see what we are building and want to help shape where it goes. Whether you are interested in an upcoming project or introducing your own original work, we would be glad to hear from you.',
 			noticeEyebrow: 'Important notice before writing',
 			noticeHeading: 'Current collaboration opportunities are voluntary and unpaid unless explicitly agreed otherwise.',
 			noticeBody:
-				'Petalwake Studios is currently a small, non-commercial independent creative project rather than an employer or studio agency. Because of that stage, collaboration is generally voluntary and unpaid unless another arrangement is explicitly agreed in writing beforehand. There is no expectation of ongoing hours or obligation—only sincere creative conversation if something mutually fits.',
+				'Petalwake Studios is currently a small, pre-revenue independent creative project rather than an employer or studio agency. Unless another arrangement is explicitly agreed in writing beforehand, collaboration is voluntary and unpaid, with no expectation of ongoing hours or obligation.',
 			pathwayA: {
 				eyebrow: 'Pathway A · Petalwake Projects',
 				title: 'Contributing to a Petalwake project',
-				body: 'Collaborate on shaping an upcoming manga chapter, illustration, animated piece, film, written work, score, design, or bilingual localization effort alongside Petalwake.',
+				body: 'Collaborate on manga, illustration, animation, film, writing, music, voice acting, editing, or bilingual localization alongside Petalwake.',
 				points: [
 					'Scope and pacing are discussed openly before anything begins.',
-					'No expectation of unpaid ongoing quotas or open-ended commitment.',
+					'No expectation of fixed hours or open-ended commitment.',
 					'Credit and attribution are confirmed clearly with you before release.',
 				],
 			},
 			pathwayB: {
 				eyebrow: 'Pathway B · Original Creator-Owned Work',
 				title: 'Sharing original work or future publication ideas',
-				body: 'If you create original manga, stories, or visual projects and would like to talk about possible future publication or creative partnership under Petalwake, you can introduce your work with links—no file uploads required.',
+				body: 'If you create original manga, stories, or visual projects and want to discuss possible future publication or creative partnership, you can introduce your work with public links.',
 				points: [
-					'You retain 100% of the copyright in your original work.',
-					'Sending an introduction does not grant Petalwake a license or publication right.',
+					'You retain 100% of the copyright in your original work—sending an introduction grants zero license or publication rights.',
 					'Any future publication or creative partnership requires a separate written agreement first.',
 				],
 			},
 			localizationEyebrow: 'Bilingual Care · Japanese ↔ English',
 			localizationHeading: 'Language and cultural localization beyond literal translation.',
 			localizationBody:
-				'Because Petalwake publishes in both English and Japanese, we especially value people who understand the nuance, cadence, and cultural context of both languages—including Japanese ↔ English translation, dialogue polish, and manga lettering so stories read naturally in each language.',
+				'Publishing in both English and Japanese means we especially value collaborators who understand the nuance and cultural cadence of both languages—including Japanese ↔ English translation, dialogue polish, and manga lettering.',
 			approachHeading: 'Our Approach to Collaboration',
 			approachParagraphs: [
-				'Petalwake Studios is an independent creative studio rooted in Christian faith. Our beliefs guide our values, creative philosophy, and approach to storytelling.',
-				"We welcome artists, writers, and creators from all backgrounds. Sharing our religious beliefs is not a requirement for collaboration, but mutual respect, creative integrity, and openness to the studio's artistic direction are important to us.",
-				'We believe meaningful stories can emerge from different perspectives, and we value the relationships formed along the way.',
+				'Petalwake Studios is rooted in Christian faith, which shapes our values and approach to storytelling.',
+				'We welcome creators from all backgrounds. Sharing our religious beliefs is not required, though mutual respect, creative integrity, and openness to the studio’s direction matter to us.',
+				'We believe meaningful stories grow from diverse perspectives and sincere relationships formed along the way.',
 			],
-			submissionHeading: 'Submitting Your Work',
-			submissionSubheading: "Have a story you'd like to share?",
+			submissionHeading: 'How Inquiries Are Reviewed',
+			submissionSubheading: "Have a story or craft you'd like to share?",
 			submissionParagraphs: [
-				'We welcome inquiries from independent writers, artists, and storytellers interested in exploring creative collaboration with Petalwake Studios.',
-				'To begin, please introduce yourself and share a brief overview of your project through our collaboration inquiry form.',
-				"There's no need to submit a complete manuscript or extensive portfolio initially. If we believe there may be an opportunity to explore your project together, we'll reach out with information about sharing additional materials.",
-				'All creative works remain the property of their respective creators. Submitting an inquiry does not guarantee a review or collaboration.',
+				'Introduce yourself through the form below—no complete manuscript or formal portfolio is needed upfront. Each inquiry is read individually, and if there seems to be a mutual fit, we will reach out about next steps.',
+				'Submitting an inquiry does not establish a contract or guarantee a review, response, collaboration, or publication.',
 			],
 			guideOneEyebrow: 'No formal resume needed',
 			guideOneTitle: 'A straightforward introduction',
 			guideOneBody:
-				'You do not need a polished cover letter or corporate CV. Tell us a little about what you make, the kinds of stories you love, and what kind of creative exchange sounds meaningful to you.',
+				'You do not need a polished cover letter or corporate CV. Tell us a little about what you make, the kinds of stories you love, and how you hope to collaborate.',
 			guideTwoEyebrow: 'Helpful boundaries',
 			guideTwoTitle: 'Links only—and separate from Letters',
 			guideTwoList: [
 				'Reader reflections, personal encouragement, or faith questions belong on Letters rather than here.',
 				'See Creative Process for how Petalwake approaches production and tools across the catalog.',
-				'This form accepts links to existing websites or profiles rather than file uploads or manuscripts.',
+				'This form accepts links to existing websites or profiles rather than file uploads or confidential manuscripts.',
 			],
 			lettersLinkLabel: 'Visit Letters',
 			processLinkLabel: 'Read Creative Process',
 			formEyebrow: 'Introduction Form · Create With Petalwake',
 			formHeading: 'Introduce yourself',
 			formIntro:
-				'Introductions arrive privately in Petalwake’s studio inbox and are read personally. Intended for adults (18+).',
+				'Introductions arrive privately in Petalwake’s studio inbox and are reviewed individually. Intended for adults (18+).',
 			noscript:
 				'JavaScript and Cloudflare Turnstile security verification are required to submit this introduction form.',
-			nameLabel: 'Name or creative handle',
-			nameBadge: '(Required)',
+			errorSummaryHeading: 'Please review the highlighted fields',
+			sectionAboutHeading: 'Personal & Communication Information',
+			sectionCreativeHeading: 'Creative Collaboration',
+			requiredBadge: '(Required)',
+			optionalBadge: '(Optional)',
+			nameLabel: 'Name or professional name',
 			namePlaceholder: 'Your name or pen name',
 			emailLabel: 'Email address',
-			emailBadge: '(Required for reply)',
 			emailPlaceholder: 'you@domain.com',
-			preferredLanguageLabel: 'Preferred language for replies',
-			interestLabel: 'Area of interest',
-			interestPlaceholder: 'Choose an area of interest',
-			languagesLabel: 'Languages you work in',
-			languagesBadge: '(Optional)',
-			languagesPlaceholder: 'e.g., Japanese (native), English (fluent)',
+			countryLabel: 'Current country of residence',
+			countryPlaceholder: 'Search country or code…',
+			countryHint: 'Where you currently reside (we do not ask for nationality or citizenship).',
+			primaryLanguageLabel: 'Primary language',
+			primaryLanguagePlaceholder: 'Search language…',
+			additionalLanguagesLabel: 'Additional languages spoken',
+			additionalLanguagesHint: 'Add any additional languages and proficiency levels (duplicates are prevented).',
+			addLanguageButton: '+ Add language',
+			preferredLanguageLabel: 'Preferred collaboration language',
+			preferredLanguageOtherLabel: 'Please specify preferred language',
+			preferredLanguageOtherPlaceholder: 'e.g., Korean, Spanish, French',
+			timezoneLabel: 'Time zone',
+			timezonePlaceholder: 'Search city or UTC (e.g., America/Chicago)…',
+			timezoneHint: 'Optional manual selection—never assumed from your country.',
+			communicationMethodLabel: 'Preferred communication method',
+			communicationMethodPlaceholder: 'No preference (optional)',
+			interestLabel: 'Creative disciplines (select all that apply)',
+			collaborationTypeLabel: 'Collaboration type',
+			collaborationTypePlaceholder: 'Choose collaboration type',
+			availabilityLabel: 'Current availability',
+			availabilityPlaceholder: 'Select availability (optional)',
 			portfolioLabel: 'Portfolio, website, or social link',
-			portfolioBadge: '(Optional · public URL only)',
 			portfolioPlaceholder: 'https://...',
-			portfolioHint: 'Please share an external link rather than uploading files or sending private attachments.',
+			portfolioHint: 'Please share an external public link rather than uploading files or sending private attachments.',
 			messageLabel: 'What you make & how you might like to collaborate',
 			messagePlaceholder:
 				'Share a short note about what you create, any context around your link, and what kind of collaboration or conversation interests you (at least 20 characters).',
+			ipNoticeHeading: 'Intellectual Property & Submission Notice',
+			ipNoticePoints: [
+				'You retain full ownership and copyright of your original creative work.',
+				'Submitting an inquiry does not transfer IP rights or establish a contract.',
+				'Submission does not guarantee review, a response, collaboration, or publication.',
+				'Please avoid sending confidential or proprietary material before an appropriate written agreement is in place.',
+			],
 			acknowledgmentLabel:
-				'I understand that unless explicitly agreed otherwise in writing, collaboration opportunities with Petalwake Studios are currently voluntary and unpaid, and sharing an introduction or link does not transfer copyright or create employment.',
+				'I understand that current collaboration opportunities are voluntary and unpaid unless explicitly agreed otherwise in writing, and that submitting an introduction does not transfer IP or create employment.',
+			privacyAcknowledgmentLabel:
+				'I have read and acknowledge the Privacy Policy regarding how my collaboration inquiry is processed.',
 			honeypotLabel: 'Leave this blank',
 			turnstileNotConfigured:
 				'The security check is not configured in this build. Submissions cannot be completed until it is configured.',
@@ -275,10 +323,12 @@ const copy = locale === 'ja'
 			privacySuffix:
 				' and the Collaboration Terms below. Petalwake does not use your introduction, portfolio links, or unpublished work to train generative AI models.',
 			submitButton: 'Send introduction',
+			clearButtonLabel: 'Clear selection',
+			toggleListLabel: 'Toggle list',
 			successEyebrow: 'Introduction received',
-			successHeading: 'Thank you for introducing yourself.',
+			successHeading: 'Your introduction has been received.',
 			successBody:
-				'We have received your note in our studio inbox and will read it carefully alongside any links you shared.',
+				'Thank you for your interest in creating with Petalwake Studios. Inquiries are reviewed individually; please note that a response or collaboration is not guaranteed.',
 			successHome: 'Return to Petalwake',
 			successWork: 'Explore Films',
 			successProcess: 'Read Creative Process',
@@ -289,39 +339,39 @@ const copy = locale === 'ja'
 			termsItems: [
 				{
 					title: '1. Voluntary and unpaid by default',
-					body: 'Collaboration opportunities are currently voluntary and unpaid unless explicitly agreed otherwise in writing beforehand. This page is not a job posting or offer of paid employment.',
+					body: 'Current collaboration opportunities are voluntary and unpaid unless explicitly agreed otherwise in writing beforehand. This page is not a job posting or offer of employment.',
 				},
 				{
 					title: '2. No employment or agency relationship',
-					body: 'Sending an introduction or discussing ideas does not create employment, freelance contracting, partnership, or fiduciary obligations between you and Petalwake Studios.',
+					body: 'Submitting an introduction or discussing ideas does not create employment, contracting, partnership, or fiduciary obligations.',
 				},
 				{
 					title: '3. You retain 100% of your copyright',
-					body: 'Creators retain full ownership and copyright in any original works or portfolio links shared. Introducing yourself grants Petalwake zero ownership, publication rights, or implied licenses.',
+					body: 'You retain full ownership and copyright in all original work and links shared. Submitting an inquiry grants Petalwake zero rights or licenses.',
 				},
 				{
 					title: '4. Separate written agreement required later',
-					body: 'Before any collaborator contribution, credit arrangement, or publication of creator-owned work moves forward, both parties must confirm terms in a separate written agreement.',
+					body: 'Any future contribution, credit arrangement, or publication of creator-owned work requires a separate written agreement signed before work begins.',
 				},
 				{
-					title: '5. No obligation or guarantee of publication',
-					body: 'Petalwake reads introductions thoughtfully, but we cannot guarantee a response time, creative fit, commission, or publication opportunity, and may already be exploring similar themes independently.',
+					title: '5. No obligation or guarantee',
+					body: 'While we read inquiries individually, we cannot guarantee a response, review, commission, or publication, and may already be exploring similar themes.',
 				},
 				{
 					title: '6. Not confidential / no implied NDA',
-					body: 'Do not include trade secrets or confidential material requiring a non-disclosure agreement. Unless a separate written NDA is signed, introductions are treated as non-confidential initial notes.',
+					body: 'Do not send trade secrets or confidential material. Unless a separate written NDA is signed, introductions are treated as non-confidential.',
 				},
 				{
 					title: '7. Credit and external links',
-					body: 'Appropriate creator credit is always agreed in advance for collaborative releases. Portfolio or social links point to independent third-party websites governed by their own policies.',
+					body: 'Creator credit is confirmed in advance for collaborative releases. External links remain governed by their own third-party policies.',
 				},
 				{
 					title: '8. No AI ingestion or model training',
-					body: 'Petalwake Studios does not ingest or submit collaborator introductions, private correspondence, portfolio links, or unpublished creative material for external generative AI model training without separate explicit consent.',
+					body: 'Petalwake does not use your introduction, links, or unpublished material for generative AI model training without explicit prior consent.',
 				},
 				{
 					title: '9. Adults (18+) & capacity to share',
-					body: 'This pathway is intended for adults (18+) sharing their own creative work or links they have clear permission to share.',
+					body: 'This form is intended for adults (18+) sharing their own work or links they have clear permission to share.',
 				},
 			],
 	  };
@@ -452,114 +502,375 @@ const copy = locale === 'ja'
 					<input type="hidden" name="submissionType" value="collaborate" />
 					<input type="hidden" name="sourcePath" value={sourcePath} />
 
-					<div class="contact-form__row">
-						<label>
-							<span>
-								{copy.nameLabel} <small class="contact-form__badge">{copy.nameBadge}</small>
-							</span>
-							<input
-								type="text"
-								name="name"
-								autocomplete="name"
-								required
-								maxlength="120"
-								aria-describedby="collaborate-error-name"
-								placeholder={copy.namePlaceholder}
-							/>
-							<span id="collaborate-error-name" class="contact-form__field-error" role="alert" hidden></span>
-						</label>
-
-						<label>
-							<span>
-								{copy.emailLabel} <small class="contact-form__badge">{copy.emailBadge}</small>
-							</span>
-							<input
-								type="email"
-								name="email"
-								autocomplete="email"
-								required
-								maxlength="254"
-								aria-describedby="collaborate-error-email"
-								placeholder={copy.emailPlaceholder}
-							/>
-							<span id="collaborate-error-email" class="contact-form__field-error" role="alert" hidden></span>
-						</label>
+					<div
+						id="collaborate-error-summary"
+						class="collaborate-error-summary"
+						role="alert"
+						tabindex="-1"
+						hidden
+					>
+						<p class="collaborate-error-summary__title">{copy.errorSummaryHeading}</p>
+						<ul id="collaborate-error-summary-list"></ul>
 					</div>
 
-					<div class="contact-form__row">
-						<label>
-							<span>{copy.interestLabel}</span>
-							<select name="interestArea" required aria-describedby="collaborate-error-interestArea">
-								<option value="">{copy.interestPlaceholder}</option>
-								{COLLABORATION_INTEREST_AREAS.map((area) => (
-									<option value={area}>{collaborationInterestLabels[locale][area]}</option>
-								))}
-							</select>
-							<span id="collaborate-error-interestArea" class="contact-form__field-error" role="alert" hidden></span>
-						</label>
+					<fieldset class="contact-form__fieldset collaborate-fieldset">
+						<legend>{copy.sectionAboutHeading}</legend>
 
-						<label>
-							<span>{copy.preferredLanguageLabel}</span>
-							<select name="preferredLanguage">
-								{PREFERRED_LANGUAGES.map((lang) => (
-									<option value={lang} selected={lang === locale}>
-										{preferredLanguageLabels[locale][lang]}
-									</option>
-								))}
-							</select>
-						</label>
-					</div>
+						<div class="contact-form__row">
+							<label for="collaborate-name">
+								<span>
+									{copy.nameLabel} <small class="contact-form__badge">{copy.requiredBadge}</small>
+								</span>
+								<input
+									id="collaborate-name"
+									type="text"
+									name="name"
+									autocomplete="name"
+									required
+									maxlength="120"
+									aria-describedby="collaborate-error-name"
+									placeholder={copy.namePlaceholder}
+								/>
+								<span id="collaborate-error-name" class="contact-form__field-error" role="alert" hidden></span>
+							</label>
 
-					<div class="contact-form__row">
-						<label>
+							<label for="collaborate-email">
+								<span>
+									{copy.emailLabel} <small class="contact-form__badge">{copy.requiredBadge}</small>
+								</span>
+								<input
+									id="collaborate-email"
+									type="email"
+									name="email"
+									autocomplete="email"
+									required
+									maxlength="254"
+									aria-describedby="collaborate-error-email"
+									placeholder={copy.emailPlaceholder}
+								/>
+								<span id="collaborate-error-email" class="contact-form__field-error" role="alert" hidden></span>
+							</label>
+						</div>
+
+						<div class="contact-form__row">
+							<div class="contact-form__field">
+								<label for="collaborate-country-input">
+									<span>
+										{copy.countryLabel} <small class="contact-form__badge">{copy.requiredBadge}</small>
+									</span>
+								</label>
+								<div class="collaborate-combobox" data-combobox="country">
+									<input type="hidden" name="country" value="" />
+									<div class="collaborate-combobox__control">
+										<input
+											id="collaborate-country-input"
+											type="text"
+											role="combobox"
+											aria-autocomplete="list"
+											aria-expanded="false"
+											aria-controls="collaborate-country-listbox"
+											aria-describedby="collaborate-country-hint collaborate-error-country"
+											aria-required="true"
+											autocomplete="off"
+											placeholder={copy.countryPlaceholder}
+										/>
+										<button
+											type="button"
+											class="collaborate-combobox__toggle"
+											data-combobox-toggle
+											aria-label={copy.toggleListLabel}
+										>
+											▾
+										</button>
+									</div>
+									<ul
+										id="collaborate-country-listbox"
+										class="collaborate-combobox__listbox"
+										role="listbox"
+										hidden
+									></ul>
+								</div>
+								<span id="collaborate-country-hint" class="collaborate-field-hint">{copy.countryHint}</span>
+								<span id="collaborate-error-country" class="contact-form__field-error" role="alert" hidden></span>
+							</div>
+
+							<div class="contact-form__field">
+								<label for="collaborate-primary-language-input">
+									<span>
+										{copy.primaryLanguageLabel} <small class="contact-form__badge">{copy.requiredBadge}</small>
+									</span>
+								</label>
+								<div class="collaborate-combobox" data-combobox="primaryLanguage">
+									<input type="hidden" name="primaryLanguage" value="" />
+									<div class="collaborate-combobox__control">
+										<input
+											id="collaborate-primary-language-input"
+											type="text"
+											role="combobox"
+											aria-autocomplete="list"
+											aria-expanded="false"
+											aria-controls="collaborate-primary-language-listbox"
+											aria-describedby="collaborate-error-primaryLanguage"
+											aria-required="true"
+											autocomplete="off"
+											placeholder={copy.primaryLanguagePlaceholder}
+										/>
+										<button
+											type="button"
+											class="collaborate-combobox__toggle"
+											data-combobox-toggle
+											aria-label={copy.toggleListLabel}
+										>
+											▾
+										</button>
+									</div>
+									<ul
+										id="collaborate-primary-language-listbox"
+										class="collaborate-combobox__listbox"
+										role="listbox"
+										hidden
+									></ul>
+								</div>
+								<span id="collaborate-error-primaryLanguage" class="contact-form__field-error" role="alert" hidden></span>
+							</div>
+						</div>
+
+						<div class="contact-form__field collaborate-additional-langs">
+							<span class="collaborate-field-label">
+								{copy.additionalLanguagesLabel} <small class="contact-form__badge">{copy.optionalBadge}</small>
+							</span>
+							<p class="collaborate-field-hint">{copy.additionalLanguagesHint}</p>
+							<div class="collaborate-additional-langs__list" data-additional-languages-list></div>
+							<div>
+								<button
+									type="button"
+									class="collaborate-add-lang-btn"
+									data-add-language-button
+								>
+									{copy.addLanguageButton}
+								</button>
+							</div>
+							<span id="collaborate-error-additionalLanguages" class="contact-form__field-error" role="alert" hidden></span>
+						</div>
+
+						<div class="contact-form__row">
+							<label for="collaborate-preferred-language">
+								<span>
+									{copy.preferredLanguageLabel} <small class="contact-form__badge">{copy.requiredBadge}</small>
+								</span>
+								<select
+									id="collaborate-preferred-language"
+									name="preferredLanguage"
+									required
+									aria-describedby="collaborate-error-preferredLanguage"
+								>
+									{COLLABORATION_PREFERRED_LANGUAGES.map((lang) => (
+										<option value={lang} selected={lang === locale}>
+											{collaborationPreferredLanguageLabels[locale][lang]}
+										</option>
+									))}
+								</select>
+								<span id="collaborate-error-preferredLanguage" class="contact-form__field-error" role="alert" hidden></span>
+							</label>
+
+							<label for="collaborate-communication-method">
+								<span>
+									{copy.communicationMethodLabel} <small class="contact-form__badge">{copy.optionalBadge}</small>
+								</span>
+								<select
+									id="collaborate-communication-method"
+									name="communicationMethod"
+									aria-describedby="collaborate-error-communicationMethod"
+								>
+									<option value="">{copy.communicationMethodPlaceholder}</option>
+									{COMMUNICATION_METHODS.map((method) => (
+										<option value={method}>{communicationMethodLabels[locale][method]}</option>
+									))}
+								</select>
+								<span id="collaborate-error-communicationMethod" class="contact-form__field-error" role="alert" hidden></span>
+							</label>
+						</div>
+
+						<div data-preferred-language-other-wrap hidden>
+							<label for="collaborate-preferred-language-other">
+								<span>
+									{copy.preferredLanguageOtherLabel} <small class="contact-form__badge">{copy.requiredBadge}</small>
+								</span>
+								<input
+									id="collaborate-preferred-language-other"
+									type="text"
+									name="preferredLanguageOther"
+									maxlength="80"
+									aria-describedby="collaborate-error-preferredLanguageOther"
+									placeholder={copy.preferredLanguageOtherPlaceholder}
+								/>
+								<span id="collaborate-error-preferredLanguageOther" class="contact-form__field-error" role="alert" hidden></span>
+							</label>
+						</div>
+
+						<div class="contact-form__field">
+							<label for="collaborate-timezone-input">
+								<span>
+									{copy.timezoneLabel} <small class="contact-form__badge">{copy.optionalBadge}</small>
+								</span>
+							</label>
+							<div class="collaborate-combobox" data-combobox="timezone">
+								<input type="hidden" name="timezone" value="" />
+								<div class="collaborate-combobox__control">
+									<input
+										id="collaborate-timezone-input"
+										type="text"
+										role="combobox"
+										aria-autocomplete="list"
+										aria-expanded="false"
+										aria-controls="collaborate-timezone-listbox"
+										aria-describedby="collaborate-timezone-hint collaborate-error-timezone"
+										autocomplete="off"
+										placeholder={copy.timezonePlaceholder}
+									/>
+									<button
+										type="button"
+										class="collaborate-combobox__clear"
+										data-combobox-clear
+										aria-label={copy.clearButtonLabel}
+									>
+										×
+									</button>
+									<button
+										type="button"
+										class="collaborate-combobox__toggle"
+										data-combobox-toggle
+										aria-label={copy.toggleListLabel}
+									>
+										▾
+									</button>
+								</div>
+								<ul
+									id="collaborate-timezone-listbox"
+									class="collaborate-combobox__listbox"
+									role="listbox"
+									hidden
+								></ul>
+							</div>
+							<span id="collaborate-timezone-hint" class="collaborate-field-hint">{copy.timezoneHint}</span>
+							<span id="collaborate-error-timezone" class="contact-form__field-error" role="alert" hidden></span>
+						</div>
+					</fieldset>
+
+					<fieldset class="contact-form__fieldset collaborate-fieldset">
+						<legend>{copy.sectionCreativeHeading}</legend>
+
+						<div class="contact-form__field">
+							<span class="collaborate-field-label">
+								{copy.interestLabel} <small class="contact-form__badge">{copy.requiredBadge}</small>
+							</span>
+							<div
+								class="collaborate-discipline-grid"
+								role="group"
+								aria-label={copy.interestLabel}
+								aria-describedby="collaborate-error-interestAreas"
+							>
+								{COLLABORATION_INTEREST_AREAS.map((area, idx) => (
+									<label class="collaborate-discipline-chip">
+										<input
+											id={idx === 0 ? 'collaborate-interest-first' : undefined}
+											type="checkbox"
+											name="interestAreaCheckbox"
+											value={area}
+										/>
+										<span>{collaborationInterestLabels[locale][area]}</span>
+									</label>
+								))}
+							</div>
+							<span id="collaborate-error-interestAreas" class="contact-form__field-error" role="alert" hidden></span>
+						</div>
+
+						<div class="contact-form__row">
+							<label for="collaborate-type">
+								<span>
+									{copy.collaborationTypeLabel} <small class="contact-form__badge">{copy.requiredBadge}</small>
+								</span>
+								<select
+									id="collaborate-type"
+									name="collaborationType"
+									required
+									aria-describedby="collaborate-error-collaborationType"
+								>
+									<option value="">{copy.collaborationTypePlaceholder}</option>
+									{COLLABORATION_TYPES.map((type) => (
+										<option value={type}>{collaborationTypeLabels[locale][type]}</option>
+									))}
+								</select>
+								<span id="collaborate-error-collaborationType" class="contact-form__field-error" role="alert" hidden></span>
+							</label>
+
+							<label for="collaborate-availability">
+								<span>
+									{copy.availabilityLabel} <small class="contact-form__badge">{copy.optionalBadge}</small>
+								</span>
+								<select
+									id="collaborate-availability"
+									name="availability"
+									aria-describedby="collaborate-error-availability"
+								>
+									<option value="">{copy.availabilityPlaceholder}</option>
+									{AVAILABILITY_OPTIONS.map((opt) => (
+										<option value={opt}>{availabilityLabels[locale][opt]}</option>
+									))}
+								</select>
+								<span id="collaborate-error-availability" class="contact-form__field-error" role="alert" hidden></span>
+							</label>
+						</div>
+
+						<label for="collaborate-portfolio">
 							<span>
-								{copy.languagesLabel} <small class="contact-form__badge">{copy.languagesBadge}</small>
+								{copy.portfolioLabel} <small class="contact-form__badge">{copy.optionalBadge}</small>
 							</span>
 							<input
-								type="text"
-								name="languages"
-								maxlength="120"
-								aria-describedby="collaborate-error-languages"
-								placeholder={copy.languagesPlaceholder}
-							/>
-							<span id="collaborate-error-languages" class="contact-form__field-error" role="alert" hidden></span>
-						</label>
-
-						<label>
-							<span>
-								{copy.portfolioLabel} <small class="contact-form__badge">{copy.portfolioBadge}</small>
-							</span>
-							<input
+								id="collaborate-portfolio"
 								type="url"
 								name="portfolioUrl"
 								maxlength="300"
 								aria-describedby="collaborate-portfolio-hint collaborate-error-portfolioUrl"
 								placeholder={copy.portfolioPlaceholder}
 							/>
-							<span id="collaborate-portfolio-hint" style="font-size:12px;font-weight:400;color:var(--color-text-muted);">
+							<span id="collaborate-portfolio-hint" class="collaborate-field-hint">
 								{copy.portfolioHint}
 							</span>
 							<span id="collaborate-error-portfolioUrl" class="contact-form__field-error" role="alert" hidden></span>
 						</label>
+
+						<label for="collaborate-message">
+							<span>
+								{copy.messageLabel} <small class="contact-form__badge">{copy.requiredBadge}</small>
+							</span>
+							<textarea
+								id="collaborate-message"
+								name="message"
+								rows="6"
+								required
+								minlength="20"
+								maxlength="2500"
+								aria-describedby="collaborate-error-message"
+								placeholder={copy.messagePlaceholder}
+							></textarea>
+							<span id="collaborate-error-message" class="contact-form__field-error" role="alert" hidden></span>
+						</label>
+					</fieldset>
+
+					<div class="collaborate-ip-notice" role="note">
+						<p class="collaborate-ip-notice__heading">{copy.ipNoticeHeading}</p>
+						<ul>
+							{copy.ipNoticePoints.map((point) => (
+								<li>{point}</li>
+							))}
+						</ul>
 					</div>
 
-					<label>
-						<span>{copy.messageLabel}</span>
-						<textarea
-							name="message"
-							rows="6"
-							required
-							minlength="20"
-							maxlength="2500"
-							aria-describedby="collaborate-error-message"
-							placeholder={copy.messagePlaceholder}
-						></textarea>
-						<span id="collaborate-error-message" class="contact-form__field-error" role="alert" hidden></span>
-					</label>
-
 					<div class="collaborate-checkbox-wrap">
-						<label class="collaborate-checkbox">
+						<label class="collaborate-checkbox" for="collaborate-acknowledged">
 							<input
+								id="collaborate-acknowledged"
 								type="checkbox"
 								name="collaborationAcknowledged"
 								value="yes"
@@ -569,6 +880,21 @@ const copy = locale === 'ja'
 							<span>{copy.acknowledgmentLabel}</span>
 						</label>
 						<span id="collaborate-error-collaborationAcknowledged" class="contact-form__field-error" role="alert" hidden></span>
+					</div>
+
+					<div class="collaborate-checkbox-wrap">
+						<label class="collaborate-checkbox" for="collaborate-privacy-acknowledged">
+							<input
+								id="collaborate-privacy-acknowledged"
+								type="checkbox"
+								name="privacyAcknowledged"
+								value="yes"
+								required
+								aria-describedby="collaborate-error-privacyAcknowledged"
+							/>
+							<span>{copy.privacyAcknowledgmentLabel}</span>
+						</label>
+						<span id="collaborate-error-privacyAcknowledged" class="contact-form__field-error" role="alert" hidden></span>
 					</div>
 
 					<div class="contact-form__honeypot" aria-hidden="true">

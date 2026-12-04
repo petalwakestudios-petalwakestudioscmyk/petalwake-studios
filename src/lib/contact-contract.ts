@@ -29,20 +29,65 @@ export const SUBMISSION_TYPES = ['letter', 'collaborate'] as const;
 export type SubmissionType = (typeof SUBMISSION_TYPES)[number];
 
 export const COLLABORATION_INTEREST_AREAS = [
-	'illustration',
-	'manga',
-	'translation',
-	'writing_editing',
-	'film_animation',
-	'music_audio',
-	'original_work',
+	'manga_comics',
+	'writing_story',
+	'illustration_design',
+	'animation',
+	'film_video',
+	'music_sound',
+	'voice_acting',
+	'translation_localization',
+	'editing',
 	'other',
 ] as const;
 
 export type CollaborationInterestArea = (typeof COLLABORATION_INTEREST_AREAS)[number];
 
+export const COLLABORATION_TYPES = [
+	'existing_project',
+	'original_project',
+	'creative_services',
+	'creative_partnership',
+	'not_sure',
+] as const;
+
+export type CollaborationType = (typeof COLLABORATION_TYPES)[number];
+
+export const AVAILABILITY_OPTIONS = [
+	'available_now',
+	'within_1_3_months',
+	'future_opportunities',
+	'just_introducing',
+] as const;
+
+export type AvailabilityOption = (typeof AVAILABILITY_OPTIONS)[number];
+
+export const LANGUAGE_PROFICIENCY_LEVELS = [
+	'native',
+	'fluent',
+	'advanced',
+	'intermediate',
+	'basic',
+	'learning',
+] as const;
+
+export type LanguageProficiency = (typeof LANGUAGE_PROFICIENCY_LEVELS)[number];
+
+export const COMMUNICATION_METHODS = [
+	'email',
+	'text',
+	'voice',
+	'video',
+	'flexible',
+] as const;
+
+export type CommunicationMethod = (typeof COMMUNICATION_METHODS)[number];
+
 export const PREFERRED_LANGUAGES = ['ja', 'en', 'either'] as const;
 export type PreferredLanguage = (typeof PREFERRED_LANGUAGES)[number];
+
+export const COLLABORATION_PREFERRED_LANGUAGES = ['en', 'ja', 'either', 'other'] as const;
+export type CollaborationPreferredLanguage = (typeof COLLABORATION_PREFERRED_LANGUAGES)[number];
 
 export const RESPONSE_PREFERENCES = ['yes', 'no'] as const;
 export type ResponsePreference = (typeof RESPONSE_PREFERENCES)[number];
@@ -79,9 +124,19 @@ export const CONTACT_RESPONSE_CODES = [
 	'invalid_response_preference',
 	'invalid_topic',
 	'invalid_interest_area',
+	'invalid_country',
+	'invalid_primary_language',
+	'invalid_additional_languages',
+	'duplicate_language_selection',
+	'invalid_preferred_language_other',
+	'invalid_timezone',
+	'invalid_communication_method',
+	'invalid_collaboration_type',
+	'invalid_availability',
 	'invalid_languages',
 	'invalid_portfolio_url',
 	'collaboration_acknowledgment_required',
+	'privacy_acknowledgment_required',
 	'invalid_message',
 	'duplicate_submission',
 	'rate_limited',
