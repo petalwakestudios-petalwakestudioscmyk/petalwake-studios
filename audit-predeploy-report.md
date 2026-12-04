@@ -12,7 +12,7 @@
 
 | row | reference | built route | sitemap | internal-link source pages | source file | source contains supplied text | source field / renderer | stripped 1987 hits | classification |
 |---|---|---|---:|---:|---|---:|---|---:|---|
-| 013 | ローマの信徒への手紙 5:8 | exists | yes | 12 | `src/data/film-reflections-archive.ts` | yes | `scriptureQuote` at line 41; target ja route does not consume archive data | 0 | FIELD_NOT_RENDERED |
+| 013 | ローマの信徒への手紙 5:8 | exists | yes | 12 | `src/data/film-reflections-archive.ts` | yes | `scriptureQuote` at line 41; route template `src/pages/ja/work/the-last-winter.astro:23` loads work metadata only | 0 | FIELD_NOT_RENDERED |
 | 014 | 詩編 126:5 | absent | no | 0 | `content/stories/the-sound-of-rain-clearing.json` | yes | `content.ja.blocks[9]` pullquote; generic story renderer | 0 | PAGE_UNPUBLISHED |
 | 015 | イザヤ書 42:3 | absent | no | 0 | `content/stories/the-carpenter-by-the-sea.json` | yes | `content.ja.blocks[9]` pullquote; generic story renderer | 0 | PAGE_UNPUBLISHED |
 | 016 | マタイによる福音書 11:28 | absent | no | 0 | `content/stories/lights-along-the-sumida.json` | yes | `content.ja.blocks[9]` pullquote; generic story renderer | 0 | PAGE_UNPUBLISHED |
@@ -34,8 +34,8 @@ Rows 014–020 have no built page, sitemap entry, or internal link. Source conte
 | B5 | `dist/ja/discover-hope/index.html:115` | `src/data/discover-hope-questions.ts:110` | マタイによる福音書 23:4; マタイによる福音書 11:28-30 | REFERENCE_ONLY | 46 | `28e9ddcaedb0` |
 | B6 | `dist/ja/discover-hope/index.html:116` | `src/data/discover-hope-questions.ts:130` | ヨハネによる福音書 20:24-29 | REFERENCE_ONLY | 30 | `cf7d3508298b` |
 | B7 | `dist/ja/discover-hope/index.html:117` | `src/data/discover-hope-questions.ts:150` | 詩編 62:9; ローマの信徒への手紙 8:26 | REFERENCE_ONLY | 36 | `11fbb4a0a55a` |
-| B8 | `dist/ja/stories/the-petal-and-the-current/index.html:71` | story content block | NO_CITATION | NEITHER_NO_CITATION | 59 | `c6cec43a78df` |
-| B9 | `dist/ja/stories/the-shoot-beneath-the-frost/index.html:71` | story content block | NO_CITATION | NEITHER_NO_CITATION | 83 | `6c12fbd4dc8b` |
+| B8 | `dist/ja/stories/the-petal-and-the-current/index.html:71` | `content/stories/the-petal-and-the-current.json:90` | NO_CITATION | NEITHER_NO_CITATION | 59 | `c6cec43a78df` |
+| B9 | `dist/ja/stories/the-shoot-beneath-the-frost/index.html:71` | `content/stories/the-shoot-beneath-the-frost.json:122` | NO_CITATION | NEITHER_NO_CITATION | 83 | `6c12fbd4dc8b` |
 
 JBS lookups used the visible browser and polite delays: 11 distinct citation groups (24 distinct verse units) were checked in both editions. FAQ blocks B1–B7 contain citation labels only (`REFERENCE_ONLY`). B8–B9 have no citation (`NEITHER_NO_CITATION`) and remain flagged for owner review. There are no JBS1987 exact/substrings among these elements.
 

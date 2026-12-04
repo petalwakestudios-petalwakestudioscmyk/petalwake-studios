@@ -54,8 +54,8 @@ All eight source fields contain their supplied manifest value. Row 013 is on a p
 | B5 | dist/ja/discover-hope/index.html:115 | 110 | マタイによる福音書 23:4; マタイによる福音書 11:28-30 | REFERENCE_ONLY | 46 | `28e9ddcaedb0` |
 | B6 | dist/ja/discover-hope/index.html:116 | 130 | ヨハネによる福音書 20:24-29 | REFERENCE_ONLY | 30 | `cf7d3508298b` |
 | B7 | dist/ja/discover-hope/index.html:117 | 150 | 詩編 62:9; ローマの信徒への手紙 8:26 | REFERENCE_ONLY | 36 | `11fbb4a0a55a` |
-| B8 | dist/ja/stories/the-petal-and-the-current/index.html:71 | story content block | NO_CITATION | NEITHER_NO_CITATION | 59 | `c6cec43a78df` |
-| B9 | dist/ja/stories/the-shoot-beneath-the-frost/index.html:71 | story content block | NO_CITATION | NEITHER_NO_CITATION | 83 | `6c12fbd4dc8b` |
+| B8 | dist/ja/stories/the-petal-and-the-current/index.html:71 | content/stories/the-petal-and-the-current.json:90 | NO_CITATION | NEITHER_NO_CITATION | 59 | `c6cec43a78df` |
+| B9 | dist/ja/stories/the-shoot-beneath-the-frost/index.html:71 | content/stories/the-shoot-beneath-the-frost.json:122 | NO_CITATION | NEITHER_NO_CITATION | 83 | `6c12fbd4dc8b` |
 
 
 JBS source comparison: 11 distinct citation groups (24 distinct verse units), each checked in both 2018 and 1987 editions with the visible browser. The seven FAQ elements consist of a UI label plus citations only, not verse quotations. The two story pullquotes have no citation and remain flagged for owner review. No element was classified as JBS1987 text.
