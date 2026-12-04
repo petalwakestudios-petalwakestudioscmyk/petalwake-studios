@@ -1,174 +1,188 @@
-# Manifest-Driven Pre-Deploy Audit
+# Scripture Coverage Follow-up Audit
 
-## Executive summary
+- **Branch:** `scripture-jbs-2018`
+- **Scope:** read-only source/site audit; no site code or existing checker changed.
+- **Build:** current `dist/` output from the prior fresh build.
 
-- Verdict: **NOT READY**.
-- Fresh build: PASS (`npm run build` completed).
-- Manifest coverage: 22 rows; 14 MATCH, 0 PARTIAL, 8 NOT_FOUND_ON_PAGE.
-- English-page diff: 24 Japanese-containing added lines flagged; see Section 3.
-- Built output: 5 pages rendering manifest text; exact JBS credit present on all 5.
-- Built leftovers: zero occurrences of each prohibited legacy term.
-- Overflow: no overflow/clipping on located elements at 375px, 768px, or 1440px; rows 013–020 could not be measured because their quote text is absent at the specified route.
-- Potential unmanifested quote-like blocks: 9, with no exact substring match in the supplied JBS source columns.
-- No site content or layout fixes were made: no located block classified WRONG_VERSE/MISMATCH and no measured overflow was found.
+## Verdict
 
-## 1. Manifest-driven source comparison
+**NOT READY.** The published row 013 source field is not rendered on its manifest route; 22 non-Japanese built pages contain Japanese text beyond the permitted credit; and raw display whitespace differences remain flagged for rows 001, 005–012, and 021–022. Two uncited story pullquotes also remain flagged for owner review.
 
-All 22 row results follow. Verse text is intentionally omitted; only citation labels, hashes, and character counts are included.
+## A. Rows 013–020: publication and rendering
 
-| row id | page_url | file:line | rendered citation | class | displayed hash | truth hash | char counts |
-|---|---|---|---|---|---|---|---:|
-| 001 | /ja/about/ | dist/ja/about/index.html:71 | 詩編 19編2節 | MATCH | 57d0ac44cf77 | 9c7b3756a5e6 | 24/22 |
-| 002 | /ja/discover-hope/ | dist/ja/discover-hope/index.html:81 | 詩編 139編1-2節 | MATCH | 7c49e73bbbd4 | 7c49e73bbbd4 | 71/71 |
-| 003 | /ja/discover-hope/ | dist/ja/discover-hope/index.html:95 | ローマの信徒への手紙 5章8節 | MATCH | ea5f257cdf22 | ea5f257cdf22 | 63/63 |
-| 004 | /ja/discover-hope/ | dist/ja/discover-hope/index.html:101 | ペトロの手紙一 1章3節 | MATCH | 7cf25d283917 | 7cf25d283917 | 99/99 |
-| 005 | /ja/for-tonight/when-you-feel-alone/ | dist/ja/for-tonight/when-you-feel-alone/index.html:71 | 詩編 34編19節 | MATCH | b10b735d3531 | 1c5f489b03b9 | 32/30 |
-| 006 | /ja/for-tonight/ | dist/ja/for-tonight/index.html:75 | 詩編 4編9節 | MATCH | 190fac5482a1 | 20581f6b2a1c | 52/50 |
-| 007 | /ja/for-tonight/ | dist/ja/for-tonight/index.html:77 | マタイによる福音書 11章28節 | MATCH | 08bb374a27a8 | 504d660ff7c0 | 45/43 |
-| 008 | /ja/for-tonight/ | dist/ja/for-tonight/index.html:79 | 詩編 34編19節 | MATCH | b10b735d3531 | 1c5f489b03b9 | 32/30 |
-| 009 | /ja/for-tonight/ | dist/ja/for-tonight/index.html:81 | 詩編 62編2節 | MATCH | 8ea1c231d8f1 | b2fed0c53b84 | 29/27 |
-| 010 | /ja/for-tonight/ | dist/ja/for-tonight/index.html:83 | 詩編 103編8節 | MATCH | b06c3284e560 | b16317a53453 | 29/27 |
-| 011 | /ja/for-tonight/ | dist/ja/for-tonight/index.html:85 | 詩編 10編17-18節 | MATCH | e9c3d6dacd61 | 8ee69b331029 | 101/99 |
-| 012 | /ja/for-tonight/ | dist/ja/for-tonight/index.html:87 | マルコによる福音書 9章24節 | MATCH | a402ba84d7a6 | 18ddd847b04d | 38/36 |
-| 013 | /ja/work/the-last-winter/ | dist/ja/work/the-last-winter/index.html:0 | — | NOT_FOUND_ON_PAGE | e3b0c44298fc | e3b0c44298fc | 0/0 |
-| 014 | /ja/stories/the-sound-of-rain-clearing/ | dist/ja/stories/the-sound-of-rain-clearing/index.html:0 | — | NOT_FOUND_ON_PAGE | e3b0c44298fc | e3b0c44298fc | 0/0 |
-| 015 | /ja/stories/the-carpenter-by-the-sea/ | dist/ja/stories/the-carpenter-by-the-sea/index.html:0 | — | NOT_FOUND_ON_PAGE | e3b0c44298fc | e3b0c44298fc | 0/0 |
-| 016 | /ja/stories/lights-along-the-sumida/ | dist/ja/stories/lights-along-the-sumida/index.html:0 | — | NOT_FOUND_ON_PAGE | e3b0c44298fc | e3b0c44298fc | 0/0 |
-| 017 | /ja/stories/unwritten-letters/ | dist/ja/stories/unwritten-letters/index.html:0 | — | NOT_FOUND_ON_PAGE | e3b0c44298fc | e3b0c44298fc | 0/0 |
-| 018 | /ja/stories/salt-and-winter-stars/ | dist/ja/stories/salt-and-winter-stars/index.html:0 | — | NOT_FOUND_ON_PAGE | e3b0c44298fc | e3b0c44298fc | 0/0 |
-| 019 | /ja/stories/salt-and-winter-stars/ | dist/ja/stories/salt-and-winter-stars/index.html:0 | — | NOT_FOUND_ON_PAGE | e3b0c44298fc | e3b0c44298fc | 0/0 |
-| 020 | /ja/stories/salt-and-winter-stars/ | dist/ja/stories/salt-and-winter-stars/index.html:0 | — | NOT_FOUND_ON_PAGE | e3b0c44298fc | e3b0c44298fc | 0/0 |
-| 021 | /ja/stories/from-familiarity-to-grace/ | dist/ja/stories/from-familiarity-to-grace/index.html:71 | マルコによる福音書 8章36節 | MATCH | a1e57c92eff8 | ab2dcafeb72e | 35/33 |
-| 022 | /ja/stories/from-familiarity-to-grace/ | dist/ja/stories/from-familiarity-to-grace/index.html:71 | エフェソの信徒への手紙 2章8-9節 | MATCH | 6264dadffe6e | 118c27952788 | 88/86 |
+| row | reference | built route | sitemap | internal-link source pages | source file | source contains supplied text | source field / renderer | stripped 1987 hits | classification |
+|---|---|---|---:|---:|---|---:|---|---:|---|
+| 013 | ローマの信徒への手紙 5:8 | exists | yes | 12 | `src/data/film-reflections-archive.ts` | yes | `scriptureQuote` at line 41; target ja route does not consume archive data | 0 | FIELD_NOT_RENDERED |
+| 014 | 詩編 126:5 | absent | no | 0 | `content/stories/the-sound-of-rain-clearing.json` | yes | `content.ja.blocks[9]` pullquote; generic story renderer | 0 | PAGE_UNPUBLISHED |
+| 015 | イザヤ書 42:3 | absent | no | 0 | `content/stories/the-carpenter-by-the-sea.json` | yes | `content.ja.blocks[9]` pullquote; generic story renderer | 0 | PAGE_UNPUBLISHED |
+| 016 | マタイによる福音書 11:28 | absent | no | 0 | `content/stories/lights-along-the-sumida.json` | yes | `content.ja.blocks[9]` pullquote; generic story renderer | 0 | PAGE_UNPUBLISHED |
+| 017 | 詩編 147:3 | absent | no | 0 | `content/stories/unwritten-letters.json` | yes | `content.ja.blocks[6]` pullquote; generic story renderer | 0 | PAGE_UNPUBLISHED |
+| 018 | ルカによる福音書 12:7 | absent | no | 0 | `content/stories/salt-and-winter-stars.json` | yes | `content.ja.blocks[3]` paragraph and `[8]` pullquote; generic story renderer | 0 | PAGE_UNPUBLISHED |
+| 019 | マルコによる福音書 15:34 | absent | no | 0 | `content/stories/salt-and-winter-stars.json` | yes | `content.ja.blocks[7]` paragraph; generic story renderer | 0 | PAGE_UNPUBLISHED |
+| 020 | ルカによる福音書 12:7 | absent | no | 0 | `content/stories/salt-and-winter-stars.json` | yes | `content.ja.blocks[3]` paragraph and `[8]` pullquote; generic story renderer | 0 | PAGE_UNPUBLISHED |
 
-rows=22 MATCH=14 PARTIAL=0 other=8
+Rows 014–020 have no built page, sitemap entry, or internal link. Source content is present in the listed story JSON blocks, but no Japanese route is currently rendered. The story route template is `src/pages/ja/stories/[slug].astro:24,105`; `src/components/StoryReadingView.astro:151–193` renders paragraph and pullquote blocks when a route exists. Row 013 is a published route (`/ja/work/the-last-winter/`), but its archive `scriptureQuote` field has no consumer on that route.
 
-**Source lookup:** 13 distinct rendered citation keys fetched from the official JBS search in a headed browser; cache keys were not overwritten. Eight rows had no target text on their manifest-specified built page and therefore had no rendered citation to fetch.
+## B. Nine unlisted quote-class elements
 
-## 2. Unchanged checker discrepancy
+| element | built file:line | source field | citation(s) | classification | chars | SHA-256 prefix |
+|---|---|---|---|---|---:|---|
+| B1 | `dist/ja/discover-hope/index.html:111` | `src/data/discover-hope-questions.ts:30` | 詩編 19:2; 使徒言行録 17:24-28 | REFERENCE_ONLY | 35 | `cdaf5600f03d` |
+| B2 | `dist/ja/discover-hope/index.html:112` | `src/data/discover-hope-questions.ts:50` | ローマの信徒への手紙 5:8; ヨハネによる福音書 14:6 | REFERENCE_ONLY | 42 | `457a4f9c0654` |
+| B3 | `dist/ja/discover-hope/index.html:113` | `src/data/discover-hope-questions.ts:70` | エフェソの信徒への手紙 2:8-9 | REFERENCE_ONLY | 29 | `57830e1ed6d7` |
+| B4 | `dist/ja/discover-hope/index.html:114` | `src/data/discover-hope-questions.ts:90` | テモテへの手紙二 3:16-17 | REFERENCE_ONLY | 28 | `8e98a2742e02` |
+| B5 | `dist/ja/discover-hope/index.html:115` | `src/data/discover-hope-questions.ts:110` | マタイによる福音書 23:4; マタイによる福音書 11:28-30 | REFERENCE_ONLY | 46 | `28e9ddcaedb0` |
+| B6 | `dist/ja/discover-hope/index.html:116` | `src/data/discover-hope-questions.ts:130` | ヨハネによる福音書 20:24-29 | REFERENCE_ONLY | 30 | `cf7d3508298b` |
+| B7 | `dist/ja/discover-hope/index.html:117` | `src/data/discover-hope-questions.ts:150` | 詩編 62:9; ローマの信徒への手紙 8:26 | REFERENCE_ONLY | 36 | `11fbb4a0a55a` |
+| B8 | `dist/ja/stories/the-petal-and-the-current/index.html:71` | story content block | NO_CITATION | NEITHER_NO_CITATION | 59 | `c6cec43a78df` |
+| B9 | `dist/ja/stories/the-shoot-beneath-the-frost/index.html:71` | story content block | NO_CITATION | NEITHER_NO_CITATION | 83 | `6c12fbd4dc8b` |
 
-- `tools/check_scripture_replacement.py` does not build the site. `DIST = Path("dist")` is at line 11, and its occurrence scan uses the existing `dist` tree at lines 119–136.
-- The script counts a match once per manifest-row/file pair, not each rendered quote occurrence (lines 124–136). It also reads raw file text and does not parse quote elements.
-- After this task’s fresh build, the unchanged checker reported `occurrence_count=28`, `unique_verse_count=18`; it did not report zero. The earlier zero is consistent with the checker running against an empty or stale `dist`, but the earlier directory state is unavailable, so that historical cause cannot be proven.
-- Minimal proposal (not applied): have the checker build or fail when `dist` is absent/stale, and count actual rendered quote elements against citation/reference records rather than row/file substring hits.
-- Unchanged checker result now: missing values 0; exact-match, legacy-leftover, cap, styling, and attribution checks PASS; raw match count 28.
-- Unchanged `tools/audit_predeploy.py` result: NOT READY; 3 blockers, B flag, 9 C flags, E flag; it reported 30 raw matches and 18 manifest references.
+JBS lookups used the visible browser and polite delays: 11 distinct citation groups (24 distinct verse units) were checked in both editions. FAQ blocks B1–B7 contain citation labels only (`REFERENCE_ONLY`). B8–B9 have no citation (`NEITHER_NO_CITATION`) and remain flagged for owner review. There are no JBS1987 exact/substrings among these elements.
 
-## 3. Japanese additions in non-Japanese site files
+## C. Global 1987 text scan
 
-Changed English/site-content files outside `/ja/`, excluding Japanese story fields (`content/stories/*.json`), `src/i18n/ja.ts`, reports, manifests, and tooling. Only file:line and machine result are shown.
-
-english_flags=24
-
-| file:line | result |
+| metric | result |
 |---|---|
-| `public/llms.txt:43` | FLAG |
-| `src/components/SiteFooter.astro:93` | FLAG |
-| `src/data/film-reflections-archive.ts:41` | FLAG |
-| `src/data/film-reflections-archive.ts:42` | FLAG |
-| `src/data/for-tonight-feelings.ts:32` | FLAG |
-| `src/data/for-tonight-feelings.ts:33` | FLAG |
-| `src/data/for-tonight-feelings.ts:54` | FLAG |
-| `src/data/for-tonight-feelings.ts:55` | FLAG |
-| `src/data/for-tonight-feelings.ts:76` | FLAG |
-| `src/data/for-tonight-feelings.ts:77` | FLAG |
-| `src/data/for-tonight-feelings.ts:98` | FLAG |
-| `src/data/for-tonight-feelings.ts:99` | FLAG |
-| `src/data/for-tonight-feelings.ts:120` | FLAG |
-| `src/data/for-tonight-feelings.ts:121` | FLAG |
-| `src/data/for-tonight-feelings.ts:142` | FLAG |
-| `src/data/for-tonight-feelings.ts:143` | FLAG |
-| `src/data/for-tonight-feelings.ts:164` | FLAG |
-| `src/data/for-tonight-feelings.ts:165` | FLAG |
-| `src/data/for-tonight.ts:70` | FLAG |
-| `src/data/for-tonight.ts:71` | FLAG |
-| `src/data/works.ts:570` | FLAG |
-| `src/data/works.ts:633` | FLAG |
-| `src/pages/about.astro:149` | FLAG |
-| `src/pages/creative-process.astro:173` | FLAG |
+| old_text_hits across manifest rows | 0 |
+| files with hits | none |
+| file types scanned | HTML, JS, JSON, XML, TXT |
+| normalization | strip HTML tags and whitespace |
 
-All 24 in-scope added lines contain Japanese characters outside the exact permitted JBS credit string. No in-scope line was classified ALLOWED_CREDIT. No lines were reverted because this audit pass was instructed to report rather than modify content.
+## D. Japanese visible text on non-`/ja/` built pages
 
-## 4. Built-page credits and legacy leftovers
+The language switcher was excluded. Pages marked **CREDIT ONLY** contain no Japanese characters outside the exact credit below. Other pages report only the hash and count of non-credit Japanese characters.
 
-pages_with_scripture=5 credit_ok=5
+Permitted credit: `『聖書 聖書協会共同訳』©︎2018日本聖書協会`
 
-The six pages containing Scripture/quote-specific DOM classes also pass the same exact-credit check; with the additional `/ja/about/` manifest quote page, all 7 identified Japanese quote pages contain the exact credit.
+| built page | Japanese chars | result | non-credit Japanese detail |
+|---|---:|---|---|
+| `dist/404.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/about/index.html` | 24 | FLAG | FLAG; chars=9, SHA-256 prefix=`3110798bd69e` |
+| `dist/artwork/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/collaborate/index.html` | 38 | FLAG | FLAG; chars=23, SHA-256 prefix=`4cebf0101757` |
+| `dist/collections/artwork-light/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/collections/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/collections/ishi/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/collections/the-wonder-of-grace/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/collections/visual-films/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/creative-process/index.html` | 86 | FLAG | FLAG; chars=71, SHA-256 prefix=`5f73b80f6754` |
+| `dist/discover-hope/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/featured-work/ishi/index.html` | 17 | FLAG | FLAG; chars=2, SHA-256 prefix=`acd8a8738bf6` |
+| `dist/for-tonight/index.html` | 171 | FLAG | FLAG; chars=156, SHA-256 prefix=`527539c971cd` |
+| `dist/for-tonight/when-you-feel-alone/index.html` | 27 | FLAG | FLAG; chars=12, SHA-256 prefix=`921ce8136bfe` |
+| `dist/index.html` | 33 | FLAG | FLAG; chars=18, SHA-256 prefix=`382012e69255` |
+| `dist/letters/anxiety/index.html` | 26 | FLAG | FLAG; chars=11, SHA-256 prefix=`52ddf76ad32b` |
+| `dist/letters/belonging/index.html` | 25 | FLAG | FLAG; chars=10, SHA-256 prefix=`3a7c7d594861` |
+| `dist/letters/forgiveness/index.html` | 22 | FLAG | FLAG; chars=7, SHA-256 prefix=`8433794a8515` |
+| `dist/letters/home/index.html` | 26 | FLAG | FLAG; chars=11, SHA-256 prefix=`e7d43494bf83` |
+| `dist/letters/hope/index.html` | 25 | FLAG | FLAG; chars=10, SHA-256 prefix=`b6ba7162d919` |
+| `dist/letters/index.html` | 97 | FLAG | FLAG; chars=82, SHA-256 prefix=`c47a6297031d` |
+| `dist/letters/loneliness/index.html` | 23 | FLAG | FLAG; chars=8, SHA-256 prefix=`5569b886eb15` |
+| `dist/letters/loss/index.html` | 22 | FLAG | FLAG; chars=7, SHA-256 prefix=`8551baec5184` |
+| `dist/letters/love/index.html` | 23 | FLAG | FLAG; chars=8, SHA-256 prefix=`3aa3c6132dd5` |
+| `dist/letters/meaning/index.html` | 26 | FLAG | FLAG; chars=11, SHA-256 prefix=`1d162625ea39` |
+| `dist/letters/memory/index.html` | 24 | FLAG | FLAG; chars=9, SHA-256 prefix=`8b98ee43b505` |
+| `dist/letters/regret/index.html` | 25 | FLAG | FLAG; chars=10, SHA-256 prefix=`70d38114ffc4` |
+| `dist/letters/wounds/index.html` | 22 | FLAG | FLAG; chars=7, SHA-256 prefix=`a8d728e721dd` |
+| `dist/manga/index.html` | 26 | FLAG | FLAG; chars=11, SHA-256 prefix=`41f5291ddcba` |
+| `dist/portfolio/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/portfolio/ishi/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/portfolio/petalwake-digital-experience/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/portfolio/the-last-winter/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/privacy/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/search/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/stories/abyss/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/stories/from-familiarity-to-grace/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/stories/index.html` | 43 | FLAG | FLAG; chars=28, SHA-256 prefix=`8d2321b10c21` |
+| `dist/stories/the-constellation-of-empty-cups/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/stories/the-keeper-of-the-green-sprout/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/stories/the-petal-and-the-current/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/stories/the-pilgrim-of-the-eighth-station/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/stories/the-shoot-beneath-the-frost/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/work/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
+| `dist/work/the-last-winter/index.html` | 15 | CREDIT ONLY | 『聖書 聖書協会共同訳』©︎2018日本聖書協会 |
 
-| built page | manifest rows whose text is rendered | credit |
+`pages_with_japanese=45 credit_only=23 noncredit=22`. The noncredit page list is flagged; the site-wide exact credit does not make additional Japanese content permissible.
+
+### Reclassification of the 24 changed source lines
+
+| file:line | class | property/key |
 |---|---|---|
-| `dist/ja/about/index.html` | 001 | PASS |
-| `dist/ja/discover-hope/index.html` | 002,003,004,013 | PASS |
-| `dist/ja/for-tonight/index.html` | 005,006,007,008,009,010,011,012,016 | PASS |
-| `dist/ja/for-tonight/when-you-feel-alone/index.html` | 005,008 | PASS |
-| `dist/ja/stories/from-familiarity-to-grace/index.html` | 021,022 | PASS |
+| `public/llms.txt:43` | OTHER | `public text` |
+| `src/components/SiteFooter.astro:93` | CREDIT | `footer credit` |
+| `src/data/film-reflections-archive.ts:41` | JA_FIELD | `scriptureQuote` |
+| `src/data/film-reflections-archive.ts:42` | JA_FIELD | `scriptureCitation` |
+| `src/data/for-tonight-feelings.ts:32` | JA_FIELD | `scriptureQuote` |
+| `src/data/for-tonight-feelings.ts:33` | JA_FIELD | `scriptureReference` |
+| `src/data/for-tonight-feelings.ts:54` | JA_FIELD | `scriptureQuote` |
+| `src/data/for-tonight-feelings.ts:55` | JA_FIELD | `scriptureReference` |
+| `src/data/for-tonight-feelings.ts:76` | JA_FIELD | `scriptureQuote` |
+| `src/data/for-tonight-feelings.ts:77` | JA_FIELD | `scriptureReference` |
+| `src/data/for-tonight-feelings.ts:98` | JA_FIELD | `scriptureQuote` |
+| `src/data/for-tonight-feelings.ts:99` | JA_FIELD | `scriptureReference` |
+| `src/data/for-tonight-feelings.ts:120` | JA_FIELD | `scriptureQuote` |
+| `src/data/for-tonight-feelings.ts:121` | JA_FIELD | `scriptureReference` |
+| `src/data/for-tonight-feelings.ts:142` | JA_FIELD | `scriptureQuote` |
+| `src/data/for-tonight-feelings.ts:143` | JA_FIELD | `scriptureReference` |
+| `src/data/for-tonight-feelings.ts:164` | JA_FIELD | `scriptureQuote` |
+| `src/data/for-tonight-feelings.ts:165` | JA_FIELD | `scriptureReference` |
+| `src/data/for-tonight.ts:70` | JA_FIELD | `scriptureQuote` |
+| `src/data/for-tonight.ts:71` | JA_FIELD | `scriptureReference` |
+| `src/data/works.ts:570` | JA_FIELD | `editionLanguage` |
+| `src/data/works.ts:633` | JA_FIELD | `editionLanguage` |
+| `src/pages/about.astro:149` | JA_FIELD | `inline Japanese Scripture content` |
+| `src/pages/creative-process.astro:173` | JA_FIELD | `inline Japanese Scripture content` |
 
-| legacy search term | occurrences in dist | files |
-|---|---:|---|
-| 新共同訳 | 0 | none |
-| ©1987 | 0 | none |
-| 共同訳聖書実行委員会 | 0 | none |
+`classified_source_lines=24` (`JA_FIELD=22`, `CREDIT=1`, `OTHER=1`). The report artifact and tools/manifests are excluded from this source-line count. `CREDIT` is limited to the exact footer credit; `OTHER` is non-code public text.
 
-## 5. Per-element overflow and screenshots
+## E. Raw displayed-length differences
 
-Checks used each row’s exact manifest text in the browser DOM, converting `<br>` to a line break for whitespace-only matching. The containing element and direct parent were checked for horizontal overflow, clipped vertical content, ellipsis, and line clamp.
+Raw visible element text was compared with the manifest full-text source. Normalized matches remain matches; raw whitespace-only length differences are flagged under the requested punctuation-only rule. No punctuation-only extra characters were found.
 
-| row id | route | 375px | 768px | 1440px |
-|---|---|---|---|---|
-| 001 | `/ja/about/` | PASS | PASS | PASS |
-| 002 | `/ja/discover-hope/` | PASS | PASS | PASS |
-| 003 | `/ja/discover-hope/` | PASS | PASS | PASS |
-| 004 | `/ja/discover-hope/` | PASS | PASS | PASS |
-| 005 | `/ja/for-tonight/when-you-feel-alone/` | PASS | PASS | PASS |
-| 006 | `/ja/for-tonight/` | PASS | PASS | PASS |
-| 007 | `/ja/for-tonight/` | PASS | PASS | PASS |
-| 008 | `/ja/for-tonight/` | PASS | PASS | PASS |
-| 009 | `/ja/for-tonight/` | PASS | PASS | PASS |
-| 010 | `/ja/for-tonight/` | PASS | PASS | PASS |
-| 011 | `/ja/for-tonight/` | PASS | PASS | PASS |
-| 012 | `/ja/for-tonight/` | PASS | PASS | PASS |
-| 013 | `/ja/work/the-last-winter/` | NOT_FOUND | NOT_FOUND | NOT_FOUND |
-| 014 | `/ja/stories/the-sound-of-rain-clearing/` | NOT_FOUND | NOT_FOUND | NOT_FOUND |
-| 015 | `/ja/stories/the-carpenter-by-the-sea/` | NOT_FOUND | NOT_FOUND | NOT_FOUND |
-| 016 | `/ja/stories/lights-along-the-sumida/` | NOT_FOUND | NOT_FOUND | NOT_FOUND |
-| 017 | `/ja/stories/unwritten-letters/` | NOT_FOUND | NOT_FOUND | NOT_FOUND |
-| 018 | `/ja/stories/salt-and-winter-stars/` | NOT_FOUND | NOT_FOUND | NOT_FOUND |
-| 019 | `/ja/stories/salt-and-winter-stars/` | NOT_FOUND | NOT_FOUND | NOT_FOUND |
-| 020 | `/ja/stories/salt-and-winter-stars/` | NOT_FOUND | NOT_FOUND | NOT_FOUND |
-| 021 | `/ja/stories/from-familiarity-to-grace/` | PASS | PASS | PASS |
-| 022 | `/ja/stories/from-familiarity-to-grace/` | PASS | PASS | PASS |
+| row | reference | displayed chars | source chars | result | punctuation delta |
+|---|---|---:|---:|---|---|
+| 001 | 詩編 19:2 | 24 | 22 | FLAG whitespace-only raw difference | none |
+| 002 | 詩編 139:1-2 | 71 | 71 | exact | none |
+| 003 | ローマの信徒への手紙 5:8 | 63 | 63 | exact | none |
+| 004 | ペトロの手紙一 1:3 | 99 | 99 | exact | none |
+| 005 | 詩編 34:19 | 32 | 30 | FLAG whitespace-only raw difference | none |
+| 006 | 詩編 4:9 | 52 | 50 | FLAG whitespace-only raw difference | none |
+| 007 | マタイによる福音書 11:28 | 45 | 43 | FLAG whitespace-only raw difference | none |
+| 008 | 詩編 34:19 | 32 | 30 | FLAG whitespace-only raw difference | none |
+| 009 | 詩編 62:2 | 29 | 27 | FLAG whitespace-only raw difference | none |
+| 010 | 詩編 103:8 | 29 | 27 | FLAG whitespace-only raw difference | none |
+| 011 | 詩編 10:17-18 | 101 | 99 | FLAG whitespace-only raw difference | none |
+| 012 | マルコによる福音書 9:24 | 38 | 36 | FLAG whitespace-only raw difference | none |
+| 013 | ローマの信徒への手紙 5:8 | — | 63 | NOT_FOUND at route | — |
+| 014 | 詩編 126:5 | — | 24 | NOT_FOUND at route | — |
+| 015 | イザヤ書 42:3 | — | 34 | NOT_FOUND at route | — |
+| 016 | マタイによる福音書 11:28 | — | 43 | NOT_FOUND at route | — |
+| 017 | 詩編 147:3 | — | 20 | NOT_FOUND at route | — |
+| 018 | ルカによる福音書 12:7 | — | 66 | NOT_FOUND at route | — |
+| 019 | マルコによる福音書 15:34 | — | 73 | NOT_FOUND at route | — |
+| 020 | ルカによる福音書 12:7 | — | 66 | NOT_FOUND at route | — |
+| 021 | マルコによる福音書 8:36 | 35 | 33 | FLAG whitespace-only raw difference | none |
+| 022 | エフェソの信徒への手紙 2:8-9 | 88 | 86 | FLAG whitespace-only raw difference | none |
 
-Comparison to earlier E flags: rows 002 and 004 were previously flagged at 390px/1440px; the direct element-plus-parent checks now PASS at 375px/768px/1440px. Rows 018 and 020 were previously flagged at 390px/1440px, but neither quote is present at its specified route in the current build, so those flags are NOT_FOUND rather than verified overflow. No CSS change was warranted by the current measurements.
+Rows 001, 005–012, and 021–022 have equal content after whitespace normalization, but raw DOM character counts differ by whitespace only; these remain **FLAG** per the requested non-punctuation-difference rule. Rows 002–004 are raw exact matches. Rows 013–020 have no displayed text at their specified routes.
 
-Screenshots captured at 375px: [`qa-screens/discover-hope-375.png`](./qa-screens/discover-hope-375.png) and [`qa-screens/from-familiarity-to-grace-375.png`](./qa-screens/from-familiarity-to-grace-375.png). Screenshots remain untracked and are not included in the commit.
-
-### Unmanifested quote-like DOM elements
-
-Nine elements in Scripture/quote-specific classes do not exactly match any supplied `full_verse_2018` substring after whitespace normalization. Their verse status cannot be decided by meaning, so they remain flagged for source/citation review.
-
-| file:line | selector class | chars | SHA-256 prefix | source comparison |
-|---|---|---:|---|---|
-| `dist/ja/discover-hope/index.html:111` | `discover-hope-faq__scripture` | 35 | `cdaf5600f03d` | FLAG |
-| `dist/ja/discover-hope/index.html:112` | `discover-hope-faq__scripture` | 42 | `457a4f9c0654` | FLAG |
-| `dist/ja/discover-hope/index.html:113` | `discover-hope-faq__scripture` | 29 | `57830e1ed6d7` | FLAG |
-| `dist/ja/discover-hope/index.html:114` | `discover-hope-faq__scripture` | 28 | `8e98a2742e02` | FLAG |
-| `dist/ja/discover-hope/index.html:115` | `discover-hope-faq__scripture` | 46 | `28e9ddcaedb0` | FLAG |
-| `dist/ja/discover-hope/index.html:116` | `discover-hope-faq__scripture` | 30 | `cf7d3508298b` | FLAG |
-| `dist/ja/discover-hope/index.html:117` | `discover-hope-faq__scripture` | 36 | `11fbb4a0a55a` | FLAG |
-| `dist/ja/stories/the-petal-and-the-current/index.html:71` | `story-reading__pullquote-text` | 59 | `c6cec43a78df` | FLAG |
-| `dist/ja/stories/the-shoot-beneath-the-frost/index.html:71` | `story-reading__pullquote-text` | 83 | `6c12fbd4dc8b` | FLAG |
-
-## 6. Verse count and verdict
+## F. Totals and blockers
 
 - Manifest: 22 occurrence rows / 18 unique references.
-- Built quote-like text elements: 23 total; 14 map to a manifest source row and 9 are the unverified elements listed above.
-- Distinct rendered citations established from mapped elements: 13. Conservative unique-reference upper bound including the 9 uncited/unverified elements: 22, below the 250-verse cap.
-- Cap result: PASS by conservative upper bound; inventory completeness is NOT READY because 8 manifest rows are missing at their specified routes and 9 additional quote-like elements lack exact source matches.
+- Rows 001–012 and 021–022: MATCH; rows 014–020: PAGE_UNPUBLISHED with route/sitemap/link evidence; row 013: FIELD_NOT_RENDERED on a published route.
+- `old_text_hits=0`.
+- B: no JBS1987 match; B8–B9 remain uncited owner-review items.
+- English visible Japanese: 22 pages have non-credit Japanese; 23 have credit only.
+- Raw whitespace-only differences flagged: 11 rows (001, 005–012, 021–022); no punctuation-only delta.
 
 ### Blockers
 
-1. Rows 013–020 are NOT_FOUND_ON_PAGE at their manifest URLs (listed in [`diagnose-report.md`](./diagnose-report.md)).
-2. 24 non-Japanese site-file additions contain Japanese characters beyond the permitted credit string (Section 3).
-3. Nine Scripture/quote-class elements are not exact substrings of any supplied JBS source text and cannot be classified without further source evidence.
+1. Row 013 is published, but its source field is not rendered at the manifest route.
+2. Twenty-two English/non-`/ja/` pages contain Japanese characters beyond the exact credit.
+3. Eleven raw DOM whitespace-only length differences are flagged by the requested rule.
 
-No WRONG_VERSE or MISMATCH result was found among the 14 located manifest rows. No overflow was measured among located elements. This audit made no site-content changes and did not deploy, merge, or push.
+### Owner review
+
+B8–B9 are uncited quote-class story elements. Their source is not attributable to a JBS reference from the built page, so their status remains `NEITHER_NO_CITATION`.
+
+**Overall verdict: NOT READY.** No site content was changed; no deployment, merge, or push was performed.
