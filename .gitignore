@@ -200,3 +200,10 @@ dist
 
 ### Astro ###
 .astro/
+
+### Scripture audit artifacts ###
+/.venv/
+/qa-screens/
+/scripture-manifest.backup.csv
+/scripture-manifest.pre-checks.csv
+/jbs-truth.json
