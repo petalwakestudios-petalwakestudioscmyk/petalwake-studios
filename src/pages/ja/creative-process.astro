@@ -7,58 +7,17 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import { common } from '../../i18n/common';
 import { ja } from '../../i18n/ja';
 import { localizedPath } from '../../i18n/routing';
+import studioPages from '../../data/cms/studio-pages.json';
 
-const processSteps = [
-	{
-		step: '01',
-		title: '原案・コンセプト',
-		enTitle: 'Original concept',
-		description:
-			'すべての作品は、人の中にある問い、メモやスケッチ、資料調査、記憶、感情の動きから始まります。',
-	},
-	{
-		step: '02',
-		title: 'クリエイティブディレクション',
-		enTitle: 'Creative direction',
-		description:
-			'作品のテーマ、物語の方向性、登場人物の核、テンポや表現のビジョンはPetalwakeが定めます。',
-	},
-	{
-		step: '03',
-		title: '試作・ビジュアル開発',
-		enTitle: 'Exploration & prototyping',
-		description:
-			'開発の初期段階では、スケッチや資料に加え、AI支援によるコンセプトや試作を用いて、構図・空気感・登場人物・舞台・セリフや視覚的な方向性を探ります。',
-	},
-	{
-		step: '04',
-		title: '選定・修正',
-		enTitle: 'Selection & revision',
-		description:
-			'制作は自動任せではなく、試作や生成結果を繰り返し検討し、取捨選択と修正・構成を重ねながら表現の方向を固めます。',
-	},
-	{
-		step: '05',
-		title: 'クリエイターとの協働・制作',
-		enTitle: 'Collaboration & production',
-		description:
-			'企画が成熟するにつれて、作品をさらに深めてくれる独立系のクリエイターとの協働を目指します。現代のツールも、役立つ場面では引き続き活用します。',
-	},
-	{
-		step: '06',
-		title: '最終判断と制作ノート',
-		enTitle: 'Final decisions & clear credits',
-		description:
-			'公開するすべての映像、漫画、ギャラリー作品、文章について、一貫性やトーン、最終的な見せ方をPetalwakeが判断し、制作経緯や開発段階を明記しています。',
-	},
-];
+const cms = studioPages.creativeProcess.ja;
+const processSteps = cms.processSteps;
 const pageUrl = new URL('/ja/creative-process/', Astro.site).href;
 const organizationId = new URL('/#organization', Astro.site).href;
 const creativeProcessJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'WebPage',
-	name: ja.metadata.creativeProcessTitle,
-	description: ja.metadata.creativeProcessDescription,
+	name: cms.metaTitle || ja.metadata.creativeProcessTitle,
+	description: cms.metaDescription || ja.metadata.creativeProcessDescription,
 	url: pageUrl,
 	inLanguage: 'ja',
 	about: { '@id': organizationId },
@@ -71,8 +30,8 @@ const creativeProcessJsonLd = {
 	<head>
 		<BaseHead
 			language="ja"
-			title={ja.metadata.creativeProcessTitle}
-			description={ja.metadata.creativeProcessDescription}
+			title={cms.metaTitle || ja.metadata.creativeProcessTitle}
+			description={cms.metaDescription || ja.metadata.creativeProcessDescription}
 			jsonLd={creativeProcessJsonLd}
 		/>
 	</head>
@@ -81,35 +40,32 @@ const creativeProcessJsonLd = {
 		<SiteHeader />
 		<main id="main-content" tabindex="-1">
 			<header class="about-page__intro" data-reveal>
-				<p class="eyebrow">制作について · Creative Process</p>
-				<h1 id="creative-process-title">Petalwakeの<br /><em>制作について</em></h1>
+				<p class="eyebrow">{cms.eyebrow}</p>
+				<h1 id="creative-process-title">{cms.headline}</h1>
 				<p class="about-page__lead">
-					創作は、人から始まります。問い、痛み、驚き、信仰、記憶、そして美しさへの愛が、すべての出発点です。
+					{cms.lead}
 				</p>
 				<p>
-					このページでは、いまの段階でAIを含む創作ツールを用いる理由、作品が着想から公開に至るまでの流れ、各作品の制作経緯、そしてスタジオがこれから目指す方向についてご説明します。
+					{cms.intro}
 				</p>
 			</header>
 
 			<section class="about-page__section about-page__section--light" aria-labelledby="human-direction-heading" data-reveal>
-				<p class="eyebrow">01 · いま、現代のツールを用いる理由</p>
+				<p class="eyebrow">{cms.whyTools.eyebrow}</p>
 				<div>
-					<h2 id="human-direction-heading">いま創り始めるための、実践的な橋渡し。</h2>
-					<p>
-						Petalwakeには、届けたい物語とスタジオとしての構想が先にありました。一方で、従来の制作チームに必要な協働者や制作体制、予算は、まだ十分に整っていません。そこで現在は、AIを含む現代のクリエイティブツールを必要に応じて用い、構想を試作し、物語とビジュアルの方向性を定め、初期作品やコンセプト版として公開しています。思い描いたものを眠らせたままにせず、いまの段階から形にしていくための、実践的な橋渡しです。ただし、ツールはあくまでビジョンを表現し、育てていくための手段であり、スタジオそのものでも、創作の目的でもありません。
-					</p>
-					<p>
-						AIが担う役割は、作品ごとに異なります。初期の公開作品では映像や音楽の生成、対話表現の検討に大きく用いたものもあり、開発中の『ISHI 石』では世界観や空気感を伝えるコンセプト版の制作に活用しました。どの作品でも変わらないのは、Petalwakeがクリエイティブディレクションに責任を持つということです。出発点となる意図、制作中の取捨選択、修正・編集・構成、そして何を公開するかの最終判断は、すべてPetalwakeが行っています。以下で紹介する各作品にも、この考え方が共通しています。
-					</p>
+					<h2 id="human-direction-heading">{cms.whyTools.heading}</h2>
+					{cms.whyTools.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
 				</div>
 			</section>
 
 			<section class="about-page__section" aria-labelledby="process-sequence-heading" data-reveal>
-				<p class="eyebrow">02 · 制作の流れ</p>
+				<p class="eyebrow">{cms.processSection.eyebrow}</p>
 				<div>
-					<h2 id="process-sequence-heading">着想から公開まで。</h2>
+					<h2 id="process-sequence-heading">{cms.processSection.heading}</h2>
 					<p>
-						具体的なツールの使い方は、作品や開発段階によって異なります。ここでは、着想から公開までの基本的な流れをご紹介します。
+						{cms.processSection.intro}
 					</p>
 					<ol class="creative-process-steps" aria-label="Petalwakeの6つの制作ステップ">
 						{
@@ -117,7 +73,7 @@ const creativeProcessJsonLd = {
 								<li class="creative-process-step">
 									<div class="creative-process-step-header">
 										<span class="creative-process-step-num">{item.step}</span>
-										<span class="creative-process-step-jp" lang="en">{item.enTitle}</span>
+										<span class="creative-process-step-jp" lang="en">{item.subtitle}</span>
 									</div>
 									<h3>{item.title}</h3>
 									<p>{item.description}</p>
@@ -180,18 +136,12 @@ const creativeProcessJsonLd = {
 			</section>
 
 			<section class="about-page__section about-page__section--light" aria-labelledby="respect-for-artists-heading" data-reveal>
-				<p class="eyebrow">04 · 手仕事への敬意とこれから</p>
+				<p class="eyebrow">{cms.collaborationSection.eyebrow}</p>
 				<div>
-					<h2 id="respect-for-artists-heading">独立系のアーティストやクリエイターとの協働へ。</h2>
-					<p>
-						漫画家、イラストレーター、アニメーター、映像作家、作家、音楽家、デザイナー、翻訳者の方々の手仕事、そして日本が育んできた豊かな視覚表現の文化に、深い敬意を抱いています。
-					</p>
-					<p>
-						現在の制作では現代のツールが実践的な役割を担っていますが、私たちが長く目指しているのは、創作者とともに作品を生み出していくことです。これからのPetalwakeの作品には、特に日本の言葉や文化を深く理解する方々を含め、さまざまなアーティストやクリエイターの感性と技術を取り入れていきたいと考えています。
-					</p>
-					<p>
-						初期の作品を公開しているのは、Petalwakeが何を目指しているのかを、創作に携わる方々に知っていただくためでもあります。まだ小さく、歩み始めたばかりのスタジオのため、依頼や役割をお約束することはできませんが、「Petalwakeとつくる」では、このビジョンに共感してくださる方からの任意のご連絡を受け付けています。
-					</p>
+					<h2 id="respect-for-artists-heading">{cms.collaborationSection.heading}</h2>
+					{cms.collaborationSection.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
 					<p>
 						<a href={localizedPath('/collaborate/', 'ja')}>Petalwakeとつくる <span aria-hidden="true">→</span></a>
 					</p>
@@ -199,12 +149,10 @@ const creativeProcessJsonLd = {
 			</section>
 
 			<section class="about-page__section about-page__section--closing" aria-labelledby="creative-process-next-heading" data-reveal>
-				<p class="eyebrow">作品を見る</p>
+				<p class="eyebrow">{cms.closing.eyebrow}</p>
 				<div>
-					<h2 id="creative-process-next-heading">公開中の作品へ。</h2>
-					<p>
-						映像や漫画、物語をぜひご覧ください。
-					</p>
+					<h2 id="creative-process-next-heading">{cms.closing.heading}</h2>
+					<p>{cms.closing.body}</p>
 					<div class="about-page__closing-links">
 						<p><a href={localizedPath('/work/', 'ja')}>映像作品を見る <span aria-hidden="true">↗</span></a></p>
 						<p><a href={localizedPath('/stories/', 'ja')}>物語を読む <span aria-hidden="true">↗</span></a></p>

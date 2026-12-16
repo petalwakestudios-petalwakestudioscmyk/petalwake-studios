@@ -8,14 +8,17 @@ import { YOUTUBE_CHANNEL } from '../../consts';
 import { common } from '../../i18n/common';
 import { ja } from '../../i18n/ja';
 import { localizedPath } from '../../i18n/routing';
+import studioPages from '../../data/cms/studio-pages.json';
+
+const cms = studioPages.about.ja;
 
 const organizationId = new URL('/#organization', Astro.site).href;
 const pageUrl = new URL('/ja/about/', Astro.site).href;
 const aboutJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'AboutPage',
-	name: ja.metadata.aboutTitle,
-	description: ja.metadata.aboutDescription,
+	name: cms.metaTitle || ja.metadata.aboutTitle,
+	description: cms.metaDescription || ja.metadata.aboutDescription,
 	url: pageUrl,
 	inLanguage: 'ja',
 	mainEntity: { '@id': organizationId },
@@ -26,61 +29,66 @@ const aboutJsonLd = {
 <!doctype html>
 <html lang="ja">
 	<head>
-		<BaseHead language="ja" title={ja.metadata.aboutTitle} description={ja.metadata.aboutDescription} jsonLd={aboutJsonLd} />
+		<BaseHead language="ja" title={cms.metaTitle || ja.metadata.aboutTitle} description={cms.metaDescription || ja.metadata.aboutDescription} jsonLd={aboutJsonLd} />
 	</head>
 	<body class="about-page" lang="ja">
 		<a class="skip-link" href="#main-content">{common.ja.skipToContent}</a>
 		<SiteHeader />
 		<main id="main-content" tabindex="-1">
 			<header class="about-page__intro" data-reveal>
-				<p class="eyebrow">{ja.about.eyebrow}</p>
-				<h1 set:html={ja.about.title} />
-				<p class="about-page__lead">{ja.about.lead}</p>
-				<p>{ja.about.intro}</p>
+				<p class="eyebrow">{cms.eyebrow}</p>
+				<h1>{cms.headline}</h1>
+				<p class="about-page__lead">{cms.lead}</p>
+				<p>{cms.intro}</p>
 			</header>
 
 			<section class="about-page__section about-page__section--light" aria-labelledby="foundation-title" data-reveal>
-				<p class="eyebrow">{ja.about.beliefsEyebrow}</p>
+				<p class="eyebrow">{cms.foundation.eyebrow}</p>
 				<div>
-					<h2 id="foundation-title">{ja.about.creatorHeading}</h2>
-					<p>{ja.about.creatorOne}</p>
-					<p>{ja.about.creatorTwo}</p>
+					<h2 id="foundation-title">{cms.foundation.heading}</h2>
+					{cms.foundation.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
 				</div>
 			</section>
 
 			<section class="about-page__section" aria-labelledby="grace-title" data-reveal>
-				<p class="eyebrow">{ja.about.graceEyebrow}</p>
+				<p class="eyebrow">{cms.grace.eyebrow}</p>
 				<div>
-					<h2 id="grace-title">{ja.about.graceHeading}</h2>
-					<p>{ja.about.graceOne}</p>
-					<p>{ja.about.graceTwo}</p>
+					<h2 id="grace-title">{cms.grace.heading}</h2>
+					{cms.grace.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
 				</div>
 			</section>
 
 			<section class="about-page__section about-page__section--inspiration" aria-labelledby="approach-title" data-reveal>
-				<p class="eyebrow">{ja.about.approachEyebrow}</p>
+				<p class="eyebrow">{cms.approach.eyebrow}</p>
 				<div>
-					<h2 id="approach-title">{ja.about.approachHeading}</h2>
-					<p>{ja.about.approachOne}</p>
-					<p>{ja.about.approachTwo}</p>
+					<h2 id="approach-title">{cms.approach.heading}</h2>
+					{cms.approach.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
 				</div>
 			</section>
 
 			<section class="about-page__section about-page__section--light" aria-labelledby="japan-audience-title" data-reveal>
-				<p class="eyebrow">{ja.about.japanEyebrow}</p>
+				<p class="eyebrow">{cms.bilingual.eyebrow}</p>
 				<div>
-					<h2 id="japan-audience-title">{ja.about.japanHeading}</h2>
-					<p>{ja.about.japanOne}</p>
-					<p>{ja.about.japanTwo}</p>
+					<h2 id="japan-audience-title">{cms.bilingual.heading}</h2>
+					{cms.bilingual.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
 				</div>
 			</section>
 
 			<section class="about-page__section" aria-labelledby="creative-transparency-title" data-reveal>
-				<p class="eyebrow">{ja.about.processEyebrow}</p>
+				<p class="eyebrow">{cms.process.eyebrow}</p>
 				<div>
-					<h2 id="creative-transparency-title">{ja.about.processHeading}</h2>
-					<p>{ja.about.processOne}</p>
-					<p>{ja.about.processTwo}</p>
+					<h2 id="creative-transparency-title">{cms.process.heading}</h2>
+					{cms.process.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
 					<p>
 						<a
 							href={localizedPath('/creative-process/', 'ja')}
@@ -94,24 +102,24 @@ const aboutJsonLd = {
 			</section>
 
 			<section class="about-page__section about-page__section--light" aria-labelledby="scripture-title" data-reveal>
-				<p class="eyebrow">{ja.about.scriptureEyebrow}</p>
+				<p class="eyebrow">{cms.scripture.eyebrow}</p>
 				<div>
-					<h2 id="scripture-title">{ja.about.scriptureHeading}</h2>
-					{ja.about.scriptureQuote ? (
+					<h2 id="scripture-title">{cms.scripture.heading}</h2>
+					{cms.scripture.quote ? (
 						<blockquote>
 							<p>
-								{ja.about.scriptureQuote.split('\n').map((line, i, arr) => (
+								{cms.scripture.quote.split('\n').map((line, i, arr) => (
 									<>
 										{line}
 										{i < arr.length - 1 && <br />}
 									</>
 								))}
 							</p>
-							<cite>{ja.about.scriptureCitation}</cite>
+							<cite>{cms.scripture.citation}</cite>
 						</blockquote>
 					) : (
 						<p class="about-page__scripture-ref">
-							<cite>{ja.about.scriptureCitation}</cite>
+							<cite>{cms.scripture.citation}</cite>
 						</p>
 					)}
 					<div id="scripture-credits" class="about-page__scripture-credits" style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.85;">
@@ -126,10 +134,10 @@ const aboutJsonLd = {
 			</section>
 
 			<section class="about-page__section about-page__section--closing" aria-labelledby="looking-forward-title" data-reveal>
-				<p class="eyebrow">{ja.about.futureEyebrow}</p>
+				<p class="eyebrow">{cms.closing.eyebrow}</p>
 				<div>
-					<h2 id="looking-forward-title">{ja.about.futureHeading}</h2>
-					<p>{ja.about.futureCopy}</p>
+					<h2 id="looking-forward-title">{cms.closing.heading}</h2>
+					<p>{cms.closing.body}</p>
 					<div class="about-page__closing-links">
 						<p><a href={localizedPath('/stories/', 'ja')}>物語を読む <span aria-hidden="true">↗</span></a></p>
 						<p><a href={localizedPath('/work/', 'ja')}>{ja.about.exploreFilms} <span aria-hidden="true">↗</span></a></p>

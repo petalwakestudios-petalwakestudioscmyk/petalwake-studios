@@ -1,87 +1,335 @@
 {
   "translationStatus": "up-to-date",
   "about": {
-    "eyebrow": {
-      "en": "About Petalwake",
-      "ja": "Petalwake について"
+    "en": {
+      "metaTitle": "About | Petalwake Studios",
+      "metaDescription": "About Petalwake Studios—an independent, Christian-founded studio creating original film, manga, stories, and art in English and Japanese.",
+      "eyebrow": "About Petalwake",
+      "headline": "Stories matter because people do.",
+      "lead": "Petalwake Studios is an independent, Christian-founded creative studio creating original stories across film, animation, manga, prose, and art for Japanese and international audiences.",
+      "intro": "We hope to grow into both a creative hub for original work and a place where art can open sincere conversations about beauty, grief, longing, purpose, brokenness, and hope. Jesus Christ is at the center of why we believe creation, imagination, and people matter—not hidden behind the work, and not bolted onto it as a separate message, but integrated into the foundation of everything we make.",
+      "foundation": {
+        "eyebrow": "What we believe",
+        "heading": "The Creator is the source of every good thing.",
+        "paragraphs": [
+          "God is the holy Creator and the source of all beauty, truth, and goodness, and Scripture teaches that all things were made through Christ (John 1:3; Colossians 1:16). The heavens declare His glory (Psalm 19:1), and our capacity to create, recognize, and delight in beauty is itself a gift. Because of that, art, storytelling, imagination, and the questions they awaken genuinely matter.",
+          "Every human being is made in God's image and possesses inherent dignity (Genesis 1:26-27). People are worthy of compassion and also responsible for their choices. Human life holds the goodness of creation alongside the reality of sin, suffering, and brokenness; honest storytelling must make room for both."
+        ]
+      },
+      "grace": {
+        "eyebrow": "Grace and hope",
+        "heading": "The gospel gives shape to our hope.",
+        "paragraphs": [
+          "Sin fractures our relationship with God and with one another. We believe forgiveness, redemption, and lasting hope are found in Jesus Christ, who gave Himself for sinners and rose from the dead. God's grace is not a reward for moral achievement; it is His gift, received through repentance and faith in Christ (Ephesians 2:8-9).",
+          "This conviction informs how we approach grief, love, injustice, brokenness, responsibility, and forgiveness. Petalwake Studios is shaped by Christian conviction, yet our films, manga, stories, and artwork are meant to stand as creative works in their own right—not as disguised messaging."
+        ]
+      },
+      "approach": {
+        "eyebrow": "Our creative approach",
+        "heading": "Image, sound, and meaning.",
+        "paragraphs": [
+          "A landscape, a musical phrase, a lingering glance, or the silence between two people can carry meaning beyond dialogue. We bring image, sound, and atmosphere together in service of each story and the people within it.",
+          "We are drawn to stories of imperfect people facing choices and consequences, and to the complexity of lives beyond a first impression. We want our work to attend to suffering without losing sight of beauty, and to portray hope without denying what hurts."
+        ]
+      },
+      "bilingual": {
+        "eyebrow": "Bilingual direction",
+        "heading": "Creating across English and Japanese.",
+        "paragraphs": [
+          "Based in the United States, Petalwake publishes in both English and Japanese. Our work is shaped by a deep respect for Japanese manga, animation, and cinema—where space, pacing, and restraint let unspoken emotion breathe.",
+          "We write for Japanese readers with respect and a willingness to learn. Our Japanese editions currently rely on AI-assisted translation under studio direction and have not yet undergone independent native editorial review; we welcome corrections anytime."
+        ]
+      },
+      "process": {
+        "eyebrow": "Process & collaboration",
+        "heading": "Starting sooner with modern tools. Growing into deeper collaboration.",
+        "paragraphs": [
+          "Petalwake began with stories and concepts before having a full creative team or production budget in place. Modern tools—including AI where appropriate—have served as a practical bridge, letting us prototype, visualize, and share original work now rather than leaving those ideas unrealized. Each release notes how it was made and its stage of development.",
+          "As the studio grows, we hope to increasingly realize our work through meaningful collaboration with independent artists, manga creators, illustrators, animators, filmmakers, writers, composers, designers, and translators—especially creators rooted in Japanese language and culture—while continuing to make thoughtful use of modern creative tools."
+        ]
+      },
+      "scripture": {
+        "eyebrow": "A word from Scripture",
+        "heading": "The heavens declare His glory.",
+        "quote": "“The heavens declare the glory of God, and the expanse proclaims the work of his hands.”",
+        "citation": "Psalm 19:1 (CSB)"
+      },
+      "closing": {
+        "eyebrow": "The work ahead",
+        "heading": "One story at a time.",
+        "body": "Our stories begin with people: their histories, choices, hurts, and hope. Each work is shared when it is ready to meet the world."
+      }
     },
-    "headline": {
-      "en": "Stories matter because people do.",
-      "ja": "物語が大切なのは、人が大切だから。"
-    },
-    "lead": {
-      "en": "Petalwake Studios is an independent, Christian-founded creative studio creating original stories across film, animation, manga, prose, and art for Japanese and international audiences.",
-      "ja": "Petalwake Studiosは、日本と世界の読者・視聴者に向けて、映画・アニメーション・漫画・小説・アートを通じたオリジナル作品を制作する独立系・キリスト教基盤のスタジオです。"
+    "ja": {
+      "metaTitle": "スタジオについて | Petalwake Studios",
+      "metaDescription": "キリスト教の希望を土台に、物語・短編アニメーション・漫画・アートを英語と日本語で発信する独立系クリエイティブスタジオ、Petalwake Studiosについて。",
+      "eyebrow": "スタジオについて",
+      "headline": "物語が大切なのは、人が大切だから。",
+      "lead": "Petalwake Studiosは、キリスト教の世界観を土台に、映画・アニメーション・漫画・物語・アートのオリジナル作品を日本と世界へ届ける独立系クリエイティブスタジオです。",
+      "intro": "オリジナルの物語や作品を育み体験する創作の場であると同時に、美しさ、悲しみ、憧れ、生きる意味、弱さや傷、そして希望をめぐって率直に語り合える場所へと育てていきたいと考えています。創作や想像力、そして人そのものに価値があると私たちが信じる中心には、イエス・キリストがあります。信仰を作品の背後に隠すことも、作品を宣伝の手段にすることもなく、誠実な創作と確かな希望を一つの土台の上で差し出しています。",
+      "foundation": {
+        "eyebrow": "信じていること",
+        "heading": "あらゆる良いものの源である創造主。",
+        "paragraphs": [
+          "神は聖なる創造主であり、美、真理、善の源です。聖書は、すべてのものがキリストによって造られたと語っています（ヨハネによる福音書1章3節、コロサイの信徒への手紙1章16節）。天は神の栄光を語り（詩編19編2節）、私たちが美しさを創り出し、見いだし、喜ぶことができる力そのものが神からの贈り物です。だからこそ、芸術や物語、想像力、そして作品が呼び覚ます問いには確かな意味があると信じています。",
+          "すべての人は神のかたちに造られ、かけがえのない尊厳を持っています（創世記1章26–27節）。人は思いやりを受けるにふさわしく、同時に自らの選択に責任を負います。人の営みには、創造の良さとともに、罪、苦しみ、壊れた現実があります。誠実な物語は、その両方に目を向けます。"
+        ]
+      },
+      "grace": {
+        "eyebrow": "恵みと希望",
+        "heading": "福音が、希望の形を教えてくれる。",
+        "paragraphs": [
+          "聖書が語る「罪」とは、単なる法律違反ではなく、神から心を背けてしまう人間の根本的な壊れを指します。その罪は神との関係だけでなく、人と人との関係も損ないます。そんな私たちのためにご自身をささげ、死からよみがえられたイエス・キリストにこそ、赦しと回復、変わらない希望があると信じています。神の恵みは道徳的な努力への報酬ではなく、自分の過ちを認めて神へ立ち返り、キリストを信頼すること（悔い改めと信仰）によって受け取る無償の贈り物です（エフェソの信徒への手紙2章8–9節）。",
+          "Petalwake Studiosはキリスト教の信仰に形づくられていますが、映画、漫画、物語、アートは、それ自体が一つの創作物として誠実に味わわれるべきものであり、信仰を隠した入り口ではありません。スタジオの根底にあるキリスト教の信仰そのものを直接お知りになりたい方のために、「希望を見つける」のページで率直にお伝えしています。"
+        ]
+      },
+      "approach": {
+        "eyebrow": "創作への姿勢",
+        "heading": "映像、音、そして意味。",
+        "paragraphs": [
+          "風景、音楽のひと節、ふとしたまなざし、二人のあいだに流れる沈黙。言葉を超えて意味を伝えるものがあります。ひとつひとつの物語と、そこに生きる人々に仕えるため、映像、音、空気感を重ねます。",
+          "選択とその結果に向き合う不完全な人々、第一印象だけでは語れない人生に心を寄せています。苦しみを見つめながら美しさを見失わず、痛みを否定することなく希望を描きたいと願っています。"
+        ]
+      },
+      "bilingual": {
+        "eyebrow": "日英での発信",
+        "heading": "英語と日本語、二つの言葉で届ける。",
+        "paragraphs": [
+          "アメリカを拠点としながら、英語と日本語の両方で作品を発信しています。日本の漫画やアニメーション、映画が大切にしてきた「間」や余白、抑制された表現に深い敬意を抱いています。",
+          "日本語と日本文化については学びの途上にあります。現在の日本語テキストや翻訳の多くはAIによる言語支援を用いて整えており、日本語話者の編集者による独立した校閲はまだ経ていません。不自然な表現にお気づきの際は、ぜひお教えください。"
+        ]
+      },
+      "process": {
+        "eyebrow": "制作と協働のこれから",
+        "heading": "現代のツールでいま創り始め、クリエイターとの協働へ。",
+        "paragraphs": [
+          "Petalwakeは、十分な制作チームや予算が整う前から、物語とスタジオの構想を抱いて歩み始めました。AIを含む現代のクリエイティブツールは、その構想を未完成のまま眠らせず、いま試作・視覚化して届けるための実践的な橋渡しとなっています。公開する各作品では、制作経緯や開発段階を明記しています。",
+          "これからも適切な場面で現代のツールを活かしながら、独立系の漫画家、イラストレーター、アニメーター、映像制作者、作家、作曲家、デザイナー、翻訳者――とりわけ日本の言葉や文化に根ざしたクリエイターとの実りある協働へとスタジオを広げていきたいと考えています。"
+        ]
+      },
+      "scripture": {
+        "eyebrow": "聖書のことば",
+        "heading": "天は神の栄光を物語る。",
+        "quote": "天は神の栄光を語り／大空は御手の業を告げる。",
+        "citation": "『聖書 聖書協会共同訳』詩編 19編2節"
+      },
+      "closing": {
+        "eyebrow": "これからの作品",
+        "heading": "ひとつずつ、物語を。",
+        "body": "人の歴史、選択、痛み、希望から物語が始まります。それぞれの作品は、届ける準備ができたときに公開します。"
+      }
     }
   },
   "creativeProcess": {
-    "eyebrow": {
-      "en": "How We Create",
-      "ja": "制作プロセス"
+    "en": {
+      "metaTitle": "Creative Process | Petalwake Studios",
+      "metaDescription": "How Petalwake Studios makes its work—using modern creative tools, including AI, while growing toward collaboration with independent artists.",
+      "eyebrow": "Creative Process & Production Notes",
+      "headline": "How Petalwake makes its work.",
+      "lead": "Creativity begins with people: our questions, grief, wonder, faith, memory, and love for beauty.",
+      "intro": "This page explains why we use modern creative tools at this stage, how a work moves from first idea to publication, how each current project was made, and where we hope the studio will grow.",
+      "whyTools": {
+        "eyebrow": "01 · Why we use these tools now",
+        "heading": "A practical bridge to begin creating now.",
+        "paragraphs": [
+          "Petalwake had stories, concepts, and a vision for a creative studio before it had the collaborators, production resources, or budget that a traditional creative team would require. Modern creative tools—including AI where appropriate—serve as a practical bridge at this stage. They let us prototype and visualize original concepts, establish narrative and visual direction, and share early works and concept presentations now, rather than leaving those ideas unrealized while the studio grows. They are a means of expressing and developing the studio’s vision, not its identity or purpose.",
+          "AI plays different roles across Petalwake projects. In our early catalog, it assisted heavily with visual and musical production as well as dialogue exploration; in developing works like ISHI, it helped build a concept presentation to share the world and atmosphere. What remains consistent is Petalwake’s responsibility for creative direction: the original intent, the choices made during development, what is accepted or rejected, how material is revised, edited, and arranged, and the final decisions about what is shared. This principle applies to every project described below."
+        ]
+      },
+      "processSection": {
+        "eyebrow": "02 · The creative journey",
+        "heading": "From initial concept to published work.",
+        "intro": "Specific tools vary by project and stage of development. The sequence below shows how a work moves from its first idea to publication."
+      },
+      "processSteps": [
+        {
+          "step": "01",
+          "title": "Original concept",
+          "subtitle": "原案・コンセプト",
+          "description": "Every project begins with a concept: writing, sketches, research, references, a moral tension, or a memory worth exploring."
+        },
+        {
+          "step": "02",
+          "title": "Creative direction",
+          "subtitle": "クリエイティブディレクション",
+          "description": "Petalwake establishes the thematic grounding, narrative direction, character intent, pacing, and visual vision."
+        },
+        {
+          "step": "03",
+          "title": "Exploration & prototyping",
+          "subtitle": "試作・ビジュアル開発",
+          "description": "During early development, Petalwake uses sketches, references, and AI-assisted concepts or prototypes to explore composition, atmosphere, characters, environments, dialogue, and visual direction."
+        },
+        {
+          "step": "04",
+          "title": "Selection & revision",
+          "subtitle": "選定・修正",
+          "description": "Development is iterative rather than autonomous: Petalwake reviews, selects, rejects, revises, edits, and refines material to establish a clear creative target."
+        },
+        {
+          "step": "05",
+          "title": "Collaboration & production",
+          "subtitle": "クリエイターとの協働・制作",
+          "description": "As projects mature, Petalwake seeks to grow toward deeper collaboration with independent artists, illustrators, writers, filmmakers, designers, and translators—continuing to use modern creative tools, including AI, where appropriate."
+        },
+        {
+          "step": "06",
+          "title": "Final decisions & clear credits",
+          "subtitle": "最終判断と制作ノート",
+          "description": "Every released film, manga chapter, gallery piece, and written work is reviewed by Petalwake for continuity, tone, and presentation, paired with clear notes on how it was made and its stage of development."
+        }
+      ],
+      "collaborationSection": {
+        "eyebrow": "04 · Craft & future collaboration",
+        "heading": "Growing toward collaboration with independent artists and creators.",
+        "paragraphs": [
+          "We hold the craft of manga artists, illustrators, animators, filmmakers, writers, composers, designers, and translators in high regard—especially Japan’s rich tradition of visual storytelling.",
+          "Modern tools play a practical role in our current workflow, but our long-term direction is creative partnership. We hope future Petalwake projects will increasingly include the perspectives and craft of other artists and creators, particularly people who understand Japanese language and culture.",
+          "Sharing early work now also gives creators a clear sense of what Petalwake hopes to build. The studio is still small and at an early stage, so we cannot promise commissions or roles, but Create With Petalwake is open for voluntary introductions from creators who connect with this vision."
+        ]
+      },
+      "closing": {
+        "eyebrow": "Continue exploring",
+        "heading": "Explore the work.",
+        "body": "Watch the short film, read the manga, or browse the stories."
+      }
     },
-    "headline": {
-      "en": "Honest tools, human direction.",
-      "ja": "誠実な道具と、人の手による導き。"
-    },
-    "lead": {
-      "en": "How Petalwake Studios makes its work—using modern creative tools, including AI, while growing toward collaboration with independent artists.",
-      "ja": "AIを含む現代のクリエイティブツールを活用しながら、独立系アーティストとの協働を目指して作品を生み出すプロセスをご紹介します。"
+    "ja": {
+      "metaTitle": "制作について（AI・制作透明性） | Petalwake Studios",
+      "metaDescription": "Petalwake Studiosが制作において現代のツールやAIをどのように位置づけ、どのような工程で作品を形にしているかをご紹介します。",
+      "eyebrow": "制作について · Creative Process",
+      "headline": "Petalwakeの制作について",
+      "lead": "創作は、人から始まります。問い、痛み、驚き、信仰、記憶、そして美しさへの愛が、すべての出発点です。",
+      "intro": "このページでは、いまの段階でAIを含む創作ツールを用いる理由、作品が着想から公開に至るまでの流れ、各作品の制作経緯、そしてスタジオがこれから目指す方向についてご説明します。",
+      "whyTools": {
+        "eyebrow": "01 · いま、現代のツールを用いる理由",
+        "heading": "いま創り始めるための、実践的な橋渡し。",
+        "paragraphs": [
+          "Petalwakeには、届けたい物語とスタジオとしての構想が先にありました。一方で、従来の制作チームに必要な協働者や制作体制、予算は、まだ十分に整っていません。そこで現在は、AIを含む現代のクリエイティブツールを必要に応じて用い、構想を試作し、物語とビジュアルの方向性を定め、初期作品やコンセプト版として公開しています。思い描いたものを眠らせたままにせず、いまの段階から形にしていくための、実践的な橋渡しです。ただし、ツールはあくまでビジョンを表現し、育てていくための手段であり、スタジオそのものでも、創作の目的でもありません。",
+          "AIが担う役割は、作品ごとに異なります。初期の公開作品では映像や音楽の生成、対話表現の検討に大きく用いたものもあり、開発中の『ISHI 石』では世界観や空気感を伝えるコンセプト版の制作に活用しました。どの作品でも変わらないのは、Petalwakeがクリエイティブディレクションに責任を持つということです。出発点となる意図、制作中の取捨選択、修正・編集・構成、そして何を公開するかの最終判断は、すべてPetalwakeが行っています。以下で紹介する各作品にも、この考え方が共通しています。"
+        ]
+      },
+      "processSection": {
+        "eyebrow": "02 · 制作の流れ",
+        "heading": "着想から公開まで。",
+        "intro": "具体的なツールの使い方は、作品や開発段階によって異なります。ここでは、着想から公開までの基本的な流れをご紹介します。"
+      },
+      "processSteps": [
+        {
+          "step": "01",
+          "title": "原案・コンセプト",
+          "subtitle": "Original concept",
+          "description": "すべての作品は、人の中にある問い、メモやスケッチ、資料調査、記憶、感情の動きから始まります。"
+        },
+        {
+          "step": "02",
+          "title": "クリエイティブディレクション",
+          "subtitle": "Creative direction",
+          "description": "作品のテーマ、物語の方向性、登場人物の核、テンポや表現のビジョンはPetalwakeが定めます。"
+        },
+        {
+          "step": "03",
+          "title": "試作・ビジュアル開発",
+          "subtitle": "Exploration & prototyping",
+          "description": "開発の初期段階では、スケッチや資料に加え、AI支援によるコンセプトや試作を用いて、構図・空気感・登場人物・舞台・セリフや視覚的な方向性を探ります。"
+        },
+        {
+          "step": "04",
+          "title": "選定・修正",
+          "subtitle": "Selection & revision",
+          "description": "制作は自動任せではなく、試作や生成結果を繰り返し検討し、取捨選択と修正・構成を重ねながら表現の方向を固めます。"
+        },
+        {
+          "step": "05",
+          "title": "クリエイターとの協働・制作",
+          "subtitle": "Collaboration & production",
+          "description": "企画が成熟するにつれて、作品をさらに深めてくれる独立系のクリエイターとの協働を目指します。現代のツールも、役立つ場面では引き続き活用します。"
+        },
+        {
+          "step": "06",
+          "title": "最終判断と制作ノート",
+          "subtitle": "Final decisions & clear credits",
+          "description": "公開するすべての映像、漫画、ギャラリー作品、文章について、一貫性やトーン、最終的な見せ方をPetalwakeが判断し、制作経緯や開発段階を明記しています。"
+        }
+      ],
+      "collaborationSection": {
+        "eyebrow": "04 · 手仕事への敬意とこれから",
+        "heading": "独立系のアーティストやクリエイターとの協働へ。",
+        "paragraphs": [
+          "漫画家、イラストレーター、アニメーター、映像作家、作家、音楽家、デザイナー、翻訳者の方々の手仕事、そして日本が育んできた豊かな視覚表現の文化に、深い敬意を抱いています。",
+          "現在の制作では現代のツールが実践的な役割を担っていますが、私たちが長く目指しているのは、創作者とともに作品を生み出していくことです。これからのPetalwakeの作品には、特に日本の言葉や文化を深く理解する方々を含め、さまざまなアーティストやクリエイターの感性と技術を取り入れていきたいと考えています。",
+          "初期の作品を公開しているのは、Petalwakeが何を目指しているのかを、創作に携わる方々に知っていただくためでもあります。まだ小さく、歩み始めたばかりのスタジオのため、依頼や役割をお約束することはできませんが、「Petalwakeとつくる」では、このビジョンに共感してくださる方からの任意のご連絡を受け付けています。"
+        ]
+      },
+      "closing": {
+        "eyebrow": "作品を見る",
+        "heading": "公開中の作品へ。",
+        "body": "映像や漫画、物語をぜひご覧ください。"
+      }
     }
   },
   "collaborate": {
-    "eyebrow": {
-      "en": "Create With Us",
-      "ja": "創作での協働"
+    "en": {
+      "metaTitle": "Create With Petalwake | Petalwake Studios",
+      "metaDescription": "Create with Petalwake Studios: share your art, manga, Japanese–English localization, writing, film, or audio for voluntary creative collaboration.",
+      "eyebrow": "Collaborate · Create With Petalwake",
+      "headline": "Create With Petalwake",
+      "subtitle": "誠実な創作の対話を、小さな独立系スタジオから。",
+      "introOne": "Petalwake Studios is an independent, Christian-founded creative studio developing original stories, manga, short films, animation, and visual art across English and Japanese. We hope to grow into a place where sincere art opens honest conversations about beauty, grief, meaning, and hope—and we welcome introductions from independent creators who feel drawn to that vision.",
+      "introTwo": "While early works began with AI-assisted prototyping and visualization before a full team was in place, those releases are an open invitation to build future projects together—whether contributing to developing Petalwake works or discussing an original project of your own."
     },
-    "headline": {
-      "en": "Collaborate with Petalwake Studios.",
-      "ja": "Petalwake Studios との協働について。"
-    },
-    "lead": {
-      "en": "Share your art, manga, Japanese–English localization, writing, film, or audio for voluntary creative collaboration.",
-      "ja": "イラスト、漫画、日英ローカライズ、執筆、映像、音楽などの分野での自主的なクリエイティブ協働を受け付けています。"
+    "ja": {
+      "metaTitle": "Petalwakeとつくる（クリエイター協働） | Petalwake Studios",
+      "metaDescription": "Petalwake Studiosとのクリエイティブ・コラボレーション。漫画、イラスト、日英ローカライズ、映像、執筆、音楽などでの協働をご案内しています。",
+      "eyebrow": "クリエイターとの協働 · CREATE WITH PETALWAKE",
+      "headline": "Petalwakeとつくる",
+      "subtitle": "小さな独立系スタジオから、誠実な創作の対話を。",
+      "introOne": "Petalwake Studiosは、キリスト教の世界観を土台に、物語・漫画・映画・アニメーション・アートを日英で育む独立系スタジオです。美しさや悲しみ、生きる意味、希望をめぐる誠実な対話がひらかれる場を目指し、このビジョンに共鳴してくださる独立系のクリエイターとの出会いを願っています。",
+      "introTwo": "初期の作品には、制作チームがそろう前から構想を形にするためAI支援ツールで試作・視覚化したものもありますが、それは「これからの歩みを共につくる仲間」と出会うための招待でもあります。進行中の企画への参加からオリジナル作品の相談まで、ぜひ気軽に自己紹介をお寄せください。"
     }
   },
   "discoverHope": {
-    "eyebrow": {
-      "en": "Christian Faith & Q&A",
-      "ja": "キリスト教と希望 Q&A"
+    "en": {
+      "metaTitle": "Discover Hope | Petalwake Studios",
+      "metaDescription": "Discover the Christian hope behind Petalwake Studios: why your life has value, and how Jesus Christ offers forgiveness, renewal, and peace with God.",
+      "eyebrow": "Discover Hope",
+      "headline": "A hope that does not depend on pretending everything is fine.",
+      "lead": "Petalwake Studios believes hope is more than optimism or positive thinking. True Christian hope is anchored in a real person and a real historical event: the life, sacrificial death, and bodily resurrection of Jesus Christ, the Son of God.",
+      "heroImage": "/images/discover-hope/dawn-shoreline-1440.webp",
+      "heroImageAlt": "Gentle morning sunlight over a Japanese coastal shoreline at dawn."
     },
-    "headline": {
-      "en": "Discover the hope behind our stories.",
-      "ja": "物語の根底にある希望を知る。"
-    },
-    "lead": {
-      "en": "Why your life has value, and how Jesus Christ offers forgiveness, renewal, and peace with God.",
-      "ja": "なぜあなたの命に価値があるのか、そしてイエス・キリストがどのように赦しと回復、神との平安をもたらすのか。"
+    "ja": {
+      "metaTitle": "希望を見つける | Petalwake Studios",
+      "metaDescription": "Petalwake Studiosが信じるキリスト教の希望について：なぜあなたの命に価値があるのか、そしてイエス・キリストのうちにある赦しと平安をご紹介します。",
+      "eyebrow": "希望を見つける · DISCOVER HOPE",
+      "headline": "大丈夫なふりをしなくてもいい、本当の希望について。",
+      "lead": "Petalwake Studiosが信じる希望は、ただ「きっとうまくいく」と言い聞かせる楽観主義ではありません。私たちが信じるキリスト教の本当の希望は、神の御子イエス・キリストのうちにあります。",
+      "heroImage": "/images/discover-hope/dawn-shoreline-1440.webp",
+      "heroImageAlt": "夜明けの穏やかな日本の海岸に差し込むやわらかな朝の光"
     }
   },
   "lettersHub": {
-    "eyebrow": {
-      "en": "A Place for Words",
-      "ja": "ことばの場所"
+    "en": {
+      "metaTitle": "Letters | Petalwake Studios",
+      "metaDescription": "Write a private letter to Petalwake Studios or message us on LINE about our stories, life, faith, prayer, or creative inquiries.",
+      "eyebrow": "Letters · 手紙",
+      "headline": "You do not have to write it perfectly.",
+      "subtitle": "うまく書けなくても、大丈夫です。",
+      "leadOne": "Even a few lines are enough. You can write a quick reaction to a story or manga, point out unnatural Japanese phrasing, ask a question about faith, or share something heavy in everyday life.",
+      "leadTwo": "Writing here does not mean entering a formal religious conversation. You do not need to be Christian, you may use a nickname, and if you do not need a reply, you can leave your email blank.",
+      "heroImage": "/images/letters/topics/letters-loneliness-hero.webp",
+      "heroImageAlt": "Illuminated apartment windows across a quiet Japanese neighborhood at night."
     },
-    "headline": {
-      "en": "Letters & Quiet Conversations",
-      "ja": "手紙と静かな対話"
-    },
-    "lead": {
-      "en": "Write a private letter to Petalwake Studios or message us on LINE about our stories, life, faith, prayer, or creative inquiries.",
-      "ja": "作品への感想、人生や信仰についての問い、祈りのリクエスト、制作のご相談などを、匿名の手紙やLINEでお送りいただけます。"
-    }
-  },
-  "privacy": {
-    "eyebrow": {
-      "en": "Privacy & Trust",
-      "ja": "プライバシーポリシー"
-    },
-    "headline": {
-      "en": "Privacy Policy",
-      "ja": "プライバシーポリシー"
-    },
-    "lead": {
-      "en": "How Petalwake Studios handles private letters, collaboration inquiries, analytics, and third-party embeds.",
-      "ja": "匿名の手紙、協働のお問い合わせ、アクセス解析、外部埋め込みに関するPetalwake Studiosの取り扱い方針です。"
+    "ja": {
+      "metaTitle": "手紙・お問い合わせ | Petalwake Studios",
+      "metaDescription": "作品へのご感想、人生や信仰についての問い、祈りのご希望、制作のご相談など、Petalwake Studiosへの手紙やLINEでのご連絡はこちらから。",
+      "eyebrow": "手紙 · LETTERS",
+      "headline": "うまく書けなくても、大丈夫です。",
+      "subtitle": "二、三行の短いことばから、お送りいただけます。",
+      "leadOne": "作品や漫画へのご感想、日本語表現へのご指摘、信仰についての素朴な疑問、あるいは日々の重荷について——どんなことでも数行から書き始めることができます。",
+      "leadTwo": "ここでの対話は、改まった宗教的な相談の場ではありません。クリスチャンでなくても、ニックネームでも、お返事が不要な場合はメールアドレスを入力しなくてもお送りいただけます。",
+      "heroImage": "/images/letters/topics/letters-loneliness-hero.webp",
+      "heroImageAlt": "夜の静かな住宅街に並ぶ、明かりの灯った集合住宅の窓。"
     }
   }
 }

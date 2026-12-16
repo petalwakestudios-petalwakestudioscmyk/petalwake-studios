@@ -2241,7 +2241,7 @@ content:
             type: boolean
 
   - name: studioPages
-    label: Studio Pages (About, Process, Collaborate, Hope, Letters, Privacy)
+    label: Studio Pages (About, Process, Collaborate, Hope, Letters)
     type: file
     path: src/data/cms/studio-pages.json
     format: json
@@ -2258,206 +2258,618 @@ content:
             - name: draft
               label: Draft translation
       - name: about
-        label: About Page
+        label: About Page (Full Bilingual)
         type: object
         fields:
-          - name: eyebrow
-            label: Eyebrow
+          - name: en
+            label: English About Page
             type: object
             fields:
-              - name: en
-                label: English
+              - name: metaTitle
+                label: SEO Meta Title
                 type: string
-              - name: ja
-                label: Japanese
-                type: string
-          - name: headline
-            label: Headline
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-              - name: ja
-                label: Japanese
-                type: string
-          - name: lead
-            label: Lead Paragraph
-            type: object
-            fields:
-              - name: en
-                label: English
+              - name: metaDescription
+                label: SEO Meta Description
                 type: text
-              - name: ja
-                label: Japanese
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+              - name: headline
+                label: Headline
+                type: string
+              - name: lead
+                label: Lead Paragraph
                 type: text
+              - name: intro
+                label: Intro / Mission Statement
+                type: text
+              - name: foundation
+                label: Section 1 — What We Believe
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: grace
+                label: Section 2 — Grace & Hope
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: approach
+                label: Section 3 — Creative Approach
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: bilingual
+                label: Section 4 — Bilingual Direction
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: process
+                label: Section 5 — Process & Collaboration
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: scripture
+                label: Section 6 — Scripture
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: quote
+                    label: Quote
+                    type: text
+                  - name: citation
+                    label: Citation
+                    type: string
+              - name: closing
+                label: Section 7 — Closing
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: body
+                    label: Body
+                    type: text
+          - name: ja
+            label: Japanese About Page (日本語)
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO メタタイトル
+                type: string
+              - name: metaDescription
+                label: SEO メタディスクリプション
+                type: text
+              - name: eyebrow
+                label: アイブロウ
+                type: string
+              - name: headline
+                label: 見出し
+                type: string
+              - name: lead
+                label: リード文
+                type: text
+              - name: intro
+                label: 導入・ミッション
+                type: text
+              - name: foundation
+                label: セクション1 — 信じていること
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: grace
+                label: セクション2 — 恵みと希望
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: approach
+                label: セクション3 — 創作への姿勢
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: bilingual
+                label: セクション4 — 日英での発信
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: process
+                label: セクション5 — 制作と協働のこれから
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: scripture
+                label: セクション6 — 聖書のことば
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: quote
+                    label: 聖句
+                    type: text
+                  - name: citation
+                    label: 出典
+                    type: string
+              - name: closing
+                label: セクション7 — これからの作品
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: body
+                    label: 本文
+                    type: text
       - name: creativeProcess
-        label: Creative Process Page
+        label: Creative Process Page (Full Bilingual)
         type: object
         fields:
-          - name: eyebrow
-            label: Eyebrow
+          - name: en
+            label: English Creative Process
             type: object
             fields:
-              - name: en
-                label: English
+              - name: metaTitle
+                label: SEO Meta Title
                 type: string
-              - name: ja
-                label: Japanese
-                type: string
-          - name: headline
-            label: Headline
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-              - name: ja
-                label: Japanese
-                type: string
-          - name: lead
-            label: Lead Paragraph
-            type: object
-            fields:
-              - name: en
-                label: English
+              - name: metaDescription
+                label: SEO Meta Description
                 type: text
-              - name: ja
-                label: Japanese
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+              - name: headline
+                label: Headline
+                type: string
+              - name: lead
+                label: Lead Paragraph
                 type: text
+              - name: intro
+                label: Intro Paragraph
+                type: text
+              - name: whyTools
+                label: Section 1 — Why We Use Modern Tools
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: processSection
+                label: Section 2 — Process Sequence Header
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: intro
+                    label: Intro
+                    type: text
+              - name: processSteps
+                label: 6 Process Stages
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{step}: {title}"
+                fields:
+                  - name: step
+                    label: Step Number
+                    type: string
+                  - name: title
+                    label: Title
+                    type: string
+                  - name: subtitle
+                    label: Subtitle
+                    type: string
+                  - name: description
+                    label: Description
+                    type: text
+              - name: collaborationSection
+                label: Section 4 — Craft & Future Collaboration
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: closing
+                label: Closing Section
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: body
+                    label: Body
+                    type: text
+          - name: ja
+            label: Japanese Creative Process (日本語)
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO メタタイトル
+                type: string
+              - name: metaDescription
+                label: SEO メタディスクリプション
+                type: text
+              - name: eyebrow
+                label: アイブロウ
+                type: string
+              - name: headline
+                label: 見出し
+                type: string
+              - name: lead
+                label: リード文
+                type: text
+              - name: intro
+                label: 導入文
+                type: text
+              - name: whyTools
+                label: セクション1 — ツールを用いる理由
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: processSection
+                label: セクション2 — 制作の流れ見出し
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: intro
+                    label: 導入
+                    type: text
+              - name: processSteps
+                label: 6つの制作ステップ
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{step}: {title}"
+                fields:
+                  - name: step
+                    label: ステップ番号
+                    type: string
+                  - name: title
+                    label: タイトル
+                    type: string
+                  - name: subtitle
+                    label: サブタイトル
+                    type: string
+                  - name: description
+                    label: 説明
+                    type: text
+              - name: collaborationSection
+                label: セクション4 — 協働への方向性
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: closing
+                label: クロージング
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: body
+                    label: 本文
+                    type: text
       - name: collaborate
-        label: Collaborate Page
+        label: Collaborate Page (Headlines & Intro)
         type: object
         fields:
-          - name: eyebrow
-            label: Eyebrow
+          - name: en
+            label: English
             type: object
             fields:
-              - name: en
-                label: English
+              - name: metaTitle
+                label: SEO Meta Title
                 type: string
-              - name: ja
-                label: Japanese
-                type: string
-          - name: headline
-            label: Headline
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-              - name: ja
-                label: Japanese
-                type: string
-          - name: lead
-            label: Lead Paragraph
-            type: object
-            fields:
-              - name: en
-                label: English
+              - name: metaDescription
+                label: SEO Meta Description
                 type: text
-              - name: ja
-                label: Japanese
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+              - name: headline
+                label: Headline
+                type: string
+              - name: subtitle
+                label: Subtitle
+                type: string
+              - name: introOne
+                label: Intro Paragraph 1
+                type: text
+              - name: introTwo
+                label: Intro Paragraph 2
+                type: text
+          - name: ja
+            label: Japanese (日本語)
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO メタタイトル
+                type: string
+              - name: metaDescription
+                label: SEO メタディスクリプション
+                type: text
+              - name: eyebrow
+                label: アイブロウ
+                type: string
+              - name: headline
+                label: 見出し
+                type: string
+              - name: subtitle
+                label: サブタイトル
+                type: string
+              - name: introOne
+                label: 導入段落 1
+                type: text
+              - name: introTwo
+                label: 導入段落 2
                 type: text
       - name: discoverHope
-        label: Discover Hope Page
+        label: Discover Hope Page (Headlines, Intro & Hero Media)
         type: object
         fields:
-          - name: eyebrow
-            label: Eyebrow
+          - name: en
+            label: English
             type: object
             fields:
-              - name: en
-                label: English
+              - name: metaTitle
+                label: SEO Meta Title
                 type: string
-              - name: ja
-                label: Japanese
-                type: string
-          - name: headline
-            label: Headline
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-              - name: ja
-                label: Japanese
-                type: string
-          - name: lead
-            label: Lead Paragraph
-            type: object
-            fields:
-              - name: en
-                label: English
+              - name: metaDescription
+                label: SEO Meta Description
                 type: text
-              - name: ja
-                label: Japanese
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+              - name: headline
+                label: Headline
+                type: string
+              - name: lead
+                label: Lead Paragraph
                 type: text
+              - name: heroImage
+                label: Hero / Social Image
+                type: image
+              - name: heroImageAlt
+                label: Hero Image Alt
+                type: string
+          - name: ja
+            label: Japanese (日本語)
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO メタタイトル
+                type: string
+              - name: metaDescription
+                label: SEO メタディスクリプション
+                type: text
+              - name: eyebrow
+                label: アイブロウ
+                type: string
+              - name: headline
+                label: 見出し
+                type: string
+              - name: lead
+                label: リード文
+                type: text
+              - name: heroImage
+                label: ヒーロー・OGP画像
+                type: image
+              - name: heroImageAlt
+                label: 画像代替テキスト
+                type: string
       - name: lettersHub
-        label: Letters Hub Page
+        label: Letters Hub Page (Headlines, Intro & Hero Media)
         type: object
         fields:
-          - name: eyebrow
-            label: Eyebrow
+          - name: en
+            label: English
             type: object
             fields:
-              - name: en
-                label: English
+              - name: metaTitle
+                label: SEO Meta Title
                 type: string
-              - name: ja
-                label: Japanese
-                type: string
-          - name: headline
-            label: Headline
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-              - name: ja
-                label: Japanese
-                type: string
-          - name: lead
-            label: Lead Paragraph
-            type: object
-            fields:
-              - name: en
-                label: English
+              - name: metaDescription
+                label: SEO Meta Description
                 type: text
-              - name: ja
-                label: Japanese
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+              - name: headline
+                label: Headline
+                type: string
+              - name: subtitle
+                label: Subtitle
+                type: string
+              - name: leadOne
+                label: Intro Paragraph 1
                 type: text
-      - name: privacy
-        label: Privacy Page
-        type: object
-        fields:
-          - name: eyebrow
-            label: Eyebrow
+              - name: leadTwo
+                label: Intro Paragraph 2
+                type: text
+              - name: heroImage
+                label: Hero / Social Image
+                type: image
+              - name: heroImageAlt
+                label: Hero Image Alt
+                type: string
+          - name: ja
+            label: Japanese (日本語)
             type: object
             fields:
-              - name: en
-                label: English
+              - name: metaTitle
+                label: SEO メタタイトル
                 type: string
-              - name: ja
-                label: Japanese
-                type: string
-          - name: headline
-            label: Headline
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-              - name: ja
-                label: Japanese
-                type: string
-          - name: lead
-            label: Lead Paragraph
-            type: object
-            fields:
-              - name: en
-                label: English
+              - name: metaDescription
+                label: SEO メタディスクリプション
                 type: text
-              - name: ja
-                label: Japanese
+              - name: eyebrow
+                label: アイブロウ
+                type: string
+              - name: headline
+                label: 見出し
+                type: string
+              - name: subtitle
+                label: サブタイトル
+                type: string
+              - name: leadOne
+                label: 導入段落 1
                 type: text
+              - name: leadTwo
+                label: 導入段落 2
+                type: text
+              - name: heroImage
+                label: ヒーロー・OGP画像
+                type: image
+              - name: heroImageAlt
+                label: 画像代替テキスト
+                type: string
