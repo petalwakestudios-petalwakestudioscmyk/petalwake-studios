@@ -1,0 +1,24 @@
+{
+  "id": "little-lights-03",
+  "order": 3,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "featured": true,
+  "collection": "Little Lights",
+  "collectionJa": "小さな光",
+  "title": "Little Lights · 03",
+  "titleJa": "小さな光 · 03",
+  "image": "/images/artwork/little-lights-03.webp",
+  "imageWidth": 1024,
+  "imageHeight": 1050,
+  "alt": "A girl sits among wildflowers and looks toward the morning sun over distant hills.",
+  "altJa": "野の花に囲まれて座り、遠い丘に昇る朝日を見つめる少女。",
+  "scriptureReference": "Matthew 11:28",
+  "scriptureReferenceJa": "マタイによる福音書 11章28節",
+  "reflection": "",
+  "reflectionJa": ""
+}

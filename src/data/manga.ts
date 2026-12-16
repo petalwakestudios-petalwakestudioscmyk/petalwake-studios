@@ -1,32 +1,80 @@
-import type { Locale } from '../i18n/routing';
+import type { Locale } from '../i18n/routing.ts';
+import { loadCmsCollection, type CmsLocale, type TranslationStatus } from '../lib/cms-loader.ts';
 
 export type MangaCoverStyle = 'rain' | 'petals' | 'light' | 'mountains' | 'letters' | 'sea';
 
-/**
- * ============================================================================
- * PIXIV EXTERNAL FULL-VOLUME MANGA CONFIGURATION (SINGLE SOURCE OF TRUTH)
- * ============================================================================
- * Petalwake Studios remains the canonical editorial home for ISHI and future
- * manga works, while pixiv serves as the primary external destination for
- * reading complete volumes.
- *
- * INSERT FINAL PIXIV URL HERE once published:
- * Update `volume1Url` (and optionally `volume1UrlJa` if a separate Japanese
- * release URL exists) with the verified HTTPS pixiv URL, e.g.:
- *   volume1Url: 'https://www.pixiv.net/artworks/XXXXXXXX'
- *
- * Leave empty (`''`) while pending publication; components fail safely and
- * do not render broken links when unconfigured.
- */
+export interface MangaChapterPage {
+	pageNumber: number;
+	imageEn: string;
+	imageJa: string;
+	altEn?: string;
+	altJa?: string;
+}
+
+export interface MangaChapter {
+	chapterNumber: number;
+	slug: string;
+	publicationStatus?: 'published' | 'draft';
+	title: Record<Locale, string>;
+	pages: MangaChapterPage[];
+}
+
+export interface MangaProject {
+	id: string;
+	slug?: string;
+	number: string;
+	order?: number;
+	publicationStatus?: 'published' | 'draft';
+	publishedLanguages?: readonly CmsLocale[];
+	translationStatus?: TranslationStatus;
+	title: string;
+	titleJa: string;
+	subtitle?: Partial<Record<Locale, string>>;
+	category: 'original-manga';
+	status: 'coming-soon' | 'available';
+	coverStyle: MangaCoverStyle;
+	readingDirection?: 'ltr' | 'rtl';
+	coverImage?: string;
+	coverWidth?: number;
+	coverHeight?: number;
+	coverAlt?: Partial<Record<Locale, string>>;
+	description?: Partial<Record<Locale, string>>;
+	href?: string;
+	pixivUrl?: string;
+	pixivUrlJa?: string;
+	chapters?: MangaChapter[];
+}
+
+async function loadRawManga(): Promise<MangaProject[]> {
+	let globModules: Record<string, unknown> | null = null;
+	try {
+		globModules = import.meta.glob('../../content/manga/*.json', {
+			eager: true,
+			import: 'default',
+		});
+	} catch {
+		globModules = null;
+	}
+	return loadCmsCollection<MangaProject>(globModules, '../../content/manga/', import.meta.url);
+}
+
+export const ALL_MANGA_PROJECTS: MangaProject[] = (await loadRawManga()).sort(
+	(a, b) => (a.order ?? Number(a.number) ?? 0) - (b.order ?? Number(b.number) ?? 0),
+);
+
+export const MANGA_PROJECTS: MangaProject[] = ALL_MANGA_PROJECTS.filter(
+	(project) => project.publicationStatus !== 'draft',
+);
+
+const ishiRecord = ALL_MANGA_PROJECTS.find((p) => p.id === 'ishi');
+
 export const PIXIV_PUBLICATIONS = {
 	ishi: {
 		title: 'ishi',
 		volume: 1,
 		destination: 'pixiv',
-		/** Paste the verified English/shared pixiv Volume I URL here when ready: */
-		volume1Url: '' as string,
-		/** Optional Japanese-edition pixiv Volume I URL (falls back to volume1Url): */
-		volume1UrlJa: '' as string,
+		volume1Url: ishiRecord?.pixivUrl ?? '',
+		volume1UrlJa: ishiRecord?.pixivUrlJa ?? '',
 	},
 } as const;
 
@@ -54,46 +102,3 @@ export function getConfiguredPixivUrl(workId: PixivPublicationId, locale: Locale
 	const preferred = locale === 'ja' ? (entry.volume1UrlJa || entry.volume1Url) : entry.volume1Url;
 	return resolvePixivUrl(preferred);
 }
-
-export interface MangaProject {
-	id: string;
-	number: string;
-	title: string;
-	titleJa: string;
-	category: 'original-manga';
-	status: 'coming-soon' | 'available';
-	coverStyle: MangaCoverStyle;
-	coverImage?: string;
-	coverWidth?: number;
-	coverHeight?: number;
-	coverAlt?: Partial<Record<Locale, string>>;
-	description?: Partial<Record<Locale, string>>;
-	href?: string;
-}
-
-export const MANGA_PROJECTS: MangaProject[] = [
-	{
-		id: 'ishi',
-		number: '01',
-		title: 'ISHI: Prologue 01, Silence',
-		titleJa: 'ISHI 石：プロローグ01「静寂」',
-		category: 'original-manga',
-		status: 'available',
-		coverStyle: 'light',
-		coverImage: '/images/releases/ishi/ishi-bilingual-release.png',
-		coverWidth: 1254,
-		coverHeight: 1254,
-		coverAlt: { en: 'ISHI: Prologue 01, Silence bilingual manga concept artwork', ja: '『ISHI 石』プロローグ01「静寂」英日版コンセプトアート' },
-		description: {
-			en: 'A science-fiction mystery about isolation, memory, connection, and a forgotten stone that responds to one person alone. Shared now as an AI-assisted concept prologue.',
-			ja: '孤独、記憶、つながり、そしてただ一人に反応する忘れられた石をめぐるSFミステリー。開発段階のAI支援コンセプト・プロローグとして公開しています。',
-		},
-		href: '/featured-work/ishi/',
-	},
-	{ id: 'after-the-rain', number: '02', title: 'After the Rain', titleJa: '雨のあと', category: 'original-manga', status: 'coming-soon', coverStyle: 'rain' },
-	{ id: 'petals-at-dawn', number: '03', title: 'Petals at Dawn', titleJa: '夜明けの花びら', category: 'original-manga', status: 'coming-soon', coverStyle: 'petals' },
-	{ id: 'the-last-light', number: '04', title: 'The Last Light', titleJa: '最後の光', category: 'original-manga', status: 'coming-soon', coverStyle: 'light' },
-	{ id: 'where-the-mountains-sleep', number: '05', title: 'Where the Mountains Sleep', titleJa: '山々が眠る場所', category: 'original-manga', status: 'coming-soon', coverStyle: 'mountains' },
-	{ id: 'letters-never-sent', number: '06', title: 'Letters Never Sent', titleJa: '届かなかった手紙', category: 'original-manga', status: 'coming-soon', coverStyle: 'letters' },
-	{ id: 'beyond-the-quiet-sea', number: '07', title: 'Beyond the Quiet Sea', titleJa: '静かな海の向こう', category: 'original-manga', status: 'coming-soon', coverStyle: 'sea' },
-];

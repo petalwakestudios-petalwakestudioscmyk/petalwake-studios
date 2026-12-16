@@ -1,5 +1,6 @@
 ---
 import { SITE_TITLE } from '../consts';
+import siteChrome from '../data/cms/site-chrome.json' with { type: 'json' };
 import { common } from '../i18n/common';
 import { localeFromPath, localizedPath } from '../i18n/routing';
 
@@ -25,7 +26,7 @@ const isIshiActive = Astro.url.pathname.startsWith('/featured-work/ishi')
 
 const navMeta = locale === 'ja'
 	? {
-			wordmarkSub: '独立系クリエイティブスタジオ',
+			wordmarkSub: siteChrome.wordmarkSub?.ja || '独立系クリエイティブスタジオ',
 			creationsSummary: '作品',
 			sanctuarySummary: 'ことばと希望',
 			studioSummary: 'スタジオ',
@@ -43,7 +44,7 @@ const navMeta = locale === 'ja'
 			collaborateSub: '創作での協働',
 	  }
 	: {
-			wordmarkSub: 'Independent Creative Studio',
+			wordmarkSub: siteChrome.wordmarkSub?.en || 'Independent Creative Studio',
 			creationsSummary: 'Creations',
 			sanctuarySummary: 'Sanctuary',
 			studioSummary: 'Studio',

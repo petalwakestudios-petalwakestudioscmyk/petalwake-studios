@@ -1,0 +1,24 @@
+{
+  "id": "little-lights-04",
+  "order": 4,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "featured": false,
+  "collection": "Little Lights",
+  "collectionJa": "小さな光",
+  "title": "Little Lights · 04",
+  "titleJa": "小さな光 · 04",
+  "image": "/images/artwork/little-lights-04.webp",
+  "imageWidth": 1024,
+  "imageHeight": 1050,
+  "alt": "Cherry blossoms frame a quiet temple among distant mountains at sunrise.",
+  "altJa": "夜明けの遠い山並みを背に、桜の花が静かな堂宇を縁取る情景。",
+  "scriptureReference": "",
+  "scriptureReferenceJa": "",
+  "reflection": "Cherry blossoms framing dawn over distant mountains.",
+  "reflectionJa": "夜明けの遠い山並みを背に、桜が静かな堂宇を縁取る朝の光景。"
+}

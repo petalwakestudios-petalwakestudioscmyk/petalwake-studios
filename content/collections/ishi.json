@@ -1,0 +1,64 @@
+{
+  "id": "ishi",
+  "slug": "ishi",
+  "kind": "manga-series",
+  "kindLabel": {
+    "en": "Original Manga Series · In Development",
+    "ja": "オリジナル漫画シリーズ · 開発中"
+  },
+  "title": {
+    "en": "ISHI",
+    "ja": "ISHI 石"
+  },
+  "subtitle": {
+    "en": "Isolation, memory, and a forgotten stone that responds to one person alone",
+    "ja": "孤独、記憶、そしてただ一人に反応する忘れられた石の物語"
+  },
+  "description": {
+    "en": "A science-fiction manga project centered on solitude, memory, and an inert artifact that awakens for one reluctant steward. Prologue 01: Silence opens the visual world in thirteen bilingual concept plates while longer chapters are prepared.",
+    "ja": "静まり返った世界の片隅で、ただ一人の手に応答する謎めいた「石」を巡るオリジナル漫画シリーズ。本編各話への入口として、プロローグ01「静寂」（全13ページ・日英版）を公開しています。"
+  },
+  "curatorNote": {
+    "en": "Prologue 01 is complete in English and Japanese; Petalwake welcomes independent illustrators and writers interested in developing later chapters.",
+    "ja": "現在、英日両言語でプロローグ01「静寂」を公開しており、続編は独立系クリエイターとの協働に向けて準備中です。"
+  },
+  "coverImage": "/images/releases/ishi/ishi-bilingual-release.png",
+  "coverAlt": {
+    "en": "ISHI: Prologue 01, Silence bilingual manga concept artwork",
+    "ja": "『ISHI 石』プロローグ01「静寂」英日版コンセプトアート"
+  },
+  "coverWidth": 1254,
+  "coverHeight": 1254,
+  "workKeys": [
+    "ishi-prologue-01"
+  ],
+  "upcomingItems": [
+    {
+      "title": {
+        "en": "After the Rain",
+        "ja": "雨のあと"
+      },
+      "note": {
+        "en": "Planned manga chapter · concept stage",
+        "ja": "今後の収録予定エピソード（構想段階）"
+      }
+    },
+    {
+      "title": {
+        "en": "Petals at Dawn",
+        "ja": "夜明けの花びら"
+      },
+      "note": {
+        "en": "Planned manga chapter · concept stage",
+        "ja": "今後の収録予定エピソード（構想段階）"
+      }
+    }
+  ],
+  "order": 2,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date"
+}

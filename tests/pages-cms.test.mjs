@@ -202,3 +202,34 @@ test('homepage featured controls and graceful fallback behavior', () => {
 		assert.ok(item.id.length > 0);
 	}
 });
+
+test('expanded bilingual Pages CMS collections and singletons are configured and populated', async () => {
+	const ymlContent = await readFile('.pages.yml', 'utf8');
+	const expectedSections = [
+		'name: manga',
+		'name: artwork',
+		'name: collections',
+		'name: forTonight',
+		'name: lettersTopics',
+		'name: portfolioProjects',
+		'name: portfolioProfile',
+		'name: homePage',
+		'name: siteChrome',
+		'name: studioPages',
+	];
+	for (const section of expectedSections) {
+		assert.ok(ymlContent.includes(section), `.pages.yml must include ${section}`);
+	}
+
+	assert.equal((await readdir('content/artwork')).filter((f) => f.endsWith('.json')).length, 12);
+	assert.equal((await readdir('content/collections')).filter((f) => f.endsWith('.json')).length, 4);
+	assert.equal((await readdir('content/for-tonight')).filter((f) => f.endsWith('.json')).length, 6);
+	assert.equal((await readdir('content/letters-topics')).filter((f) => f.endsWith('.json')).length, 12);
+	assert.equal((await readdir('content/manga')).filter((f) => f.endsWith('.json')).length, 7);
+
+	const ishi = JSON.parse(await readFile('content/manga/ishi.json', 'utf8'));
+	assert.equal(ishi.chapters[0].pages.length, 13, 'ISHI Prologue 01 must have 13 bilingual pages');
+
+	const film = JSON.parse(await readFile('content/films/the-last-winter.json', 'utf8'));
+	assert.ok(film.ja?.title, 'the-last-winter.json must include Japanese localization');
+});

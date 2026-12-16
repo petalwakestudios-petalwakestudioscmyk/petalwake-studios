@@ -1,0 +1,20 @@
+{
+  "slug": "when-anxiety-feels-overwhelming",
+  "order": 3,
+  "published": false,
+  "letterTopic": "anxiety_loneliness",
+  "titles": {
+    "ja": "不安でいっぱいのとき",
+    "en": "When Anxiety Feels Overwhelming"
+  },
+  "summaries": {
+    "ja": "これからのことや言えなかった言葉に心が押しつぶされそうな夜に。",
+    "en": "For nights when fear about tomorrow feels too heavy to hold."
+  },
+  "publicationStatus": "draft",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "draft"
+}

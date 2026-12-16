@@ -1,0 +1,24 @@
+{
+  "id": "eternal-light-10",
+  "order": 10,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "featured": false,
+  "collection": "Eternal Light",
+  "collectionJa": "永遠の光",
+  "title": "Eternal Light · 10",
+  "titleJa": "永遠の光 · 10",
+  "image": "/images/artwork/eternal-light-10.webp",
+  "imageWidth": 1024,
+  "imageHeight": 987,
+  "alt": "A calm sea reflects the last light of sunset beneath a starry blue sky.",
+  "altJa": "星の輝く青い夜空の下、日の入りの最後の光を映す穏やかな海面。",
+  "scriptureReference": "John 8:12",
+  "scriptureReferenceJa": "ヨハネによる福音書 8章12節",
+  "reflection": "",
+  "reflectionJa": ""
+}

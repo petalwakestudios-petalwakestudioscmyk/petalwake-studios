@@ -1,0 +1,20 @@
+{
+  "slug": "when-expectations-feel-heavy",
+  "order": 5,
+  "published": false,
+  "letterTopic": "expectations",
+  "titles": {
+    "ja": "家族や周囲の期待が重いとき",
+    "en": "When Expectations Feel Heavy"
+  },
+  "summaries": {
+    "ja": "誰かをがっかりさせたくなくて、自分の心がすり減ってしまった夜に。",
+    "en": "For nights when the pressure not to disappoint others leaves you exhausted."
+  },
+  "publicationStatus": "draft",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "draft"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "little-lights-12",
+  "order": 12,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "featured": false,
+  "collection": "Little Lights",
+  "collectionJa": "小さな光",
+  "title": "Little Lights · 12",
+  "titleJa": "小さな光 · 12",
+  "image": "/images/artwork/little-lights-12.webp",
+  "imageWidth": 1024,
+  "imageHeight": 1050,
+  "alt": "A paper lantern glows beside a garden path at twilight.",
+  "altJa": "薄暮の庭の小道のそばで静かに光を放つ行灯。",
+  "scriptureReference": "Philippians 4:6",
+  "scriptureReferenceJa": "フィリピの信徒への手紙 4章6節",
+  "reflection": "",
+  "reflectionJa": ""
+}

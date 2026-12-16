@@ -1,0 +1,20 @@
+{
+  "slug": "when-you-feel-like-you-failed",
+  "order": 4,
+  "published": false,
+  "letterTopic": "life",
+  "titles": {
+    "ja": "失敗したと感じるとき",
+    "en": "When You Feel Like You Failed"
+  },
+  "summaries": {
+    "ja": "取り返しのつかない後悔や、自分を責める思いが消えない夜に。",
+    "en": "For nights when regret and self-reproach replay in your mind."
+  },
+  "publicationStatus": "draft",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "draft"
+}

@@ -1,0 +1,87 @@
+{
+  "translationStatus": "up-to-date",
+  "about": {
+    "eyebrow": {
+      "en": "About Petalwake",
+      "ja": "Petalwake について"
+    },
+    "headline": {
+      "en": "Stories matter because people do.",
+      "ja": "物語が大切なのは、人が大切だから。"
+    },
+    "lead": {
+      "en": "Petalwake Studios is an independent, Christian-founded creative studio creating original stories across film, animation, manga, prose, and art for Japanese and international audiences.",
+      "ja": "Petalwake Studiosは、日本と世界の読者・視聴者に向けて、映画・アニメーション・漫画・小説・アートを通じたオリジナル作品を制作する独立系・キリスト教基盤のスタジオです。"
+    }
+  },
+  "creativeProcess": {
+    "eyebrow": {
+      "en": "How We Create",
+      "ja": "制作プロセス"
+    },
+    "headline": {
+      "en": "Honest tools, human direction.",
+      "ja": "誠実な道具と、人の手による導き。"
+    },
+    "lead": {
+      "en": "How Petalwake Studios makes its work—using modern creative tools, including AI, while growing toward collaboration with independent artists.",
+      "ja": "AIを含む現代のクリエイティブツールを活用しながら、独立系アーティストとの協働を目指して作品を生み出すプロセスをご紹介します。"
+    }
+  },
+  "collaborate": {
+    "eyebrow": {
+      "en": "Create With Us",
+      "ja": "創作での協働"
+    },
+    "headline": {
+      "en": "Collaborate with Petalwake Studios.",
+      "ja": "Petalwake Studios との協働について。"
+    },
+    "lead": {
+      "en": "Share your art, manga, Japanese–English localization, writing, film, or audio for voluntary creative collaboration.",
+      "ja": "イラスト、漫画、日英ローカライズ、執筆、映像、音楽などの分野での自主的なクリエイティブ協働を受け付けています。"
+    }
+  },
+  "discoverHope": {
+    "eyebrow": {
+      "en": "Christian Faith & Q&A",
+      "ja": "キリスト教と希望 Q&A"
+    },
+    "headline": {
+      "en": "Discover the hope behind our stories.",
+      "ja": "物語の根底にある希望を知る。"
+    },
+    "lead": {
+      "en": "Why your life has value, and how Jesus Christ offers forgiveness, renewal, and peace with God.",
+      "ja": "なぜあなたの命に価値があるのか、そしてイエス・キリストがどのように赦しと回復、神との平安をもたらすのか。"
+    }
+  },
+  "lettersHub": {
+    "eyebrow": {
+      "en": "A Place for Words",
+      "ja": "ことばの場所"
+    },
+    "headline": {
+      "en": "Letters & Quiet Conversations",
+      "ja": "手紙と静かな対話"
+    },
+    "lead": {
+      "en": "Write a private letter to Petalwake Studios or message us on LINE about our stories, life, faith, prayer, or creative inquiries.",
+      "ja": "作品への感想、人生や信仰についての問い、祈りのリクエスト、制作のご相談などを、匿名の手紙やLINEでお送りいただけます。"
+    }
+  },
+  "privacy": {
+    "eyebrow": {
+      "en": "Privacy & Trust",
+      "ja": "プライバシーポリシー"
+    },
+    "headline": {
+      "en": "Privacy Policy",
+      "ja": "プライバシーポリシー"
+    },
+    "lead": {
+      "en": "How Petalwake Studios handles private letters, collaboration inquiries, analytics, and third-party embeds.",
+      "ja": "匿名の手紙、協働のお問い合わせ、アクセス解析、外部埋め込みに関するPetalwake Studiosの取り扱い方針です。"
+    }
+  }
+}

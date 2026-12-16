@@ -1,0 +1,140 @@
+{
+  "id": "ishi",
+  "slug": "ishi",
+  "number": "01",
+  "order": 1,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "title": "ISHI: Prologue 01, Silence",
+  "titleJa": "ISHI 石：プロローグ01「静寂」",
+  "subtitle": {
+    "en": "Prologue 01: Silence",
+    "ja": "プロローグ01：静寂"
+  },
+  "category": "original-manga",
+  "status": "available",
+  "coverStyle": "light",
+  "readingDirection": "ltr",
+  "coverImage": "/images/releases/ishi/ishi-bilingual-release.png",
+  "coverWidth": 1254,
+  "coverHeight": 1254,
+  "coverAlt": {
+    "en": "ISHI: Prologue 01, Silence bilingual manga concept artwork",
+    "ja": "『ISHI 石』プロローグ01「静寂」英日版コンセプトアート"
+  },
+  "description": {
+    "en": "A science-fiction mystery about isolation, memory, connection, and a forgotten stone that responds to one person alone. Shared now as an AI-assisted concept prologue.",
+    "ja": "孤独、記憶、つながり、そしてただ一人に反応する忘れられた石をめぐるSFミステリー。開発段階のAI支援コンセプト・プロローグとして公開しています。"
+  },
+  "href": "/featured-work/ishi/",
+  "pixivUrl": "",
+  "pixivUrlJa": "",
+  "chapters": [
+    {
+      "chapterNumber": 1,
+      "slug": "prologue-01-silence",
+      "publicationStatus": "published",
+      "title": {
+        "en": "Prologue 01: Silence",
+        "ja": "プロローグ01：静寂"
+      },
+      "pages": [
+        {
+          "pageNumber": 1,
+          "imageEn": "/manga/ishi/reader/v2/en/Slide1.jpg",
+          "imageJa": "/manga/ishi/reader/v2/ja/Slide1ja.jpg",
+          "altEn": "ISHI: Prologue 01, Silence, English manga page 1",
+          "altJa": "『ISHI 石』プロローグ01「静寂」日本語版 1ページ目"
+        },
+        {
+          "pageNumber": 2,
+          "imageEn": "/manga/ishi/reader/v2/en/Slide2.jpg",
+          "imageJa": "/manga/ishi/reader/v2/ja/Slide2ja.jpg",
+          "altEn": "ISHI: Prologue 01, Silence, English manga page 2",
+          "altJa": "『ISHI 石』プロローグ01「静寂」日本語版 2ページ目"
+        },
+        {
+          "pageNumber": 3,
+          "imageEn": "/manga/ishi/reader/v2/en/Slide3.jpg",
+          "imageJa": "/manga/ishi/reader/v2/ja/Slide3ja.jpg",
+          "altEn": "ISHI: Prologue 01, Silence, English manga page 3",
+          "altJa": "『ISHI 石』プロローグ01「静寂」日本語版 3ページ目"
+        },
+        {
+          "pageNumber": 4,
+          "imageEn": "/manga/ishi/reader/v2/en/Slide4.jpg",
+          "imageJa": "/manga/ishi/reader/v2/ja/Slide4ja.jpg",
+          "altEn": "ISHI: Prologue 01, Silence, English manga page 4",
+          "altJa": "『ISHI 石』プロローグ01「静寂」日本語版 4ページ目"
+        },
+        {
+          "pageNumber": 5,
+          "imageEn": "/manga/ishi/reader/v2/en/Slide5.jpg",
+          "imageJa": "/manga/ishi/reader/v2/ja/Slide5ja.jpg",
+          "altEn": "ISHI: Prologue 01, Silence, English manga page 5",
+          "altJa": "『ISHI 石』プロローグ01「静寂」日本語版 5ページ目"
+        },
+        {
+          "pageNumber": 6,
+          "imageEn": "/manga/ishi/reader/v2/en/Slide6.jpg",
+          "imageJa": "/manga/ishi/reader/v2/ja/Slide6ja.jpg",
+          "altEn": "ISHI: Prologue 01, Silence, English manga page 6",
+          "altJa": "『ISHI 石』プロローグ01「静寂」日本語版 6ページ目"
+        },
+        {
+          "pageNumber": 7,
+          "imageEn": "/manga/ishi/reader/v2/en/Slide7.jpg",
+          "imageJa": "/manga/ishi/reader/v2/ja/Slide7ja.jpg",
+          "altEn": "ISHI: Prologue 01, Silence, English manga page 7",
+          "altJa": "『ISHI 石』プロローグ01「静寂」日本語版 7ページ目"
+        },
+        {
+          "pageNumber": 8,
+          "imageEn": "/manga/ishi/reader/v2/en/Slide8.jpg",
+          "imageJa": "/manga/ishi/reader/v2/ja/Slide8ja.jpg",
+          "altEn": "ISHI: Prologue 01, Silence, English manga page 8",
+          "altJa": "『ISHI 石』プロローグ01「静寂」日本語版 8ページ目"
+        },
+        {
+          "pageNumber": 9,
+          "imageEn": "/manga/ishi/reader/v2/en/Slide9.jpg",
+          "imageJa": "/manga/ishi/reader/v2/ja/Slide9ja.jpg",
+          "altEn": "ISHI: Prologue 01, Silence, English manga page 9",
+          "altJa": "『ISHI 石』プロローグ01「静寂」日本語版 9ページ目"
+        },
+        {
+          "pageNumber": 10,
+          "imageEn": "/manga/ishi/reader/v2/en/Slide10.jpg",
+          "imageJa": "/manga/ishi/reader/v2/ja/Slide10ja.jpg",
+          "altEn": "ISHI: Prologue 01, Silence, English manga page 10",
+          "altJa": "『ISHI 石』プロローグ01「静寂」日本語版 10ページ目"
+        },
+        {
+          "pageNumber": 11,
+          "imageEn": "/manga/ishi/reader/v2/en/Slide11.jpg",
+          "imageJa": "/manga/ishi/reader/v2/ja/Slide11ja.jpg",
+          "altEn": "ISHI: Prologue 01, Silence, English manga page 11",
+          "altJa": "『ISHI 石』プロローグ01「静寂」日本語版 11ページ目"
+        },
+        {
+          "pageNumber": 12,
+          "imageEn": "/manga/ishi/reader/v2/en/Slide12.jpg",
+          "imageJa": "/manga/ishi/reader/v2/ja/Slide12ja.jpg",
+          "altEn": "ISHI: Prologue 01, Silence, English manga page 12",
+          "altJa": "『ISHI 石』プロローグ01「静寂」日本語版 12ページ目"
+        },
+        {
+          "pageNumber": 13,
+          "imageEn": "/manga/ishi/reader/v2/en/Slide13.jpg",
+          "imageJa": "/manga/ishi/reader/v2/ja/Slide13ja.jpg",
+          "altEn": "ISHI: Prologue 01, Silence, English manga page 13",
+          "altJa": "『ISHI 石』プロローグ01「静寂」日本語版 13ページ目"
+        }
+      ]
+    }
+  ]
+}

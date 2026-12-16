@@ -1,0 +1,37 @@
+{
+  "id": "after-the-rain",
+  "slug": "after-the-rain",
+  "number": "02",
+  "order": 2,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "title": "After the Rain",
+  "titleJa": "雨のあと",
+  "subtitle": {
+    "en": "",
+    "ja": ""
+  },
+  "category": "original-manga",
+  "status": "coming-soon",
+  "coverStyle": "rain",
+  "readingDirection": "ltr",
+  "coverImage": "",
+  "coverWidth": 1254,
+  "coverHeight": 1254,
+  "coverAlt": {
+    "en": "After the Rain",
+    "ja": "雨のあと"
+  },
+  "description": {
+    "en": "",
+    "ja": ""
+  },
+  "href": "",
+  "pixivUrl": "",
+  "pixivUrlJa": "",
+  "chapters": []
+}

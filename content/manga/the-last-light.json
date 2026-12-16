@@ -1,0 +1,37 @@
+{
+  "id": "the-last-light",
+  "slug": "the-last-light",
+  "number": "04",
+  "order": 4,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "title": "The Last Light",
+  "titleJa": "最後の光",
+  "subtitle": {
+    "en": "",
+    "ja": ""
+  },
+  "category": "original-manga",
+  "status": "coming-soon",
+  "coverStyle": "light",
+  "readingDirection": "ltr",
+  "coverImage": "",
+  "coverWidth": 1254,
+  "coverHeight": 1254,
+  "coverAlt": {
+    "en": "The Last Light",
+    "ja": "最後の光"
+  },
+  "description": {
+    "en": "",
+    "ja": ""
+  },
+  "href": "",
+  "pixivUrl": "",
+  "pixivUrlJa": "",
+  "chapters": []
+}

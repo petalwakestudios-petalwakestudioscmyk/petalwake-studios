@@ -1,0 +1,37 @@
+{
+  "id": "beyond-the-quiet-sea",
+  "slug": "beyond-the-quiet-sea",
+  "number": "07",
+  "order": 7,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "title": "Beyond the Quiet Sea",
+  "titleJa": "静かな海の向こう",
+  "subtitle": {
+    "en": "",
+    "ja": ""
+  },
+  "category": "original-manga",
+  "status": "coming-soon",
+  "coverStyle": "sea",
+  "readingDirection": "ltr",
+  "coverImage": "",
+  "coverWidth": 1254,
+  "coverHeight": 1254,
+  "coverAlt": {
+    "en": "Beyond the Quiet Sea",
+    "ja": "静かな海の向こう"
+  },
+  "description": {
+    "en": "",
+    "ja": ""
+  },
+  "href": "",
+  "pixivUrl": "",
+  "pixivUrlJa": "",
+  "chapters": []
+}

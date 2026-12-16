@@ -1,0 +1,46 @@
+{
+  "id": "the-wonder-of-grace",
+  "slug": "the-wonder-of-grace",
+  "kind": "fiction-collection",
+  "kindLabel": {
+    "en": "Fiction Collection · 5 Works",
+    "ja": "創作小説集 · 全5編"
+  },
+  "title": {
+    "en": "The Wonder of Grace",
+    "ja": "特集: 恵みの驚き"
+  },
+  "subtitle": {
+    "en": "Five stories of endurance, unmerited kindness, and letting go",
+    "ja": "無理を手放した先に出会う、無償の優しさと回復の物語"
+  },
+  "description": {
+    "en": "Five independent works—spanning a Yoshino mountain refuge, a winter oak wood, a rain-soaked canal, a snowbound farm, and a Kyoto river workshop—where ordinary effort meets unmerited kindness, relinquished control, or quiet restoration.",
+    "ja": "大峰の山道、奥羽の森、お茶の水の雨夜、魚沼の雪蔵、京都・清滝川の工房。異なる土地と季節を舞台にした独立した5編が、自力だけでは抱えきれない重荷を下ろしたときに差し込む優しさや回復の兆しを描きます。"
+  },
+  "curatorNote": {
+    "en": "Read in sequence or open whichever speaks to the hour; each story stands complete on its own.",
+    "ja": "一編ずつ独立してお読みいただけます。収録順に通読すると、山道の避難小屋から朝の机、雪の下の芽、川面の紙へと静かに連なります。"
+  },
+  "coverImage": "/images/stories/the-pilgrim-of-the-eighth-station-anime.png",
+  "coverAlt": {
+    "en": "A mended ceramic cup resting between two place settings at a wooden table beside a window.",
+    "ja": "窓辺の木製テーブルで、二つの席のあいだに置かれた修復の跡が残る器。"
+  },
+  "coverWidth": 1536,
+  "coverHeight": 1024,
+  "workKeys": [
+    "the-pilgrim-of-the-eighth-station",
+    "the-keeper-of-the-green-sprout",
+    "the-constellation-of-empty-cups",
+    "the-shoot-beneath-the-frost",
+    "the-petal-and-the-current"
+  ],
+  "order": 1,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "artwork-light",
+  "slug": "artwork-light",
+  "kind": "visual-art",
+  "kindLabel": {
+    "en": "Visual Art · 12 Plates",
+    "ja": "ビジュアルアート · 全12作品"
+  },
+  "title": {
+    "en": "Light Studies (Little Lights & Eternal Light)",
+    "ja": "光の情景（Little Lights / Eternal Light）"
+  },
+  "subtitle": {
+    "en": "Pairing everyday Little Lights scenes with Scripture-paired Eternal Light plates",
+    "ja": "日々の灯りを描く「小さな光」と聖書のことばを添えた「永遠の光」の連作"
+  },
+  "description": {
+    "en": "Twelve visual plates tracing how evening light settles across quiet streets, harbors, bridges, and mountain paths—pairing everyday Little Lights observations with Scripture-anchored Eternal Light meditations.",
+    "ja": "夕暮れの路地や港、雪道、橋のたもと。日常の風景に差し込む温かな明かりを描く「小さな光（Little Lights）」と、聖書のことばに寄り添う「永遠の光（Eternal Light）」、全12点から成る連作ギャラリーです。"
+  },
+  "curatorNote": {
+    "en": "All twelve plates can be inspected at full proportion in the accessible gallery lightbox.",
+    "ja": "全12作品はギャラリーページのライトボックスから拡大してご覧いただけます。"
+  },
+  "coverImage": "/images/artwork/little-lights-01.webp",
+  "coverAlt": {
+    "en": "Warm evening porch light glowing across a quiet Japanese residential lane.",
+    "ja": "静かな日本の住宅街の夕暮れに灯る、玄関の温かな明かり。"
+  },
+  "coverWidth": 1024,
+  "coverHeight": 1050,
+  "workKeys": [
+    "artwork-gallery"
+  ],
+  "order": 4,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date"
+}

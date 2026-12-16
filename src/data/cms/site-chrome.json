@@ -1,0 +1,78 @@
+{
+  "siteTitle": "Petalwake Studios",
+  "siteDescription": {
+    "en": "Petalwake Studios is an independent, Christian-founded studio creating original manga, short films, stories, and art in English and Japanese.",
+    "ja": "Petalwake Studiosは、英語と日本語でオリジナル漫画・短編映画・物語・アートを制作する独立系・キリスト教基盤のクリエイティブスタジオです。"
+  },
+  "tagline": {
+    "en": "Stories That Awaken Wonder.",
+    "ja": "心に残る物語を、ひとつずつ。"
+  },
+  "wordmarkSub": {
+    "en": "Independent Creative Studio",
+    "ja": "独立系クリエイティブスタジオ"
+  },
+  "footerClosingNote": {
+    "en": "Independent works. Honest questions. Christian hope.",
+    "ja": "独立した創作。誠実な対話。キリストにある希望。"
+  },
+  "footerStudioIdentityNote": {
+    "en": "English & Japanese editions",
+    "ja": "日本語版・英語版"
+  },
+  "contact": {
+    "youtubeChannel": "https://www.youtube.com/@PetalwakeStudios",
+    "lineUrl": "https://line.me/ti/p/T5XCLqFt88",
+    "lineQrPath": "/images/contact/petalwake-line-qr.jpg"
+  },
+  "socialLinks": [
+    {
+      "platform": "instagram",
+      "name": "Instagram",
+      "url": "https://www.instagram.com/petalwakestudios/",
+      "accessibleLabel": "Petalwake Studios on Instagram",
+      "accessibleLabelByLocale": {
+        "en": "Petalwake Studios on Instagram",
+        "ja": "Petalwake StudiosのInstagram"
+      },
+      "icon": "instagram",
+      "enabled": true
+    },
+    {
+      "platform": "note",
+      "name": "note",
+      "url": "https://note.com/petalwakestudios",
+      "accessibleLabel": "Petalwake Studios on note",
+      "accessibleLabelByLocale": {
+        "en": "Petalwake Studios on note",
+        "ja": "Petalwake Studiosのnote"
+      },
+      "enabled": true
+    },
+    {
+      "platform": "line",
+      "name": "LINE",
+      "url": "https://line.me/ti/p/T5XCLqFt88",
+      "accessibleLabel": "Petalwake Studios on LINE",
+      "accessibleLabelByLocale": {
+        "en": "Petalwake Studios on LINE",
+        "ja": "Petalwake StudiosのLINE"
+      },
+      "enabled": true
+    },
+    {
+      "platform": "youtube",
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@PetalwakeStudios",
+      "accessibleLabel": "Petalwake Studios on YouTube",
+      "accessibleLabelByLocale": {
+        "en": "Petalwake Studios on YouTube",
+        "ja": "Petalwake StudiosのYouTube"
+      },
+      "icon": "youtube",
+      "enabled": true
+    }
+  ],
+  "featuredInstagramPosts": [],
+  "translationStatus": "up-to-date"
+}

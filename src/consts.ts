@@ -1,6 +1,9 @@
-export const SITE_TITLE = "Petalwake Studios";
+import siteChrome from './data/cms/site-chrome.json' with { type: 'json' };
+
+export const SITE_TITLE = siteChrome.siteTitle || "Petalwake Studios";
 export const TURNSTILE_SITE_KEY = import.meta.env?.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 export const SITE_DESCRIPTION =
+	siteChrome.siteDescription?.en ||
 	"Petalwake Studios is an independent, Christian-founded studio creating original manga, short films, stories, and art in English and Japanese.";
 export const ABOUT_DESCRIPTION =
 	"About Petalwake Studios—an independent, Christian-founded studio creating original film, manga, stories, and art in English and Japanese.";
@@ -27,6 +30,6 @@ export const COLLABORATE_DESCRIPTION =
 export const PORTFOLIO_DESCRIPTION =
 	"Creative technology portfolio of Parker Chambliss: AI-assisted filmmaking, generative media, emerging creative workflows, and Petalwake Studios work.";
 
-export const YOUTUBE_CHANNEL = "https://www.youtube.com/@PetalwakeStudios";
-export const LINE_URL = "https://line.me/ti/p/T5XCLqFt88";
-export const LINE_QR_PATH = "/images/contact/petalwake-line-qr.jpg";
+export const YOUTUBE_CHANNEL = siteChrome.contact?.youtubeChannel || "https://www.youtube.com/@PetalwakeStudios";
+export const LINE_URL = siteChrome.contact?.lineUrl || "https://line.me/ti/p/T5XCLqFt88";
+export const LINE_QR_PATH = siteChrome.contact?.lineQrPath || "/images/contact/petalwake-line-qr.jpg";
