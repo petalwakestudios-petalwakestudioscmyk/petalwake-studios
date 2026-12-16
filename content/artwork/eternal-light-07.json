@@ -1,0 +1,24 @@
+{
+  "id": "eternal-light-07",
+  "order": 7,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "featured": false,
+  "collection": "Eternal Light",
+  "collectionJa": "永遠の光",
+  "title": "Eternal Light · 07",
+  "titleJa": "永遠の光 · 07",
+  "image": "/images/artwork/eternal-light-07.webp",
+  "imageWidth": 768,
+  "imageHeight": 791,
+  "alt": "Sunbeams fall across a stone path and a small shrine in a deep green forest.",
+  "altJa": "深い緑の森のなか、石段と小さな祠の上に差し込む木漏れ日。",
+  "scriptureReference": "",
+  "scriptureReferenceJa": "",
+  "reflection": "Sunbeams through cedar stillness along a moss-lined stone stair.",
+  "reflectionJa": "苔むした石段と杉木立の静寂に差し込む朝の木漏れ日。"
+}

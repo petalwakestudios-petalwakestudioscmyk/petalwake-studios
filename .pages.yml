@@ -174,6 +174,105 @@ content:
           - name: alt
             label: Alt Text
             type: string
+      - name: publishedLanguages
+        label: Published Languages
+        type: select
+        options:
+          multiple: true
+          values:
+            - name: en
+              label: English
+            - name: ja
+              label: Japanese (日本語)
+      - name: translationStatus
+        label: Japanese Translation Status
+        type: select
+        options:
+          values:
+            - name: up-to-date
+              label: Up to date
+            - name: needs-review
+              label: Needs review (English updated)
+            - name: draft
+              label: Draft translation
+            - name: not-translated
+              label: Not translated
+      - name: ja
+        label: Japanese Content (日本語)
+        type: object
+        fields:
+          - name: title
+            label: タイトル (Title)
+            type: string
+          - name: type
+            label: 形式 (Format)
+            type: string
+          - name: logline
+            label: ログライン (Logline)
+            type: text
+          - name: shortDescription
+            label: 短い紹介文 (Short Description)
+            type: text
+          - name: synopsis
+            label: あらすじ (Synopsis)
+            type: text
+          - name: aboutStory
+            label: 物語について (About the Story)
+            type: text
+          - name: reflectionQuestion
+            label: 問いかけ (Reflection Question)
+            type: string
+          - name: heroImageAlt
+            label: ヒーロー画像代替テキスト (Hero Image Alt)
+            type: string
+          - name: thumbnailAlt
+            label: サムネイル代替テキスト (Thumbnail Alt)
+            type: string
+          - name: visualLanguage
+            label: 映像表現ノート (Visual Language)
+            type: text
+          - name: themes
+            label: テーマ (Themes)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: テーマ名 (Title)
+                type: string
+              - name: description
+                label: 説明 (Description)
+                type: text
+          - name: credits
+            label: クレジット (Credits)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{role}: {name}"
+            fields:
+              - name: role
+                label: 役割 (Role)
+                type: string
+              - name: name
+                label: 名前 (Name)
+                type: string
+          - name: productionSteps
+            label: 制作工程 (Production Steps)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: 工程名 (Title)
+                type: string
+              - name: description
+                label: 説明 (Description)
+                type: text
 
   - name: stories
     label: Literary Works & Stories
@@ -202,6 +301,29 @@ content:
               label: Published
             - name: draft
               label: Draft
+      - name: publishedLanguages
+        label: Published Languages
+        type: select
+        options:
+          multiple: true
+          values:
+            - name: en
+              label: English
+            - name: ja
+              label: Japanese (日本語)
+      - name: translationStatus
+        label: Japanese Translation Status
+        type: select
+        options:
+          values:
+            - name: up-to-date
+              label: Up to date
+            - name: needs-review
+              label: Needs review (English updated)
+            - name: draft
+              label: Draft translation
+            - name: not-translated
+              label: Not translated
       - name: order
         label: Display Order
         type: number
@@ -583,3 +705,2171 @@ content:
         label: Show Homepage Artwork Strip
         type: boolean
         default: true
+
+  - name: manga
+    label: Manga & Interactive Reader
+    type: collection
+    path: content/manga
+    format: json
+    filename: "{slug}.json"
+    view:
+      primary: title
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: id
+        label: Manga ID
+        type: string
+        required: true
+        pattern: "^[a-z0-9-]+$"
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        pattern: "^[a-z0-9-]+$"
+      - name: number
+        label: Series Number
+        type: string
+      - name: order
+        label: Display Order
+        type: number
+      - name: publicationStatus
+        label: Publication Status
+        type: select
+        required: true
+        options:
+          values:
+            - name: published
+              label: Published
+            - name: draft
+              label: Draft
+      - name: publishedLanguages
+        label: Published Languages
+        type: select
+        options:
+          multiple: true
+          values:
+            - name: en
+              label: English
+            - name: ja
+              label: Japanese (日本語)
+      - name: translationStatus
+        label: Japanese Translation Status
+        type: select
+        options:
+          values:
+            - name: up-to-date
+              label: Up to date
+            - name: needs-review
+              label: Needs review (English updated)
+            - name: draft
+              label: Draft translation
+            - name: not-translated
+              label: Not translated
+      - name: status
+        label: Release Status
+        type: select
+        options:
+          values:
+            - name: available
+              label: Available
+            - name: coming-soon
+              label: Coming Soon
+      - name: coverStyle
+        label: Cover Style
+        type: select
+        options:
+          values:
+            - name: rain
+              label: Rain
+            - name: petals
+              label: Petals
+            - name: light
+              label: Light
+            - name: mountains
+              label: Mountains
+            - name: letters
+              label: Letters
+            - name: sea
+              label: Sea
+      - name: readingDirection
+        label: Reading Direction
+        type: select
+        options:
+          values:
+            - name: ltr
+              label: Left to Right (LTR)
+            - name: rtl
+              label: Right to Left (RTL)
+      - name: title
+        label: Title (English)
+        type: string
+        required: true
+      - name: titleJa
+        label: Title (Japanese)
+        type: string
+        required: true
+      - name: subtitle
+        label: Subtitle
+        type: object
+        fields:
+          - name: en
+            label: English Subtitle
+            type: string
+          - name: ja
+            label: Japanese Subtitle
+            type: string
+      - name: description
+        label: Description
+        type: object
+        fields:
+          - name: en
+            label: English Description
+            type: text
+          - name: ja
+            label: Japanese Description
+            type: text
+      - name: coverImage
+        label: Cover Image
+        type: image
+      - name: coverAlt
+        label: Cover Alt Text
+        type: object
+        fields:
+          - name: en
+            label: English Alt Text
+            type: string
+          - name: ja
+            label: Japanese Alt Text
+            type: string
+      - name: coverWidth
+        label: Cover Width (px)
+        type: number
+      - name: coverHeight
+        label: Cover Height (px)
+        type: number
+      - name: href
+        label: Reader Route Path
+        type: string
+      - name: pixivUrl
+        label: Pixiv Volume URL (English / Shared)
+        type: string
+      - name: pixivUrlJa
+        label: Pixiv Volume URL (Japanese)
+        type: string
+      - name: chapters
+        label: Manga Chapters & Reader Pages
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "Ch. {chapterNumber}: {slug}"
+        fields:
+          - name: chapterNumber
+            label: Chapter Number
+            type: number
+          - name: slug
+            label: Chapter Slug
+            type: string
+          - name: publicationStatus
+            label: Chapter Status
+            type: select
+            options:
+              values:
+                - name: published
+                  label: Published
+                - name: draft
+                  label: Draft
+          - name: title
+            label: Chapter Title
+            type: object
+            fields:
+              - name: en
+                label: English Title
+                type: string
+              - name: ja
+                label: Japanese Title
+                type: string
+          - name: pages
+            label: Chapter Pages
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "Page {pageNumber}"
+            fields:
+              - name: pageNumber
+                label: Page Number
+                type: number
+              - name: imageEn
+                label: English Page Image Path
+                type: string
+              - name: imageJa
+                label: Japanese Page Image Path
+                type: string
+              - name: altEn
+                label: English Alt Text
+                type: string
+              - name: altJa
+                label: Japanese Alt Text
+                type: string
+
+  - name: artwork
+    label: Artwork Gallery
+    type: collection
+    path: content/artwork
+    format: json
+    filename: "{id}.json"
+    view:
+      primary: title
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: id
+        label: Artwork ID
+        type: string
+        required: true
+        pattern: "^[a-z0-9-]+$"
+      - name: order
+        label: Display Order
+        type: number
+      - name: publicationStatus
+        label: Publication Status
+        type: select
+        options:
+          values:
+            - name: published
+              label: Published
+            - name: draft
+              label: Draft
+      - name: publishedLanguages
+        label: Published Languages
+        type: select
+        options:
+          multiple: true
+          values:
+            - name: en
+              label: English
+            - name: ja
+              label: Japanese (日本語)
+      - name: translationStatus
+        label: Japanese Translation Status
+        type: select
+        options:
+          values:
+            - name: up-to-date
+              label: Up to date
+            - name: needs-review
+              label: Needs review (English updated)
+            - name: draft
+              label: Draft translation
+            - name: not-translated
+              label: Not translated
+      - name: featured
+        label: Featured on Homepage
+        type: boolean
+      - name: collection
+        label: Collection (English)
+        type: select
+        options:
+          values:
+            - name: Little Lights
+              label: Little Lights
+            - name: Eternal Light
+              label: Eternal Light
+      - name: collectionJa
+        label: Collection (Japanese)
+        type: select
+        options:
+          values:
+            - name: 小さな光
+              label: 小さな光
+            - name: 永遠の光
+              label: 永遠の光
+      - name: title
+        label: Title (English)
+        type: string
+        required: true
+      - name: titleJa
+        label: Title (Japanese)
+        type: string
+        required: true
+      - name: image
+        label: Artwork Image
+        type: image
+        required: true
+      - name: imageWidth
+        label: Image Width (px)
+        type: number
+      - name: imageHeight
+        label: Image Height (px)
+        type: number
+      - name: alt
+        label: Alt Text (English)
+        type: string
+        required: true
+      - name: altJa
+        label: Alt Text (Japanese)
+        type: string
+        required: true
+      - name: scriptureReference
+        label: Scripture Reference (English)
+        type: string
+      - name: scriptureReferenceJa
+        label: Scripture Reference (Japanese)
+        type: string
+      - name: reflection
+        label: Reflection Note (English)
+        type: text
+      - name: reflectionJa
+        label: Reflection Note (Japanese)
+        type: text
+
+  - name: collections
+    label: Editorial Collections
+    type: collection
+    path: content/collections
+    format: json
+    filename: "{slug}.json"
+    view:
+      primary: slug
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: id
+        label: Collection ID
+        type: string
+        required: true
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        pattern: "^[a-z0-9-]+$"
+      - name: order
+        label: Display Order
+        type: number
+      - name: publicationStatus
+        label: Publication Status
+        type: select
+        options:
+          values:
+            - name: published
+              label: Published
+            - name: draft
+              label: Draft
+      - name: publishedLanguages
+        label: Published Languages
+        type: select
+        options:
+          multiple: true
+          values:
+            - name: en
+              label: English
+            - name: ja
+              label: Japanese (日本語)
+      - name: translationStatus
+        label: Japanese Translation Status
+        type: select
+        options:
+          values:
+            - name: up-to-date
+              label: Up to date
+            - name: needs-review
+              label: Needs review (English updated)
+            - name: draft
+              label: Draft translation
+            - name: not-translated
+              label: Not translated
+      - name: kind
+        label: Collection Kind
+        type: select
+        options:
+          values:
+            - name: fiction-collection
+              label: Fiction Collection
+            - name: manga-series
+              label: Manga Series
+            - name: film-archive
+              label: Film Archive
+            - name: visual-art
+              label: Visual Art
+      - name: kindLabel
+        label: Kind Label
+        type: object
+        fields:
+          - name: en
+            label: English Label
+            type: string
+          - name: ja
+            label: Japanese Label
+            type: string
+      - name: title
+        label: Title
+        type: object
+        fields:
+          - name: en
+            label: English Title
+            type: string
+          - name: ja
+            label: Japanese Title
+            type: string
+      - name: subtitle
+        label: Subtitle
+        type: object
+        fields:
+          - name: en
+            label: English Subtitle
+            type: string
+          - name: ja
+            label: Japanese Subtitle
+            type: string
+      - name: description
+        label: Description
+        type: object
+        fields:
+          - name: en
+            label: English Description
+            type: text
+          - name: ja
+            label: Japanese Description
+            type: text
+      - name: curatorNote
+        label: Curator Note
+        type: object
+        fields:
+          - name: en
+            label: English Curator Note
+            type: text
+          - name: ja
+            label: Japanese Curator Note
+            type: text
+      - name: coverImage
+        label: Cover Image
+        type: image
+      - name: coverAlt
+        label: Cover Alt Text
+        type: object
+        fields:
+          - name: en
+            label: English Alt Text
+            type: string
+          - name: ja
+            label: Japanese Alt Text
+            type: string
+      - name: coverWidth
+        label: Cover Width (px)
+        type: number
+      - name: coverHeight
+        label: Cover Height (px)
+        type: number
+      - name: workKeys
+        label: Included Work Keys
+        type: string
+        list: true
+
+  - name: forTonight
+    label: For Tonight (Late-Night Sanctuary)
+    type: collection
+    path: content/for-tonight
+    format: json
+    filename: "{slug}.json"
+    view:
+      primary: slug
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        pattern: "^[a-z0-9-]+$"
+      - name: order
+        label: Display Order
+        type: number
+      - name: published
+        label: Published
+        type: boolean
+      - name: publishedLanguages
+        label: Published Languages
+        type: select
+        options:
+          multiple: true
+          values:
+            - name: en
+              label: English
+            - name: ja
+              label: Japanese (日本語)
+      - name: translationStatus
+        label: Japanese Translation Status
+        type: select
+        options:
+          values:
+            - name: up-to-date
+              label: Up to date
+            - name: needs-review
+              label: Needs review (English updated)
+            - name: draft
+              label: Draft translation
+            - name: not-translated
+              label: Not translated
+      - name: letterTopic
+        label: Linked Contact Topic
+        type: string
+      - name: titles
+        label: Card Titles
+        type: object
+        fields:
+          - name: en
+            label: English Title
+            type: string
+          - name: ja
+            label: Japanese Title
+            type: string
+      - name: summaries
+        label: Card Summaries
+        type: object
+        fields:
+          - name: en
+            label: English Summary
+            type: text
+          - name: ja
+            label: Japanese Summary
+            type: text
+      - name: content
+        label: Full Article Content
+        type: object
+        fields:
+          - name: en
+            label: English Article
+            type: object
+            fields:
+              - name: title
+                label: Title
+                type: string
+              - name: subtitle
+                label: Subtitle
+                type: string
+              - name: metaTitle
+                label: SEO Meta Title
+                type: string
+              - name: metaDescription
+                label: SEO Meta Description
+                type: text
+              - name: empatheticOpening
+                label: Opening Paragraphs
+                type: text
+                list: true
+              - name: reflectionHeading
+                label: Reflection Heading
+                type: string
+              - name: reflection
+                label: Reflection Paragraphs
+                type: text
+                list: true
+              - name: scriptureHeading
+                label: Scripture Heading
+                type: string
+              - name: scriptureQuote
+                label: Scripture Quote
+                type: text
+              - name: scriptureReference
+                label: Scripture Reference
+                type: string
+              - name: scriptureNote
+                label: Scripture Note
+                type: text
+              - name: prayerHeading
+                label: Prayer Heading
+                type: string
+              - name: prayerIntro
+                label: Prayer Intro
+                type: text
+              - name: prayer
+                label: Prayer Text
+                type: text
+          - name: ja
+            label: Japanese Article (日本語)
+            type: object
+            fields:
+              - name: title
+                label: タイトル
+                type: string
+              - name: subtitle
+                label: サブタイトル
+                type: string
+              - name: metaTitle
+                label: SEO メタタイトル
+                type: string
+              - name: metaDescription
+                label: SEO メタディスクリプション
+                type: text
+              - name: empatheticOpening
+                label: 導入段落
+                type: text
+                list: true
+              - name: reflectionHeading
+                label: 省察見出し
+                type: string
+              - name: reflection
+                label: 省察段落
+                type: text
+                list: true
+              - name: scriptureHeading
+                label: 聖書見出し
+                type: string
+              - name: scriptureQuote
+                label: 聖句引用
+                type: text
+              - name: scriptureReference
+                label: 聖書箇所
+                type: string
+              - name: scriptureNote
+                label: 補足
+                type: text
+              - name: prayerHeading
+                label: 祈り見出し
+                type: string
+              - name: prayerIntro
+                label: 祈り導入
+                type: text
+              - name: prayer
+                label: 祈りの言葉
+                type: text
+
+  - name: lettersTopics
+    label: Letters Topics (12 Questions)
+    type: collection
+    path: content/letters-topics
+    format: json
+    filename: "{slug}.json"
+    view:
+      primary: slug
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: slug
+        label: Topic Slug
+        type: string
+        required: true
+      - name: order
+        label: Display Order
+        type: number
+      - name: publicationStatus
+        label: Publication Status
+        type: select
+        options:
+          values:
+            - name: published
+              label: Published
+            - name: draft
+              label: Draft
+      - name: publishedLanguages
+        label: Published Languages
+        type: select
+        options:
+          multiple: true
+          values:
+            - name: en
+              label: English
+            - name: ja
+              label: Japanese (日本語)
+      - name: translationStatus
+        label: Japanese Translation Status
+        type: select
+        options:
+          values:
+            - name: up-to-date
+              label: Up to date
+            - name: needs-review
+              label: Needs review (English updated)
+            - name: draft
+              label: Draft translation
+            - name: not-translated
+              label: Not translated
+      - name: contactCategory
+        label: Contact Category
+        type: select
+        options:
+          values:
+            - name: life
+              label: Life
+            - name: anxiety_loneliness
+              label: Anxiety & Loneliness
+            - name: faith
+              label: Faith
+      - name: title
+        label: Topic Title
+        type: object
+        fields:
+          - name: en
+            label: English Title
+            type: string
+          - name: ja
+            label: Japanese Title
+            type: string
+      - name: subtitle
+        label: Topic Subtitle
+        type: object
+        fields:
+          - name: en
+            label: English Subtitle
+            type: string
+          - name: ja
+            label: Japanese Subtitle
+            type: string
+      - name: image
+        label: Hero & Card Image
+        type: object
+        fields:
+          - name: src
+            label: Image
+            type: image
+          - name: width
+            label: Width (px)
+            type: number
+          - name: height
+            label: Height (px)
+            type: number
+          - name: alt
+            label: Alt Text
+            type: object
+            fields:
+              - name: en
+                label: English Alt Text
+                type: string
+              - name: ja
+                label: Japanese Alt Text
+                type: string
+      - name: related
+        label: Related Topic Slugs
+        type: string
+        list: true
+      - name: content
+        label: Bilingual Topic Editorial Content
+        type: object
+        fields:
+          - name: en
+            label: English Content
+            type: object
+            fields:
+              - name: questions
+                label: Questions
+                type: string
+                list: true
+              - name: openingReflection
+                label: Opening Reflection
+                type: text
+                list: true
+              - name: pause
+                label: Typographic Pause
+                type: text
+              - name: secondReflection
+                label: Second Reflection
+                type: text
+                list: true
+              - name: bridge
+                label: Bridge Section
+                type: object
+                fields:
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: scripture
+                label: Scripture
+                type: object
+                fields:
+                  - name: reference
+                    label: Reference
+                    type: string
+                  - name: quote
+                    label: Quote
+                    type: text
+                  - name: note
+                    label: Note
+                    type: text
+          - name: ja
+            label: Japanese Content (日本語)
+            type: object
+            fields:
+              - name: questions
+                label: 問い
+                type: string
+                list: true
+              - name: openingReflection
+                label: 冒頭の省察
+                type: text
+                list: true
+              - name: pause
+                label: 間（ポーズ）
+                type: text
+              - name: secondReflection
+                label: 第二の省察
+                type: text
+                list: true
+              - name: bridge
+                label: 橋渡しセクション
+                type: object
+                fields:
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: scripture
+                label: 聖書箇所
+                type: object
+                fields:
+                  - name: reference
+                    label: 箇所
+                    type: string
+                  - name: quote
+                    label: 引用
+                    type: text
+                  - name: note
+                    label: 補足
+                    type: text
+
+  - name: portfolioProjects
+    label: Portfolio Projects & Case Studies
+    type: collection
+    path: content/portfolio/projects
+    format: json
+    filename: "{slug}.json"
+    view:
+      primary: slug
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: id
+        label: Project ID
+        type: string
+        required: true
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+      - name: order
+        label: Display Order
+        type: number
+      - name: publicationStatus
+        label: Publication Status
+        type: select
+        options:
+          values:
+            - name: published
+              label: Published
+            - name: draft
+              label: Draft
+      - name: featured
+        label: Featured Project
+        type: boolean
+      - name: year
+        label: Year
+        type: string
+      - name: title
+        label: Project Title
+        type: object
+        fields:
+          - name: en
+            label: English Title
+            type: string
+          - name: ja
+            label: Japanese Title
+            type: string
+      - name: subtitle
+        label: Subtitle
+        type: object
+        fields:
+          - name: en
+            label: English Subtitle
+            type: string
+          - name: ja
+            label: Japanese Subtitle
+            type: string
+      - name: category
+        label: Category
+        type: object
+        fields:
+          - name: en
+            label: English Category
+            type: string
+          - name: ja
+            label: Japanese Category
+            type: string
+      - name: statusLabel
+        label: Status Label
+        type: object
+        fields:
+          - name: en
+            label: English Status Label
+            type: string
+          - name: ja
+            label: Japanese Status Label
+            type: string
+      - name: summary
+        label: Summary
+        type: object
+        fields:
+          - name: en
+            label: English Summary
+            type: text
+          - name: ja
+            label: Japanese Summary
+            type: text
+      - name: seoDescription
+        label: SEO Description
+        type: object
+        fields:
+          - name: en
+            label: English SEO Description
+            type: text
+          - name: ja
+            label: Japanese SEO Description
+            type: text
+      - name: media
+        label: Media & Embeds
+        type: object
+        fields:
+          - name: image
+            label: Primary Image
+            type: image
+          - name: youtubeVideoId
+            label: YouTube Video ID (Optional)
+            type: string
+          - name: youtubeUrl
+            label: YouTube URL (Optional)
+            type: string
+          - name: alt
+            label: Alt Text
+            type: object
+            fields:
+              - name: en
+                label: English Alt
+                type: string
+              - name: ja
+                label: Japanese Alt
+                type: string
+          - name: caption
+            label: Caption
+            type: object
+            fields:
+              - name: en
+                label: English Caption
+                type: string
+              - name: ja
+                label: Japanese Caption
+                type: string
+
+  - name: portfolioProfile
+    label: Portfolio Profile & Resume
+    type: file
+    path: src/data/portfolio-profile.json
+    format: json
+    fields:
+      - name: name
+        label: Full Name
+        type: string
+      - name: role
+        label: Role / Headline
+        type: object
+        fields:
+          - name: en
+            label: English Role
+            type: string
+          - name: ja
+            label: Japanese Role
+            type: string
+      - name: location
+        label: Location
+        type: object
+        fields:
+          - name: en
+            label: English Location
+            type: string
+          - name: ja
+            label: Japanese Location
+            type: string
+      - name: resumePath
+        label: Resume PDF Path
+        type: string
+      - name: linkedinUrl
+        label: LinkedIn URL
+        type: string
+      - name: githubUrl
+        label: GitHub URL
+        type: string
+      - name: translationStatus
+        label: Japanese Translation Status
+        type: select
+        options:
+          values:
+            - name: up-to-date
+              label: Up to date
+            - name: needs-review
+              label: Needs review (English updated)
+            - name: draft
+              label: Draft translation
+      - name: summary
+        label: Professional Summary
+        type: object
+        fields:
+          - name: en
+            label: English Summary
+            type: text
+          - name: ja
+            label: Japanese Summary
+            type: text
+      - name: biography
+        label: Biography
+        type: object
+        fields:
+          - name: en
+            label: English Biography
+            type: text
+          - name: ja
+            label: Japanese Biography
+            type: text
+      - name: workExperience
+        label: Work Experience
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{company}"
+        fields:
+          - name: id
+            label: Entry ID
+            type: string
+          - name: company
+            label: Company / Organization
+            type: string
+          - name: role
+            label: Job Title
+            type: object
+            fields:
+              - name: en
+                label: English Title
+                type: string
+              - name: ja
+                label: Japanese Title
+                type: string
+          - name: dates
+            label: Dates
+            type: object
+            fields:
+              - name: en
+                label: English Dates
+                type: string
+              - name: ja
+                label: Japanese Dates
+                type: string
+          - name: responsibilities
+            label: Responsibilities
+            type: object
+            fields:
+              - name: en
+                label: English Responsibilities
+                type: string
+                list: true
+              - name: ja
+                label: Japanese Responsibilities
+                type: string
+                list: true
+          - name: accomplishments
+            label: Accomplishments
+            type: object
+            fields:
+              - name: en
+                label: English Accomplishments
+                type: string
+                list: true
+              - name: ja
+                label: Japanese Accomplishments
+                type: string
+                list: true
+      - name: education
+        label: Education
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{dates.en}"
+        fields:
+          - name: institution
+            label: Institution
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+          - name: credential
+            label: Degree / Focus
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+          - name: dates
+            label: Dates
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+      - name: skills
+        label: Skills
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{category.en}"
+        fields:
+          - name: category
+            label: Category
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+          - name: items
+            label: Skill Items
+            type: object
+            fields:
+              - name: en
+                label: English Items
+                type: string
+                list: true
+              - name: ja
+                label: Japanese Items
+                type: string
+                list: true
+      - name: certifications
+        label: Certifications
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{issuer}"
+        fields:
+          - name: name
+            label: Certification Name
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+          - name: issuer
+            label: Issuer
+            type: string
+          - name: year
+            label: Year
+            type: string
+      - name: currentExplorations
+        label: Current Explorations
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{code}: {title.en}"
+        fields:
+          - name: id
+            label: ID
+            type: string
+          - name: code
+            label: Code
+            type: string
+          - name: status
+            label: Status
+            type: select
+            options:
+              values:
+                - name: researching
+                  label: Researching
+                - name: planned-research
+                  label: Planned Research
+                - name: early-exploration
+                  label: Early Exploration
+                - name: ongoing-research
+                  label: Ongoing Research
+                - name: future-direction
+                  label: Future Direction
+          - name: area
+            label: Area
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+          - name: title
+            label: Title
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+          - name: summary
+            label: Summary
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: ja
+                label: Japanese
+                type: text
+          - name: focusNote
+            label: Focus Note
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+
+  - name: homePage
+    label: Homepage Content & SEO
+    type: file
+    path: src/data/cms/home.json
+    format: json
+    fields:
+      - name: translationStatus
+        label: Japanese Translation Status
+        type: select
+        options:
+          values:
+            - name: up-to-date
+              label: Up to date
+            - name: needs-review
+              label: Needs review (English updated)
+            - name: draft
+              label: Draft translation
+      - name: seo
+        label: Homepage SEO Metadata
+        type: object
+        fields:
+          - name: en
+            label: English SEO
+            type: object
+            fields:
+              - name: title
+                label: Meta Title
+                type: string
+              - name: description
+                label: Meta Description
+                type: text
+              - name: image
+                label: Social Share Image
+                type: image
+              - name: imageAlt
+                label: Social Share Image Alt
+                type: string
+          - name: ja
+            label: Japanese SEO (日本語)
+            type: object
+            fields:
+              - name: title
+                label: メタタイトル
+                type: string
+              - name: description
+                label: メタディスクリプション
+                type: text
+              - name: image
+                label: OGP画像
+                type: image
+              - name: imageAlt
+                label: OGP画像代替テキスト
+                type: string
+      - name: hero
+        label: Hero Section
+        type: object
+        fields:
+          - name: image
+            label: Hero Background Image
+            type: image
+          - name: imageAlt
+            label: Hero Image Alt Text
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+          - name: eyebrow
+            label: Eyebrow
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+          - name: title
+            label: Headline
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+          - name: lead
+            label: Lead Text
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: ja
+                label: Japanese
+                type: text
+          - name: primaryCtaLabel
+            label: Primary CTA Label
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+          - name: forTonightLabel
+            label: For Tonight Aside Label
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+          - name: forTonightText
+            label: For Tonight Aside Text
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: ja
+                label: Japanese
+                type: text
+          - name: forTonightCta
+            label: For Tonight CTA
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+      - name: manifesto
+        label: Studio Manifesto Section
+        type: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+          - name: title
+            label: Title
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: ja
+                label: Japanese
+                type: string
+          - name: body
+            label: Body
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: ja
+                label: Japanese
+                type: text
+
+  - name: siteChrome
+    label: Navigation, Footer & Contact Links
+    type: file
+    path: src/data/cms/site-chrome.json
+    format: json
+    fields:
+      - name: siteTitle
+        label: Site Title
+        type: string
+      - name: translationStatus
+        label: Japanese Translation Status
+        type: select
+        options:
+          values:
+            - name: up-to-date
+              label: Up to date
+            - name: needs-review
+              label: Needs review (English updated)
+            - name: draft
+              label: Draft translation
+      - name: siteDescription
+        label: Default Site Description
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: text
+          - name: ja
+            label: Japanese
+            type: text
+      - name: tagline
+        label: Tagline / Motto
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+          - name: ja
+            label: Japanese
+            type: string
+      - name: wordmarkSub
+        label: Header Wordmark Subtitle
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+          - name: ja
+            label: Japanese
+            type: string
+      - name: footerClosingNote
+        label: Footer Closing Note
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+          - name: ja
+            label: Japanese
+            type: string
+      - name: footerStudioIdentityNote
+        label: Footer Language Edition Note
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+          - name: ja
+            label: Japanese
+            type: string
+      - name: contact
+        label: Contact & Channel Links
+        type: object
+        fields:
+          - name: youtubeChannel
+            label: YouTube Channel URL
+            type: string
+          - name: lineUrl
+            label: LINE Official URL
+            type: string
+          - name: lineQrPath
+            label: LINE QR Image
+            type: image
+      - name: socialLinks
+        label: Social Links
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: platform
+            label: Platform
+            type: string
+          - name: name
+            label: Display Name
+            type: string
+          - name: url
+            label: URL
+            type: string
+          - name: enabled
+            label: Enabled
+            type: boolean
+
+  - name: studioPages
+    label: Studio Pages (About, Process, Collaborate, Hope, Letters)
+    type: file
+    path: src/data/cms/studio-pages.json
+    format: json
+    fields:
+      - name: translationStatus
+        label: Japanese Translation Status
+        type: select
+        options:
+          values:
+            - name: up-to-date
+              label: Up to date
+            - name: needs-review
+              label: Needs review (English updated)
+            - name: draft
+              label: Draft translation
+      - name: about
+        label: About Page (Full Bilingual)
+        type: object
+        fields:
+          - name: en
+            label: English About Page
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO Meta Title
+                type: string
+              - name: metaDescription
+                label: SEO Meta Description
+                type: text
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+              - name: headline
+                label: Headline
+                type: string
+              - name: lead
+                label: Lead Paragraph
+                type: text
+              - name: intro
+                label: Intro / Mission Statement
+                type: text
+              - name: foundation
+                label: Section 1 — What We Believe
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: grace
+                label: Section 2 — Grace & Hope
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: approach
+                label: Section 3 — Creative Approach
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: bilingual
+                label: Section 4 — Bilingual Direction
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: process
+                label: Section 5 — Process & Collaboration
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: scripture
+                label: Section 6 — Scripture
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: quote
+                    label: Quote
+                    type: text
+                  - name: citation
+                    label: Citation
+                    type: string
+              - name: closing
+                label: Section 7 — Closing
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: body
+                    label: Body
+                    type: text
+          - name: ja
+            label: Japanese About Page (日本語)
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO メタタイトル
+                type: string
+              - name: metaDescription
+                label: SEO メタディスクリプション
+                type: text
+              - name: eyebrow
+                label: アイブロウ
+                type: string
+              - name: headline
+                label: 見出し
+                type: string
+              - name: lead
+                label: リード文
+                type: text
+              - name: intro
+                label: 導入・ミッション
+                type: text
+              - name: foundation
+                label: セクション1 — 信じていること
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: grace
+                label: セクション2 — 恵みと希望
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: approach
+                label: セクション3 — 創作への姿勢
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: bilingual
+                label: セクション4 — 日英での発信
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: process
+                label: セクション5 — 制作と協働のこれから
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: scripture
+                label: セクション6 — 聖書のことば
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: quote
+                    label: 聖句
+                    type: text
+                  - name: citation
+                    label: 出典
+                    type: string
+              - name: closing
+                label: セクション7 — これからの作品
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: body
+                    label: 本文
+                    type: text
+      - name: creativeProcess
+        label: Creative Process Page (Full Bilingual)
+        type: object
+        fields:
+          - name: en
+            label: English Creative Process
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO Meta Title
+                type: string
+              - name: metaDescription
+                label: SEO Meta Description
+                type: text
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+              - name: headline
+                label: Headline
+                type: string
+              - name: lead
+                label: Lead Paragraph
+                type: text
+              - name: intro
+                label: Intro Paragraph
+                type: text
+              - name: whyTools
+                label: Section 1 — Why We Use Modern Tools
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: processSection
+                label: Section 2 — Process Sequence Header
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: intro
+                    label: Intro
+                    type: text
+              - name: processSteps
+                label: 6 Process Stages
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{step}: {title}"
+                fields:
+                  - name: step
+                    label: Step Number
+                    type: string
+                  - name: title
+                    label: Title
+                    type: string
+                  - name: subtitle
+                    label: Subtitle
+                    type: string
+                  - name: description
+                    label: Description
+                    type: text
+              - name: collaborationSection
+                label: Section 4 — Craft & Future Collaboration
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: paragraphs
+                    label: Paragraphs
+                    type: text
+                    list: true
+              - name: closing
+                label: Closing Section
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: body
+                    label: Body
+                    type: text
+          - name: ja
+            label: Japanese Creative Process (日本語)
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO メタタイトル
+                type: string
+              - name: metaDescription
+                label: SEO メタディスクリプション
+                type: text
+              - name: eyebrow
+                label: アイブロウ
+                type: string
+              - name: headline
+                label: 見出し
+                type: string
+              - name: lead
+                label: リード文
+                type: text
+              - name: intro
+                label: 導入文
+                type: text
+              - name: whyTools
+                label: セクション1 — ツールを用いる理由
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: processSection
+                label: セクション2 — 制作の流れ見出し
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: intro
+                    label: 導入
+                    type: text
+              - name: processSteps
+                label: 6つの制作ステップ
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{step}: {title}"
+                fields:
+                  - name: step
+                    label: ステップ番号
+                    type: string
+                  - name: title
+                    label: タイトル
+                    type: string
+                  - name: subtitle
+                    label: サブタイトル
+                    type: string
+                  - name: description
+                    label: 説明
+                    type: text
+              - name: collaborationSection
+                label: セクション4 — 協働への方向性
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: paragraphs
+                    label: 段落
+                    type: text
+                    list: true
+              - name: closing
+                label: クロージング
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: アイブロウ
+                    type: string
+                  - name: heading
+                    label: 見出し
+                    type: string
+                  - name: body
+                    label: 本文
+                    type: text
+      - name: collaborate
+        label: Collaborate Page (Headlines & Intro)
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO Meta Title
+                type: string
+              - name: metaDescription
+                label: SEO Meta Description
+                type: text
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+              - name: headline
+                label: Headline
+                type: string
+              - name: subtitle
+                label: Subtitle
+                type: string
+              - name: introOne
+                label: Intro Paragraph 1
+                type: text
+              - name: introTwo
+                label: Intro Paragraph 2
+                type: text
+          - name: ja
+            label: Japanese (日本語)
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO メタタイトル
+                type: string
+              - name: metaDescription
+                label: SEO メタディスクリプション
+                type: text
+              - name: eyebrow
+                label: アイブロウ
+                type: string
+              - name: headline
+                label: 見出し
+                type: string
+              - name: subtitle
+                label: サブタイトル
+                type: string
+              - name: introOne
+                label: 導入段落 1
+                type: text
+              - name: introTwo
+                label: 導入段落 2
+                type: text
+      - name: discoverHope
+        label: Discover Hope Page (Headlines, Intro & Hero Media)
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO Meta Title
+                type: string
+              - name: metaDescription
+                label: SEO Meta Description
+                type: text
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+              - name: headline
+                label: Headline
+                type: string
+              - name: lead
+                label: Lead Paragraph
+                type: text
+              - name: heroImage
+                label: Hero / Social Image
+                type: image
+              - name: heroImageAlt
+                label: Hero Image Alt
+                type: string
+          - name: ja
+            label: Japanese (日本語)
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO メタタイトル
+                type: string
+              - name: metaDescription
+                label: SEO メタディスクリプション
+                type: text
+              - name: eyebrow
+                label: アイブロウ
+                type: string
+              - name: headline
+                label: 見出し
+                type: string
+              - name: lead
+                label: リード文
+                type: text
+              - name: heroImage
+                label: ヒーロー・OGP画像
+                type: image
+              - name: heroImageAlt
+                label: 画像代替テキスト
+                type: string
+      - name: lettersHub
+        label: Letters Hub Page (Headlines, Intro & Hero Media)
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO Meta Title
+                type: string
+              - name: metaDescription
+                label: SEO Meta Description
+                type: text
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+              - name: headline
+                label: Headline
+                type: string
+              - name: subtitle
+                label: Subtitle
+                type: string
+              - name: leadOne
+                label: Intro Paragraph 1
+                type: text
+              - name: leadTwo
+                label: Intro Paragraph 2
+                type: text
+              - name: heroImage
+                label: Hero / Social Image
+                type: image
+              - name: heroImageAlt
+                label: Hero Image Alt
+                type: string
+          - name: ja
+            label: Japanese (日本語)
+            type: object
+            fields:
+              - name: metaTitle
+                label: SEO メタタイトル
+                type: string
+              - name: metaDescription
+                label: SEO メタディスクリプション
+                type: text
+              - name: eyebrow
+                label: アイブロウ
+                type: string
+              - name: headline
+                label: 見出し
+                type: string
+              - name: subtitle
+                label: サブタイトル
+                type: string
+              - name: leadOne
+                label: 導入段落 1
+                type: text
+              - name: leadTwo
+                label: 導入段落 2
+                type: text
+              - name: heroImage
+                label: ヒーロー・OGP画像
+                type: image
+              - name: heroImageAlt
+                label: 画像代替テキスト
+                type: string

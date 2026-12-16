@@ -1,0 +1,20 @@
+{
+  "slug": "when-you-cannot-sleep",
+  "order": 2,
+  "published": false,
+  "letterTopic": "anxiety_loneliness",
+  "titles": {
+    "ja": "眠れない夜に",
+    "en": "When You Cannot Sleep"
+  },
+  "summaries": {
+    "ja": "考えごとが止まらず、夜が長く感じられるときのための言葉。",
+    "en": "Words for nights when your thoughts will not slow down."
+  },
+  "publicationStatus": "draft",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "draft"
+}

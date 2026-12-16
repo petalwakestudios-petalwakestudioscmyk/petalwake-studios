@@ -1,0 +1,37 @@
+{
+  "id": "letters-never-sent",
+  "slug": "letters-never-sent",
+  "number": "06",
+  "order": 6,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "title": "Letters Never Sent",
+  "titleJa": "届かなかった手紙",
+  "subtitle": {
+    "en": "",
+    "ja": ""
+  },
+  "category": "original-manga",
+  "status": "coming-soon",
+  "coverStyle": "letters",
+  "readingDirection": "ltr",
+  "coverImage": "",
+  "coverWidth": 1254,
+  "coverHeight": 1254,
+  "coverAlt": {
+    "en": "Letters Never Sent",
+    "ja": "届かなかった手紙"
+  },
+  "description": {
+    "en": "",
+    "ja": ""
+  },
+  "href": "",
+  "pixivUrl": "",
+  "pixivUrlJa": "",
+  "chapters": []
+}

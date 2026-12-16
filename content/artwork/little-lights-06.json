@@ -1,0 +1,24 @@
+{
+  "id": "little-lights-06",
+  "order": 6,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "featured": false,
+  "collection": "Little Lights",
+  "collectionJa": "小さな光",
+  "title": "Little Lights · 06",
+  "titleJa": "小さな光 · 06",
+  "image": "/images/artwork/little-lights-06.webp",
+  "imageWidth": 1024,
+  "imageHeight": 1050,
+  "alt": "A shepherd stands with lambs and looks across a wide mountain valley beneath a bright sky.",
+  "altJa": "明るい空の下、子羊たちとともに立ち、広い山あいの谷を見渡す羊飼い。",
+  "scriptureReference": "Matthew 5:14",
+  "scriptureReferenceJa": "マタイによる福音書 5章14節",
+  "reflection": "",
+  "reflectionJa": ""
+}

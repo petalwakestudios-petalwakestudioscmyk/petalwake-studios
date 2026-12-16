@@ -1,3 +1,5 @@
+import siteChrome from './cms/site-chrome.json' with { type: 'json' };
+
 export type SocialPlatform = 'instagram' | 'note' | 'line' | 'youtube';
 
 export interface SocialLink {
@@ -17,9 +19,8 @@ export interface FeaturedInstagramPost {
 	previewAlt: Partial<Record<'en' | 'ja', string>>;
 }
 
-// Add up to three verified public post permalinks with matching local previews.
-// This stays empty until post URLs and preview artwork are intentionally curated.
-export const FEATURED_INSTAGRAM_POSTS: FeaturedInstagramPost[] = [];
+export const FEATURED_INSTAGRAM_POSTS: FeaturedInstagramPost[] =
+	(siteChrome.featuredInstagramPosts as FeaturedInstagramPost[]) ?? [];
 
 export function publicInstagramPosts(posts = FEATURED_INSTAGRAM_POSTS): FeaturedInstagramPost[] {
 	return posts.filter((post) => {
@@ -35,54 +36,7 @@ export function publicInstagramPosts(posts = FEATURED_INSTAGRAM_POSTS): Featured
 	}).slice(0, 3);
 }
 
-export const SOCIAL_LINKS: SocialLink[] = [
-	{
-		platform: 'instagram',
-		name: 'Instagram',
-		url: 'https://www.instagram.com/petalwakestudios/',
-		accessibleLabel: 'Petalwake Studios on Instagram',
-		accessibleLabelByLocale: {
-			en: 'Petalwake Studios on Instagram',
-			ja: 'Petalwake StudiosのInstagram',
-		},
-		icon: 'instagram',
-		enabled: true,
-	},
-	{
-		platform: 'note',
-		name: 'note',
-		url: 'https://note.com/petalwakestudios',
-		accessibleLabel: 'Petalwake Studios on note',
-		accessibleLabelByLocale: {
-			en: 'Petalwake Studios on note',
-			ja: 'Petalwake Studiosのnote',
-		},
-		enabled: true,
-	},
-	{
-		platform: 'line',
-		name: 'LINE',
-		url: 'https://line.me/ti/p/T5XCLqFt88',
-		accessibleLabel: 'Petalwake Studios on LINE',
-		accessibleLabelByLocale: {
-			en: 'Petalwake Studios on LINE',
-			ja: 'Petalwake StudiosのLINE',
-		},
-		enabled: true,
-	},
-	{
-		platform: 'youtube',
-		name: 'YouTube',
-		url: 'https://www.youtube.com/@PetalwakeStudios',
-		accessibleLabel: 'Petalwake Studios on YouTube',
-		accessibleLabelByLocale: {
-			en: 'Petalwake Studios on YouTube',
-			ja: 'Petalwake StudiosのYouTube',
-		},
-		icon: 'youtube',
-		enabled: true,
-	},
-];
+export const SOCIAL_LINKS: SocialLink[] = (siteChrome.socialLinks as SocialLink[]) ?? [];
 
 export function validSocialLinks(links: SocialLink[] = SOCIAL_LINKS): SocialLink[] {
 	return links.filter((link) => {

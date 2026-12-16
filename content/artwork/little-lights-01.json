@@ -1,0 +1,24 @@
+{
+  "id": "little-lights-01",
+  "order": 1,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "featured": true,
+  "collection": "Little Lights",
+  "collectionJa": "小さな光",
+  "title": "Little Lights · 01",
+  "titleJa": "小さな光 · 01",
+  "image": "/images/artwork/little-lights-01.webp",
+  "imageWidth": 768,
+  "imageHeight": 869,
+  "alt": "A lamb rests beneath a flowering cherry tree above a sunlit mountain village.",
+  "altJa": "陽光の差し込む山あいの村を見下ろす桜の木の下で休む一匹の子羊。",
+  "scriptureReference": "Psalm 23:1",
+  "scriptureReferenceJa": "詩編 23編1節",
+  "reflection": "",
+  "reflectionJa": ""
+}

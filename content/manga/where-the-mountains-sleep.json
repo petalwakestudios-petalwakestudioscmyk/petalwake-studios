@@ -1,0 +1,37 @@
+{
+  "id": "where-the-mountains-sleep",
+  "slug": "where-the-mountains-sleep",
+  "number": "05",
+  "order": 5,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "title": "Where the Mountains Sleep",
+  "titleJa": "山々が眠る場所",
+  "subtitle": {
+    "en": "",
+    "ja": ""
+  },
+  "category": "original-manga",
+  "status": "coming-soon",
+  "coverStyle": "mountains",
+  "readingDirection": "ltr",
+  "coverImage": "",
+  "coverWidth": 1254,
+  "coverHeight": 1254,
+  "coverAlt": {
+    "en": "Where the Mountains Sleep",
+    "ja": "山々が眠る場所"
+  },
+  "description": {
+    "en": "",
+    "ja": ""
+  },
+  "href": "",
+  "pixivUrl": "",
+  "pixivUrlJa": "",
+  "chapters": []
+}

@@ -1,0 +1,24 @@
+{
+  "id": "little-lights-05",
+  "order": 5,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "featured": false,
+  "collection": "Little Lights",
+  "collectionJa": "小さな光",
+  "title": "Little Lights · 05",
+  "titleJa": "小さな光 · 05",
+  "image": "/images/artwork/little-lights-05.webp",
+  "imageWidth": 1024,
+  "imageHeight": 1050,
+  "alt": "A young lamb stands beside a stream in a green mountain meadow.",
+  "altJa": "緑の山あいの牧草地を流れる小川のほとりに立つ幼い羊。",
+  "scriptureReference": "Psalm 121:1–2",
+  "scriptureReferenceJa": "詩編 121編1–2節",
+  "reflection": "",
+  "reflectionJa": ""
+}

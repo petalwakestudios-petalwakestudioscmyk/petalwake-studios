@@ -1,0 +1,24 @@
+{
+  "id": "eternal-light-08",
+  "order": 8,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "featured": false,
+  "collection": "Eternal Light",
+  "collectionJa": "永遠の光",
+  "title": "Eternal Light · 08",
+  "titleJa": "永遠の光 · 08",
+  "image": "/images/artwork/eternal-light-08.webp",
+  "imageWidth": 1024,
+  "imageHeight": 1050,
+  "alt": "A traveler stands on a high ridge facing a golden sunrise above layered mountains.",
+  "altJa": "幾重にも連なる山並みの上に昇る金色の朝日を見つめ、高い尾根に立つ旅人。",
+  "scriptureReference": "Isaiah 40:31",
+  "scriptureReferenceJa": "イザヤ書 40章31節",
+  "reflection": "",
+  "reflectionJa": ""
+}

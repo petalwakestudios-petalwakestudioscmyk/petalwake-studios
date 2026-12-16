@@ -5,14 +5,17 @@ import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { ABOUT_DESCRIPTION, SITE_TITLE, YOUTUBE_CHANNEL } from '../consts';
+import studioPages from '../data/cms/studio-pages.json';
+
+const cms = studioPages.about.en;
 
 const organizationId = new URL('/#organization', Astro.site).href;
 const pageUrl = new URL('/about/', Astro.site).href;
 const aboutJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'AboutPage',
-	name: `About | ${SITE_TITLE}`,
-	description: ABOUT_DESCRIPTION,
+	name: cms.metaTitle || `About | ${SITE_TITLE}`,
+	description: cms.metaDescription || ABOUT_DESCRIPTION,
 	url: pageUrl,
 	inLanguage: 'en',
 	mainEntity: { '@id': organizationId },
@@ -24,8 +27,8 @@ const aboutJsonLd = {
 <html lang="en">
 	<head>
 		<BaseHead
-			title={`About | ${SITE_TITLE}`}
-			description={ABOUT_DESCRIPTION}
+			title={cms.metaTitle || `About | ${SITE_TITLE}`}
+			description={cms.metaDescription || ABOUT_DESCRIPTION}
 			jsonLd={aboutJsonLd}
 		/>
 	</head>
@@ -34,96 +37,71 @@ const aboutJsonLd = {
 		<SiteHeader />
 		<main id="main-content" tabindex="-1">
 			<header class="about-page__intro" data-reveal>
-				<p class="eyebrow">About Petalwake</p>
-				<h1>Stories matter<br /><em>because people do.</em></h1>
+				<p class="eyebrow">{cms.eyebrow}</p>
+				<h1>{cms.headline}</h1>
 				<p class="about-page__lead">
-					Petalwake Studios is an independent, Christian-founded creative studio creating original stories across film, animation, manga, prose, and art for Japanese and international audiences.
+					{cms.lead}
 				</p>
 				<p>
-					We hope to grow into both a creative hub for original work and a place where art can open sincere conversations about beauty, grief, longing, purpose, brokenness, and hope. Jesus Christ is at the center of why we believe creation, imagination, and people matter—not hidden behind the work, and not bolted onto it as a separate message, but integrated into the foundation of everything we make.
+					{cms.intro}
 				</p>
 			</header>
 
 			<section class="about-page__section about-page__section--light" aria-labelledby="foundation-title" data-reveal>
-				<p class="eyebrow">What we believe</p>
+				<p class="eyebrow">{cms.foundation.eyebrow}</p>
 				<div>
-					<h2 id="foundation-title">The Creator is the source of every good thing.</h2>
-					<p>
-						God is the holy Creator and the source of all beauty, truth, and goodness, and Scripture
-						teaches that all things were made through Christ (John 1:3; Colossians 1:16). The heavens
-						declare His glory (Psalm 19:1), and our capacity to create, recognize, and delight in
-						beauty is itself a gift. Because of that, art, storytelling, imagination, and the
-						questions they awaken genuinely matter.
-					</p>
-					<p>
-						Every human being is made in God's image and possesses inherent dignity (Genesis
-						1:26-27). People are worthy of compassion and also responsible for their choices.
-						Human life holds the goodness of creation alongside the reality of sin, suffering,
-						and brokenness; honest storytelling must make room for both.
-					</p>
+					<h2 id="foundation-title">{cms.foundation.heading}</h2>
+					{cms.foundation.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
 				</div>
 			</section>
 
 			<section class="about-page__section" aria-labelledby="grace-title" data-reveal>
-				<p class="eyebrow">Grace and hope</p>
+				<p class="eyebrow">{cms.grace.eyebrow}</p>
 				<div>
-					<h2 id="grace-title">The gospel gives shape to our hope.</h2>
-					<p>
-						Sin fractures our relationship with God and with one another. We believe forgiveness,
-						redemption, and lasting hope are found in Jesus Christ, who gave Himself for sinners
-						and rose from the dead. God's grace is not a reward for moral achievement; it is His
-						gift, received through repentance and faith in Christ (Ephesians 2:8-9).
-					</p>
-					<p>
-						This conviction informs how we approach grief, love, injustice, brokenness, responsibility,
-						and forgiveness. Petalwake Studios is shaped by Christian conviction, yet our films, manga,
-						stories, and artwork are meant to stand as creative works in their own right—not as disguised
-						messaging. For visitors who want to explore the Christian faith behind the studio directly,
-						<a href="/discover-hope/">Discover Hope</a> explains it openly.
-					</p>
+					<h2 id="grace-title">{cms.grace.heading}</h2>
+					{cms.grace.paragraphs.map((p, idx) => (
+						<p>
+							{p}
+							{idx === cms.grace.paragraphs.length - 1 && (
+								<>
+									{' '}For visitors who want to explore the Christian faith behind the studio directly,{' '}
+									<a href="/discover-hope/">Discover Hope</a> explains it openly.
+								</>
+							)}
+						</p>
+					))}
 				</div>
 			</section>
 
 			<section class="about-page__section about-page__section--inspiration" aria-labelledby="approach-title" data-reveal>
-				<p class="eyebrow">Our creative approach</p>
+				<p class="eyebrow">{cms.approach.eyebrow}</p>
 				<div>
-					<h2 id="approach-title">Image, sound, and meaning.</h2>
-					<p>
-						A landscape, a musical phrase, a lingering glance, or the silence between two people
-						can carry meaning beyond dialogue. We bring image, sound, and atmosphere together in
-						service of each story and the people within it.
-					</p>
-					<p>
-						We are drawn to stories of imperfect people facing choices and consequences, and to
-						the complexity of lives beyond a first impression. We want our work to attend to
-						suffering without losing sight of beauty, and to portray hope without denying what hurts.
-					</p>
+					<h2 id="approach-title">{cms.approach.heading}</h2>
+					{cms.approach.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
 				</div>
 			</section>
 
 			<section class="about-page__section about-page__section--light" aria-labelledby="japan-audience-title" data-reveal>
-				<p class="eyebrow">Bilingual direction</p>
+				<p class="eyebrow">{cms.bilingual.eyebrow}</p>
 				<div>
-					<h2 id="japan-audience-title">Creating across English and Japanese.</h2>
-					<p>
-						Based in the United States, Petalwake publishes in both English and Japanese. Our work is shaped by a deep respect for Japanese manga, animation, and cinema—where space, pacing, and restraint let unspoken emotion breathe.
-					</p>
-					<p>
-						We write for Japanese readers with respect and a willingness to learn. Our Japanese editions currently rely on AI-assisted translation under studio direction and have not yet undergone independent native editorial review; we welcome corrections anytime.
-					</p>
+					<h2 id="japan-audience-title">{cms.bilingual.heading}</h2>
+					{cms.bilingual.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
 				</div>
 			</section>
 
 			<section class="about-page__section" aria-labelledby="creative-transparency-title" data-reveal>
-				<p class="eyebrow">Process &amp; collaboration</p>
+				<p class="eyebrow">{cms.process.eyebrow}</p>
 				<div>
-					<h2 id="creative-transparency-title">Starting sooner with modern tools. Growing into deeper collaboration.</h2>
-					<p>
-						Petalwake began with stories and concepts before having a full creative team or production budget in place. Modern tools—including AI where appropriate—have served as a practical bridge, letting us prototype, visualize, and share original work now rather than leaving those ideas unrealized. Each release notes how it was made and its stage of development.
-					</p>
-					<p>
-						As the studio grows, we hope to increasingly realize our work through meaningful collaboration with independent artists, manga creators, illustrators, animators, filmmakers, writers, composers, designers, and translators—especially creators rooted in Japanese language and culture—while continuing to make thoughtful use of modern creative tools.
-					</p>
+					<h2 id="creative-transparency-title">{cms.process.heading}</h2>
+					{cms.process.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
 					<p>
 						<a
 							href="/creative-process/"
@@ -137,12 +115,12 @@ const aboutJsonLd = {
 			</section>
 
 			<section class="about-page__section about-page__section--light" aria-labelledby="scripture-title" data-reveal>
-				<p class="eyebrow">A word from Scripture</p>
+				<p class="eyebrow">{cms.scripture.eyebrow}</p>
 				<div>
-					<h2 id="scripture-title">The heavens declare His glory.</h2>
+					<h2 id="scripture-title">{cms.scripture.heading}</h2>
 					<blockquote>
-						<p>“The heavens declare the glory of God, and the expanse proclaims the work of his hands.”</p>
-						<cite>Psalm 19:1 (CSB)</cite>
+						<p>{cms.scripture.quote}</p>
+						<cite>{cms.scripture.citation}</cite>
 					</blockquote>
 					<div id="scripture-credits" class="about-page__scripture-credits" style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.85;">
 						<p>
@@ -156,13 +134,10 @@ const aboutJsonLd = {
 			</section>
 
 			<section class="about-page__section about-page__section--closing" aria-labelledby="looking-forward-title" data-reveal>
-				<p class="eyebrow">The work ahead</p>
+				<p class="eyebrow">{cms.closing.eyebrow}</p>
 				<div>
-					<h2 id="looking-forward-title">One story at a time.</h2>
-					<p>
-						Our stories begin with people: their histories, choices, hurts, and hope. Each work is
-						shared when it is ready to meet the world.
-					</p>
+					<h2 id="looking-forward-title">{cms.closing.heading}</h2>
+					<p>{cms.closing.body}</p>
 					<div class="about-page__closing-links">
 						<p><a href="/stories/">Read Stories <span aria-hidden="true">↗</span></a></p>
 						<p><a href="/work/">View the films <span aria-hidden="true">↗</span></a></p>

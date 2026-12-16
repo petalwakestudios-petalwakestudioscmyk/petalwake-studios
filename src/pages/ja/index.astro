@@ -15,6 +15,7 @@ import { ishiCopy } from '../../data/ishi';
 import { MANGA_PROJECTS } from '../../data/manga';
 import { getFeaturedStory, STORIES_LIST, STORY_FORMAT_INFOS, storyPath } from '../../data/stories';
 import { SITE_SETTINGS } from '../../data/siteSettings';
+import homeCms from '../../data/cms/home.json' with { type: 'json' };
 
 const t = ja.home;
 const featuredFilm = getFeaturedFilm();
@@ -44,10 +45,10 @@ const catalogueStories = STORIES_LIST.filter((s) => s.slug !== featuredStory.slu
 			<section class="home-stage on-dark" aria-labelledby="hero-title">
 				<div class="home-stage__backdrop">
 					<img
-						src="/images/petalwake-hero-1536.webp"
+						src={homeCms.hero.image}
 						srcset="/images/petalwake-hero-640.webp 640w, /images/petalwake-hero-960.webp 960w, /images/petalwake-hero-1536.webp 1536w"
 						sizes="100vw"
-						alt={t.heroImageAlt}
+						alt={homeCms.hero.imageAlt.ja || t.heroImageAlt}
 						width="1536"
 						height="1024"
 						fetchpriority="high"

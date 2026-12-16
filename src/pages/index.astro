@@ -12,6 +12,7 @@ import { ishiCopy, ISHI_PATH } from '../data/ishi';
 import { MANGA_PROJECTS } from '../data/manga';
 import { getFeaturedStory, STORIES_LIST, STORY_FORMAT_INFOS, storyPath } from '../data/stories';
 import { SITE_SETTINGS } from '../data/siteSettings';
+import homeCms from '../data/cms/home.json' with { type: 'json' };
 
 const featuredFilm = getFeaturedFilm();
 const ishiProject = MANGA_PROJECTS.find((item) => item.id === 'ishi');
@@ -24,10 +25,10 @@ const ishiText = ishiCopy.en;
 <html lang="en">
 	<head>
 		<BaseHead
-			title="Petalwake Studios | Story, Film, Animation, Manga & Art"
-			description="Petalwake Studios is an independent, Christian-founded studio creating original manga, short films, stories, and art in English and Japanese."
-			image="/images/releases/ishi/ishi-bilingual-release.png"
-			imageAlt="Bilingual ISHI: Prologue 01, Silence release artwork, showing a city at night and the stone at the heart of the story."
+			title={homeCms.seo.en.title}
+			description={homeCms.seo.en.description}
+			image={homeCms.seo.en.image}
+			imageAlt={homeCms.seo.en.imageAlt}
 			imageWidth={1254}
 			imageHeight={1254}
 		/>
@@ -39,10 +40,10 @@ const ishiText = ishiCopy.en;
 			<section class="home-stage on-dark" aria-labelledby="hero-title">
 				<div class="home-stage__backdrop">
 					<img
-						src="/images/petalwake-hero-1536.webp"
+						src={homeCms.hero.image}
 						srcset="/images/petalwake-hero-640.webp 640w, /images/petalwake-hero-960.webp 960w, /images/petalwake-hero-1536.webp 1536w"
 						sizes="100vw"
-						alt="A mountain lake at sunset, framed by flowering branches and drifting petals."
+						alt={homeCms.hero.imageAlt.en}
 						width="1536"
 						height="1024"
 						fetchpriority="high"
@@ -52,26 +53,26 @@ const ishiText = ishiCopy.en;
 				<div class="home-stage__content">
 					<div>
 						<p class="eyebrow home-stage__eyebrow" data-hero-enter>
-							STORIES · FILM · MANGA · ART
+							{homeCms.hero.eyebrow.en}
 						</p>
 						<h1 class="home-stage__title" id="hero-title" data-hero-enter>
 							Stories That <br /><em>Awaken Wonder.</em>
 						</h1>
 						<p class="home-stage__lead" data-hero-enter>
-							An independent, Christian-founded creative studio making original short films, bilingual manga, stories, and visual art.
+							{homeCms.hero.lead.en}
 						</p>
 						<div class="home-stage__actions" data-hero-enter>
 							<a class="home-stage__explore" href="#featured-work">
-								Explore the exhibition <span class="home-stage__explore-arrow" aria-hidden="true">↓</span>
+								{homeCms.hero.primaryCtaLabel.en} <span class="home-stage__explore-arrow" aria-hidden="true">↓</span>
 							</a>
 						</div>
 					</div>
 					<aside class="home-stage__aside" aria-label="For Tonight" data-hero-enter>
-						<p class="home-stage__aside-label">For Tonight · 深夜の灯り</p>
+						<p class="home-stage__aside-label">{homeCms.hero.forTonightLabel.en}</p>
 						<p>
-							If tonight feels heavy or sleepless, pause here—short readings, Scripture, and a place to rest.
+							{homeCms.hero.forTonightText.en}
 						</p>
-						<a href="/for-tonight/">Enter For Tonight <span aria-hidden="true">→</span></a>
+						<a href="/for-tonight/">{homeCms.hero.forTonightCta.en} <span aria-hidden="true">→</span></a>
 					</aside>
 				</div>
 			</section>

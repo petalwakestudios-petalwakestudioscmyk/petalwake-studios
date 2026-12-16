@@ -33,6 +33,7 @@ const copy = isJa
 			heroEyebrow: 'IT実務基盤 × クリエイティブ・テクノロジー',
 			heroTitle: `${PORTFOLIO_PROFILE.name}<br /><em>Creative Technologist</em>`,
 			heroSupport:
+				PORTFOLIO_PROFILE.summary.ja ||
 				'ITエンジニアリング・技術サポート・プロジェクト調整を本業の基盤としながら、AI支援映像制作、ジェネレーティブメディア、バイリンガルWeb実装などの自主制作を通じてクリエイティブ・テクノロジー領域へ活動の幅を広げています。',
 			heroIdentity:
 				'私が創設しディレクションを担う独立系スタジオ「Petalwake Studios」での制作を含め、私自身の設計・運用判断、進め方、現在進行中の探究をまとめたポートフォリオです。',
@@ -66,14 +67,15 @@ const copy = isJa
 			aboutEyebrow: '04 · 背景と経歴',
 			aboutHeading: 'IT実務の基盤と、<br />クリエイティブ・テクノロジーへの展開。',
 			aboutMetaRoleLabel: '現在の本業',
-			aboutMetaRoleValue: 'ITエンジニア・プロジェクトコーディネーター（MSP）',
+			aboutMetaRoleValue: PORTFOLIO_PROFILE.workExperience[0]?.role.ja || 'ITエンジニア・プロジェクトコーディネーター（MSP）',
 			aboutMetaPriorLabel: 'これまでの実務経験',
-			aboutMetaPriorValue: 'Apple Lead Genius · 技術サポート · 業務自動化・SOP整備',
+			aboutMetaPriorValue: PORTFOLIO_PROFILE.workExperience[1]?.role.ja || 'Apple Lead Genius · 技術サポート · 業務自動化・SOP整備',
 			aboutMetaStudioLabel: '個人プロジェクト',
 			aboutMetaStudioValue: 'Petalwake Studios 創設者',
 			aboutMetaLocationLabel: '拠点',
 			aboutMetaLocationValue: PORTFOLIO_PROFILE.location.ja,
 			aboutLead:
+				PORTFOLIO_PROFILE.biography.ja ||
 				'私のキャリアの土台は、MSPでのITエンジニアリング・プロジェクト調整、そしてAppleでの技術サポート・Genius Bar 運営にあります。このポートフォリオは、その技術実務からクリエイティブ・テクノロジー領域へと意図的に活動を広げている取り組みの記録です。',
 			aboutBodyOne:
 				'日々のIT業務で培った課題の構造化、環境構築、原因の切り分け、ドキュメント化、Power Automate や Copilot を用いた業務自動化の経験が、そのまま私の創作・Web制作の進め方にも生きています。未知のツールを扱うときも、小さく検証し、目的に合わない生成出力を外し、動く状態をテストで確認してから公開する姿勢を大切にしています。',
@@ -100,6 +102,7 @@ const copy = isJa
 			heroEyebrow: 'IT Systems & Project Coordination → Creative Technology',
 			heroTitle: `${PORTFOLIO_PROFILE.name}<br /><em>Creative Technologist</em>`,
 			heroSupport:
+				PORTFOLIO_PROFILE.summary.en ||
 				'My established work is in IT engineering, technical support, and project coordination; I am expanding into creative technology through independently directed projects in AI-assisted media, bilingual web publishing, and creative workflows.',
 			heroIdentity:
 				'This portfolio focuses on how I frame problems, direct AI-assisted tools, test changes, and ship working projects—centered on Petalwake Studios, the independent studio I founded.',
@@ -133,14 +136,15 @@ const copy = isJa
 			aboutEyebrow: '04 · Background',
 			aboutHeading: 'IT systems foundation.<br />Creative direction.',
 			aboutMetaRoleLabel: 'Current Role',
-			aboutMetaRoleValue: 'IT Engineer & Project Coordinator (MSP)',
+			aboutMetaRoleValue: PORTFOLIO_PROFILE.workExperience[0]?.role.en || 'IT Engineer & Project Coordinator (MSP)',
 			aboutMetaPriorLabel: 'Prior Experience',
-			aboutMetaPriorValue: 'Apple Lead Genius · Technical Support · Workflow Automation',
+			aboutMetaPriorValue: PORTFOLIO_PROFILE.workExperience[1]?.role.en || 'Apple Lead Genius · Technical Support · Workflow Automation',
 			aboutMetaStudioLabel: 'Independent Project',
 			aboutMetaStudioValue: 'Founder, Petalwake Studios',
 			aboutMetaLocationLabel: 'Location',
 			aboutMetaLocationValue: PORTFOLIO_PROFILE.location.en,
 			aboutLead:
+				PORTFOLIO_PROFILE.biography.en ||
 				'My professional foundation is in IT/MSP engineering, technical support, endpoint management, and project coordination—from leading Genius Bar technical operations at Apple to coordinating client deployments and automation workflows today.',
 			aboutBodyOne:
 				'That operational background shapes how I work in creative technology. Rather than treating AI or web tools as black boxes, I scope the problem first, learn new systems hands-on, iterate deliberately, troubleshoot edge cases, and validate changes before shipping.',

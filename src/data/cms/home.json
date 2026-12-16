@@ -1,0 +1,66 @@
+{
+  "translationStatus": "up-to-date",
+  "seo": {
+    "en": {
+      "title": "Petalwake Studios | Story, Film, Animation, Manga & Art",
+      "description": "Petalwake Studios is an independent, Christian-founded studio creating original manga, short films, stories, and art in English and Japanese.",
+      "image": "/images/releases/ishi/ishi-bilingual-release.png",
+      "imageAlt": "Bilingual ISHI: Prologue 01, Silence release artwork, showing a city at night and the stone at the heart of the story."
+    },
+    "ja": {
+      "title": "Petalwake Studios | 物語・映画・アニメーション・漫画・アート",
+      "description": "Petalwake Studiosは、英語と日本語でオリジナル漫画・短編映画・物語・アートを制作する独立系・キリスト教基盤のクリエイティブスタジオです。",
+      "image": "/images/releases/ishi/ishi-bilingual-release.png",
+      "imageAlt": "『ISHI 石』プロローグ01「静寂」英日版リリースアートワーク。"
+    }
+  },
+  "hero": {
+    "image": "/images/petalwake-hero-1536.webp",
+    "imageAlt": {
+      "en": "A mountain lake at sunset, framed by flowering branches and drifting petals.",
+      "ja": "花咲く枝と舞う花びらに縁取られた夕暮れの山あいの湖。"
+    },
+    "eyebrow": {
+      "en": "STORIES · FILM · MANGA · ART",
+      "ja": "物語 · 映像 · 漫画 · アート"
+    },
+    "title": {
+      "en": "Stories That Awaken Wonder.",
+      "ja": "心に残る物語を、ひとつずつ。"
+    },
+    "lead": {
+      "en": "An independent, Christian-founded creative studio making original short films, bilingual manga, stories, and visual art.",
+      "ja": "短編映画、英日バイリンガル漫画、小説、ビジュアルアートを制作する独立系・キリスト教基盤のクリエイティブスタジオ。"
+    },
+    "primaryCtaLabel": {
+      "en": "Explore the exhibition",
+      "ja": "作品展示を見る"
+    },
+    "forTonightLabel": {
+      "en": "For Tonight · 深夜の灯り",
+      "ja": "For Tonight · 今夜のために"
+    },
+    "forTonightText": {
+      "en": "If tonight feels heavy or sleepless, pause here—short readings, Scripture, and a place to rest.",
+      "ja": "今夜、心が重いときや眠れないときに。短いことばと聖書、静かに休める場所を。"
+    },
+    "forTonightCta": {
+      "en": "Enter For Tonight",
+      "ja": "今夜のためにを開く"
+    }
+  },
+  "manifesto": {
+    "eyebrow": {
+      "en": "The Studio",
+      "ja": "スタジオについて"
+    },
+    "title": {
+      "en": "Made slowly, for honest questions.",
+      "ja": "誠実な問いに向き合うために、丁寧に創る。"
+    },
+    "body": {
+      "en": "Petalwake Studios exists to craft quiet, emotionally honest stories across film, manga, prose, and visual art—grounded in Christian hope and open to readers in both English and Japanese.",
+      "ja": "Petalwake Studiosは、映像・漫画・物語・アートを通して、人生の問いや痛みに静かに寄り添う作品を届けるスタジオです。キリストにある希望を土台に、日本語と英語の両方で作品を紡いでいます。"
+    }
+  }
+}

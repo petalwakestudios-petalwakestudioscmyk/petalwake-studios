@@ -1,0 +1,42 @@
+{
+  "id": "visual-films",
+  "slug": "visual-films",
+  "kind": "film-archive",
+  "kindLabel": {
+    "en": "Short Film & Cinema Archive",
+    "ja": "短編映像・シネマアーカイブ"
+  },
+  "title": {
+    "en": "Short Films & Moving Pictures",
+    "ja": "短編映画・映像作品集"
+  },
+  "subtitle": {
+    "en": "Wordless cinema told through winter light, restraint, and visual rhythm",
+    "ja": "セリフに頼らず、冬の光と間（ま）で語る短編シネマ"
+  },
+  "description": {
+    "en": "Dialogue-free cinema shaped by winter light, musical phrasing, and visual restraint—opening with The Last Winter, a short animated drama of distance, responsibility, and late reconciliation.",
+    "ja": "言葉に頼らず、冬の光と音楽、間の呼吸で感情を手渡す短編映像のアーカイブ。長く離れていた二人の和解を描く『The Last Winter』を中心に収録しています。"
+  },
+  "curatorNote": {
+    "en": "Each film page pairs the complete screening with visual language and production provenance notes.",
+    "ja": "各作品ページでは、本編映像とともにビジュアル表現や制作工程の記録をご覧いただけます。"
+  },
+  "coverImage": "/images/the-last-winter-thumbnail.webp",
+  "coverAlt": {
+    "en": "A winter-lit interior scene from the animated short film The Last Winter.",
+    "ja": "短編映画『The Last Winter』より、冬の光が差し込む室内の一場面。"
+  },
+  "coverWidth": 1280,
+  "coverHeight": 720,
+  "workKeys": [
+    "the-last-winter"
+  ],
+  "order": 3,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date"
+}

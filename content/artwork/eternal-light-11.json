@@ -1,0 +1,24 @@
+{
+  "id": "eternal-light-11",
+  "order": 11,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "featured": false,
+  "collection": "Eternal Light",
+  "collectionJa": "永遠の光",
+  "title": "Eternal Light · 11",
+  "titleJa": "永遠の光 · 11",
+  "image": "/images/artwork/eternal-light-11.webp",
+  "imageWidth": 1024,
+  "imageHeight": 950,
+  "alt": "A warmly lit wooden home rests beneath trees on a quiet evening.",
+  "altJa": "静かな宵の口、木々の下に佇み、窓から柔らかな灯りがこぼれる木造の家。",
+  "scriptureReference": "Romans 8:38–39",
+  "scriptureReferenceJa": "ローマの信徒への手紙 8章38–39節",
+  "reflection": "",
+  "reflectionJa": ""
+}

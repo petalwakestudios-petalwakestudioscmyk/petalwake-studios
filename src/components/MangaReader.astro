@@ -1,5 +1,5 @@
 ---
-import { ISHI_PAGE_COUNT, ishiPages, type IshiLanguage } from '../data/ishi';
+import { ISHI_PAGE_COUNT, ISHI_READING_DIRECTION, ishiPageAlts, ishiPages, type IshiLanguage } from '../data/ishi';
 
 interface Props {
 	language: IshiLanguage;
@@ -40,6 +40,7 @@ const pageError = (page: number) => language === 'ja'
 	data-manga-reader
 	data-view-mode="scroll"
 	data-language={language}
+	data-reading-direction={ISHI_READING_DIRECTION}
 	data-pages={JSON.stringify(ishiPages)}
 >
 	<div class="ishi-reader__toolbar">
@@ -55,9 +56,9 @@ const pageError = (page: number) => language === 'ja'
 	<ol class="manga-reader__pages ishi-reader__pages">
 		{pages.map((src, index) => {
 			const page = index + 1;
-			const alt = language === 'ja'
+			const alt = ishiPageAlts[language]?.[index] || (language === 'ja'
 				? `『ISHI 石』プロローグ01「静寂」日本語版 ${page}ページ目`
-				: `ISHI: Prologue 01, Silence, English manga page ${page}`;
+				: `ISHI: Prologue 01, Silence, English manga page ${page}`);
 			return (
 				<li
 					class:list={['manga-reader__page ishi-reader__page', page === 1 && 'is-active-plate']}

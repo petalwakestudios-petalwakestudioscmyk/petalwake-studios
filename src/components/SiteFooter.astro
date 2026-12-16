@@ -1,5 +1,6 @@
 ---
 import { SITE_TITLE } from '../consts';
+import siteChrome from '../data/cms/site-chrome.json' with { type: 'json' };
 import SocialLinks from './SocialLinks.astro';
 import GlobalConversationCTA from './GlobalConversationCTA.astro';
 import { common } from '../i18n/common';
@@ -21,12 +22,12 @@ const {
 } = Astro.props;
 
 const closingNote = locale === 'ja'
-	? '独立した創作。誠実な対話。キリストにある希望。'
-	: 'Independent works. Honest questions. Christian hope.';
+	? (siteChrome.footerClosingNote?.ja || '独立した創作。誠実な対話。キリストにある希望。')
+	: (siteChrome.footerClosingNote?.en || 'Independent works. Honest questions. Christian hope.');
 
 const studioIdentityNote = locale === 'ja'
-	? '日本語版・英語版'
-	: 'English & Japanese editions';
+	? (siteChrome.footerStudioIdentityNote?.ja || '日本語版・英語版')
+	: (siteChrome.footerStudioIdentityNote?.en || 'English & Japanese editions');
 ---
 
 {showConversationCta && <GlobalConversationCTA locale={locale} sourcePath={pathname} />}
@@ -42,7 +43,9 @@ const studioIdentityNote = locale === 'ja'
 				<span>{SITE_TITLE}</span>
 			</a>
 			<p class="site-footer__motto">
-				{locale === 'ja' ? '心に残る物語を、ひとつずつ。' : 'Stories That Awaken Wonder.'}
+				{locale === 'ja'
+					? (siteChrome.tagline?.ja || '心に残る物語を、ひとつずつ。')
+					: (siteChrome.tagline?.en || 'Stories That Awaken Wonder.')}
 			</p>
 			<p class="site-footer__discipline">{labels.footerDiscipline}</p>
 			<p class="site-footer__discipline">{studioIdentityNote}</p>

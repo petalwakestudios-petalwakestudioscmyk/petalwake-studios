@@ -5,58 +5,17 @@ import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { CREATIVE_PROCESS_DESCRIPTION, SITE_TITLE } from '../consts';
+import studioPages from '../data/cms/studio-pages.json';
 
-const processSteps = [
-	{
-		step: '01',
-		title: 'Original concept',
-		jpTitle: '原案・コンセプト',
-		description:
-			'Every project begins with a concept: writing, sketches, research, references, a moral tension, or a memory worth exploring.',
-	},
-	{
-		step: '02',
-		title: 'Creative direction',
-		jpTitle: 'クリエイティブディレクション',
-		description:
-			'Petalwake establishes the thematic grounding, narrative direction, character intent, pacing, and visual vision.',
-	},
-	{
-		step: '03',
-		title: 'Exploration & prototyping',
-		jpTitle: '試作・ビジュアル開発',
-		description:
-			'During early development, Petalwake uses sketches, references, and AI-assisted concepts or prototypes to explore composition, atmosphere, characters, environments, dialogue, and visual direction.',
-	},
-	{
-		step: '04',
-		title: 'Selection & revision',
-		jpTitle: '選定・修正',
-		description:
-			'Development is iterative rather than autonomous: Petalwake reviews, selects, rejects, revises, edits, and refines material to establish a clear creative target.',
-	},
-	{
-		step: '05',
-		title: 'Collaboration & production',
-		jpTitle: 'クリエイターとの協働・制作',
-		description:
-			'As projects mature, Petalwake seeks to grow toward deeper collaboration with independent artists, illustrators, writers, filmmakers, designers, and translators—continuing to use modern creative tools, including AI, where appropriate.',
-	},
-	{
-		step: '06',
-		title: 'Final decisions & clear credits',
-		jpTitle: '最終判断と制作ノート',
-		description:
-			'Every released film, manga chapter, gallery piece, and written work is reviewed by Petalwake for continuity, tone, and presentation, paired with clear notes on how it was made and its stage of development.',
-	},
-];
+const cms = studioPages.creativeProcess.en;
+const processSteps = cms.processSteps;
 const pageUrl = new URL('/creative-process/', Astro.site).href;
 const organizationId = new URL('/#organization', Astro.site).href;
 const creativeProcessJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'WebPage',
-	name: `Creative Process | ${SITE_TITLE}`,
-	description: CREATIVE_PROCESS_DESCRIPTION,
+	name: cms.metaTitle || `Creative Process | ${SITE_TITLE}`,
+	description: cms.metaDescription || CREATIVE_PROCESS_DESCRIPTION,
 	url: pageUrl,
 	inLanguage: 'en',
 	about: { '@id': organizationId },
@@ -68,8 +27,8 @@ const creativeProcessJsonLd = {
 <html lang="en">
 	<head>
 		<BaseHead
-			title={`Creative Process | ${SITE_TITLE}`}
-			description={CREATIVE_PROCESS_DESCRIPTION}
+			title={cms.metaTitle || `Creative Process | ${SITE_TITLE}`}
+			description={cms.metaDescription || CREATIVE_PROCESS_DESCRIPTION}
 			jsonLd={creativeProcessJsonLd}
 		/>
 	</head>
@@ -78,35 +37,32 @@ const creativeProcessJsonLd = {
 		<SiteHeader />
 		<main id="main-content" tabindex="-1">
 			<header class="about-page__intro" data-reveal>
-				<p class="eyebrow">Creative Process &amp; Production Notes</p>
-				<h1 id="creative-process-title">How Petalwake<br /><em>makes its work.</em></h1>
+				<p class="eyebrow">{cms.eyebrow}</p>
+				<h1 id="creative-process-title">{cms.headline}</h1>
 				<p class="about-page__lead">
-					Creativity begins with people: our questions, grief, wonder, faith, memory, and love for beauty.
+					{cms.lead}
 				</p>
 				<p>
-					This page explains why we use modern creative tools at this stage, how a work moves from first idea to publication, how each current project was made, and where we hope the studio will grow.
+					{cms.intro}
 				</p>
 			</header>
 
 			<section class="about-page__section about-page__section--light" aria-labelledby="human-direction-heading" data-reveal>
-				<p class="eyebrow">01 · Why we use these tools now</p>
+				<p class="eyebrow">{cms.whyTools.eyebrow}</p>
 				<div>
-					<h2 id="human-direction-heading">A practical bridge to begin creating now.</h2>
-					<p>
-						Petalwake had stories, concepts, and a vision for a creative studio before it had the collaborators, production resources, or budget that a traditional creative team would require. Modern creative tools—including AI where appropriate—serve as a practical bridge at this stage. They let us prototype and visualize original concepts, establish narrative and visual direction, and share early works and concept presentations now, rather than leaving those ideas unrealized while the studio grows. They are a means of expressing and developing the studio&rsquo;s vision, not its identity or purpose.
-					</p>
-					<p>
-						AI plays different roles across Petalwake projects. In our early catalog, it assisted heavily with visual and musical production as well as dialogue exploration; in developing works like <em>ISHI</em>, it helped build a concept presentation to share the world and atmosphere. What remains consistent is Petalwake&rsquo;s responsibility for creative direction: the original intent, the choices made during development, what is accepted or rejected, how material is revised, edited, and arranged, and the final decisions about what is shared. This principle applies to every project described below.
-					</p>
+					<h2 id="human-direction-heading">{cms.whyTools.heading}</h2>
+					{cms.whyTools.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
 				</div>
 			</section>
 
 			<section class="about-page__section" aria-labelledby="process-sequence-heading" data-reveal>
-				<p class="eyebrow">02 · The creative journey</p>
+				<p class="eyebrow">{cms.processSection.eyebrow}</p>
 				<div>
-					<h2 id="process-sequence-heading">From initial concept to published work.</h2>
+					<h2 id="process-sequence-heading">{cms.processSection.heading}</h2>
 					<p>
-						Specific tools vary by project and stage of development. The sequence below shows how a work moves from its first idea to publication.
+						{cms.processSection.intro}
 					</p>
 					<ol class="creative-process-steps" aria-label="Petalwake six-step creative process">
 						{
@@ -114,7 +70,7 @@ const creativeProcessJsonLd = {
 								<li class="creative-process-step">
 									<div class="creative-process-step-header">
 										<span class="creative-process-step-num">{item.step}</span>
-										<span class="creative-process-step-jp" lang="ja">{item.jpTitle}</span>
+										<span class="creative-process-step-jp" lang="ja">{item.subtitle}</span>
 									</div>
 									<h3>{item.title}</h3>
 									<p>{item.description}</p>
@@ -177,18 +133,12 @@ const creativeProcessJsonLd = {
 			</section>
 
 			<section class="about-page__section about-page__section--light" aria-labelledby="respect-for-artists-heading" data-reveal>
-				<p class="eyebrow">04 · Craft &amp; future collaboration</p>
+				<p class="eyebrow">{cms.collaborationSection.eyebrow}</p>
 				<div>
-					<h2 id="respect-for-artists-heading">Growing toward collaboration with independent artists and creators.</h2>
-					<p>
-						We hold the craft of manga artists, illustrators, animators, filmmakers, writers, composers, designers, and translators in high regard—especially Japan&rsquo;s rich tradition of visual storytelling.
-					</p>
-					<p>
-						Modern tools play a practical role in our current workflow, but our long-term direction is creative partnership. We hope future Petalwake projects will increasingly include the perspectives and craft of other artists and creators, particularly people who understand Japanese language and culture.
-					</p>
-					<p>
-						Sharing early work now also gives creators a clear sense of what Petalwake hopes to build. The studio is still small and at an early stage, so we cannot promise commissions or roles, but Create With Petalwake is open for voluntary introductions from creators who connect with this vision.
-					</p>
+					<h2 id="respect-for-artists-heading">{cms.collaborationSection.heading}</h2>
+					{cms.collaborationSection.paragraphs.map((p) => (
+						<p>{p}</p>
+					))}
 					<p>
 						<a href="/collaborate/">Create With Petalwake <span aria-hidden="true">→</span></a>
 					</p>
@@ -196,12 +146,10 @@ const creativeProcessJsonLd = {
 			</section>
 
 			<section class="about-page__section about-page__section--closing" aria-labelledby="creative-process-next-heading" data-reveal>
-				<p class="eyebrow">Continue exploring</p>
+				<p class="eyebrow">{cms.closing.eyebrow}</p>
 				<div>
-					<h2 id="creative-process-next-heading">Explore the work.</h2>
-					<p>
-						Watch the short film, read the manga, or browse the stories.
-					</p>
+					<h2 id="creative-process-next-heading">{cms.closing.heading}</h2>
+					<p>{cms.closing.body}</p>
 					<div class="about-page__closing-links">
 						<p><a href="/work/">View the films <span aria-hidden="true">↗</span></a></p>
 						<p><a href="/stories/">Read our stories <span aria-hidden="true">↗</span></a></p>

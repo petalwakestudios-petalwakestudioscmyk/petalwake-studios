@@ -1,0 +1,24 @@
+{
+  "id": "eternal-light-02",
+  "order": 2,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "featured": true,
+  "collection": "Eternal Light",
+  "collectionJa": "永遠の光",
+  "title": "Eternal Light · 02",
+  "titleJa": "永遠の光 · 02",
+  "image": "/images/artwork/eternal-light-02.webp",
+  "imageWidth": 768,
+  "imageHeight": 869,
+  "alt": "A traveler carries a lantern through a snowy mountain village at dusk.",
+  "altJa": "夕暮れの雪の山村を、灯りを手にして歩く旅人。",
+  "scriptureReference": "John 1:5",
+  "scriptureReferenceJa": "ヨハネによる福音書 1章5節",
+  "reflection": "",
+  "reflectionJa": ""
+}

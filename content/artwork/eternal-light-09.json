@@ -1,0 +1,24 @@
+{
+  "id": "eternal-light-09",
+  "order": 9,
+  "publicationStatus": "published",
+  "publishedLanguages": [
+    "en",
+    "ja"
+  ],
+  "translationStatus": "up-to-date",
+  "featured": false,
+  "collection": "Eternal Light",
+  "collectionJa": "永遠の光",
+  "title": "Eternal Light · 09",
+  "titleJa": "永遠の光 · 09",
+  "image": "/images/artwork/eternal-light-09.webp",
+  "imageWidth": 768,
+  "imageHeight": 791,
+  "alt": "A snow-covered village glows with warm lights beneath a twilight sky.",
+  "altJa": "黄昏の空の下、暖かな灯りがともる雪化粧の山村。",
+  "scriptureReference": "Proverbs 3:5–6",
+  "scriptureReferenceJa": "箴言 3章5–6節",
+  "reflection": "",
+  "reflectionJa": ""
+}
