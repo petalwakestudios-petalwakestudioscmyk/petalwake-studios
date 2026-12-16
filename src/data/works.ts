@@ -567,7 +567,7 @@ for (let idx = 0; idx < LETTERS_TOPIC_META.length; idx++) {
 			nextWorkId: nextMeta ? makeWorkId(`letters-${nextMeta.slug}`, locale) : undefined,
 			creativeNotes: {
 				formLabel: isJa ? '十二の問い・思索エッセイ' : 'Twelve Questions Essay',
-				editionLanguage: isJa ? '日本語版（新共同訳に基づく要約・参照）' : 'English Edition (CSB reference)',
+				editionLanguage: isJa ? '日本語版（聖書協会共同訳に基づく要約・参照）' : 'English Edition (CSB reference)',
 				humanRole: isJa
 					? 'Petalwakeによる構成と聖書対話の方向づけ。'
 					: 'Curated editorial reflection connecting lived human questions with Scripture.',
@@ -630,7 +630,7 @@ const discoverHopeRecords: WorkRecord[] = (['en', 'ja'] as const).map((locale) =
 		],
 		creativeNotes: {
 			formLabel: isJa ? 'キリスト教の信仰案内（明示的ページ）' : 'Explicit Christian Faith Page',
-			editionLanguage: isJa ? '日本語版（聖書 新共同訳を使用）' : 'English Edition (Christian Standard Bible / CSB)',
+			editionLanguage: isJa ? '日本語版（『聖書 聖書協会共同訳』を使用）' : 'English Edition (Christian Standard Bible / CSB)',
 			humanRole: isJa
 				? '聖書箇所と教理的表現の独立した言語別構成・承認。'
 				: 'Independently authored Christian faith overview approved by the studio.',

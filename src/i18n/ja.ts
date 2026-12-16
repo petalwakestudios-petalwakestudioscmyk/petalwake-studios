@@ -153,8 +153,8 @@ export const ja = {
 		processLink: '制作について詳しく見る',
 		scriptureEyebrow: '聖書のことば',
 		scriptureHeading: '天は神の栄光を物語る。',
-		scriptureQuote: '天は神の栄光を物語り\n大空は御手の業を示す。',
-		scriptureCitation: '詩編 19編2節（『聖書 新共同訳』）',
+		scriptureQuote: "天は神の栄光を語り／大空は御手の業を告げる。",
+		scriptureCitation: '『聖書 聖書協会共同訳』詩編 19編2節',
 		futureEyebrow: 'これからの作品',
 		futureHeading: 'ひとつずつ、物語を。',
 		futureCopy:
