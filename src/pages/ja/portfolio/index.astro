@@ -27,11 +27,17 @@ const portfolioJsonLd = {
 		name: PORTFOLIO_PROFILE.name,
 		jobTitle: PORTFOLIO_PROFILE.role.en,
 		url: pageUrl,
-		homeLocation: {
-			'@type': 'Place',
-			name: PORTFOLIO_PROFILE.location.en,
-		},
+		email: PORTFOLIO_PROFILE.publicEmail,
 		affiliation: { '@id': organizationId },
+		alumniOf: PORTFOLIO_PROFILE.education.map((edu) => ({
+			'@type': 'CollegeOrUniversity',
+			name: edu.institution.en,
+		})),
+		hasCredential: PORTFOLIO_PROFILE.certifications.map((cert) => ({
+			'@type': 'EducationalOccupationalCredential',
+			name: cert.name.en,
+			recognizedBy: { '@type': 'Organization', name: cert.issuer },
+		})),
 		sameAs: [PORTFOLIO_PROFILE.linkedinUrl, PORTFOLIO_PROFILE.githubUrl],
 	},
 	publisher: { '@id': organizationId },
@@ -53,7 +59,7 @@ const portfolioJsonLd = {
 			title={title}
 			description={description}
 			image="/images/petalwake-hero-1536.webp"
-			imageAlt="Parker Chambliss のクリエイティブ・テクノロジー・ポートフォリオに添えられた山あいの湖の風景。"
+			imageAlt="Parker Chambliss のポートフォリオとオンライン履歴書に添えられた山あいの湖の風景。"
 			imageWidth={1536}
 			imageHeight={1024}
 			jsonLd={portfolioJsonLd}

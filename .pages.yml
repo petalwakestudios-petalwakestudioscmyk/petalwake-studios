@@ -1691,16 +1691,9 @@ content:
           - name: ja
             label: Japanese Role
             type: string
-      - name: location
-        label: Location
-        type: object
-        fields:
-          - name: en
-            label: English Location
-            type: string
-          - name: ja
-            label: Japanese Location
-            type: string
+      - name: publicEmail
+        label: Public Portfolio Email
+        type: string
       - name: resumePath
         label: Resume PDF Path
         type: string
