@@ -1,85 +1,242 @@
 {
   "name": "Parker Chambliss",
   "role": {
-    "en": "Creative Technologist",
-    "ja": "Creative Technologist · クリエイティブ・テクノロジスト"
+    "en": "IT Engineer | Technical Project Coordinator | Service Operations & AI-Assisted Development",
+    "ja": "ITエンジニア｜テクニカル・プロジェクトコーディネーター｜サービス運用・AI支援開発"
   },
-  "location": {
-    "en": "Birmingham, Alabama",
-    "ja": "米国アラバマ州バーミングハム"
-  },
-  "resumePath": "/CT_2026.pdf",
+  "publicEmail": "parker@petalwakestudios.com",
+  "resumePath": "/Parker_Chambliss_Resume.pdf",
   "linkedinUrl": "https://www.linkedin.com/in/parkerchambliss",
   "githubUrl": "https://github.com/petalwakestudios-petalwakestudioscmyk/petalwake-studios",
   "translationStatus": "up-to-date",
   "summary": {
-    "en": "My established work is in IT engineering, technical support, and project coordination; I am expanding into creative technology through independently directed projects in AI-assisted media, bilingual web publishing, and creative workflows.",
-    "ja": "ITエンジニアリング・技術サポート・プロジェクト調整を本業の基盤としながら、AI支援映像制作、ジェネレーティブメディア、バイリンガルWeb実装などの自主制作を通じてクリエイティブ・テクノロジー領域へ活動の幅を広げています。"
+    "en": "IT engineer and technical project coordinator with over a decade of experience across managed IT services (MSP), Apple technical operations leadership, telecommunications diagnostics, and international instruction. Balances hands-on Tier 1–2 systems and Microsoft 365 engineering with project coordination, Apple enterprise MDM, and practical workflow automation, alongside independent creative technology projects at Petalwake Studios.",
+    "ja": "MSPでのITエンジニアリング、Appleでの技術サポート運営統括、通信インフラ診断、国際教育まで10年以上の実務経験を持つITエンジニア兼テクニカル・プロジェクトコーディネーターです。Microsoft 365・エンドポイント運用とプロジェクト調整、Apple MDM標準化、業務自動化を軸に、独立系スタジオ Petalwake Studios の制作にも取り組んでいます。"
   },
   "biography": {
-    "en": "My foundation is in MSP IT engineering, project coordination, and Apple technical support and Genius Bar operations. This portfolio documents a deliberate, hands-on transition from technical operations into creative technology—including work produced through Petalwake Studios, the independent studio I founded and direct.",
-    "ja": "私のキャリアの土台は、MSPでのITエンジニアリング・プロジェクト調整、そしてAppleでの技術サポート・Genius Bar 運営にあります。このポートフォリオは、私が創設しディレクションを担う独立系スタジオ「Petalwake Studios」での制作を含め、技術実務からクリエイティブ・テクノロジー領域へと意図的に活動を広げている取り組みの記録です。"
+    "en": "My career spans hands-on hardware diagnostics, Apple Genius Bar leadership, international instruction in Bahrain, telecommunications field engineering at AT&T, and current MSP engineering and project coordination at American Computer Consultants, Inc. (ACCi). Alongside full-time IT operations, I direct Petalwake Studios as an independent venue for bilingual web engineering, AI-assisted media production, and structured human-in-the-loop workflows.",
+    "ja": "ハードウェア診断とApple Genius Barでの運用統括、バーレーンでの国際英語教育、AT&Tでの通信インフラ保守を経て、現在はACCiでMSPエンジニアリングとプロジェクト調整を担当しています。本業のIT運用と並行し、独立系プロジェクト「Petalwake Studios」で日英Web基盤構築と人間主導のAI支援ワークフローを実践しています。"
   },
+  "selectedAccomplishments": [
+    {
+      "id": "acci-apple-mdm",
+      "category": { "en": "Production · Apple MDM", "ja": "本番導入 · Apple MDM" },
+      "title": { "en": "156-Device Jamf-to-Addigy Migration", "ja": "156台の Jamf → Addigy 移行と標準化" },
+      "detail": {
+        "en": "Led Apple endpoint migration across 6 ABM/MDM environments and 3 zero-touch workflows, reducing Mac provisioning time from ~3 hours to 38 minutes.",
+        "ja": "6つのABM/MDM環境と3つのゼロタッチ構成を標準化し、約156台の移行を実施。Macの初期セットアップ時間を約3時間から38分へ短縮しました。"
+      }
+    },
+    {
+      "id": "acci-service-ops",
+      "category": { "en": "Production · Service Operations", "ja": "本番運用 · サービス運用" },
+      "title": { "en": "ConnectWise, TimeZest & Automation Workflows", "ja": "ConnectWise・TimeZest 最適化と自動化" },
+      "detail": {
+        "en": "Optimized ConnectWise and TimeZest dispatch workflows, mentored 3 new technicians, and built an email-triggered Power Automate + Microsoft Lists project-tracking workaround.",
+        "ja": "ConnectWise と TimeZest の予約・配車フローを改善し、新任技術者3名を育成。メールトリガー型 Power Automate＋Microsoft Lists による案件進捗管理も構築しました。"
+      }
+    },
+    {
+      "id": "acci-power-platform",
+      "category": { "en": "Prototypes · Internal Tooling", "ja": "試作・検証 · 社内ツール" },
+      "title": { "en": "AI Inventory Intake & ACCi Project+", "ja": "AI在庫受入試作 ＆ ACCi Project+" },
+      "detail": {
+        "en": "Demonstrated a Copilot Studio inventory agent + SharePoint Power Apps barcode prototype to leadership; actively developing ACCi Project+ for technician workflows (ConnectWise API write planned).",
+        "ja": "Copilot Studio在庫エージェントとSharePoint連携Power Appsバーコード試作を経営層へデモ。技術者向けアプリ「ACCi Project+」を開発中（ConnectWise API連携は将来課題）。"
+      }
+    },
+    {
+      "id": "att-apple-delivery",
+      "category": { "en": "Field & Retail · Quality", "ja": "現場・対面 · 品質実績" },
+      "title": { "en": "100% CSAT Recognition & Apple Operations", "ja": "顧客満足度100%表彰 ＆ Apple運用改善" },
+      "detail": {
+        "en": "Named regional top performer at AT&T (100% CSAT); earlier used Tableau analytics, repair QA audits, and 50+ device launch MDM deployments at Apple to improve turnaround and availability.",
+        "ja": "AT&Tで地域トップパフォーマー（CSAT 100%）として表彰。Apple時代はTableau分析や品質監査、50台超のMDM展開を通じ対応速度と予約枠を改善しました。"
+      }
+    }
+  ],
   "workExperience": [
     {
-      "id": "msp-it-engineer",
-      "company": "Managed Service Provider (MSP)",
+      "id": "acci-coordinator",
+      "company": "American Computer Consultants, Inc. (ACCi)",
       "role": {
-        "en": "IT Engineer & Project Coordinator",
-        "ja": "ITエンジニア・プロジェクトコーディネーター"
+        "en": "IT Engineer | Project Coordinator (Promoted April 2025)",
+        "ja": "ITエンジニア｜プロジェクトコーディネーター（2025年4月昇格）"
       },
       "dates": {
-        "en": "Current",
-        "ja": "現在"
+        "en": "April 2025 – Present (Employment: Sep 2024 – Present)",
+        "ja": "2025年4月 – 現在（在籍：2024年9月 – 現在）"
       },
       "responsibilities": {
         "en": [
-          "Structured technical troubleshooting, environment provisioning, and systems documentation",
-          "Workflow automation using Power Automate and Copilot",
-          "Cross-team project coordination and incident resolution"
+          "Coordinate client project oversight, scheduling, resource allocation, equipment staging, vendor/client communication, documentation, and QA alongside hands-on Tier 1–2 engineering.",
+          "Administer Windows, macOS, Microsoft 365, Entra ID, Exchange Online, Teams, SharePoint, networking, VPNs, printers/peripherals, and endpoint security across SMB environments.",
+          "Serve as Apple SME leading the Apple business segment; author SOPs and train/mentor three new technicians in troubleshooting, ticketing, client communication, and Apple MSP practices."
         ],
         "ja": [
-          "課題の構造化、環境構築、原因の切り分け、技術ドキュメント整備",
-          "Power Automate や Copilot を用いた業務自動化",
-          "プロジェクト進行管理とチーム間調整"
+          "Tier 1–2のシステム運用を継続しつつ、案件の進行管理、スケジュール調整、機器キッティング、ベンダー・顧客調整、ドキュメント整備、品質確認を担当。",
+          "SMB顧客環境における Windows、macOS、Microsoft 365、Entra ID、Exchange Online、Teams、SharePoint、VPN、ネットワーク、エンドポイント管理を実施。",
+          "Apple領域のSMEとして技術方針を主導し、標準作業手順書（SOP）の作成と新任技術者3名の指導・オンボーディングを担当。"
         ]
       },
       "accomplishments": {
         "en": [
-          "Applied disciplined IT QA and reproducibility habits to creative web and media pipelines"
+          "Led 156-device Jamf-to-Addigy migration across 6 ABM/MDM environments and 3 ACN zero-touch workflows, cutting Mac provisioning from ~3 hours to 38 minutes.",
+          "Optimized ConnectWise and TimeZest scheduling; built email-triggered Power Automate + Microsoft Lists project visibility; demonstrated Copilot Studio + Power Apps barcode inventory prototype and advancing ACCi Project+."
         ],
         "ja": [
-          "IT実務で培った切り分け・検証習慣をWeb実装とクリエイティブ制作フローに応用"
+          "156台の Jamf から Addigy への移行および6つのABM環境・3つのゼロタッチ構成を標準化し、Macのセットアップ時間を約3時間から38分へ短縮。",
+          "ConnectWise/TimeZest の運用改善、Power Automateによる案件ボード自動更新、AI在庫受入プロトタイプのデモ、ACCi Project+ の開発を推進。"
+        ]
+      }
+    },
+    {
+      "id": "acci-l1",
+      "company": "American Computer Consultants, Inc. (ACCi)",
+      "role": {
+        "en": "IT Engineer L1",
+        "ja": "ITエンジニア L1"
+      },
+      "dates": {
+        "en": "September 2024 – April 2025",
+        "ja": "2024年9月 – 2025年4月"
+      },
+      "responsibilities": {
+        "en": [
+          "Delivered Tier 1–2 support and remediation across Windows PCs, Apple endpoints, Microsoft 365, Entra ID, Exchange Online, MFA, SSO, networking, VPNs, printers, and LOB apps via ConnectWise RMM and PowerShell."
+        ],
+        "ja": [
+          "Windows/Apple端末、Microsoft 365、Entra ID、Exchange Online、MFA/SSO、VPN、ネットワーク、業務アプリの日常的なTier 1–2サポートおよび ConnectWise RMM・PowerShell による保守を担当。"
+        ]
+      },
+      "accomplishments": {
+        "en": [
+          "Promoted in April 2025 into hybrid IT Engineer | Project Coordinator responsibilities."
+        ],
+        "ja": [
+          "2025年4月にITエンジニア兼プロジェクトコーディネーターへ昇格。"
+        ]
+      }
+    },
+    {
+      "id": "att-wire-tech",
+      "company": "AT&T",
+      "role": {
+        "en": "Wire Technician",
+        "ja": "ワイヤ・テクニシャン（通信インフラ技術者）"
+      },
+      "dates": {
+        "en": "March 2024 – September 2024",
+        "ja": "2024年3月 – 2024年9月"
+      },
+      "responsibilities": {
+        "en": [
+          "Installed, configured, and repaired residential and small-business fiber-optic, copper, and Ethernet cabling, routers, and wireless access points.",
+          "Executed optimeter, multimeter, and loop performance diagnostics alongside QA testing, documentation, and premises customer communication."
+        ],
+        "ja": [
+          "住宅・小規模法人向けの光ファイバー・銅線・Ethernet配線、ルーター設定、無線AP最適化を実施。",
+          "オプティメーター・マルチメーター・ループ性能測定を用いた障害切り分け、品質検査、作業記録、顧客説明を担当。"
+        ]
+      },
+      "accomplishments": {
+        "en": [
+          "Recognized as a top performer by the regional director with a reported 100% customer satisfaction score."
+        ],
+        "ja": [
+          "顧客満足度100%の評価を受け、地域ディレクターよりトップパフォーマーとして表彰。"
+        ]
+      }
+    },
+    {
+      "id": "ilc-training",
+      "company": "ILC Training (Manama, Bahrain)",
+      "role": {
+        "en": "English Second Language Instructor",
+        "ja": "英語講師（ESLインストラクター）"
+      },
+      "dates": {
+        "en": "August 2021 – February 2024",
+        "ja": "2021年8月 – 2024年2月"
+      },
+      "responsibilities": {
+        "en": [
+          "Delivered general English, Business English, and Résumé Creation courses in a multicultural institute; designed curriculum, lesson plans, placement testing, and schedules.",
+          "Updated institute website and marketing advertisements, and evaluated business practices for a proposed VR-based learning experience."
+        ],
+        "ja": [
+          "多文化環境で一般英語・ビジネス英語・英文履歴書作成講座を担当し、カリキュラム設計、レベル判定テスト、評価、開講スケジュール作成を実施。",
+          "Webサイト更新や広告制作による広報支援、およびVR学習導入に向けた業務プロセス評価も担当。"
+        ]
+      },
+      "accomplishments": {
+        "en": [
+          "Built cross-cultural communication, instructional design, assessment, and technology-adoption analysis skills."
+        ],
+        "ja": [
+          "異文化環境での指導力、カリキュラム設計力、教育テクノロジー評価の知見を確立。"
         ]
       }
     },
     {
       "id": "apple-lead-genius",
-      "company": "Apple",
+      "company": "Apple, Inc.",
       "role": {
-        "en": "Lead Genius · Technical Support & Genius Bar Operations",
-        "ja": "Apple Lead Genius · 技術サポート・Genius Bar 運営"
+        "en": "Lead Genius · Genius · Technical Specialist",
+        "ja": "Apple Lead Genius · Genius · Technical Specialist"
       },
       "dates": {
-        "en": "Prior",
-        "ja": "前職"
+        "en": "July 2015 – July 2021 (TS 2015–16 · Genius 2016–19 · Lead Genius 2019–21)",
+        "ja": "2015年7月 – 2021年7月（TS 2015–16 · Genius 2016–19 · Lead Genius 2019–21）"
       },
       "responsibilities": {
         "en": [
-          "Hardware and software diagnostics under live customer-facing SLAs",
-          "Mentoring technicians and maintaining standard operating procedures (SOPs)"
+          "Lead Genius (Jul 2019 – Jul 2021): Led Genius Bar technical operations, repair scheduling, asset tracking, escalations, repair quality audits, cross-department collaboration, and staff mentoring.",
+          "Genius (Jul 2016 – Jul 2019): Diagnosed/repaired MacBook, iPhone, and iPad hardware/software issues, MDM deployments, device imaging, asset tracking, and business customer referrals.",
+          "Technical Specialist (Jul 2015 – Jul 2016): Frontline diagnostics, repairs/upgrades, and technical consultation; completed Genius training at Apple's Cupertino headquarters."
         ],
         "ja": [
-          "対面サポート環境でのハードウェア・ソフトウェア診断と切り分け",
-          "技術スタッフの育成と標準作業手順（SOP）の整備"
+          "Lead Genius（2019年7月 – 2021年7月）：Genius Barの技術運営、修理スケジュール・資産管理、エスカレーション対応、品質監査、部門間連携、スタッフ育成を統括。",
+          "Genius（2016年7月 – 2019年7月）：Mac/iPhone/iPadの高度なハード・ソフト診断修理、MDM導入、キッティング、法人顧客紹介を担当。",
+          "Technical Specialist（2015年7月 – 2016年7月）：対面技術サポートと診断修理を担当し、昇格時に米国クパチーノ本社でのGenius研修を修了。"
         ]
       },
       "accomplishments": {
         "en": [
-          "Built clear technical communication habits across non-technical and engineering audiences"
+          "Used Tableau operational reporting to refine support workflows, improving resolution time, appointment availability, and reducing whole-unit replacements; assisted 50+ device imaging and MDM launch deployment."
         ],
         "ja": [
-          "非技術者からエンジニアまで相手に応じた明確な技術コミュニケーションを確立"
+          "Tableauによる運用データ分析で対応時間・予約枠・本体交換率を改善。製品ローンチ時には50台超のキッティング・MDM展開を支援。"
+        ]
+      }
+    },
+    {
+      "id": "early-foundation",
+      "company": "Phone Restore & University of North Alabama",
+      "role": {
+        "en": "Repair Technician (Phone Restore) & Student Worker (UNA — 3 Offices)",
+        "ja": "修理技術者（Phone Restore）＆ 大学職員補助（UNA 3部門）"
+      },
+      "dates": {
+        "en": "Jan 2015 – Jul 2015 (Phone Restore) · Aug 2010 – Nov 2014 (UNA)",
+        "ja": "2015年1月 – 2015年7月（Phone Restore）· 2010年8月 – 2014年11月（UNA）"
+      },
+      "responsibilities": {
+        "en": [
+          "Phone Restore (Jan 2015 – Jul 2015): Smartphone/tablet diagnostics, hardware/software repair, parts inventory, and customer turnaround.",
+          "UNA Student Worker (Aug 2010 – Nov 2014): Served across Outdoor Adventure Center (trip logistics, equipment safety/rental, outreach), Office of Student Conduct (confidential case intake & files), and University Advancement (alumni/donor databases & fundraising events), alongside a Summer 2013 NY State DEC / AmeriCorps SCA geospatial GPS mapping internship."
+        ],
+        "ja": [
+          "Phone Restore（2015年1月 – 7月）：スマートフォン・タブレットの診断修理、交換部品の在庫管理、顧客対応を担当。",
+          "UNA 学生スタッフ（2010年8月 – 2014年11月）：アウトドアセンター（企画・安全装備管理・広報）、学生指導室（機密案件受付・文書管理）、大学振興室（寄付者・同窓生DB・行事運営）の3部門を歴任。2013年夏にはNY州環境保全局（AmeriCorps SCA）でGPS現地マッピングのインターンも経験。"
+        ]
+      },
+      "accomplishments": {
+        "en": [
+          "Established foundational hardware diagnostics, confidential record-keeping, equipment safety, and logistical coordination habits."
+        ],
+        "ja": [
+          "ハードウェア診断、機密文書管理、安全管理、イベント・現地調査の調整力を培いました。"
         ]
       }
     }
@@ -87,69 +244,111 @@
   "education": [
     {
       "institution": {
-        "en": "Continuing Technical & Creative Study",
-        "ja": "継続的な技術・創作研究"
+        "en": "University of North Alabama",
+        "ja": "ノースアラバマ大学（University of North Alabama）"
       },
       "credential": {
-        "en": "Bilingual Web Engineering, Generative Media Direction & 3D Pre-Visualization",
-        "ja": "バイリンガルWeb実装・ジェネレーティブメディア演出・3Dプリビズ基礎"
+        "en": "Bachelor of Science in Psychology, Minor in Biology",
+        "ja": "理学士（心理学専攻・生物学副専攻）"
       },
       "dates": {
-        "en": "Ongoing",
-        "ja": "継続中"
+        "en": "August 2010 – December 2014",
+        "ja": "2010年8月 – 2014年12月"
       }
     }
   ],
   "skills": [
     {
       "category": {
-        "en": "Creative Technology & Media",
-        "ja": "クリエイティブ・テクノロジー"
+        "en": "IT Operations & Service Delivery",
+        "ja": "IT運用・サービスデリバリー"
       },
       "items": {
         "en": [
-          "AI-Assisted Filmmaking (Google Flow, Suno)",
-          "Editorial Pacing & Mastering (iMovie, DaVinci Resolve)",
-          "Bilingual Manga Production (ISHI)",
-          "Blender (Foundational Learning)"
+          "MSP Service Delivery & Tier 1–2 Support",
+          "Project Coordination, Scheduling & QA Audits",
+          "ConnectWise (CRM, RMM, Automate) & TimeZest",
+          "SOP Authoring, Technician Mentoring & Tableau Metrics"
         ],
         "ja": [
-          "AI支援映像制作（Google Flow, Suno）",
-          "編集・仕上げ（iMovie, DaVinci Resolve）",
-          "バイリンガル漫画制作（ISHI）",
-          "Blender（基礎習得中）"
+          "MSPサービス運用・Tier 1–2 技術サポート",
+          "プロジェクト調整・スケジュール・品質監査",
+          "ConnectWise (CRM/RMM/Automate)・TimeZest",
+          "SOP作成・技術者育成・Tableau運用分析"
         ]
       }
     },
     {
       "category": {
-        "en": "Web & Systems Engineering",
-        "ja": "Web・システム開発"
+        "en": "Systems, Cloud & Apple MDM",
+        "ja": "システム・クラウド・Apple MDM"
       },
       "items": {
         "en": [
-          "Astro, TypeScript, HTML/CSS",
-          "Cloudflare Workers & D1",
-          "Git / GitHub & Pages CMS",
-          "Power Automate & Copilot Automation"
+          "Microsoft 365, Entra ID, Exchange Online, Teams, SharePoint",
+          "Windows, macOS, iOS, iPadOS, SSO & MFA",
+          "Addigy, Jamf Pro, Apple Business Manager & ACN Zero-Touch",
+          "Microsoft Intune, VPNs, Fiber/Copper & Loop Diagnostics"
         ],
         "ja": [
-          "Astro, TypeScript, HTML/CSS",
-          "Cloudflare Workers & D1",
-          "Git / GitHub & Pages CMS",
-          "Power Automate・Copilot 業務自動化"
+          "Microsoft 365・Entra ID・Exchange・Teams・SharePoint",
+          "Windows・macOS・iOS・SSO/MFA 認証管理",
+          "Addigy・Jamf Pro・Apple Business Manager・ゼロタッチ導入",
+          "Microsoft Intune・VPN・光/銅線ネットワーク診断"
+        ]
+      }
+    },
+    {
+      "category": {
+        "en": "Automation, AI Workflows & Web Tech",
+        "ja": "業務自動化・AI支援開発・Web技術"
+      },
+      "items": {
+        "en": [
+          "Power Automate, Power Apps, Microsoft Lists & Copilot Studio",
+          "Human-in-the-Loop AI Orchestration, PowerShell & Bash",
+          "Astro, TypeScript, Cloudflare Workers/D1, Git/GitHub & Pages CMS",
+          "Python Fundamentals, MCP Tooling & Creative Production (iMovie, DaVinci Resolve, Blender)"
+        ],
+        "ja": [
+          "Power Automate・Power Apps・Lists・Copilot Studio",
+          "人間主導のAI支援ワークフロー・PowerShell・Bash",
+          "Astro・TypeScript・Cloudflare Workers/D1・GitHub・Pages CMS",
+          "Python基礎・MCP連携・映像/3D制作（iMovie・DaVinci Resolve・Blender）"
         ]
       }
     }
   ],
   "certifications": [
     {
-      "name": {
-        "en": "Apple Certified Technical Operations (Genius Bar)",
-        "ja": "Apple 認定技術サポート資格（Genius Bar）"
-      },
+      "name": { "en": "CompTIA Project+ ce", "ja": "CompTIA Project+ ce" },
+      "issuer": "CompTIA",
+      "year": "Issued Jun 2026 · Expires Jun 2029"
+    },
+    {
+      "name": { "en": "CompTIA Network+ ce", "ja": "CompTIA Network+ ce" },
+      "issuer": "CompTIA",
+      "year": "Issued Feb 2026 · Expires Feb 2029"
+    },
+    {
+      "name": { "en": "CompTIA A+ ce", "ja": "CompTIA A+ ce" },
+      "issuer": "CompTIA",
+      "year": "Issued Jul 2025 · Expires Jul 2028"
+    },
+    {
+      "name": { "en": "Microsoft 365 Certified: Fundamentals", "ja": "Microsoft 365 Certified: Fundamentals" },
+      "issuer": "Microsoft",
+      "year": "Issued Jan 2025"
+    },
+    {
+      "name": { "en": "Cambridge CELTA", "ja": "Cambridge CELTA（英語教授法資格）" },
+      "issuer": "Cambridge Assessment",
+      "year": "Issued Oct 2021"
+    },
+    {
+      "name": { "en": "Apple Certified Macintosh Technician (ACMT)", "ja": "Apple Certified Macintosh Technician (ACMT)" },
       "issuer": "Apple",
-      "year": "Prior"
+      "year": "Issued Aug 2016"
     }
   ],
   "currentExplorations": [
@@ -157,172 +356,118 @@
       "id": "ai-blender-3d-workflows",
       "code": "EXP-01",
       "status": "researching",
-      "area": {
-        "en": "3D & Spatial Ideation",
-        "ja": "3D・空間表現の検証"
-      },
-      "title": {
-        "en": "AI + Blender / 3D Workflows",
-        "ja": "AI + Blender / 3D ワークフロー"
-      },
+      "area": { "en": "3D & Spatial Ideation", "ja": "3D・空間表現の検証" },
+      "title": { "en": "AI + Blender / 3D Workflows", "ja": "AI + Blender / 3D ワークフロー" },
       "summary": {
-        "en": "I am beginning to learn Blender and test where AI can assist early 3D ideation, scene blocking, scripting, or asset exploration—building foundational familiarity rather than claiming completed 3D productions.",
-        "ja": "Blenderの基礎を学びながら、3Dの着想、シーン構成、スクリプト補助、映像制作の前段階においてAIがどの部分を支援できるかを調査し始めています（完成した3D作品や実務レベルの熟達を示すものではありません）。"
+        "en": "Exploring Blender fundamentals and guarded Python MCP bridges to test where AI can assist early 3D scene inspection, blocking, or scripting under explicit human checkpoints.",
+        "ja": "Blenderの基礎と安全なPython MCPブリッジを検証し、人間の確認ゲートを保った状態でAIが3Dシーン確認やスクリプト補助にどう役立つかを調査しています。"
       },
       "focusNote": {
-        "en": "Focus: foundational Blender learning and AI-assisted 3D pre-visualization",
-        "ja": "焦点：Blenderの基礎習得とAI支援プリビズ手法の調査"
+        "en": "Focus: foundational Blender learning and guarded MCP tooling",
+        "ja": "焦点：Blenderの基礎習得と安全なMCP連携検証"
       }
     },
     {
       "id": "ai-post-production-davinci-resolve",
       "code": "EXP-02",
       "status": "planned-research",
-      "area": {
-        "en": "Editorial & Finishing",
-        "ja": "編集・仕上げ工程"
-      },
-      "title": {
-        "en": "AI-Assisted Post-Production / DaVinci Resolve",
-        "ja": "AI支援ポストプロダクション / DaVinci Resolve"
-      },
+      "area": { "en": "Editorial & Finishing", "ja": "編集・仕上げ工程" },
+      "title": { "en": "AI-Assisted Post-Production / DaVinci Resolve", "ja": "AI支援ポストプロダクション / DaVinci Resolve" },
       "summary": {
-        "en": "I am planning structured experiments on bringing AI-generated clips and audio into DaVinci Resolve for editorial pacing, color consistency, compositing, sound mixing, and delivery.",
-        "ja": "AIで生成した映像や音響素材を、DaVinci Resolve を用いた編集・カラー・コンポジット・整音・書き出しのポストプロダクション工程へどう統合できるかを検証する計画です。"
+        "en": "Continuing to bridge AI-generated clips and voice/score tracks into DaVinci Resolve timelines for editorial pacing, color consistency, and structured mastering.",
+        "ja": "AI生成の映像・音声素材を DaVinci Resolve のタイムラインに統合し、編集テンポ、カラー調整、整音・書き出し工程を体系化する検証を進めています。"
       },
       "focusNote": {
-        "en": "Focus: moving from iMovie cuts toward structured editorial and finishing workflows",
-        "ja": "焦点：iMovieでのカット編集から体系的なポストプロダクション工程への移行検証"
+        "en": "Focus: structured editorial and finishing workflows beyond iMovie",
+        "ja": "焦点：iMovieから体系的なポストプロダクション工程への発展"
       }
     },
     {
       "id": "game-animation-development",
       "code": "EXP-03",
       "status": "early-exploration",
-      "area": {
-        "en": "Animation & Interactive Growth",
-        "ja": "アニメーション・ゲーム表現の探究"
-      },
-      "title": {
-        "en": "Game Animation & Development",
-        "ja": "ゲームアニメーション＆開発の探究"
-      },
+      "area": { "en": "Animation & Interactive Growth", "ja": "アニメーション・ゲーム表現の探究" },
+      "title": { "en": "Game Animation & Development", "ja": "ゲームアニメーション＆開発の探究" },
       "summary": {
-        "en": "I am exploring how Blender animation, real-time environments, interactive storytelling, and game-production workflows could extend my creative practice.",
-        "ja": "Blender によるアニメーション、リアルタイム空間、インタラクティブな物語表現、ゲーム制作ワークフローを、今後の私の創作活動にどう広げられるかを探究しています。"
+        "en": "Studying how Blender animation, real-time environments, interactive storytelling, and game-production workflows could extend future creative practice.",
+        "ja": "Blender によるアニメーション、リアルタイム空間、インタラクティブな物語表現、ゲーム制作ワークフローの活用可能性を探究しています。"
       },
       "focusNote": {
         "en": "Research direction only · No current game project presented",
-        "ja": "研究テーマのみ · 現在公開・進行中のゲーム制作はありません"
+        "ja": "研究テーマのみ · 現在公開中のゲーム作品はありません"
       }
     },
     {
       "id": "generative-media-pipelines",
       "code": "EXP-04",
       "status": "ongoing-research",
-      "area": {
-        "en": "Workflow Architecture",
-        "ja": "制作パイプライン設計"
-      },
-      "title": {
-        "en": "Generative Media Pipelines",
-        "ja": "ジェネレーティブ・メディア・パイプライン"
-      },
+      "area": { "en": "Workflow Architecture", "ja": "制作パイプライン設計" },
+      "title": { "en": "Generative Media Pipelines & PSOS Governance", "ja": "ジェネレーティブ制作基盤とPSOS運用設計" },
       "summary": {
-        "en": "I am continuing to test how image, video, audio, narrative scripting, code, and web delivery can connect into repeatable, human-directed workflows while keeping tone and continuity intact.",
-        "ja": "画像・映像・音声・物語・コード・Web配信を横断し、人間の判断を中心に据えた再現性のある制作フローをどう組み立てられるか、ツール間の検証を続けています。"
+        "en": "Refining Agile task contracts, Kanban/Scrum cadence, and human-in-the-loop QA gates across image, video, audio, code, and bilingual web publishing.",
+        "ja": "画像・映像・音声・コード・日英Web公開を横断し、タスク契約書やKanban/Scrum進行、人間中心のQAゲートを備えた再現性ある制作基盤を整えています。"
       },
       "focusNote": {
-        "en": "Focus: human-in-the-loop curation, continuity checks, and reproducible documentation",
-        "ja": "焦点：人間中心の選定・一貫性検証と再現可能な制作記録"
+        "en": "Focus: human-in-the-loop curation, continuity checks, and reproducible docs",
+        "ja": "焦点：人間中心の選定・一貫性検証と再現可能な技術記録"
       }
     },
     {
       "id": "interactive-real-time-experiences",
       "code": "EXP-05",
       "status": "future-direction",
-      "area": {
-        "en": "Longer-Term R&D",
-        "ja": "中長期の探究方向"
-      },
-      "title": {
-        "en": "Interactive and Real-Time Experiences",
-        "ja": "インタラクティブ＆リアルタイム体験"
-      },
+      "area": { "en": "Longer-Term R&D", "ja": "中長期の探究方向" },
+      "title": { "en": "Interactive and Real-Time Experiences", "ja": "インタラクティブ＆リアルタイム体験" },
       "summary": {
-        "en": "A longer-term direction I am studying: interactive storytelling, real-time environments, procedural systems, and small browser prototypes as future learning paths.",
-        "ja": "インタラクティブな物語表現、リアルタイム空間、プロシージャルな仕組み、小規模なブラウザ試作に向けた中長期的な学習・探究方向です。"
+        "en": "A longer-term learning path studying interactive storytelling, real-time environments, procedural systems, and small browser prototypes.",
+        "ja": "インタラクティブな物語表現、リアルタイム空間、プロシージャルな仕組み、小規模なブラウザ試作に向けた中長期の学習テーマです。"
       },
       "focusNote": {
-        "en": "Direction: evaluating interactive web graphics and real-time engines for future prototypes",
-        "ja": "方向性：将来の試作に向けたリアルタイム表現技術の評価（現時点では研究段階）"
+        "en": "Direction: evaluating interactive web graphics for future prototypes",
+        "ja": "方向性：将来の試作に向けたリアルタイムWeb表現の評価"
       }
     }
   ],
   "processStages": [
     {
       "number": "01",
-      "title": {
-        "en": "Frame & Scope",
-        "ja": "課題整理と設計"
-      },
+      "title": { "en": "Frame & Scope", "ja": "課題整理と設計" },
       "jpSub": "課題整理",
       "description": {
-        "en": "I start with the problem or story before choosing tools—defining constraints, technical requirements, and what needs to hold together.",
-        "ja": "ツールを選ぶ前に課題や物語の核を整理し、制約条件・技術要件・成立させるべき基準を明確にします。"
+        "en": "I start with the operational problem, constraints, and acceptance criteria before selecting tools—defining what must hold together in production.",
+        "ja": "ツールを選ぶ前に業務・制作上の課題、制約条件、受け入れ基準を整理し、本番で成立させるべき要件を定義します。"
       },
-      "focus": {
-        "en": "Problem Framing · Scoping · Constraints",
-        "ja": "課題設定 · 要件整理 · 制約定義"
-      }
+      "focus": { "en": "Problem Framing · Scoping · Constraints", "ja": "課題設定 · 要件整理 · 制約定義" }
     },
     {
       "number": "02",
-      "title": {
-        "en": "Learn & Prototype",
-        "ja": "検証と試作"
-      },
+      "title": { "en": "Contract & Prototype", "ja": "タスク定義と試作" },
       "jpSub": "検証と試作",
       "description": {
-        "en": "I test unfamiliar tools and layouts in small passes—auditioning outputs, pruning what feels noisy or off-tone, and keeping only what serves the goal.",
-        "ja": "新しいツールや構成を小さな単位で試し、目的に合わない出力や不安定な案を削ぎ落としながら方向性を絞ります。"
+        "en": "I structure explicit prompts or task instructions, prototype in small passes, and prune noisy or off-spec AI outputs early.",
+        "ja": "明確な指示・制約のもとで小さく試作を回し、要件やトーンに合わないAI出力を早い段階で除外します。"
       },
-      "focus": {
-        "en": "Tool Learning · Iteration · Curation",
-        "ja": "ツール習得 · 反復検証 · 選定"
-      }
+      "focus": { "en": "Structured Prompting · Iteration · Curation", "ja": "構造化指示 · 反復検証 · 選定" }
     },
     {
       "number": "03",
-      "title": {
-        "en": "Direct & Assemble",
-        "ja": "ディレクションと構築"
-      },
-      "jpSub": "構築と編集",
+      "title": { "en": "Direct & Troubleshoot", "ja": "ディレクションと切り分け" },
+      "jpSub": "構築と検証",
       "description": {
-        "en": "I combine AI-assisted coding and media generation with hands-on editing, configuration, and troubleshooting—retaining ownership of structure and decisions.",
-        "ja": "AI支援による実装や素材生成と、手作業の編集・環境設定・切り分けを組み合わせ、構造と品質判断に責任を持ちます。"
+        "en": "I pair AI-assisted coding and media tools with hands-on troubleshooting, edge-case isolation, configuration, and manual editing.",
+        "ja": "AI支援ツールと手作業の設定・原因切り分け・編集を組み合わせ、全体の構造と品質判断に責任を持ちます。"
       },
-      "focus": {
-        "en": "AI Direction · Troubleshooting · Editing",
-        "ja": "AIディレクション · 切り分け · 編集構成"
-      }
+      "focus": { "en": "AI Direction · Root-Cause Debugging · Editing", "ja": "AIディレクション · 原因特定 · 編集構成" }
     },
     {
       "number": "04",
-      "title": {
-        "en": "Validate & Ship",
-        "ja": "検証と公開"
-      },
+      "title": { "en": "Validate & Ship", "ja": "検証と公開" },
       "jpSub": "検証と公開",
       "description": {
-        "en": "I verify changes through build, SEO, accessibility, and responsive checks before deployment, then document my role separately from AI assistance.",
-        "ja": "公開前にビルド・SEO・アクセシビリティ・各画面幅での表示を検証し、自身の担当判断とAI支援の範囲を切り分けて記録します。"
+        "en": "I verify releases through build, TypeScript, SEO, accessibility, and responsive checks—documenting human decisions separately from AI assistance.",
+        "ja": "公開前にビルド・型検査・SEO・アクセシビリティ・各画面幅での表示を検証し、人の判断とAI補助の範囲を明確に記録します。"
       },
-      "focus": {
-        "en": "QA Checks · Deployment · Documentation",
-        "ja": "動作検証 · 公開運用 · 技術記録"
-      }
+      "focus": { "en": "QA Gates · Deployment · Documentation", "ja": "動作検証 · 公開運用 · 技術記録" }
     }
   ]
 }

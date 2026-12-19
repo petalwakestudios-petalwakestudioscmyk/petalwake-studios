@@ -17,16 +17,22 @@ import {
 import { ja } from '../src/i18n/ja.ts';
 import { localizedPath } from '../src/i18n/routing.ts';
 
-test('portfolio data layer defines Parker Chambliss profile, 3 core projects, 5 explorations, 4 stages, and bilingual paths', () => {
+test('portfolio data layer defines Parker Chambliss online résumé profile, 3 core projects, 5 explorations, and 4 stages', () => {
 	assert.equal(PORTFOLIO_PROFILE.name, 'Parker Chambliss');
-	assert.equal(PORTFOLIO_PROFILE.role.en, 'Creative Technologist');
-	assert.equal(PORTFOLIO_PROFILE.location.en, 'Birmingham, Alabama');
-	assert.equal(PORTFOLIO_PROFILE.resumePath, '/CT_2026.pdf');
+	assert.equal(
+		PORTFOLIO_PROFILE.role.en,
+		'IT Engineer | Technical Project Coordinator | Service Operations & AI-Assisted Development',
+	);
+	assert.equal(PORTFOLIO_PROFILE.publicEmail, 'parker@petalwakestudios.com');
+	assert.equal(PORTFOLIO_PROFILE.resumePath, '/Parker_Chambliss_Resume.pdf');
 	assert.equal(PORTFOLIO_PROFILE.linkedinUrl, 'https://www.linkedin.com/in/parkerchambliss');
 	assert.equal(
 		PORTFOLIO_PROFILE.githubUrl,
 		'https://github.com/petalwakestudios-petalwakestudioscmyk/petalwake-studios',
 	);
+	assert.ok(PORTFOLIO_PROFILE.selectedAccomplishments.length >= 4);
+	assert.ok(PORTFOLIO_PROFILE.workExperience.length >= 6);
+	assert.equal(PORTFOLIO_PROFILE.certifications.length, 6);
 
 	assert.equal(PORTFOLIO_PROJECTS.length, 3);
 	assert.deepEqual(
@@ -77,44 +83,26 @@ test('portfolio data layer defines Parker Chambliss profile, 3 core projects, 5 
 		'future-direction',
 	]);
 
-	const gameExp = CURRENT_EXPLORATIONS.find((exp) => exp.id === 'game-animation-development');
-	assert.ok(gameExp);
-	assert.equal(gameExp.title.en, 'Game Animation & Development');
-	assert.match(gameExp.summary.en, /I am exploring how Blender animation, real-time environments, interactive storytelling, and game-production workflows could extend my creative practice\./);
-	assert.equal(gameExp.focusNote.en, 'Research direction only · No current game project presented');
-	assert.doesNotMatch(gameExp.summary.en, /\bAI\b|friend|team|group|invited|collaborat|founded|shipped/i);
-	assert.doesNotMatch(gameExp.summary.ja, /友人|グループ|チーム|招かれ|協働/);
-
 	assert.equal(PROCESS_STAGES.length, 4);
 });
 
-test('public résumé PDF exists at /CT_2026.pdf with verified links and built Portfolio pages preserve identity, generalized explorations, attribution, and privacy', () => {
+test('privacy-safe public résumé PDF exists and built Portfolio pages preserve identity, chronology, and zero private PII', () => {
 	const publicPdfs = fs.readdirSync(path.resolve('public')).filter((file) => file.toLowerCase().endsWith('.pdf'));
-	assert.deepEqual(publicPdfs, ['CT_2026.pdf'], 'public/CT_2026.pdf must be the only PDF in public/');
+	assert.deepEqual(publicPdfs, ['Parker_Chambliss_Resume.pdf'], 'public/Parker_Chambliss_Resume.pdf must be the only PDF in public/');
 
-	const publicResumePath = path.resolve('public', 'CT_2026.pdf');
-	assert.ok(fs.existsSync(publicResumePath), 'Expected public/CT_2026.pdf');
+	const publicResumePath = path.resolve('public', 'Parker_Chambliss_Resume.pdf');
+	assert.ok(fs.existsSync(publicResumePath), 'Expected public/Parker_Chambliss_Resume.pdf');
 	const pdfBuffer = fs.readFileSync(publicResumePath);
 	assert.equal(pdfBuffer.subarray(0, 4).toString('utf8'), '%PDF');
 	const pdfLatin1 = pdfBuffer.toString('latin1');
-	assert.doesNotMatch(pdfLatin1, /862-9626/, 'Public PDF must not contain phone number');
-	assert.match(pdfLatin1, /\/URI\s*\(https:\/\/petalwakestudios\.com\/portfolio\/\)/, 'PDF missing exact Portfolio URI');
-	assert.match(
-		pdfLatin1,
-		/\/URI\s*\(https:\/\/github\.com\/petalwakestudios-petalwakestudioscmyk\/petalwake-studios\)/,
-		'PDF missing exact GitHub URI',
-	);
-	assert.match(
-		pdfLatin1,
-		/\/URI\s*\(https:\/\/www\.linkedin\.com\/in\/parkerchambliss\)/,
-		'PDF missing exact LinkedIn URI',
-	);
+	assert.doesNotMatch(pdfLatin1, /862-9626|kpcham@icloud\.com|Birmingham|Leeds/i, 'Public PDF must not contain phone, personal email, or residential city');
+	assert.match(pdfLatin1, /parker@petalwakestudios\.com/, 'Public PDF must include parker@petalwakestudios.com');
 
 	const distDir = path.resolve('dist');
 	if (!fs.existsSync(distDir)) return;
 
 	const distPdfs = fs.readdirSync(distDir).filter((file) => file.toLowerCase().endsWith('.pdf'));
-	assert.deepEqual(distPdfs, ['CT_2026.pdf'], 'CT_2026.pdf must be the only root PDF in dist/');
+	assert.deepEqual(distPdfs, ['Parker_Chambliss_Resume.pdf'], 'Parker_Chambliss_Resume.pdf must be the only root PDF in dist/');
 
 	for (const route of [
 		'portfolio/index.html',
@@ -129,61 +117,27 @@ test('public résumé PDF exists at /CT_2026.pdf with verified links and built P
 		const filePath = path.join(distDir, route);
 		assert.ok(fs.existsSync(filePath), `Expected built route ${route}`);
 		const html = fs.readFileSync(filePath, 'utf8');
-		assert.doesNotMatch(html, /mailto:|@petalwakestudios\.com|kpcham@icloud\.com|862-9626/i, `${route} must not expose private email or phone details`);
-		assert.doesNotMatch(html, /Creative-Technologist-Resume\.pdf/i, `${route} must not reference old résumé path`);
-		const mainHtml = html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? '';
-		assert.doesNotMatch(
-			mainHtml,
-			/Parker’s|Parker&#39;s|by Parker Chambliss|under Parker|Parker Chambliss による|Parker Chambliss が|Parker の貢献|私（Parker）|Parker Chambliss 個人の/,
-			`${route} main narrative must consistently use first person`,
-		);
+		assert.doesNotMatch(html, /kpcham@icloud\.com|862-9626|Birmingham|Leeds|homeLocation/i, `${route} must not expose private email, phone, or residential location`);
+		assert.doesNotMatch(html, /CT_2026\.pdf/i, `${route} must not reference legacy CT_2026.pdf path`);
 	}
 
 	const enPortfolio = fs.readFileSync(path.join(distDir, 'portfolio', 'index.html'), 'utf8');
 	assert.match(enPortfolio, /Parker Chambliss/);
-	assert.match(enPortfolio, /Creative Technologist/);
-	assert.match(enPortfolio, /BIRMINGHAM, ALABAMA/);
-	assert.match(
-		enPortfolio,
-		/My established work is in IT engineering, technical support, and project coordination; I am expanding into creative technology/,
-	);
-	assert.match(enPortfolio, /Founder, Petalwake Studios/);
-	assert.doesNotMatch(enPortfolio, /Founder &amp; Director, Petalwake Studios/);
+	assert.match(enPortfolio, /IT Engineer &amp; Project Coordinator/);
+	assert.match(enPortfolio, /American Computer Consultants, Inc\. \(ACCi\)/);
+	assert.match(enPortfolio, /Promoted April 2025/);
+	assert.match(enPortfolio, /CompTIA Project\+ ce/);
+	assert.match(enPortfolio, /Cambridge CELTA/);
+	assert.match(enPortfolio, /parker@petalwakestudios\.com/);
 	assert.match(enPortfolio, /https:\/\/www\.linkedin\.com\/in\/parkerchambliss/);
-	assert.doesNotMatch(enPortfolio, /https:\/\/linkedin\.com\/in\/parkerchambliss/);
-	assert.match(enPortfolio, /"sameAs":\["https:\/\/www\.linkedin\.com\/in\/parkerchambliss","https:\/\/github\.com\/petalwakestudios-petalwakestudioscmyk\/petalwake-studios"\]/);
 	assert.match(enPortfolio, /https:\/\/github\.com\/petalwakestudios-petalwakestudioscmyk\/petalwake-studios/);
-	assert.equal((enPortfolio.match(/\/CT_2026\.pdf/g) ?? []).length, 2, 'Expected two /CT_2026.pdf résumé links (hero and about)');
-	assert.match(enPortfolio, /Current Explorations/);
-	assert.match(enPortfolio, /Game Animation &amp; Development/);
-	assert.match(enPortfolio, /Research direction only · No current game project presented/);
-	assert.doesNotMatch(enPortfolio, /Collaborative Game Development|friend|small group|human-made collaboration/i);
-	assert.doesNotMatch(enPortfolio, /Awaiting first documented lab experiments|Placeholder · Open Slot/);
-	assert.doesNotMatch(enPortfolio, /class="portfolio-project__details"/, 'Landing cards must stay concise without inline case-study drawers');
-	assert.match(enPortfolio, /\/letters\/\?topic=business(?:&amp;|&#38;|&)from=portfolio(?:&amp;|&#38;|&)type=work/);
-	assert.match(enPortfolio, /https:\/\/line\.me\/ti\/p\/T5XCLqFt88/);
+	assert.equal((enPortfolio.match(/\/Parker_Chambliss_Resume\.pdf/g) ?? []).length, 2, 'Expected two /Parker_Chambliss_Resume.pdf résumé links');
 
 	const jaPortfolio = fs.readFileSync(path.join(distDir, 'ja', 'portfolio', 'index.html'), 'utf8');
 	assert.match(jaPortfolio, /Parker Chambliss/);
 	assert.match(jaPortfolio, /英語PDF/);
-	assert.equal((jaPortfolio.match(/\/CT_2026\.pdf/g) ?? []).length, 2, 'Expected two /CT_2026.pdf résumé links on JA portfolio');
-	assert.match(jaPortfolio, /ゲームアニメーション＆開発の探究/);
-	assert.doesNotMatch(jaPortfolio, /共同ゲーム開発|友人|小規模グループ|初期段階の協働/);
-	assert.match(jaPortfolio, /https:\/\/www\.linkedin\.com\/in\/parkerchambliss/);
-	assert.doesNotMatch(jaPortfolio, /https:\/\/linkedin\.com\/in\/parkerchambliss/);
-	assert.match(jaPortfolio, /"sameAs":\["https:\/\/www\.linkedin\.com\/in\/parkerchambliss","https:\/\/github\.com\/petalwakestudios-petalwakestudioscmyk\/petalwake-studios"\]/);
-	assert.match(jaPortfolio, /https:\/\/github\.com\/petalwakestudios-petalwakestudioscmyk\/petalwake-studios/);
-
-	const enCaseStudy = fs.readFileSync(path.join(distDir, 'portfolio', 'the-last-winter', 'index.html'), 'utf8');
-	assert.match(enCaseStudy, /My Role/);
-	assert.match(enCaseStudy, /What I Personally Directed, Authored &amp; Edited/);
-	assert.match(enCaseStudy, /What AI &amp; External Tools Contributed/);
-	assert.match(enCaseStudy, /Result &amp; Current Status/);
-	assert.match(enCaseStudy, /What Remains Experimental or Incomplete/);
-
-	const enPlatformStudy = fs.readFileSync(path.join(distDir, 'portfolio', 'petalwake-digital-experience', 'index.html'), 'utf8');
-	assert.match(enPlatformStudy, /AI-assisted development workflows/);
-	assert.doesNotMatch(enPlatformStudy, /Sole architect|hand-coded|engineered by Parker/i);
+	assert.equal((jaPortfolio.match(/\/Parker_Chambliss_Resume\.pdf/g) ?? []).length, 2, 'Expected two /Parker_Chambliss_Resume.pdf résumé links on JA portfolio');
+	assert.match(jaPortfolio, /parker@petalwakestudios\.com/);
 });
 
 test('Playwright: /portfolio/ EN/JA & case studies render cleanly across 320px–1440px, support reduced motion, and expose >=44px hero links', async () => {

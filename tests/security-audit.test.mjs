@@ -250,7 +250,7 @@ test('security hardening: repository security policy, Dependabot config, HTTP _h
 		assert.match(doc, /Cloudflare Web Analytics/);
 		assert.match(doc, /GitHub/);
 		assert.match(doc, /LinkedIn/);
-		assert.match(doc, /\/CT_2026\.pdf/);
+		assert.match(doc, /\/Parker_Chambliss_Resume\.pdf/);
 	}
 	assert.match(enPrivacy, /retained as part of Petalwake Studios’ records unless deletion is requested/i);
 	assert.match(enPrivacy, /Reasonable deletion requests will be reviewed upon verification and honored where technically and legally possible/i);

@@ -26,142 +26,171 @@ const lettersInquiryHref = buildLettersHref(locale, {
 const studioHomeHref = localizedPath('/', locale);
 const aboutHref = localizedPath('/about/', locale);
 const processHref = localizedPath('/creative-process/', locale);
+const publicMailto = `mailto:${PORTFOLIO_PROFILE.publicEmail}`;
 
 const copy = isJa
 	? {
-			heroCoord: `PORTFOLIO · ${PORTFOLIO_PROFILE.location.ja}`,
-			heroEyebrow: 'IT実務基盤 × クリエイティブ・テクノロジー',
-			heroTitle: `${PORTFOLIO_PROFILE.name}<br /><em>Creative Technologist</em>`,
-			heroSupport:
-				PORTFOLIO_PROFILE.summary.ja ||
-				'ITエンジニアリング・技術サポート・プロジェクト調整を本業の基盤としながら、AI支援映像制作、ジェネレーティブメディア、バイリンガルWeb実装などの自主制作を通じてクリエイティブ・テクノロジー領域へ活動の幅を広げています。',
+			heroCoord: 'PORTFOLIO & ONLINE RÉSUMÉ · IT OPERATIONS · AUTOMATION · CREATIVE TECH',
+			heroEyebrow: 'IT運用・プロジェクト調整 × AI支援開発 × クリエイティブ技術',
+			heroTitle: `${PORTFOLIO_PROFILE.name}<br /><em>IT Engineer &amp; Project Coordinator</em>`,
+			heroSupport: PORTFOLIO_PROFILE.summary.ja,
 			heroIdentity:
-				'私が創設しディレクションを担う独立系スタジオ「Petalwake Studios」での制作を含め、私自身の設計・運用判断、進め方、現在進行中の探究をまとめたポートフォリオです。',
-			heroPrimaryCta: 'Selected Work を見る',
-			heroResumeCta: '履歴書を見る（英語PDF）',
-			heroResumeAria: '私の履歴書（英語PDF）を新しいタブで開く',
+				'ACCiでのMSP運用・プロジェクト調整・Apple MDM統括をはじめ、これまでの職務経歴、主要実績、認定資格、および独立系スタジオ「Petalwake Studios」での技術・創作の取り組みをまとめたオンライン履歴書兼ポートフォリオです。',
+			heroPrimaryCta: '職務経歴・実績を見る',
+			heroResumeCta: '履歴書をダウンロード（英語PDF）',
+			heroResumeAria: 'プライバシー保護版オンライン履歴書（英語PDF）を新しいタブで開く',
 			heroGithubCta: 'GitHub',
 			heroGithubAria: 'Petalwake Studios の公開 GitHub リポジトリを新しいタブで開く',
 			heroLinkedinCta: 'LinkedIn',
-			heroLinkedinAria: '私の LinkedIn プロフィールを新しいタブで開く',
+			heroLinkedinAria: 'LinkedIn プロフィールを新しいタブで開く',
 			heroStudioCta: 'Petalwake Studios',
-			heroStudioAria: '私が創設した公開スタジオサイト Petalwake Studios へ移動',
+			heroStudioAria: '公開スタジオサイト Petalwake Studios へ移動',
 			heroContactCta: 'お問い合わせ',
 			fieldPause: '動きを止める',
 			fieldPlay: '動きを再開',
 			jumpAria: 'ポートフォリオの主要リンク',
-			workEyebrow: '01 · 主な制作実績',
-			workHeading: 'Selected Work · 主な制作と実装',
+			impactEyebrow: '01 · 主な実績と技術ハイライト',
+			impactHeading: 'Selected Impact · 実務における改善と検証実績',
+			impactIntro:
+				'本番運用で達成した移行・効率化の成果と、現在検証・開発を進めている社内プロトタイプや試作を明確に区別して整理しています。',
+			experienceEyebrow: '02 · 職務経歴（オンライン履歴書）',
+			experienceHeading: 'Experience Timeline · キャリアの歩み',
+			experienceIntro:
+				'現在のMSPエンジニアリングおよびプロジェクト調整から、AT&T、バーレーンでの英語指導、Apple Genius Barでの6年間の段階的昇格、初期の実務基盤までを一貫した時系列で掲載しています。',
+			expRespLabel: '主な担当業務',
+			expImpactLabel: '主な成果・ハイライト',
+			credentialsEyebrow: '03 · 専門領域・学歴・認定資格',
+			credentialsHeading: 'Capabilities, Education &amp; Certifications',
+			credentialsIntro:
+				'ITサービス運用、クラウド・Apple MDM、業務自動化・AI支援開発のスキルセットと、取得済みの認定資格および学歴です。',
+			skillsHeading: '技術・業務コンピテンシー',
+			educationHeading: '学歴',
+			certsHeading: '認定資格',
+			workEyebrow: '04 · 主な制作実績',
+			workHeading: 'Selected Work · 公開作品とWeb実装',
 			workIntro:
 				'Petalwake Studios が作品や物語を届ける公開の場であるのに対し、ここでは私自身が何を設計し、どうディレクションし、どのツールやAI支援ワークフローで形にしたかを整理しています。',
 			caseStudyCta: 'ケーススタディを読む',
 			playPreviewLabel: 'プレビュー映像を再生',
-			explorationsEyebrow: '02 · 現在の探究',
+			explorationsEyebrow: '05 · 現在の探究',
 			explorationsHeading: '現在の探究テーマ（Current Explorations）',
 			explorationsIntro:
 				'完成済みの実績として見せるのではなく、いま基礎から学んでいるツールや今後検証したい編集・制作フローを、現在の到達点どおりに記録しています。',
-			approachEyebrow: '03 · 制作の進め方',
+			approachEyebrow: '06 · AI支援ワークフローの進め方',
 			approachHeading: '課題の整理から、検証と公開まで。',
 			approachIntro:
-				'IT実務で培った切り分けと進行管理の習慣を、AI支援の試行錯誤と手作業の編集に組み合わせた私の制作手順です。',
-			aboutEyebrow: '04 · 背景と経歴',
-			aboutHeading: 'IT実務の基盤と、<br />クリエイティブ・テクノロジーへの展開。',
-			aboutMetaRoleLabel: '現在の本業',
-			aboutMetaRoleValue: PORTFOLIO_PROFILE.workExperience[0]?.role.ja || 'ITエンジニア・プロジェクトコーディネーター（MSP）',
-			aboutMetaPriorLabel: 'これまでの実務経験',
-			aboutMetaPriorValue: PORTFOLIO_PROFILE.workExperience[1]?.role.ja || 'Apple Lead Genius · 技術サポート · 業務自動化・SOP整備',
-			aboutMetaStudioLabel: '個人プロジェクト',
-			aboutMetaStudioValue: 'Petalwake Studios 創設者',
-			aboutMetaLocationLabel: '拠点',
-			aboutMetaLocationValue: PORTFOLIO_PROFILE.location.ja,
-			aboutLead:
-				PORTFOLIO_PROFILE.biography.ja ||
-				'私のキャリアの土台は、MSPでのITエンジニアリング・プロジェクト調整、そしてAppleでの技術サポート・Genius Bar 運営にあります。このポートフォリオは、その技術実務からクリエイティブ・テクノロジー領域へと意図的に活動を広げている取り組みの記録です。',
+				'IT実務で培った切り分けと進行管理の習慣を、人間主導のAI支援実装と手作業の編集に組み合わせた制作手順です。',
+			aboutEyebrow: '07 · プロフィール概要',
+			aboutHeading: 'IT運用の実務基盤と、<br />人間主導のクリエイティブ技術。',
+			aboutMetaRoleLabel: '現在の職務',
+			aboutMetaRoleValue: PORTFOLIO_PROFILE.workExperience[0]?.role.ja || 'ITエンジニア｜プロジェクトコーディネーター',
+			aboutMetaPriorLabel: 'これまでの経歴',
+			aboutMetaPriorValue: 'Apple Lead Genius（6年）· 国際英語指導 · 通信インフラ',
+			aboutMetaStudioLabel: '独立プロジェクト',
+			aboutMetaStudioValue: 'Petalwake Studios 創設者・ディレクター',
+			aboutMetaContactLabel: '公開連絡先',
+			aboutMetaContactValue: PORTFOLIO_PROFILE.publicEmail,
+			aboutLead: PORTFOLIO_PROFILE.biography.ja,
 			aboutBodyOne:
 				'日々のIT業務で培った課題の構造化、環境構築、原因の切り分け、ドキュメント化、Power Automate や Copilot を用いた業務自動化の経験が、そのまま私の創作・Web制作の進め方にも生きています。未知のツールを扱うときも、小さく検証し、目的に合わない生成出力を外し、動く状態をテストで確認してから公開する姿勢を大切にしています。',
 			aboutBodyTwo:
-				'Petalwake Studios は物語・映像・アートを公開するための独立したスタジオの場であり、このポートフォリオは私個人がどう考え、どうツールを指揮し、どこへ向かおうとしているかを示す領域です。',
+				'Petalwake Studios は物語・映像・アートを公開するための独立したスタジオの場であり、このオンライン履歴書兼ポートフォリオは、技術実務からクリエイティブ技術までを一貫して記録する領域です。',
 			aboutLinksHeading: '履歴書・外部プロフィール・スタジオサイト',
-			aboutResumeCta: '履歴書を見る（英語PDF）',
+			aboutResumeCta: '履歴書をダウンロード（英語PDF）',
 			aboutGithubCta: 'GitHub',
 			aboutLinkedinCta: 'LinkedIn',
 			aboutStudioHomeCta: 'Petalwake Studios を見る',
 			aboutStudioLinksHeading: 'Petalwake Studios 関連資料',
 			aboutStudioLink: 'スタジオについて',
 			aboutProcessLink: '制作について（AI・制作透明性）',
-			contactEyebrow: '05 · お問い合わせ',
-			contactHeading: '対話・職務・協働に関するご相談',
+			contactEyebrow: '08 · お問い合わせ',
+			contactHeading: '対話・技術連携・協働に関するご相談',
 			contactBody:
-				'IT実務とクリエイティブ・テクノロジーの接点に関わる職務機会、AI支援制作ワークフロー、実験的プロトタイピングについてのご連絡をお待ちしています。既存の保護された窓口（Letters）または LINE からご連絡いただけます。',
+				'IT運用・プロジェクト調整・業務自動化とクリエイティブ技術の接点に関するご連絡は、公開メール窓口、保護されたお問い合わせフォーム（Letters）、または LinkedIn / LINE よりお寄せください。',
+			contactEmailCta: PORTFOLIO_PROFILE.publicEmail,
 			contactPrimary: 'Letters から連絡する',
 			contactLinkedin: 'LinkedIn でつながる',
 			contactLine: 'LINE で連絡する',
 	  }
 	: {
-			heroCoord: `PORTFOLIO · ${PORTFOLIO_PROFILE.location.en.toUpperCase()}`,
-			heroEyebrow: 'IT Systems & Project Coordination → Creative Technology',
-			heroTitle: `${PORTFOLIO_PROFILE.name}<br /><em>Creative Technologist</em>`,
-			heroSupport:
-				PORTFOLIO_PROFILE.summary.en ||
-				'My established work is in IT engineering, technical support, and project coordination; I am expanding into creative technology through independently directed projects in AI-assisted media, bilingual web publishing, and creative workflows.',
+			heroCoord: 'PORTFOLIO & ONLINE RÉSUMÉ · IT OPERATIONS · AUTOMATION · CREATIVE TECH',
+			heroEyebrow: 'IT Engineer · Technical Project Coordinator · Service Operations & AI-Assisted Development',
+			heroTitle: `${PORTFOLIO_PROFILE.name}<br /><em>IT Engineer &amp; Project Coordinator</em>`,
+			heroSupport: PORTFOLIO_PROFILE.summary.en,
 			heroIdentity:
-				'This portfolio focuses on how I frame problems, direct AI-assisted tools, test changes, and ship working projects—centered on Petalwake Studios, the independent studio I founded.',
-			heroPrimaryCta: 'Explore Selected Work',
-			heroResumeCta: 'View Résumé (PDF)',
-			heroResumeAria: 'Open my résumé PDF in a new tab',
+				'This integrated online résumé and portfolio documents my verified career progression—from Apple Lead Genius operations, international instruction, and AT&T field engineering to current MSP systems, project coordination, Power Platform automation, and Petalwake Studios.',
+			heroPrimaryCta: 'Explore Experience & Impact',
+			heroResumeCta: 'Download Résumé (PDF)',
+			heroResumeAria: 'Open privacy-safe résumé PDF in a new tab',
 			heroGithubCta: 'GitHub',
 			heroGithubAria: 'Open the Petalwake Studios public GitHub repository in a new tab',
 			heroLinkedinCta: 'LinkedIn',
-			heroLinkedinAria: 'Open my LinkedIn profile in a new tab',
+			heroLinkedinAria: 'Open LinkedIn profile in a new tab',
 			heroStudioCta: 'Petalwake Studios',
 			heroStudioAria: 'Visit the live Petalwake Studios website',
 			heroContactCta: 'Contact',
 			fieldPause: 'Pause motion',
 			fieldPlay: 'Resume motion',
 			jumpAria: 'Portfolio primary links',
-			workEyebrow: '01 · Selected Work',
-			workHeading: 'Selected Work',
+			impactEyebrow: '01 · Selected Impact',
+			impactHeading: 'Selected Impact &amp; Technical Highlights',
+			impactIntro:
+				'Verified operational outcomes across MSP engineering, Apple MDM standardization, service-desk optimization, and field delivery—kept clearly distinct from internal prototypes and work in development.',
+			experienceEyebrow: '02 · Experience Timeline',
+			experienceHeading: 'Professional Experience',
+			experienceIntro:
+				'Reverse-chronological employment progression—preserving initial roles, promotion dates, hands-on engineering scope, leadership, and transferable foundations.',
+			expRespLabel: 'Core Responsibilities',
+			expImpactLabel: 'Key Outcomes',
+			credentialsEyebrow: '03 · Capabilities &amp; Credentials',
+			credentialsHeading: 'Competencies, Education &amp; Certifications',
+			credentialsIntro:
+				'Technical competencies across IT service delivery, cloud/Apple MDM, automation, and web/creative technology alongside verified academic and industry credentials.',
+			skillsHeading: 'Core Technical & Operational Competencies',
+			educationHeading: 'Education',
+			certsHeading: 'Certifications',
+			workEyebrow: '04 · Selected Work',
+			workHeading: 'Selected Studio &amp; Web Projects',
 			workIntro:
-				'While Petalwake Studios is the public home for the finished films, stories, and art, these summaries highlight what each project is, what I personally directed, the tools involved, and what is live today.',
+				'Independently directed productions and web infrastructure built through Petalwake Studios, documenting human direction, technical architecture, and AI-assisted contributions.',
 			caseStudyCta: 'Read case study',
 			playPreviewLabel: 'Play screening preview',
-			explorationsEyebrow: '02 · Current Explorations',
+			explorationsEyebrow: '05 · Current Explorations',
 			explorationsHeading: 'Current Explorations',
 			explorationsIntro:
-				'I keep active learning directions separate from completed work—tracking what I am studying in 3D, post-production, and interactive media without claiming finished productions yet.',
-			approachEyebrow: '03 · How I Work',
+				'Active learning directions kept separate from completed work—tracking ongoing 3D, post-production, and workflow experiments honestly.',
+			approachEyebrow: '06 · Human-Directed AI Methodology',
 			approachHeading: 'From problem framing to validated release.',
 			approachIntro:
-				'My workflow applies IT troubleshooting, scoping, and verification habits to AI-assisted media and digital production.',
-			aboutEyebrow: '04 · Background',
-			aboutHeading: 'IT systems foundation.<br />Creative direction.',
+				'How I apply IT troubleshooting, scoping, and verification discipline to AI-assisted development and digital production.',
+			aboutEyebrow: '07 · Professional Overview',
+			aboutHeading: 'IT operations foundation.<br />Human-directed technology.',
 			aboutMetaRoleLabel: 'Current Role',
-			aboutMetaRoleValue: PORTFOLIO_PROFILE.workExperience[0]?.role.en || 'IT Engineer & Project Coordinator (MSP)',
+			aboutMetaRoleValue: PORTFOLIO_PROFILE.workExperience[0]?.role.en || 'IT Engineer | Project Coordinator',
 			aboutMetaPriorLabel: 'Prior Experience',
-			aboutMetaPriorValue: PORTFOLIO_PROFILE.workExperience[1]?.role.en || 'Apple Lead Genius · Technical Support · Workflow Automation',
+			aboutMetaPriorValue: 'Apple Lead Genius (6 yrs) · ESL Instruction · AT&T Wire Tech',
 			aboutMetaStudioLabel: 'Independent Project',
 			aboutMetaStudioValue: 'Founder, Petalwake Studios',
-			aboutMetaLocationLabel: 'Location',
-			aboutMetaLocationValue: PORTFOLIO_PROFILE.location.en,
-			aboutLead:
-				PORTFOLIO_PROFILE.biography.en ||
-				'My professional foundation is in IT/MSP engineering, technical support, endpoint management, and project coordination—from leading Genius Bar technical operations at Apple to coordinating client deployments and automation workflows today.',
+			aboutMetaContactLabel: 'Public Contact',
+			aboutMetaContactValue: PORTFOLIO_PROFILE.publicEmail,
+			aboutLead: PORTFOLIO_PROFILE.biography.en,
 			aboutBodyOne:
-				'That operational background shapes how I work in creative technology. Rather than treating AI or web tools as black boxes, I scope the problem first, learn new systems hands-on, iterate deliberately, troubleshoot edge cases, and validate changes before shipping.',
+				'Whether standardizing multi-tenant Apple MDM deployments, designing Power Automate workarounds, or shipping bilingual Astro and Cloudflare Workers code, my approach stays grounded in root-cause diagnostics, clear documentation, and testable deliverables.',
 			aboutBodyTwo:
-				'I founded Petalwake Studios as an independent venue for bilingual storytelling, short film, and visual art. This portfolio stays distinct from the studio site by focusing on my decisions, directed implementations, and the creative-technology capabilities I am building next.',
+				'I founded Petalwake Studios as an independent creative outlet for storytelling, short film, and visual art. Keeping this professional overview alongside my studio projects reflects how operational IT discipline and creative technology reinforce one another.',
 			aboutLinksHeading: 'Résumé, Profiles & Live Studio Site',
-			aboutResumeCta: 'View Résumé (PDF)',
+			aboutResumeCta: 'Download Résumé (PDF)',
 			aboutGithubCta: 'GitHub',
 			aboutLinkedinCta: 'LinkedIn',
 			aboutStudioHomeCta: 'Visit Petalwake Studios',
 			aboutStudioLinksHeading: 'Petalwake Studios Context',
 			aboutStudioLink: 'About Petalwake Studios',
 			aboutProcessLink: 'Studio Creative Process',
-			contactEyebrow: '05 · Contact',
-			contactHeading: 'Open to technical, creative-technology, and collaboration dialogue.',
+			contactEyebrow: '08 · Contact',
+			contactHeading: 'Open to professional dialogue, technical exchange, and collaboration.',
 			contactBody:
-				'I welcome conversations around roles bridging technical operations and creative technology, AI-assisted media workflows, or experimental prototyping. Messages route through my existing protected contact desk or LINE.',
+				'Reach out directly via my public studio email, through the protected Letters contact desk, or connect on LinkedIn and LINE.',
+			contactEmailCta: PORTFOLIO_PROFILE.publicEmail,
 			contactPrimary: 'Send a message via Letters',
 			contactLinkedin: 'Connect on LinkedIn',
 			contactLine: 'Message on LINE',
@@ -196,7 +225,7 @@ const copy = isJa
 
 				<nav class="portfolio-hero__actions" aria-label={copy.jumpAria}>
 					<div class="portfolio-hero__cta-row">
-						<a class="button button--primary" href="#selected-work">
+						<a class="button button--primary" href="#selected-impact">
 							<span>{copy.heroPrimaryCta}</span>
 							<span aria-hidden="true">↓</span>
 						</a>
@@ -232,11 +261,7 @@ const copy = isJa
 							<span>{copy.heroLinkedinCta}</span>
 							<span aria-hidden="true">↗</span>
 						</a>
-						<a
-							class="text-link"
-							href={studioHomeHref}
-							aria-label={copy.heroStudioAria}
-						>
+						<a class="text-link" href={studioHomeHref} aria-label={copy.heroStudioAria}>
 							<span>{copy.heroStudioCta}</span>
 							<span aria-hidden="true">→</span>
 						</a>
@@ -250,13 +275,132 @@ const copy = isJa
 		</div>
 	</section>
 
-	<!-- Section B — Selected Work (Concise Layered Summaries) -->
+	<!-- Section 01 — Selected Impact -->
+	<section id="selected-impact" class="portfolio-section portfolio-lab" aria-labelledby="selected-impact-heading" data-reveal>
+		<div class="section-wrap">
+			<div class="section-heading portfolio-heading">
+				<div>
+					<p class="eyebrow">{copy.impactEyebrow}</p>
+					<h2 id="selected-impact-heading" set:html={copy.impactHeading} />
+				</div>
+				<p>{copy.impactIntro}</p>
+			</div>
+
+			<div class="portfolio-impact__grid">
+				{PORTFOLIO_PROFILE.selectedAccomplishments.map((item) => (
+					<article class="portfolio-lab-card" data-impact-id={item.id}>
+						<div class="portfolio-lab-card__head">
+							<span class="portfolio-lab-card__code">{item.category[locale]}</span>
+						</div>
+						<h3>{item.title[locale]}</h3>
+						<p>{item.detail[locale]}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Section 02 — Experience Timeline -->
+	<section id="experience" class="portfolio-section portfolio-work" aria-labelledby="experience-heading" data-reveal>
+		<div class="section-wrap">
+			<div class="section-heading portfolio-heading">
+				<div>
+					<p class="eyebrow">{copy.experienceEyebrow}</p>
+					<h2 id="experience-heading">{copy.experienceHeading}</h2>
+				</div>
+				<p>{copy.experienceIntro}</p>
+			</div>
+
+			<ol class="portfolio-timeline">
+				{PORTFOLIO_PROFILE.workExperience.map((exp) => (
+					<li class="portfolio-timeline__item" id={`exp-${exp.id}`}>
+						<div class="portfolio-timeline__meta">
+							<span class="portfolio-timeline__company">{exp.company}</span>
+							<span class="portfolio-timeline__dates">{exp.dates[locale]}</span>
+						</div>
+						<div class="portfolio-timeline__content">
+							<h3>{exp.role[locale]}</h3>
+							<p class="portfolio-project__label">{copy.expRespLabel}</p>
+							<ul class="portfolio-timeline__list">
+								{exp.responsibilities[locale].map((resp) => (
+									<li>{resp}</li>
+								))}
+							</ul>
+							{exp.accomplishments[locale].length > 0 && (
+								<div class="portfolio-timeline__outcomes">
+									<p class="portfolio-project__label">{copy.expImpactLabel}</p>
+									<ul class="portfolio-timeline__list">
+										{exp.accomplishments[locale].map((acc) => (
+											<li>{acc}</li>
+										))}
+									</ul>
+								</div>
+							)}
+						</div>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
+
+	<!-- Section 03 — Capabilities, Education & Certifications -->
+	<section id="credentials" class="portfolio-section portfolio-lab" aria-labelledby="credentials-heading" data-reveal>
+		<div class="section-wrap">
+			<div class="section-heading portfolio-heading">
+				<div>
+					<p class="eyebrow">{copy.credentialsEyebrow}</p>
+					<h2 id="credentials-heading" set:html={copy.credentialsHeading} />
+				</div>
+				<p>{copy.credentialsIntro}</p>
+			</div>
+
+			<div class="portfolio-skills-grid" aria-label={copy.skillsHeading}>
+				{PORTFOLIO_PROFILE.skills.map((group) => (
+					<article class="portfolio-lab-card">
+						<span class="portfolio-lab-card__code">{copy.skillsHeading}</span>
+						<h3>{group.category[locale]}</h3>
+						<ul class="portfolio-timeline__list">
+							{group.items[locale].map((skill) => (
+								<li>{skill}</li>
+							))}
+						</ul>
+					</article>
+				))}
+			</div>
+
+			<div class="portfolio-credentials__grid">
+				<article class="portfolio-lab-card">
+					<span class="portfolio-lab-card__code">{copy.educationHeading}</span>
+					{PORTFOLIO_PROFILE.education.map((edu) => (
+						<div>
+							<h3>{edu.credential[locale]}</h3>
+							<p>{edu.institution[locale]} · {edu.dates[locale]}</p>
+						</div>
+					))}
+				</article>
+
+				<article class="portfolio-lab-card">
+					<span class="portfolio-lab-card__code">{copy.certsHeading}</span>
+					<ul class="portfolio-cert-list">
+						{PORTFOLIO_PROFILE.certifications.map((cert) => (
+							<li>
+								<strong>{cert.name[locale]}</strong>
+								<span>{cert.issuer} · {cert.year}</span>
+							</li>
+						))}
+					</ul>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- Section 04 — Selected Work (Creative & Web Case Studies) -->
 	<section id="selected-work" class="portfolio-section portfolio-work" aria-labelledby="selected-work-heading" data-reveal>
 		<div class="section-wrap">
 			<div class="section-heading portfolio-heading">
 				<div>
 					<p class="eyebrow">{copy.workEyebrow}</p>
-					<h2 id="selected-work-heading">{copy.workHeading}</h2>
+					<h2 id="selected-work-heading" set:html={copy.workHeading} />
 				</div>
 				<p>{copy.workIntro}</p>
 			</div>
@@ -373,7 +517,7 @@ const copy = isJa
 		</div>
 	</section>
 
-	<!-- Section C — Current Explorations -->
+	<!-- Section 05 — Current Explorations -->
 	<section id="current-explorations" class="portfolio-section portfolio-lab" aria-labelledby="current-explorations-heading" data-reveal>
 		<div class="section-wrap">
 			<div class="section-heading portfolio-heading">
@@ -408,7 +552,7 @@ const copy = isJa
 		</div>
 	</section>
 
-	<!-- Section D — How I Work -->
+	<!-- Section 06 — How I Work -->
 	<section id="approach" class="portfolio-section portfolio-process" aria-labelledby="approach-heading" data-reveal>
 		<div class="section-wrap">
 			<div class="section-heading portfolio-heading">
@@ -434,7 +578,7 @@ const copy = isJa
 		</div>
 	</section>
 
-	<!-- Section E — Background & Links -->
+	<!-- Section 07 — Background & Links -->
 	<section id="about" class="portfolio-section portfolio-about" aria-labelledby="portfolio-about-heading" data-reveal>
 		<div class="section-wrap portfolio-about__grid">
 			<div class="portfolio-about__aside">
@@ -454,8 +598,10 @@ const copy = isJa
 						<dd>{copy.aboutMetaStudioValue}</dd>
 					</div>
 					<div>
-						<dt>{copy.aboutMetaLocationLabel}</dt>
-						<dd>{copy.aboutMetaLocationValue}</dd>
+						<dt>{copy.aboutMetaContactLabel}</dt>
+						<dd>
+							<a class="text-link" href={publicMailto}>{copy.aboutMetaContactValue}</a>
+						</dd>
 					</div>
 				</dl>
 			</div>
@@ -522,7 +668,7 @@ const copy = isJa
 		</div>
 	</section>
 
-	<!-- Section F — Contact -->
+	<!-- Section 08 — Contact -->
 	<section id="contact" class="portfolio-section portfolio-contact on-dark" aria-labelledby="portfolio-contact-heading" data-reveal>
 		<div class="section-wrap portfolio-contact__inner">
 			<div class="portfolio-contact__copy">
@@ -532,12 +678,16 @@ const copy = isJa
 			</div>
 
 			<div class="portfolio-contact__actions">
-				<a class="button button--primary" href={lettersInquiryHref}>
+				<a class="button button--primary" href={publicMailto}>
+					<span>{copy.contactEmailCta}</span>
+					<span aria-hidden="true">→</span>
+				</a>
+				<a class="button button--quiet" href={lettersInquiryHref}>
 					<span>{copy.contactPrimary}</span>
 					<span aria-hidden="true">→</span>
 				</a>
 				<a
-					class="button button--quiet"
+					class="text-link"
 					href={PORTFOLIO_PROFILE.linkedinUrl}
 					target="_blank"
 					rel="noopener noreferrer"

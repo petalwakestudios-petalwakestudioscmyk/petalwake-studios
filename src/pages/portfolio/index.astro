@@ -8,7 +8,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import { PORTFOLIO_DESCRIPTION, SITE_TITLE } from '../../consts';
 import { PORTFOLIO_PROFILE, PORTFOLIO_PROJECTS, portfolioCaseStudyPath } from '../../data/portfolio';
 
-const title = `${PORTFOLIO_PROFILE.name} — ${PORTFOLIO_PROFILE.role.en} | ${SITE_TITLE}`;
+const title = `${PORTFOLIO_PROFILE.name} — IT Engineer & Technical Project Coordinator | ${SITE_TITLE}`;
 const pageUrl = new URL('/portfolio/', Astro.site).href;
 const organizationId = new URL('/#organization', Astro.site).href;
 const personId = new URL('/portfolio/#parker-chambliss', Astro.site).href;
@@ -25,11 +25,17 @@ const portfolioJsonLd = {
 		name: PORTFOLIO_PROFILE.name,
 		jobTitle: PORTFOLIO_PROFILE.role.en,
 		url: pageUrl,
-		homeLocation: {
-			'@type': 'Place',
-			name: PORTFOLIO_PROFILE.location.en,
-		},
+		email: PORTFOLIO_PROFILE.publicEmail,
 		affiliation: { '@id': organizationId },
+		alumniOf: PORTFOLIO_PROFILE.education.map((edu) => ({
+			'@type': 'CollegeOrUniversity',
+			name: edu.institution.en,
+		})),
+		hasCredential: PORTFOLIO_PROFILE.certifications.map((cert) => ({
+			'@type': 'EducationalOccupationalCredential',
+			name: cert.name.en,
+			recognizedBy: { '@type': 'Organization', name: cert.issuer },
+		})),
 		sameAs: [PORTFOLIO_PROFILE.linkedinUrl, PORTFOLIO_PROFILE.githubUrl],
 	},
 	publisher: { '@id': organizationId },
@@ -50,7 +56,7 @@ const portfolioJsonLd = {
 			title={title}
 			description={PORTFOLIO_DESCRIPTION}
 			image="/images/petalwake-hero-1536.webp"
-			imageAlt="Atmospheric mountain lake horizon accompanying Parker Chambliss’s creative technology portfolio."
+			imageAlt="Atmospheric mountain lake horizon accompanying Parker Chambliss’s professional portfolio and online résumé."
 			imageWidth={1536}
 			imageHeight={1024}
 			jsonLd={portfolioJsonLd}

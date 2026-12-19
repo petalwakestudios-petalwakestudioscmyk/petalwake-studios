@@ -5,6 +5,13 @@ import portfolioProfileData from './portfolio-profile.json' with { type: 'json' 
 export type LocalizedString = Record<Locale, string>;
 export type LocalizedStringList = Record<Locale, readonly string[]>;
 
+export interface PortfolioAccomplishment {
+	id: string;
+	category: LocalizedString;
+	title: LocalizedString;
+	detail: LocalizedString;
+}
+
 export interface PortfolioWorkExperience {
 	id: string;
 	company: string;
@@ -34,12 +41,13 @@ export interface PortfolioCertification {
 export const PORTFOLIO_PROFILE = {
 	name: portfolioProfileData.name,
 	role: portfolioProfileData.role as LocalizedString,
-	location: portfolioProfileData.location as LocalizedString,
+	publicEmail: portfolioProfileData.publicEmail,
 	resumePath: portfolioProfileData.resumePath,
 	linkedinUrl: portfolioProfileData.linkedinUrl,
 	githubUrl: portfolioProfileData.githubUrl,
 	summary: portfolioProfileData.summary as LocalizedString,
 	biography: portfolioProfileData.biography as LocalizedString,
+	selectedAccomplishments: (portfolioProfileData.selectedAccomplishments ?? []) as readonly PortfolioAccomplishment[],
 	workExperience: (portfolioProfileData.workExperience ?? []) as readonly PortfolioWorkExperience[],
 	education: (portfolioProfileData.education ?? []) as readonly PortfolioEducation[],
 	skills: (portfolioProfileData.skills ?? []) as readonly PortfolioSkillGroup[],
